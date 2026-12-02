@@ -1,12 +1,16 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 
 import { listPetSummaries, type PetSummary } from '@/lib/db/repositories/pet-summary'
+import { DEFAULT_SETTINGS } from '@/lib/rules/settings'
 
 /**
- * The dashboard's pet chips and quick-log picker, live. Summary rows only, so
- * the initial route chunk stays out of the write-path rules (see the module
- * comment in `repositories/pet-summary.ts`).
+ * The live pet summary rows (name, species and the R1/R4 worst status) for the
+ * eager shell. The window is a parameter so the sidebar follows the owner's
+ * due-soon preference; a live query keeps every write reflected without a
+ * manual refresh (R10).
  */
-export function usePetSummaries(): PetSummary[] | undefined {
-  return useLiveQuery(() => listPetSummaries(), [], undefined)
+export function usePetSummaries(
+  windowDays: number = DEFAULT_SETTINGS.dueSoonWindowDays,
+): PetSummary[] | undefined {
+  return useLiveQuery(() => listPetSummaries(windowDays), [windowDays], undefined)
 }

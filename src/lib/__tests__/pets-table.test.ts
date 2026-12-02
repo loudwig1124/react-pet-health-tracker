@@ -139,13 +139,12 @@ describe('/pets URL state (F6)', () => {
 
   it('parses every documented parameter', () => {
     const query = parsePetTableQuery(
-      new URLSearchParams('q=bella&species=Cat&due=overdue&pet=pet-1&sort=weight&dir=desc'),
+      new URLSearchParams('q=bella&species=Cat&due=overdue&sort=weight&dir=desc'),
     )
     expect(query).toEqual({
       q: 'bella',
       species: 'Cat',
       due: 'overdue',
-      pet: 'pet-1',
       sort: 'weight',
       dir: 'desc',
     })
@@ -166,7 +165,6 @@ describe('/pets URL state (F6)', () => {
       q: '  miso  ',
       species: 'Cat',
       due: 'due_soon',
-      pet: 'pet-2',
       sort: 'due',
       dir: 'asc',
     })
@@ -174,7 +172,6 @@ describe('/pets URL state (F6)', () => {
     expect(params.get('q')).toBe('miso')
     expect(params.get('species')).toBe('Cat')
     expect(params.get('due')).toBe('due_soon')
-    expect(params.get('pet')).toBe('pet-2')
     expect(params.get('sort')).toBe('due')
     expect(params.get('dir')).toBe('asc')
     expect(parsePetTableQuery(params)).toEqual(query)
@@ -214,41 +211,27 @@ describe('/pets filters (F5)', () => {
   )
 
   it('searches name, species and breed case-insensitively', () => {
-    expect(
-      filterPetRows(rows, { q: 'bella', species: 'all', due: 'all', pet: 'all' }),
-    ).toHaveLength(1)
-    expect(filterPetRows(rows, { q: 'CAT', species: 'all', due: 'all', pet: 'all' })).toHaveLength(
-      1,
-    )
-    expect(
-      filterPetRows(rows, { q: 'retriever', species: 'all', due: 'all', pet: 'all' }),
-    ).toHaveLength(1)
+    expect(filterPetRows(rows, { q: 'bella', species: 'all', due: 'all' })).toHaveLength(1)
+    expect(filterPetRows(rows, { q: 'CAT', species: 'all', due: 'all' })).toHaveLength(1)
+    expect(filterPetRows(rows, { q: 'retriever', species: 'all', due: 'all' })).toHaveLength(1)
   })
 
-  it('filters by species, due status, and the explicit pet id', () => {
+  it('filters by species and due status (pet scope is the path, not a filter)', () => {
+    expect(filterPetRows(rows, { q: '', species: 'Dog', due: 'all' }).map((row) => row.id)).toEqual(
+      ['bella', 'coco'],
+    )
     expect(
-      filterPetRows(rows, { q: '', species: 'Dog', due: 'all', pet: 'all' }).map((row) => row.id),
-    ).toEqual(['bella', 'coco'])
-    expect(
-      filterPetRows(rows, { q: '', species: 'all', due: 'due_soon', pet: 'all' }).map(
-        (row) => row.id,
-      ),
+      filterPetRows(rows, { q: '', species: 'all', due: 'due_soon' }).map((row) => row.id),
     ).toEqual(['miso'])
-    expect(
-      filterPetRows(rows, { q: '', species: 'all', due: 'all', pet: 'coco' }).map((row) => row.id),
-    ).toEqual(['coco'])
-    expect(
-      filterPetRows(rows, { q: 'dog', species: 'Dog', due: 'overdue', pet: 'bella' }),
-    ).toHaveLength(1)
+    expect(filterPetRows(rows, { q: 'dog', species: 'Dog', due: 'overdue' })).toHaveLength(1)
   })
 
   it('reports whether any filter is narrowing the list', () => {
-    expect(hasPetFilters({ q: '', species: 'all', due: 'all', pet: 'all' })).toBe(false)
-    expect(hasPetFilters({ q: ' ', species: 'all', due: 'all', pet: 'all' })).toBe(false)
-    expect(hasPetFilters({ q: '', species: 'Cat', due: 'all', pet: 'all' })).toBe(true)
-    expect(hasPetFilters({ q: '', species: 'all', due: 'overdue', pet: 'all' })).toBe(true)
-    expect(hasPetFilters({ q: '', species: 'all', due: 'all', pet: 'bella' })).toBe(true)
-    expect(hasPetFilters({ q: 'mi', species: 'all', due: 'all', pet: 'all' })).toBe(true)
+    expect(hasPetFilters({ q: '', species: 'all', due: 'all' })).toBe(false)
+    expect(hasPetFilters({ q: ' ', species: 'all', due: 'all' })).toBe(false)
+    expect(hasPetFilters({ q: '', species: 'Cat', due: 'all' })).toBe(true)
+    expect(hasPetFilters({ q: '', species: 'all', due: 'overdue' })).toBe(true)
+    expect(hasPetFilters({ q: 'mi', species: 'all', due: 'all' })).toBe(true)
   })
 })
 

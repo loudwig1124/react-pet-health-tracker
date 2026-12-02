@@ -1,0 +1,72 @@
+[
+  {
+    "selector": "[data-testid=\"page-title\"]",
+    "theme": "light",
+    "text": "Vaccinations",
+    "colour": "rgb(27, 26, 24)",
+    "background": "rgb(250, 248, 245)",
+    "fontSize": "24px",
+    "fontWeight": "600",
+    "ratio": 16.41
+  },
+  {
+    "selector": "[data-testid=\"vaccinations-table\"] td",
+    "theme": "light",
+    "text": "Miso",
+    "colour": "rgb(27, 26, 24)",
+    "background": "rgb(255, 255, 255)",
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 17.39
+  },
+  {
+    "selector": "[data-testid=\"vaccinations-count\"]",
+    "theme": "light",
+    "text": "40 doses · 6 pets · 2 overdue",
+    "colour": "rgb(107, 102, 96)",
+    "background": "rgb(250, 248, 245)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "ratio": 5.36
+  },
+  {
+    "selector": "[data-testid=\"app-sidebar\"] p",
+    "theme": "light",
+    "text": "Pets",
+    "colour": "rgb(107, 102, 96)",
+    "background": "rgb(250, 248, 245)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "ratio": 5.36
+  },
+  {
+    "selector": "[data-testid=\"due-chip-overdue\"]",
+    "theme": "light",
+    "text": "Overdue",
+    "colour": "rgb(179, 38, 30)",
+    "background": "rgb(252, 235, 234)",
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 5.67
+  },
+  {
+    "selector": "[data-testid=\"due-chip-due_soon\"]",
+    "theme": "light",
+    "text": "Due soon",
+    "colour": "rgb(161, 96, 0)",
+    "background": "rgb(253, 243, 227)",
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 4.56
+  },
+  {
+    "selector": "[data-testid=\"due-chip-up_to_date\"]",
+    "theme": "light",
+    "text": "Up to date",
+    "colour": "rgb(47, 107, 63)",
+    "background": "rgb(234, 243, 236)",
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "ratio": 5.62
+  }
+]

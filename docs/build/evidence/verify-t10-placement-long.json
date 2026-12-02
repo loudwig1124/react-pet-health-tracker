@@ -1,0 +1,29 @@
+{
+  "top": {
+    "rowCount": 18,
+    "addInsideScroller": true,
+    "addBelowLast": true,
+    "addVisible": false,
+    "addTop": 1088,
+    "lastBottom": 1080,
+    "scrollerTop": 144,
+    "scrollerBottom": 900,
+    "scrollTop": 0,
+    "scrollHeight": 996,
+    "clientHeight": 756
+  },
+  "bottom": {
+    "rowCount": 18,
+    "addInsideScroller": true,
+    "addBelowLast": true,
+    "addVisible": true,
+    "addTop": 848,
+    "lastBottom": 840,
+    "scrollerTop": 144,
+    "scrollerBottom": 900,
+    "scrollTop": 240,
+    "scrollHeight": 996,
+    "clientHeight": 756
+  },
+  "overflow": 240
+}

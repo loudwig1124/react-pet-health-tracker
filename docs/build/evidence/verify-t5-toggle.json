@@ -1,0 +1,120 @@
+{
+  "immediate": {
+    "calls": 1,
+    "marker": "kept",
+    "duration": "400ms",
+    "radius": "1597.6774549326283px",
+    "x": "1341px",
+    "y": "31.5px",
+    "dark": false,
+    "preference": "system",
+    "bodyBackground": "rgb(250, 248, 245)",
+    "animations": [],
+    "pseudo": [
+      {
+        "name": "",
+        "pseudo": "",
+        "duration": 120,
+        "properties": [
+          "offset",
+          "easing",
+          "composite",
+          "backgroundColor",
+          "computedOffset",
+          "offset",
+          "easing",
+          "composite",
+          "backgroundColor",
+          "computedOffset"
+        ]
+      }
+    ],
+    "themeCircleAnimations": 0,
+    "revealProperties": 0,
+    "revealPseudoTargets": []
+  },
+  "during": {
+    "calls": 1,
+    "marker": "kept",
+    "duration": "400ms",
+    "radius": "1597.6774549326283px",
+    "x": "1341px",
+    "y": "31.5px",
+    "dark": true,
+    "preference": "dark",
+    "bodyBackground": "rgb(20, 23, 26)",
+    "animations": [
+      "-ua-view-transition-group-anim-root",
+      "theme-circle"
+    ],
+    "pseudo": [
+      {
+        "name": "-ua-view-transition-group-anim-root",
+        "pseudo": "",
+        "duration": 250,
+        "properties": [
+          "offset",
+          "easing",
+          "composite",
+          "width",
+          "transform",
+          "height",
+          "backdropFilter",
+          "computedOffset",
+          "offset",
+          "easing",
+          "composite",
+          "width",
+          "transform",
+          "height",
+          "backdropFilter",
+          "computedOffset"
+        ]
+      },
+      {
+        "name": "theme-circle",
+        "pseudo": "",
+        "duration": 400,
+        "properties": [
+          "offset",
+          "easing",
+          "composite",
+          "clipPath",
+          "computedOffset",
+          "offset",
+          "easing",
+          "composite",
+          "clipPath",
+          "computedOffset"
+        ]
+      }
+    ],
+    "themeCircleAnimations": 1,
+    "revealProperties": 2,
+    "revealPseudoTargets": [
+      ""
+    ]
+  },
+  "settled": {
+    "calls": 1,
+    "marker": "kept",
+    "duration": "400ms",
+    "radius": "1597.6774549326283px",
+    "x": "1341px",
+    "y": "31.5px",
+    "dark": true,
+    "preference": "dark",
+    "bodyBackground": "rgb(20, 23, 26)",
+    "animations": [],
+    "pseudo": [],
+    "themeCircleAnimations": 0,
+    "revealProperties": 0,
+    "revealPseudoTargets": []
+  },
+  "afterReload": {
+    "dark": true,
+    "preference": "dark",
+    "stored": "dark"
+  },
+  "lightSurfaces": []
+}

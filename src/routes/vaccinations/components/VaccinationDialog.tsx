@@ -36,7 +36,7 @@ export interface VaccinationDialogProps {
   onOpenChange: (open: boolean) => void
   pets: readonly Pet[]
   vaccineTypes: readonly VaccineType[]
-  /** The pet preselected by the toolbar, a row action or a pet filter. */
+  /** The pet preselected by the page (path scope or row action). */
   defaultPetId: string | null
   /** The local "today" from the page, so defaults are deterministic in tests. */
   today: string

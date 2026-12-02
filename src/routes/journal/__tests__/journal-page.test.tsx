@@ -12,10 +12,13 @@ import type { JournalEntry, Pet } from '@/lib/rules/types'
 import { JournalPage } from '@/routes/journal/JournalPage'
 import { resetDatabaseForTests } from '@/test/db-utils'
 
-function renderJournal(initialPath = '/journal') {
-  const router = createMemoryRouter([{ path: '/journal', element: <JournalPage /> }], {
-    initialEntries: [initialPath],
-  })
+function renderJournal(initialPath = '/journal', petId?: string) {
+  const router = createMemoryRouter(
+    [{ path: '/journal', element: <JournalPage petId={petId} /> }],
+    {
+      initialEntries: [initialPath],
+    },
+  )
   return render(
     <>
       <RouterProvider router={router} />
@@ -181,20 +184,27 @@ describe('/journal (M4)', () => {
     expect((await listJournal())[0]?.occurredAt).toContain('T')
   })
 
-  it('filters by pet from the URL and keeps the filter control in sync', async () => {
+  it('scopes entries by the path pet prop and offers no pet filter (T6-01)', async () => {
     const bella = await seedPet('Bella')
     const miso = await seedPet('Miso')
     const bellaEntry = await seedEntry(bella.id, { kind: 'walk', note: 'Bella walk' })
     await seedEntry(miso.id, { kind: 'fed', note: 'Miso lunch' })
 
-    renderJournal(`/journal?pet=${bella.id}`)
+    const scoped = renderJournal('/journal', bella.id)
 
     await screen.findByTestId(`journal-entry-${bellaEntry.id}`)
     await waitFor(() => {
       expect(document.querySelectorAll('[data-testid^="journal-entry-"]')).toHaveLength(1)
     })
-    expect(screen.getByTestId('journal-filter-pet')).toHaveValue(bella.id)
+    expect(screen.queryByTestId('journal-filter-pet')).not.toBeInTheDocument()
     expect(screen.getByLabelText('Notes')).toBeInTheDocument()
+    scoped.unmount()
+
+    renderJournal(`/journal?pet=${bella.id}`)
+    await waitFor(() => {
+      expect(document.querySelectorAll('[data-testid^="journal-entry-"]')).toHaveLength(2)
+    })
+    expect(screen.queryByTestId('journal-filter-pet')).not.toBeInTheDocument()
   })
 
   it('keeps the day-grouped feed labels and the kind filter', async () => {

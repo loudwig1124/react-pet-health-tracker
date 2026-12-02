@@ -39,7 +39,7 @@ function errorArray(message: string | undefined): { message: string }[] | undefi
 export interface HealthRecordDialogProps {
   /** Pets the note can be attached to; empty only when the household is empty. */
   pets: readonly Pet[]
-  /** Preselected pet (e.g. the pet filter, or the pet whose detail page we are on). */
+  /** Preselected pet (the scoped path's pet, or the pet whose page we are on). */
   defaultPetId?: string | null
   /** On a pet's own page the pet is fixed and shown as text instead of a select. */
   lockedPet?: Pet | null

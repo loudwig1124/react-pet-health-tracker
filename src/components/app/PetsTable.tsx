@@ -26,7 +26,6 @@ import { Link, useNavigate } from 'react-router'
 
 import { Button } from '@/components/ui/button'
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { petTabPath } from '@/lib/pet-tabs'
 import {
   PET_SORT_LABELS,
   comparePetRows,
@@ -144,7 +143,7 @@ export function PetsTable({ rows, query, onSortChange, onEdit, onDelete }: PetsT
   })
 
   const openPet = (petId: string): void => {
-    navigate(petTabPath(petId))
+    navigate(`/pets/${petId}`)
   }
 
   return (
@@ -208,7 +207,7 @@ export function PetsTable({ rows, query, onSortChange, onEdit, onDelete }: PetsT
                 <span className="flex items-center gap-2.5">
                   <PetAvatar pet={item.pet} />
                   <Link
-                    to={petTabPath(item.id)}
+                    to={`/pets/${item.id}`}
                     onClick={(event) => event.stopPropagation()}
                     className="text-small hover:text-primary font-medium hover:underline"
                   >

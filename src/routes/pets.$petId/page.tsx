@@ -1,16 +1,15 @@
 /**
- * `/pets/:petId/:tab?` — the pet detail shell (03 §3, 06 M2).
+ * `/pets/:petId` — the pet overview (07 §3.3).
  *
- * Three regions: an ABOUT rail, the path-addressable tab panel, and a context
- * rail (next visit + recent journal). All five tabs are now real screens:
- * Overview and Records are M2, Vaccinations and Appointments reuse the M3
- * components against this pet, and Journal is the M4 journal tab. Every read is
- * a live query, so the form, the delete cascade and a write from another tab
- * all refresh the page (R10).
+ * Three regions: an ABOUT rail, the overview panel (summary tiles + latest
+ * clinical notes), and a context rail (next visit + recent journal). The old
+ * tab strip is gone: the top nav now carries the pet's sections, so this page is
+ * only the pet's landing page. Every read is a live query, so the form, the
+ * delete cascade and a write from another tab all refresh the page (R10).
  */
 import { ArrowLeft, CalendarDays, PawPrint, Pencil, Plus, Trash2 } from 'lucide-react'
-import { lazy, Suspense, useState, type ReactNode } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
 
 import { DeletePetDialog } from '@/components/app/DeletePetDialog'
 import { DueBadge } from '@/components/app/DueBadge'
@@ -19,7 +18,6 @@ import { HealthRecordDialog } from '@/components/app/HealthRecordDialog'
 import { ListErrorState } from '@/components/app/ListStates'
 import { PetAvatar } from '@/components/app/PetAvatar'
 import { PetFormDialog } from '@/components/app/PetFormDialog'
-import { PetTabs } from '@/components/app/PetTabs'
 import { PageSkeleton } from '@/components/layout/PageSkeleton'
 import { Button } from '@/components/ui/button'
 import { appendHealthRecord } from '@/lib/db/repositories/health-records'
@@ -33,7 +31,6 @@ import {
 } from '@/lib/format'
 import { usePetDetailData } from '@/lib/hooks/usePetDetailData'
 import { useSettings } from '@/lib/hooks/useSettings'
-import { petTabLabel, petTabPath, resolvePetTab } from '@/lib/pet-tabs'
 import { dueDatePhrase } from '@/lib/pets-table'
 import { lastVisitDateKey, localDayOfInstant } from '@/lib/rules/calendar'
 import { JOURNAL_KIND_LABELS, PET_SEX_LABELS } from '@/lib/rules/constants'
@@ -46,18 +43,6 @@ import {
   vaccinationDueStatus,
   type VaccinationDoseInput,
 } from '@/lib/rules/vaccination-due'
-
-import { PetAppointmentsTab } from './AppointmentsTab'
-import { PetVaccinationsTab } from './VaccinationsTab'
-
-/**
- * The Journal tab is a lazy child of this already-lazy route: its editor, dialog
- * and quick-log chunk only load when the tab is opened, so the pet route chunk
- * (and the shell budget) stays untouched (06 M4/t10).
- */
-const PetJournalTab = lazy(() =>
-  import('./JournalTab').then((module) => ({ default: module.PetJournalTab })),
-)
 
 function dueStatusRank(status: VaccinationDueStatus): number {
   if (status === 'overdue') {
@@ -83,23 +68,21 @@ function AboutRow({ label, value }: { label: string; value: string }) {
 }
 
 export function PetDetailPage() {
-  const { petId = '', tab } = useParams<{ petId: string; tab?: string }>()
+  const { petId = '' } = useParams<{ petId: string }>()
   const settings = useSettings()
   const live = usePetDetailData(petId, settings)
   const navigate = useNavigate()
-
-  const resolvedTab = resolvePetTab(tab)
   const [editing, setEditing] = useState(false)
   const [addingRecord, setAddingRecord] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
-  const invalidTab = tab !== undefined && tab !== resolvedTab
-  if (invalidTab) {
-    return <Navigate replace to={petTabPath(petId, resolvedTab)} />
-  }
+  const petName = live.status === 'ready' ? (live.data.pet?.name ?? null) : null
+  useEffect(() => {
+    document.title = petName === null ? 'PetLog' : `${petName} · PetLog`
+  }, [petName])
 
   const shell = (content: ReactNode) => (
-    <div data-testid="pet-detail-route" data-pet-id={petId} data-pet-tab={resolvedTab}>
+    <div data-testid="pet-detail-route" data-pet-id={petId} data-pet-section="overview">
       {content}
     </div>
   )
@@ -117,6 +100,9 @@ export function PetDetailPage() {
   if (pet === null) {
     return shell(
       <div data-testid="pet-not-found">
+        <h1 className="text-title mb-4" data-testid="page-title">
+          Pet not found
+        </h1>
         <EmptyState
           icon={<PawPrint aria-hidden="true" />}
           title="Pet not found"
@@ -187,9 +173,9 @@ export function PetDetailPage() {
             <div className="flex min-w-0 items-start gap-3">
               <PetAvatar pet={pet} size="lg" />
               <div className="flex min-w-0 flex-col gap-1">
-                <h2 className="text-title truncate" data-testid="pet-name">
-                  {pet.name}
-                </h2>
+                <h1 className="text-title truncate" data-testid="page-title">
+                  <span data-testid="pet-name">{pet.name}</span>
+                </h1>
                 <p className="text-small text-muted-foreground" data-testid="pet-meta">
                   {meta}
                 </p>
@@ -278,41 +264,17 @@ export function PetDetailPage() {
             </div>
           </aside>
 
-          <section className="flex min-w-0 flex-col gap-4" aria-label="Pet sections">
-            <PetTabs petId={pet.id} active={resolvedTab} />
-            <div
-              role="tabpanel"
-              id={`pet-panel-${resolvedTab}`}
-              aria-label={petTabLabel(resolvedTab)}
-              data-testid={`pet-panel-${resolvedTab}`}
-              className="min-w-0"
-            >
-              {resolvedTab === 'health' ? (
-                <OverviewPanel
-                  data={data}
-                  nextAppointment={nextAppointment}
-                  lastVisit={lastVisit}
-                  onViewRecords={() => navigate(petTabPath(pet.id, 'records'))}
-                />
-              ) : resolvedTab === 'records' ? (
-                <RecordsPanel records={data.records} onAdd={() => setAddingRecord(true)} />
-              ) : resolvedTab === 'vaccinations' ? (
-                <PetVaccinationsTab pet={pet} />
-              ) : resolvedTab === 'appointments' ? (
-                <PetAppointmentsTab pet={pet} />
-              ) : (
-                <Suspense
-                  fallback={
-                    <div
-                      data-testid="pet-journal-loading"
-                      className="bg-muted/60 h-16 animate-pulse rounded-lg"
-                    />
-                  }
-                >
-                  <PetJournalTab petId={pet.id} petName={pet.name} />
-                </Suspense>
-              )}
-            </div>
+          <section
+            className="flex min-w-0 flex-col gap-4"
+            aria-label="Pet overview"
+            data-testid="pet-section-overview"
+          >
+            <OverviewPanel
+              data={data}
+              nextAppointment={nextAppointment}
+              lastVisit={lastVisit}
+              onViewRecords={() => navigate(`/pets/${pet.id}/records`)}
+            />
           </section>
 
           <aside
@@ -502,75 +464,6 @@ function SummaryCard({ label, value, hint }: { label: string; value: string; hin
       <p className="text-caption text-muted-foreground">{label}</p>
       <p className="text-small font-medium">{value}</p>
       <p className="text-caption text-muted-foreground truncate">{hint}</p>
-    </div>
-  )
-}
-
-function RecordsPanel({ records, onAdd }: { records: HealthRecord[]; onAdd: () => void }) {
-  return (
-    <div className="border-border bg-card rounded-xl border">
-      <div className="border-border flex items-center justify-between gap-2 border-b p-4">
-        <p className="text-overline text-muted-foreground">Clinical history</p>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          data-testid="pet-records-add"
-          onClick={onAdd}
-        >
-          <Plus aria-hidden="true" />
-          Add record
-        </Button>
-      </div>
-
-      {records.length === 0 ? (
-        <div className="p-4">
-          <EmptyState
-            testId="pet-records-empty"
-            title="No clinical notes yet"
-            description="Notes are permanent once added — they can be read here but never edited or deleted."
-            action={
-              <Button type="button" data-testid="pet-records-empty-add" onClick={onAdd}>
-                <Plus aria-hidden="true" />
-                Add record
-              </Button>
-            }
-          />
-        </div>
-      ) : (
-        <ul data-testid="pet-records-list" className="divide-border divide-y">
-          {records.map((record) => (
-            <li key={record.id} className="flex flex-col gap-1 p-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-small font-medium">{healthRecordTitle(record)}</p>
-                <p className="text-caption text-muted-foreground">
-                  {formatDateKey(record.recordedOn)}
-                  {record.vetName === null ? '' : ` · ${record.vetName}`}
-                </p>
-              </div>
-              {record.diagnosis === null ||
-              record.diagnosis === healthRecordTitle(record) ? null : (
-                <p className="text-small">
-                  <span className="text-muted-foreground">Diagnosis: </span>
-                  {record.diagnosis}
-                </p>
-              )}
-              {record.treatment === null ? null : (
-                <p className="text-small">
-                  <span className="text-muted-foreground">Treatment: </span>
-                  {record.treatment}
-                </p>
-              )}
-              {record.prescribedMedication === null ? null : (
-                <p className="text-small">
-                  <span className="text-muted-foreground">Prescribed: </span>
-                  {record.prescribedMedication}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   )
 }

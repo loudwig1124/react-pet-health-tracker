@@ -6,7 +6,8 @@ import { useSearchParams } from 'react-router'
 import { EmptyState } from '@/components/app/EmptyState'
 import { JournalEditor } from '@/components/app/JournalEditor'
 import { JournalEntryRow } from '@/components/app/JournalEntryRow'
-import { PageAction } from '@/components/app/PageAction'
+import { PageHeading } from '@/components/app/PageHeading'
+import { QuickLogBar } from '@/components/app/QuickLogBar'
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -33,6 +34,7 @@ import { listPets } from '@/lib/db/repositories/pets'
 import { formatCount, formatDateKey } from '@/lib/format'
 import { useCreateIntent } from '@/lib/hooks/useCreateIntent'
 import { useNow } from '@/lib/hooks/useNow'
+import { useQuickLog } from '@/lib/hooks/useQuickLog'
 import { useViewportWidth } from '@/lib/hooks/useSidebar'
 import { deleteJournalEntryWithUndo, showJournalCreatedToast } from '@/lib/journal-actions'
 import {
@@ -77,7 +79,13 @@ function errorMessage(cause: unknown): string {
  * inline and sheet without dropping a keystroke. The URL carries the filters so
  * a reload/bookmark restores the same view (F6).
  */
-export function JournalPage() {
+export interface JournalPageProps {
+  /** Set by `/pets/:petId/journal`: the path is the scope. */
+  petId?: string
+}
+
+export function JournalPage({ petId }: JournalPageProps = {}) {
+  const fixedPetId = petId ?? null
   const [searchParams, setSearchParams] = useSearchParams()
   const filters = parseJournalFilters(searchParams)
 
@@ -92,9 +100,16 @@ export function JournalPage() {
   const pets = data?.pets ?? []
   const now = useNow(60_000)
   const today = todayKey(now)
-  const defaultPetId = filters.petId ?? pets[0]?.id ?? ''
+  const defaultPetId = fixedPetId ?? pets[0]?.id ?? ''
 
   const petNames = new Map(pets.map((pet) => [pet.id, pet.name] as const))
+  // The scoped page keeps the pet's quick-log affordance (Walk/Fed/Meds/Note),
+  // preselecting the path's pet; the household page stays filter-first.
+  const scopedQuickLogPets =
+    fixedPetId === null
+      ? []
+      : pets.filter((pet) => pet.id === fixedPetId).map((pet) => ({ id: pet.id, name: pet.name }))
+  const quickLog = useQuickLog(scopedQuickLogPets, fixedPetId ?? '')
 
   const [selection, setSelection] = useState<EditorSelection>(null)
   const [draft, setDraft] = useState<JournalEditorDraft>(() => draftForNewEntry('', new Date()))
@@ -132,7 +147,8 @@ export function JournalPage() {
       ? { ...draft, petId: defaultPetId }
       : draft
 
-  const filteredEntries = data === undefined ? [] : filterJournalEntries(data.entries, filters)
+  const filteredEntries =
+    data === undefined ? [] : filterJournalEntries(data.entries, filters, fixedPetId)
   const groups = groupJournalEntriesByDay(filteredEntries, today)
 
   function updateFilters(patch: Partial<JournalFilters>): void {
@@ -306,7 +322,11 @@ export function JournalPage() {
 
   if (data === undefined) {
     return (
-      <div data-testid="journal-page" className="flex flex-col gap-4">
+      <div
+        data-testid={fixedPetId === null ? 'journal-page' : 'pet-section-journal'}
+        data-pet-section={fixedPetId === null ? undefined : 'journal'}
+        className="flex flex-col gap-4"
+      >
         <div className="flex flex-wrap items-center gap-3">
           <Skeleton className="h-9 w-40 rounded-lg" />
           <Skeleton className="h-9 w-36 rounded-lg" />
@@ -330,34 +350,36 @@ export function JournalPage() {
   const filtered = hasActiveFilters(filters)
 
   return (
-    <div data-testid="journal-page" className="flex flex-col gap-4">
-      <PageAction>
-        <Button type="button" onClick={startCreate} data-testid="journal-add-header">
-          <Plus aria-hidden="true" />
-          Log entry
-        </Button>
-      </PageAction>
+    <div
+      data-testid={fixedPetId === null ? 'journal-page' : 'pet-section-journal'}
+      data-pet-section={fixedPetId === null ? undefined : 'journal'}
+      className="flex flex-col gap-4"
+    >
+      <PageHeading
+        section="journal"
+        petId={fixedPetId}
+        title="Journal"
+        actions={
+          <Button type="button" onClick={startCreate} data-testid="journal-add-header">
+            <Plus aria-hidden="true" />
+            Log entry
+          </Button>
+        }
+      />
+
+      {fixedPetId === null ? null : (
+        <QuickLogBar
+          pets={scopedQuickLogPets}
+          petId={quickLog.petId}
+          pendingKind={quickLog.pendingKind}
+          onPetChange={quickLog.setPetId}
+          onLog={(kind) => {
+            void quickLog.log(kind)
+          }}
+        />
+      )}
 
       <div className="flex flex-wrap items-center gap-2.5" data-testid="journal-toolbar">
-        <NativeSelect
-          aria-label="Filter by pet"
-          data-testid="journal-filter-pet"
-          size="sm"
-          className="w-[10rem]"
-          value={filters.petId ?? 'all'}
-          onChange={(event) => {
-            const value = event.currentTarget.value
-            updateFilters({ petId: value === 'all' ? null : value })
-          }}
-        >
-          <NativeSelectOption value="all">All pets</NativeSelectOption>
-          {pets.map((pet) => (
-            <NativeSelectOption key={pet.id} value={pet.id}>
-              {pet.name}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
-
         <NativeSelect
           aria-label="Filter by kind"
           data-testid="journal-filter-kind"
@@ -411,16 +433,6 @@ export function JournalPage() {
       <div className="grid min-w-0 gap-4 xl:grid-cols-[200px_minmax(0,1fr)_320px]">
         <aside className="hidden flex-col gap-5 xl:flex" aria-label="Journal filters">
           <FilterRail
-            heading="Pets"
-            allLabel="All pets"
-            allActive={filters.petId === null}
-            options={pets.map((pet) => ({ id: pet.id, label: pet.name }))}
-            activeId={filters.petId}
-            onSelect={(id) => {
-              updateFilters({ petId: id })
-            }}
-          />
-          <FilterRail
             heading="Kinds"
             allLabel="All kinds"
             allActive={filters.kind === null}
@@ -443,7 +455,7 @@ export function JournalPage() {
               title={
                 totalEntries === 0
                   ? 'Nothing logged yet'
-                  : filters.petId !== null
+                  : fixedPetId !== null
                     ? 'Nothing for this pet'
                     : 'No entries match these filters'
               }

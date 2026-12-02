@@ -9,16 +9,9 @@
 
 import { healthRecordTitle } from '@/lib/rules/health-records'
 import type { DateKey, HealthRecord, Pet } from '@/lib/rules/types'
-import {
-  FILTER_ALL,
-  compareText,
-  parseFilterValue,
-  parseSortDirection,
-  serializeFilterValue,
-  type SortDirection,
-} from '@/lib/table-state'
+import { compareText, parseSortDirection, type SortDirection } from '@/lib/table-state'
 
-export { FILTER_ALL, type SortDirection }
+export { type SortDirection }
 
 export const RECORD_SORT_KEYS = ['date', 'pet', 'title'] as const
 
@@ -33,15 +26,12 @@ export const RECORD_SORT_LABELS: Record<RecordSortKey, string> = {
 export interface RecordsTableQuery {
   /** Free text over the note, its fields and the pet's name. */
   q: string
-  /** One pet id, or `all` (the F6/R10 sentinel). */
-  pet: string
   sort: RecordSortKey
   dir: SortDirection
 }
 
 export const DEFAULT_RECORDS_TABLE_QUERY: RecordsTableQuery = {
   q: '',
-  pet: FILTER_ALL,
   sort: 'date',
   dir: 'desc',
 }
@@ -59,17 +49,15 @@ export function normalizeRecordsTableQuery(query: Partial<RecordsTableQuery>): R
   const sort = isRecordSortKey(query.sort) ? query.sort : DEFAULT_RECORDS_TABLE_QUERY.sort
   return {
     q: (query.q ?? '').trim(),
-    pet: parseFilterValue(query.pet),
     sort,
     dir: parseSortDirection(query.dir, defaultDirectionForRecordSort(sort)),
   }
 }
 
-/** F6: `?q=&pet=&sort=&dir=` → a validated records query. */
+/** F6: `?q=&sort=&dir=` → a validated records query (pet scope is the path). */
 export function parseRecordsTableQuery(params: URLSearchParams): RecordsTableQuery {
   return normalizeRecordsTableQuery({
     q: params.get('q') ?? '',
-    pet: params.get('pet') ?? FILTER_ALL,
     sort: (params.get('sort') ?? DEFAULT_RECORDS_TABLE_QUERY.sort) as RecordSortKey,
     dir: (params.get('dir') ?? undefined) as SortDirection | undefined,
   })
@@ -81,10 +69,6 @@ export function serializeRecordsTableQuery(query: Partial<RecordsTableQuery>): U
   const params = new URLSearchParams()
   if (normalized.q !== '') {
     params.set('q', normalized.q)
-  }
-  const pet = serializeFilterValue(normalized.pet)
-  if (pet !== null) {
-    params.set('pet', pet)
   }
   const defaultDirection = defaultDirectionForRecordSort(normalized.sort)
   if (normalized.sort !== DEFAULT_RECORDS_TABLE_QUERY.sort || normalized.dir !== defaultDirection) {
@@ -146,22 +130,14 @@ export function buildRecordRows(
 
 export function filterRecordRows(
   rows: readonly RecordRow[],
-  query: Pick<RecordsTableQuery, 'q' | 'pet'>,
+  query: Pick<RecordsTableQuery, 'q'>,
 ): RecordRow[] {
   const needle = query.q.trim().toLowerCase()
-  return rows.filter((row) => {
-    if (needle !== '' && !row.searchText.includes(needle)) {
-      return false
-    }
-    if (query.pet !== FILTER_ALL && row.petId !== query.pet) {
-      return false
-    }
-    return true
-  })
+  return needle === '' ? [...rows] : rows.filter((row) => row.searchText.includes(needle))
 }
 
-export function hasRecordFilters(query: Pick<RecordsTableQuery, 'q' | 'pet'>): boolean {
-  return query.q.trim() !== '' || query.pet !== FILTER_ALL
+export function hasRecordFilters(query: Pick<RecordsTableQuery, 'q'>): boolean {
+  return query.q.trim() !== ''
 }
 
 /* --------------------------------------------------------------- comparators */

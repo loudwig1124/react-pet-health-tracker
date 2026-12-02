@@ -63,7 +63,25 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
     fireEvent.click(petItem)
 
     await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/pets\//))
-    expect(await screen.findByTestId('page-title')).toHaveTextContent('Pet')
+    expect(await screen.findByTestId('page-title')).toHaveTextContent('Bella')
+  })
+
+  it('keeps the theme toggle tri-state (system → light → dark)', async () => {
+    renderApp('/')
+    await waitForShell()
+
+    const toggle = screen.getByTestId('header-theme-toggle')
+    expect(toggle).toHaveAccessibleName('Theme: system (light)')
+    expect(toggle).toHaveAttribute('aria-description', 'Switch to light theme')
+    expect(toggle).not.toHaveAttribute('aria-pressed')
+
+    fireEvent.click(toggle)
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: light'))
+    fireEvent.click(toggle)
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: dark'))
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+    fireEvent.click(toggle)
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: system (light)'))
   })
 
   it('runs a palette create command by clicking it', async () => {
@@ -80,21 +98,25 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
     expect(screen.getByTestId('page-title')).toHaveTextContent('Appointments')
   })
 
-  it('keeps navigation, the profile footer and the sidebar toggle clickable', async () => {
-    renderApp('/')
+  it('keeps the top nav, the profile avatar and the sidebar toggle clickable', async () => {
+    const router = renderApp('/')
     await waitForShell()
 
-    fireEvent.click(screen.getByTestId('nav-pets'))
-    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Pets'))
+    fireEvent.click(screen.getByTestId('topnav-appointments'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/appointments'))
+    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Appointments'))
 
-    fireEvent.click(screen.getByTestId('nav-journal'))
+    fireEvent.click(screen.getByTestId('topnav-journal'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/journal'))
     await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Journal'))
 
-    fireEvent.click(screen.getByTestId('nav-profile'))
+    fireEvent.click(await screen.findByTestId('header-profile'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/profile'))
     await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Profile'))
 
-    fireEvent.click(screen.getByTestId('nav-dashboard'))
-    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Dashboard'))
+    fireEvent.click(screen.getByTestId('sidebar-brand'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Home'))
 
     const sidebar = screen.getByTestId('app-sidebar')
     fireEvent.click(screen.getByTestId('sidebar-toggle'))
@@ -125,13 +147,13 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
     await new Promise((resolve) => setTimeout(resolve, 60))
     expect(screen.queryByTestId('command-palette')).not.toBeInTheDocument()
     expect(screen.queryByTestId('shortcut-sheet')).not.toBeInTheDocument()
-    expect(screen.getByTestId('page-title')).toHaveTextContent('Dashboard')
+    expect(screen.getByTestId('page-title')).toHaveTextContent('Home')
     expect(screen.getByTestId('app-sidebar')).toHaveAttribute('data-state', 'expanded')
     expect(router.state.location.pathname).toBe('/')
 
     // The create alias is gone on a list screen too.
-    fireEvent.click(screen.getByTestId('nav-pets'))
-    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Pets'))
+    fireEvent.click(screen.getByTestId('sidebar-all-pets'))
+    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('All pets'))
     fireEvent.keyDown(window, { key: 'n' })
     fireEvent.keyDown(window, { key: 'n', metaKey: true })
     await new Promise((resolve) => setTimeout(resolve, 60))
@@ -148,9 +170,10 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
     expect(document.querySelectorAll('kbd')).toHaveLength(0)
     expect(screen.getByTestId('header-search')).toHaveAttribute('aria-label', 'Search and commands')
     expect(screen.getByTestId('sidebar-toggle').getAttribute('title')).toBe('Collapse sidebar')
-    expect(screen.getByTestId('nav-pets').getAttribute('title')).toBeNull()
+    expect(screen.getByTestId('topnav-home').getAttribute('title')).toBeNull()
+    expect(screen.getByTestId('header-theme-toggle')).toHaveAccessibleName('Theme: system (light)')
     await waitFor(() =>
-      expect(screen.getByTestId('nav-profile')).toHaveAttribute(
+      expect(screen.getByTestId('header-profile')).toHaveAttribute(
         'aria-label',
         'Profile — Test Owner',
       ),
@@ -170,10 +193,10 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
       expect(element.className).not.toContain('max-w-')
       expect(element.className).not.toContain('content-max')
     }
-    // The rail toggle lives in the sidebar's brand row, so the header starts
-    // with the page title and lines up with the cards below.
+    // The rail toggle lives in the sidebar's brand row; the header starts with
+    // the PetLog wordmark and lines up with the cards below.
     expect(screen.queryByTestId('sidebar-toggle')).toBeInTheDocument()
     expect(headerInner.contains(screen.getByTestId('sidebar-toggle'))).toBe(false)
-    expect(headerInner.firstElementChild).toBe(screen.getByTestId('page-title').parentElement)
+    expect(headerInner.firstElementChild).toBe(screen.getByTestId('topnav'))
   })
 })

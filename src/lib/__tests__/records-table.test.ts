@@ -107,23 +107,16 @@ describe('/records URL state (F6)', () => {
     expect(serializeRecordsTableQuery(DEFAULT_RECORDS_TABLE_QUERY).toString()).toBe('')
   })
 
-  it('parses ?pet=all as the explicit "every pet" sentinel', () => {
-    const query = parseRecordsTableQuery(new URLSearchParams('pet=all'))
-    expect(query.pet).toBe('all')
-    // The sentinel is the default, so it never appears in a serialised URL.
+  it('ignores a legacy ?pet= parameter: the path is the only pet scope (T6-01)', () => {
+    const query = parseRecordsTableQuery(new URLSearchParams('q=ear&pet=bella'))
+    expect(query).toEqual({ q: 'ear', sort: 'date', dir: 'desc' })
     expect(serializeRecordsTableQuery(query).get('pet')).toBeNull()
   })
 
-  it('parses a pet filter, search and sort', () => {
-    expect(
-      parseRecordsTableQuery(new URLSearchParams('q=ear&pet=bella&sort=title&dir=desc')),
-    ).toEqual({ q: 'ear', pet: 'bella', sort: 'title', dir: 'desc' })
-  })
-
   it('falls back on invalid values', () => {
-    expect(
-      parseRecordsTableQuery(new URLSearchParams('sort=bogus&dir=sideways&pet=&q=%20')),
-    ).toEqual(DEFAULT_RECORDS_TABLE_QUERY)
+    expect(parseRecordsTableQuery(new URLSearchParams('sort=bogus&dir=sideways&q=%20'))).toEqual(
+      DEFAULT_RECORDS_TABLE_QUERY,
+    )
     // The first click on Pet/Note ascends; Date stays newest-first.
     expect(parseRecordsTableQuery(new URLSearchParams('sort=pet')).dir).toBe('asc')
     expect(parseRecordsTableQuery(new URLSearchParams('sort=date')).dir).toBe('desc')
@@ -132,7 +125,6 @@ describe('/records URL state (F6)', () => {
   it('round-trips through a URL', () => {
     const query = normalizeRecordsTableQuery({
       q: '  ear  ',
-      pet: 'bella',
       sort: 'pet',
       dir: 'desc',
     })
@@ -176,18 +168,16 @@ describe('/records filters and comparators (F5)', () => {
   )
 
   it('searches the note, its fields, the vet and the pet name', () => {
-    expect(filterRecordRows(rows, { q: 'ofloxacin', pet: 'all' })).toHaveLength(1)
-    expect(filterRecordRows(rows, { q: 'reyes', pet: 'all' })).toHaveLength(1)
-    expect(filterRecordRows(rows, { q: 'MISO', pet: 'all' })).toHaveLength(1)
-    expect(filterRecordRows(rows, { q: 'ear infection', pet: 'all' })).toHaveLength(1)
+    expect(filterRecordRows(rows, { q: 'ofloxacin' })).toHaveLength(1)
+    expect(filterRecordRows(rows, { q: 'reyes' })).toHaveLength(1)
+    expect(filterRecordRows(rows, { q: 'MISO' })).toHaveLength(1)
+    expect(filterRecordRows(rows, { q: 'ear infection' })).toHaveLength(1)
   })
 
-  it('filters by pet and reports whether a filter is active', () => {
-    expect(filterRecordRows(rows, { q: '', pet: 'bella' })).toHaveLength(2)
-    expect(hasRecordFilters({ q: '', pet: 'all' })).toBe(false)
-    expect(hasRecordFilters({ q: ' ', pet: 'all' })).toBe(false)
-    expect(hasRecordFilters({ q: '', pet: 'bella' })).toBe(true)
-    expect(hasRecordFilters({ q: 'sneez', pet: 'all' })).toBe(true)
+  it('reports whether a search filter is active (pet scope is the path)', () => {
+    expect(hasRecordFilters({ q: '' })).toBe(false)
+    expect(hasRecordFilters({ q: ' ' })).toBe(false)
+    expect(hasRecordFilters({ q: 'sneez' })).toBe(true)
   })
 
   it('sorts by date with createdAt then id as deterministic tie-breaks', () => {

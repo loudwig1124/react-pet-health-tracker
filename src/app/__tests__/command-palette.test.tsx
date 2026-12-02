@@ -142,13 +142,13 @@ describe('F3 command palette (05 F3/F9, 06 M5)', () => {
   it('offers the last visited destinations as recents (F9) and prunes stale ids', async () => {
     window.localStorage.setItem(
       PALETTE_RECENTS_STORAGE_KEY,
-      JSON.stringify(['nav:/pets', 'pet:deleted-pet']),
+      JSON.stringify(['nav:/journal', 'pet:deleted-pet']),
     )
     renderPalette()
     await screen.findByTestId('command-group-navigate')
 
     const recent = await screen.findByTestId('command-group-recent')
-    expect(recent).toHaveTextContent('Pets')
+    expect(recent).toHaveTextContent('Journal')
     expect(screen.queryByText('pet:deleted-pet')).not.toBeInTheDocument()
   })
 

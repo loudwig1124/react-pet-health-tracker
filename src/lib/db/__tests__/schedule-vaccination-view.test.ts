@@ -81,9 +81,7 @@ describe('R1 · the newest dose per vaccine drives the pet status', () => {
     expect(before[0]?.isCurrent).toBe(true)
     expect(before[0]?.petStatus).toBe('overdue')
     expect(before[0]?.chipStatus).toBe('overdue')
-    expect(
-      filterVaccinationViews(before, { petId: null, status: 'overdue', vaccineKey: null }),
-    ).toHaveLength(1)
+    expect(filterVaccinationViews(before, { status: 'overdue', vaccineKey: null })).toHaveLength(1)
     expect(summarizeVaccinationViews(before)).toMatchObject({ doses: 1, pets: 1, overdue: 1 })
 
     // Re-vaccinate: new dose given later, next due in the future.
@@ -107,9 +105,7 @@ describe('R1 · the newest dose per vaccine drives the pet status', () => {
     expect(current?.petStatus).toBe('up_to_date')
 
     // The overdue filter (the dashboard drill-down) can no longer match the pet.
-    expect(
-      filterVaccinationViews(after, { petId: null, status: 'overdue', vaccineKey: null }),
-    ).toHaveLength(0)
+    expect(filterVaccinationViews(after, { status: 'overdue', vaccineKey: null })).toHaveLength(0)
     expect(summarizeVaccinationViews(after)).toMatchObject({
       doses: 2,
       pets: 1,

@@ -107,10 +107,18 @@ function Counter({ testId, to, value, label, detail, tone }: CounterProps) {
 }
 
 function attentionTo(dose: AttentionDose): string {
+  // The path is the pet scope; the status filter is the only query state.
   const query = new URLSearchParams()
   query.set('status', dose.status)
-  query.set('pet', dose.petId)
-  return `/vaccinations?${query.toString()}`
+  return `/pets/${encodeURIComponent(dose.petId)}/vaccinations?${query.toString()}`
+}
+
+/** Home's next-visit rows open the visit's pet scope when it has one. */
+function nextVisitTo(petId: string | null, day: string): string {
+  const query = new URLSearchParams({ status: 'upcoming', day })
+  return petId === null
+    ? `/appointments?${query.toString()}`
+    : `/pets/${encodeURIComponent(petId)}/appointments?${query.toString()}`
 }
 
 function journalDayLabel(entry: JournalEntry, today: string): string {
@@ -370,7 +378,9 @@ function EventRow({
 }) {
   const content = (
     <>
-      <span className="text-caption text-muted-foreground w-20 shrink-0 whitespace-nowrap tabular-nums">{day}</span>
+      <span className="text-caption text-muted-foreground w-20 shrink-0 whitespace-nowrap tabular-nums">
+        {day}
+      </span>
       <span className="text-caption text-muted-foreground w-12 shrink-0 tabular-nums">{time}</span>
       <span className="text-small min-w-0 flex-1 truncate">{text}</span>
       {trailing === undefined ? null : (
@@ -431,7 +441,7 @@ function NextVisit({ data }: { data: NonNullable<ReturnType<typeof useDashboardD
             <EventRow
               key={entry.appointment.id}
               testId={`next-visit-row-${entry.appointment.id}`}
-              to={`/appointments?status=upcoming&day=${visit.day}`}
+              to={nextVisitTo(entry.appointment.petId, visit.day)}
               day={formatWeekdayDayMonth(visit.day)}
               time={formatInstantTime(entry.appointment.scheduledAt)}
               text={`${entry.petLabel} · ${entry.appointment.purpose}`}

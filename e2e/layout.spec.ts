@@ -36,6 +36,7 @@ async function measureDashboard(page: Parameters<typeof openApp>[0]) {
       main: rect('[data-testid="app-scroll"]'),
       sidebar: rect('[data-testid="app-sidebar"]'),
       header: rect('[data-testid="app-header"]'),
+      topnav: rect('[data-testid="topnav"]'),
       toggle: rect('[data-testid="sidebar-toggle"]'),
       title: rect('[data-testid="page-title"]'),
       content: rect('[data-testid="app-content"]'),
@@ -59,6 +60,7 @@ test('full width at 1440/1280/1024: no overflow, toggle inside the sidebar, alig
     expect(m.main, 'main column').not.toBeNull()
     expect(m.sidebar, 'sidebar').not.toBeNull()
     expect(m.header, 'header').not.toBeNull()
+    expect(m.topnav, 'top nav').not.toBeNull()
     expect(m.toggle, 'toggle').not.toBeNull()
     expect(m.title, 'title').not.toBeNull()
     expect(m.content, 'content').not.toBeNull()
@@ -67,6 +69,7 @@ test('full width at 1440/1280/1024: no overflow, toggle inside the sidebar, alig
       m.main === null ||
       m.sidebar === null ||
       m.header === null ||
+      m.topnav === null ||
       m.toggle === null ||
       m.title === null ||
       m.content === null ||
@@ -80,6 +83,13 @@ test('full width at 1440/1280/1024: no overflow, toggle inside the sidebar, alig
     closeTo(m.main.right, m.viewport, `${width}: main right = viewport`)
     closeTo(m.header.left, m.main.left, `${width}: header starts at the sidebar edge`)
     closeTo(m.header.width, m.main.width, `${width}: header spans the main column`)
+    // The contextual top nav lives inside that header and stays clickable.
+    expect(m.topnav.left, `${width}: top nav inside the header`).toBeGreaterThanOrEqual(
+      m.header.left,
+    )
+    expect(m.topnav.right, `${width}: top nav inside the header`).toBeLessThanOrEqual(
+      m.header.right + 1,
+    )
 
     // The rail toggle lives inside the sidebar's brand row with air on both
     // sides (owner fix), not squeezed against the main column edge.

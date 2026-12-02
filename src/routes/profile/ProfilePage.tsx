@@ -6,6 +6,7 @@ import { Link } from 'react-router'
 import { requestFirstRun } from '@/app/first-run-state'
 import { EmptyState } from '@/components/app/EmptyState'
 import { OwnerFormDialog } from '@/components/app/OwnerFormDialog'
+import { PageHeading } from '@/components/app/PageHeading'
 import { ResetHouseholdDialog } from '@/components/app/ResetHouseholdDialog'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -46,7 +47,7 @@ function initials(name: string): string {
 }
 
 /**
- * `/profile` — the sidebar footer's destination (03 §2, superseding
+ * `/profile` — the top-nav avatar's destination (03 §2, superseding
  * `/settings`): owner block with edit dialog, pets summary → `/pets`, the
  * preference rows (due-soon window, weight unit, density, sample data), the
  * reset with the forget-details checkbox, and a version line with live counts.
@@ -75,6 +76,7 @@ export function ProfilePage() {
   if (owner === undefined || household === undefined) {
     return (
       <div data-testid="profile-page" className="flex flex-col gap-4">
+        <PageHeading title="Profile" />
         <Skeleton className="h-40 rounded-xl" />
         <Skeleton className="h-48 rounded-xl" />
         <Skeleton className="h-56 rounded-xl" />
@@ -97,7 +99,7 @@ export function ProfilePage() {
         await seedDemoHousehold()
         showToast({
           title: 'Sample data on',
-          description: 'Bella and Miso join the household; your own rows are untouched.',
+          description: 'Six sample pets join the household; your own rows are untouched.',
         })
       } else {
         await clearDemoHousehold()
@@ -116,6 +118,10 @@ export function ProfilePage() {
 
   return (
     <div data-testid="profile-page" className="mx-auto flex max-w-3xl flex-col gap-6">
+      <PageHeading
+        title="Profile"
+        meta="Owner, preferences and the household data in this browser."
+      />
       <Card data-testid="profile-owner">
         <CardHeader className="flex flex-row items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
@@ -311,7 +317,7 @@ export function ProfilePage() {
         <CardContent className="flex flex-col gap-5">
           <PreferenceRow
             title="Sample data"
-            description="The demo household (two pets, visits, notes, entries) beside your own rows. Turning it off removes only the demo rows."
+            description="The demo household (six pets, visits, notes, entries) beside your own rows. Turning it off removes only the demo rows."
             control={
               <Switch
                 id="sample-data"

@@ -1,19 +1,20 @@
 /**
  * `/pets` — the household as a sortable table (03 §3, 06 M2).
  *
- * Sort and every filter live in the URL (05 F6): `?q=&species=&due=&pet=&sort=&dir=`
- * survive a reload, a bookmark and Back/Forward. Reads are a Dexie live query,
- * so adding, editing or deleting a pet re-renders the table with no manual
- * refetch (R10).
+ * Sort and every filter live in the URL (05 F6): `?q=&species=&due=&sort=&dir=`
+ * survive a reload, a bookmark and Back/Forward. There is no query pet scope —
+ * the pets sidebar selects a pet by path (`/pets/:id`). Reads are a Dexie live
+ * query, so adding, editing or deleting a pet re-renders the table with no
+ * manual refetch (R10).
  */
 import { PawPrint, Plus, Search } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 
 import { DeletePetDialog } from '@/components/app/DeletePetDialog'
 import { EmptyState } from '@/components/app/EmptyState'
 import { ListErrorState, TableSkeleton } from '@/components/app/ListStates'
-import { PageAction } from '@/components/app/PageAction'
+import { PageHeading } from '@/components/app/PageHeading'
 import { PetFormDialog } from '@/components/app/PetFormDialog'
 import { PetsTable } from '@/components/app/PetsTable'
 import { Button } from '@/components/ui/button'
@@ -56,6 +57,7 @@ function pluralAlerts(count: number): string {
 }
 
 export function PetsPage() {
+  const navigate = useNavigate()
   const settings = useSettings()
   const live = usePetsPageData(settings)
   const [searchParams, setSearchParams] = useSearchParams()
@@ -96,17 +98,25 @@ export function PetsPage() {
 
   return (
     <section className="flex flex-col gap-[var(--section-gap)]" data-testid="pets-page">
-      <PageAction>
-        <Button
-          type="button"
-          data-testid="pet-add"
-          disabled={live.status !== 'ready'}
-          onClick={openCreate}
-        >
-          <Plus aria-hidden="true" />
-          Add pet
-        </Button>
-      </PageAction>
+      <PageHeading
+        title="All pets"
+        meta={
+          data === null
+            ? 'The household is loading…'
+            : `${pluralPets(data.rows.length)} · ${pluralAlerts(alertCount)} needing attention`
+        }
+        actions={
+          <Button
+            type="button"
+            data-testid="pet-add"
+            disabled={live.status !== 'ready'}
+            onClick={openCreate}
+          >
+            <Plus aria-hidden="true" />
+            Add pet
+          </Button>
+        }
+      />
 
       {data !== null && hasPets ? (
         <div className="border-border bg-card flex flex-wrap items-end gap-3 rounded-xl border p-3">
@@ -167,33 +177,12 @@ export function PetsPage() {
             </NativeSelect>
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label htmlFor="pets-pet" className="text-caption text-muted-foreground">
-              Filter by pet
-            </label>
-            <NativeSelect
-              id="pets-pet"
-              className="w-[160px]"
-              value={query.pet}
-              onChange={(event) => updateQuery({ pet: event.target.value })}
-            >
-              <NativeSelectOption value={FILTER_ALL}>All pets</NativeSelectOption>
-              {(data?.pets ?? []).map((pet) => (
-                <NativeSelectOption key={pet.id} value={pet.id}>
-                  {pet.name}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
-          </div>
-
           {filtersActive ? (
             <Button
               type="button"
               variant="outline"
               data-testid="pets-clear-filters"
-              onClick={() =>
-                updateQuery({ q: '', species: FILTER_ALL, due: FILTER_ALL, pet: FILTER_ALL })
-              }
+              onClick={() => updateQuery({ q: '', species: FILTER_ALL, due: FILTER_ALL })}
             >
               Clear filters
             </Button>
@@ -234,15 +223,13 @@ export function PetsPage() {
         <EmptyState
           testId="pets-filter-empty"
           title="Nothing matches these filters"
-          description="No pet matches the current search, species, due status or pet filter. The household itself still has pets."
+          description="No pet matches the current search, species or due-status filter. The household itself still has pets."
           action={
             <Button
               type="button"
               variant="outline"
               data-testid="pets-filter-empty-clear"
-              onClick={() =>
-                updateQuery({ q: '', species: FILTER_ALL, due: FILTER_ALL, pet: FILTER_ALL })
-              }
+              onClick={() => updateQuery({ q: '', species: FILTER_ALL, due: FILTER_ALL })}
             >
               Clear filters
             </Button>
@@ -273,7 +260,13 @@ export function PetsPage() {
           }}
           onSubmit={async (draft) => {
             if (editingPet === null) {
-              await createPet(draft)
+              // Decision 3: a newly created pet becomes the selected one, so
+              // every create entry point (button, ?new=1, palette) opens its
+              // overview exactly like the sidebar's Add pet.
+              const created = await createPet(draft)
+              setEditorOpen(false)
+              setEditingPet(null)
+              navigate(`/pets/${created.id}`)
             } else {
               await updatePet(editingPet.id, draft)
             }

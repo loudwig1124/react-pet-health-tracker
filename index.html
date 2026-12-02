@@ -2,13 +2,49 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Pet Health Tracker — an offline household notebook for pets, appointments, vaccinations and clinical notes."
+      content="PetLog — an offline household notebook for pets, appointments, vaccinations and clinical notes. Everything stays in this browser."
     />
-    <title>Pet Health Tracker</title>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171A" />
+    <title>PetLog</title>
+    <script>
+      /*
+       * PetLog theme before first paint (07 §4.5). One small localStorage key is
+       * read synchronously — IndexedDB is async, so a household-stored theme
+       * would flash light → dark on every load. Storage can throw in private
+       * mode; the system preference is always a safe fallback, and the same
+       * `dark` class is what src/lib/theme.ts keeps in sync afterwards.
+       */
+      ;(() => {
+        const root = document.documentElement
+        let preference = 'system'
+        try {
+          const stored = window.localStorage.getItem('pet-health.theme.v1')
+          if (stored === 'light' || stored === 'dark') {
+            preference = stored
+          }
+        } catch {
+          preference = 'system'
+        }
+        let prefersDark = false
+        try {
+          prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        } catch {
+          prefersDark = false
+        }
+        const dark = preference === 'dark' || (preference === 'system' && prefersDark)
+        root.classList.toggle('dark', dark)
+        root.dataset.theme = dark ? 'dark' : 'light'
+        root.dataset.themePreference = preference
+        root.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -2,6 +2,7 @@
   "name": "pet-health-react",
   "version": "0.1.0",
   "private": true,
+  "description": "PetLog — an offline household notebook for pets, appointments, vaccinations and clinical notes.",
   "type": "module",
   "scripts": {
     "dev": "vite",

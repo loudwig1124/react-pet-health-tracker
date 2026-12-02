@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/app/EmptyState'
-import { PageAction } from '@/components/app/PageAction'
+import { PageHeading } from '@/components/app/PageHeading'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
@@ -57,8 +57,18 @@ function TableSkeleton() {
  * sort in the URL (03 §2, F5/F6). The status filter uses the pet status from R1
  * (newest dose per vaccine), so a re-vaccinated pet leaves the overdue view even
  * though its old rows are still listed as history.
+ *
+ * Passing `petId` renders the scoped route: the pet is fixed by the path. The
+ * household list has no pet filter and a legacy `?pet=` is ignored — the path
+ * is the only pet scope (decision A, T6-01).
  */
-export function VaccinationsPage() {
+export interface VaccinationsPageProps {
+  /** Set by `/pets/:petId/vaccinations`: the path is the scope. */
+  petId?: string
+}
+
+export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
+  const fixedPetId = petId ?? null
   const { state, settings, today, retry } = useVaccinationsData()
   const [searchParams, setSearchParams] = useSearchParams()
   const search = useMemo(() => parseVaccinationSearch(searchParams), [searchParams])
@@ -71,10 +81,10 @@ export function VaccinationsPage() {
   }>({ open: false, petId: null, editing: null })
 
   // The palette's "Add vaccination" create command lands here (?new=1),
-  // prefilled from the pet filter the command carried.
+  // prefilled from the path's pet (or the first pet on the household route).
   useCreateIntent(
-    () => setDialog({ open: true, petId: search.petId, editing: null }),
-    state.kind === 'ready' && (state.data.pets.length > 0 || search.petId !== null),
+    () => setDialog({ open: true, petId: fixedPetId, editing: null }),
+    state.kind === 'ready' && (state.data.pets.length > 0 || fixedPetId !== null),
   )
 
   const updateSearch = useCallback(
@@ -95,24 +105,34 @@ export function VaccinationsPage() {
   }, [data, today, settings.dueSoonWindowDays])
 
   const filteredViews = useMemo(
-    () => sortVaccinationViews(filterVaccinationViews(views, search), search.sort, search.dir),
-    [views, search],
+    () =>
+      sortVaccinationViews(
+        filterVaccinationViews(views, search, fixedPetId),
+        search.sort,
+        search.dir,
+      ),
+    [views, search, fixedPetId],
   )
 
   const vaccineOptions = useMemo(() => vaccineFilterOptions(views), [views])
-  const summary = useMemo(() => summarizeVaccinationViews(views), [views])
-  const filtersActive =
-    search.status !== null || search.petId !== null || search.vaccineKey !== null
+  // The scoped page describes its pet, not the household: the summary counts
+  // only that pet's doses, and "no doses" means none for this pet.
+  const scopeViews = useMemo(() => {
+    if (data === null || fixedPetId === null) {
+      return views
+    }
+    return filterVaccinationViews(views, { status: null, vaccineKey: null }, fixedPetId)
+  }, [data, fixedPetId, views])
+  const summary = useMemo(() => summarizeVaccinationViews(scopeViews), [scopeViews])
+  const filtersActive = search.status !== null || search.vaccineKey !== null
   const unknownPet =
-    search.petId !== null && data !== null && !pets.some((pet) => pet.id === search.petId)
+    fixedPetId !== null && data !== null && !pets.some((pet) => pet.id === fixedPetId)
 
   const clearFilters = useCallback(() => {
     setSearchParams(
       serializeVaccinationSearch({
         ...search,
         status: null,
-        petId: null,
-        petParam: undefined,
         vaccineKey: null,
       }),
     )
@@ -153,20 +173,29 @@ export function VaccinationsPage() {
     showVaccinationDeletedToast(dose)
   }
 
-  const defaultDialogPet = dialog.petId ?? search.petId ?? pets[0]?.id ?? null
+  const defaultDialogPet = dialog.petId ?? fixedPetId ?? pets[0]?.id ?? null
 
   return (
-    <div className="flex flex-col gap-[var(--section-gap)]">
-      <PageAction>
-        <Button
-          type="button"
-          data-testid="vaccination-add"
-          onClick={() => openDialog(search.petId)}
-        >
-          <Plus aria-hidden="true" />
-          Add vaccination
-        </Button>
-      </PageAction>
+    <div
+      className="flex flex-col gap-[var(--section-gap)]"
+      data-testid={fixedPetId === null ? undefined : 'pet-section-vaccinations'}
+      data-pet-section={fixedPetId === null ? undefined : 'vaccinations'}
+    >
+      <PageHeading
+        section="vaccinations"
+        petId={fixedPetId}
+        title="Vaccinations"
+        actions={
+          <Button
+            type="button"
+            data-testid="vaccination-add"
+            onClick={() => openDialog(fixedPetId)}
+          >
+            <Plus aria-hidden="true" />
+            Add vaccination
+          </Button>
+        }
+      />
 
       <p
         role="status"
@@ -207,35 +236,6 @@ export function VaccinationsPage() {
               <NativeSelectOption value="up_to_date">
                 {VACCINATION_DUE_STATUS_LABELS.up_to_date}
               </NativeSelectOption>
-            </NativeSelect>
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="vaccinations-filter-pet" className="text-caption text-muted-foreground">
-              Pet
-            </Label>
-            <NativeSelect
-              id="vaccinations-filter-pet"
-              data-testid="vaccinations-filter-pet"
-              value={search.petId ?? 'all'}
-              onChange={(event) => {
-                const value = event.target.value
-                if (value === 'all') {
-                  updateSearch({ petParam: 'all', petId: null })
-                } else {
-                  updateSearch({ petParam: value, petId: value })
-                }
-              }}
-            >
-              <NativeSelectOption value="all">All pets</NativeSelectOption>
-              {pets.map((pet) => (
-                <NativeSelectOption key={pet.id} value={pet.id}>
-                  {pet.name}
-                </NativeSelectOption>
-              ))}
-              {unknownPet && search.petId !== null ? (
-                <NativeSelectOption value={search.petId}>Pet not found</NativeSelectOption>
-              ) : null}
             </NativeSelect>
           </div>
 
@@ -323,13 +323,13 @@ export function VaccinationsPage() {
         />
       ) : null}
 
-      {state.kind === 'ready' && pets.length > 0 && views.length === 0 ? (
+      {state.kind === 'ready' && pets.length > 0 && scopeViews.length === 0 ? (
         <EmptyState
           testId="vaccinations-empty"
           title="No vaccinations recorded yet"
           description="Add the first dose and its next-due date."
           action={
-            <Button type="button" onClick={() => openDialog(search.petId)}>
+            <Button type="button" onClick={() => openDialog(fixedPetId)}>
               <Plus aria-hidden="true" />
               Add vaccination
             </Button>

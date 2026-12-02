@@ -53,6 +53,6 @@ describe('first-run gate (03 §5, 06 M4)', () => {
   it('recognises the placeholder name', () => {
     expect(isOwnerUnnamed('My household')).toBe(true)
     expect(isOwnerUnnamed('   ')).toBe(true)
-    expect(isOwnerUnnamed('Maria Santos')).toBe(false)
+    expect(isOwnerUnnamed('Daniel Ludwig')).toBe(false)
   })
 })

@@ -1,5 +1,4 @@
 import {
-  DESTINATIONS,
   ROUTES,
   collectTransformOpacityMotion,
   expectNoHorizontalOverflow,
@@ -17,6 +16,14 @@ import { seedHousehold, type SeedPet } from './support/household'
 test.use({ reducedMotion: 'reduce' })
 
 const MOTION_CEILING_MS = 80
+
+const SECTIONS = [
+  ['home', 'Home'],
+  ['appointments', 'Appointments'],
+  ['vaccinations', 'Vaccinations'],
+  ['records', 'Health Records'],
+  ['journal', 'Journal'],
+] as const
 const MOTION_PET: SeedPet = { id: 'e2e-pet-motion', name: 'Biscuit', weightKg: 12.4 }
 
 test.beforeEach(async ({ page }) => {
@@ -30,9 +37,10 @@ test('no transform or opacity animation runs longer than 80 ms on any destinatio
     await openApp(page, path)
     await page.getByTestId('page-title').waitFor()
 
-    // Trigger the hover choreography on the first sidebar destination, then
-    // sample every animation/transition the browser is still running.
-    await page.getByTestId('nav-dashboard').hover()
+    // Trigger the hover choreography on the top nav (and a sidebar pet row),
+    // then sample every animation/transition the browser is still running.
+    await page.getByTestId('topnav-home').hover()
+    await page.getByTestId('sidebar-pet-e2e-pet-motion').hover()
     await page.waitForTimeout(60)
 
     const findings = await collectTransformOpacityMotion(page)
@@ -49,8 +57,8 @@ test('navigation and the rail keep working under reduced motion', async ({ page 
   await openApp(page)
   await expect(page.getByTestId('app-sidebar')).toHaveAttribute('data-state', 'collapsed')
 
-  for (const [key, title] of DESTINATIONS) {
-    await page.getByTestId(`nav-${key}`).click()
+  for (const [key, title] of SECTIONS) {
+    await page.getByTestId(`topnav-${key}`).click()
     await expect(page.getByTestId('page-title')).toHaveText(title)
     await expectNoHorizontalOverflow(page, `${title} @900`)
   }

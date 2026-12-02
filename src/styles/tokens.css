@@ -9,7 +9,11 @@
  * not shadcn's `--accent` (a hover surface). The Flutter "secondary" (#6B6660)
  * is body text, not shadcn's `--secondary` button.
  *
- * Light theme only in v1 (`color-scheme: light`, 04 §1.1).
+ * Two themes (`color-scheme` per block, 07 §4): light is the release-one
+ * palette, unchanged; dark is the approved second palette. The `.dark` class on
+ * <html> is the shadcn/Tailwind v4 convention and the same switch the Magic UI
+ * theme toggle drives — the pre-paint inline script in index.html applies it
+ * before the first frame so there is never a flash of the wrong theme.
  */
 
 :root {
@@ -122,6 +126,27 @@
   --dur-sidebar: 180ms;
   --dur-label: 80ms;
 
+  /* ---------------------------------------------------------------------
+   * 7. Identity + theme layers (decision 4/8, 07 §4.4)
+   *
+   * `--status-on` is the readable text colour for every solid status/primary
+   * fill. It replaces `--primary-foreground` on badges: in dark the primary
+   * foreground is ink, which on a red badge would be dark-on-red (07 §4.1).
+   * `--overlay`/`--shadow-*` give the translucent layers an explicit dark
+   * equivalent instead of inheriting a light literal.
+   * ------------------------------------------------------------------ */
+  --status-on: #ffffff;
+  --overlay: rgb(0 0 0 / 0.1);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.03);
+  --shadow-sticky: 6px 0 12px -6px rgb(27 26 24 / 0.3);
+
+  /* The owner-supplied two-swoosh mark and the wordmark (07 §4.4). */
+  --wordmark-pet: var(--ink);
+  --wordmark-log: var(--brand-accent);
+  --mark-tile: #203b34;
+  --mark-swoosh: #87a99b;
+  --mark-swoosh-alt: #d5e9e0;
+
   /*
    * Table/feed density (comfortable default; compact is applied by
    * `data-density="compact"` from the persisted setting in M4).
@@ -129,6 +154,52 @@
   --row-height: 44px;
   --feed-row-height: 64px;
   --control-height: 36px;
+}
+
+/*
+ * Dark theme (decision 8, 07 §4.2–§4.4). Only the base palette changes here;
+ * every shadcn alias in `:root` resolves through these variables, so a token
+ * defined once above is re-coloured everywhere. Values are the plan's proposal,
+ * tuned only where the contrast test required it (07 §4.4 accepts tuning until
+ * AA passes).
+ */
+:root.dark {
+  color-scheme: dark;
+
+  --paper: #14171a;
+  --surface: #1d2227;
+  --paper-raised: #262c32;
+  --ink: #f4f1ec;
+  --secondary-text: #a9a39b;
+  --hairline: #2e343a;
+  --brand-accent: #57c7b6;
+  --accent-soft: #1b4a44;
+
+  /* Status pairs: colour + soft tint, each readable on its own fill. */
+  --status-overdue: #ff7a70;
+  --status-overdue-soft: #3a211f;
+  --status-due-soon: #f2b24e;
+  --status-due-soon-soft: #3a2d16;
+  --status-up-to-date: #74d18f;
+  --status-up-to-date-soft: #17331f;
+  --status-neutral: #a9a39b;
+
+  /* The solid-fill text colour flips with the fill (07 §4.1). */
+  --status-on: #0b0f10;
+  --primary-foreground: #0d1113;
+  --destructive-foreground: var(--status-on);
+  --sidebar-primary-foreground: #0d1113;
+
+  /* Translucent / blurred layers get their own dark values. */
+  --overlay: rgb(0 0 0 / 0.55);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-sticky: 6px 0 12px -6px rgb(0 0 0 / 0.55);
+
+  /* The mark keeps the supplied sage/pale strokes on a lighter deep-green tile
+     so the silhouette still separates from the dark canvas (07 §4.4). */
+  --mark-tile: #2c5147;
+  --mark-swoosh: #87a99b;
+  --mark-swoosh-alt: #d5e9e0;
 }
 
 @media (max-width: 1023px) {
@@ -195,6 +266,15 @@
   --color-status-up-to-date: var(--status-up-to-date);
   --color-status-up-to-date-soft: var(--status-up-to-date-soft);
   --color-status-neutral: var(--status-neutral);
+  --color-status-on: var(--status-on);
+
+  /* Identity + theme layers (decision 4/8, 07 §4.4) */
+  --color-overlay: var(--overlay);
+  --color-wordmark-pet: var(--wordmark-pet);
+  --color-wordmark-log: var(--wordmark-log);
+  --color-mark-tile: var(--mark-tile);
+  --color-mark-swoosh: var(--mark-swoosh);
+  --color-mark-swoosh-alt: var(--mark-swoosh-alt);
 
   /* Radii: controls 10, card 16, panel 20 (04 §1.2) */
   --radius-sm: 6px;

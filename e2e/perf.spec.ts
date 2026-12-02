@@ -1,7 +1,14 @@
-import { DESTINATIONS, openApp } from './support/app'
+import { openApp } from './support/app'
 import { seedHousehold, type SeedPet } from './support/household'
 
 const PERF_PET: SeedPet = { id: 'e2e-pet-perf', name: 'Biscuit', weightKg: 12.4 }
+
+const SECTIONS = [
+  ['appointments', 'Appointments'],
+  ['vaccinations', 'Vaccinations'],
+  ['records', 'Health Records'],
+  ['journal', 'Journal'],
+] as const
 
 test.beforeEach(async ({ page }) => {
   await seedHousehold(page, { pets: [PERF_PET] })
@@ -82,15 +89,12 @@ test('route swaps stay under 100 ms once the shell is interactive', async ({ pag
   await page.getByTestId('page-title').waitFor()
 
   const swaps: { title: string; milliseconds: number }[] = []
-  for (const [key, title] of DESTINATIONS) {
-    if (key === 'dashboard') {
-      continue
-    }
+  for (const [key, title] of SECTIONS) {
     const milliseconds = await page.evaluate(
       async ({ key, title }) => {
-        const nav = document.querySelector<HTMLElement>(`[data-testid="nav-${key}"]`)
+        const nav = document.querySelector<HTMLElement>(`[data-testid="topnav-${key}"]`)
         if (nav === null) {
-          throw new Error(`nav-${key} missing`)
+          throw new Error(`topnav-${key} missing`)
         }
         const start = performance.now()
         nav.click()

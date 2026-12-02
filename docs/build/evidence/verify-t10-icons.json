@@ -1,0 +1,115 @@
+{
+  "source": {
+    "file": "docs/brand/petlog-mark-source.jpg",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "master": {
+    "file": "docs/brand/petlog-mark-source-transparent.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "exports": {
+    "favicon-32.png": {
+      "path": "public/favicon-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 1681,
+      "mode": "RGBA",
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centre_rgba": [
+        111,
+        144,
+        131,
+        255
+      ],
+      "mae_vs_lanczos_master": 0.0,
+      "max_channel_diff": 0
+    },
+    "apple-touch-icon.png": {
+      "path": "public/apple-touch-icon.png",
+      "size": [
+        180,
+        180
+      ],
+      "bytes": 14034,
+      "mode": "RGBA",
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centre_rgba": [
+        135,
+        166,
+        154,
+        255
+      ],
+      "mae_vs_lanczos_master": 0.0,
+      "max_channel_diff": 0
+    },
+    "icon-192.png": {
+      "path": "public/icon-192.png",
+      "size": [
+        192,
+        192
+      ],
+      "bytes": 14929,
+      "mode": "RGBA",
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centre_rgba": [
+        136,
+        167,
+        154,
+        255
+      ],
+      "mae_vs_lanczos_master": 0.0,
+      "max_channel_diff": 0
+    },
+    "icon-512.png": {
+      "path": "public/icon-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 52199,
+      "mode": "RGBA",
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centre_rgba": [
+        137,
+        167,
+        155,
+        255
+      ],
+      "mae_vs_lanczos_master": 0.0,
+      "max_channel_diff": 0
+    }
+  },
+  "master_vs_jpeg": {
+    "opaque_share": 0.9294,
+    "mean_abs_rgb_diff_on_opaque": 0.0,
+    "note": "the JPEG source is lossy; the transparent master is the lossless working copy from which every export is a pixel-exact Lanczos resize (MAE 0)"
+  }
+}

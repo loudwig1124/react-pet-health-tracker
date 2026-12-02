@@ -10,6 +10,7 @@ import { createPet } from '@/lib/db/repositories/pets'
 import { listPets } from '@/lib/db/repositories/pets'
 import { loadSettings } from '@/lib/db/settings'
 import { DENSITY_STORAGE_KEY, resetDensityForTests } from '@/lib/density'
+import { DEMO_ROW_COUNTS } from '@/lib/rules/demo-ownership'
 import { DUE_SOON_WINDOW_OPTIONS } from '@/lib/rules/settings'
 import { resetToastsForTests } from '@/lib/toast'
 import { ProfilePage } from '@/routes/profile/ProfilePage'
@@ -118,10 +119,15 @@ describe('/profile (M4)', () => {
 
     await userEvent.click(screen.getByTestId('settings-sample-toggle'))
     await waitFor(async () => {
-      expect((await listPets()).length).toBe(3)
+      expect((await listPets()).length).toBe(1 + DEMO_ROW_COUNTS.pets)
     })
     const withDemo = await listPets()
-    expect(withDemo.map((pet) => pet.name)).toEqual(['Bella', 'Coco', 'Miso'])
+    expect(await screen.findByText(/Six sample pets join the household/i)).toBeInTheDocument()
+    // The seeded six-pet household joins the owner's pet; nothing is replaced.
+    expect(withDemo.map((pet) => pet.name)).toEqual(
+      expect.arrayContaining(['Bella', 'Miso', 'Coco']),
+    )
+    expect(new Set(withDemo.map((pet) => pet.id)).size).toBe(withDemo.length)
     expect(loadSettings().sampleDataEnabled).toBe(true)
 
     await userEvent.click(screen.getByTestId('settings-sample-toggle'))

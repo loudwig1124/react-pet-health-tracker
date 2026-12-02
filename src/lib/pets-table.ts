@@ -49,8 +49,6 @@ export interface PetTableQuery {
   /** One species value, or `all`. */
   species: string
   due: PetDueFilter
-  /** One pet id, or `all` (the F6/R10 sentinel). */
-  pet: string
   sort: PetSortKey
   dir: SortDirection
 }
@@ -59,7 +57,6 @@ export const DEFAULT_PET_TABLE_QUERY: PetTableQuery = {
   q: '',
   species: FILTER_ALL,
   due: FILTER_ALL,
-  pet: FILTER_ALL,
   sort: 'name',
   dir: 'asc',
 }
@@ -84,19 +81,17 @@ export function normalizePetTableQuery(query: Partial<PetTableQuery>): PetTableQ
     q: (query.q ?? '').trim(),
     species: parseFilterValue(query.species),
     due: isPetDueFilter(query.due) ? query.due : FILTER_ALL,
-    pet: parseFilterValue(query.pet),
     sort,
     dir: parseSortDirection(query.dir, defaultDirectionForPetSort(sort)),
   }
 }
 
-/** F6: `?q=&species=&due=&pet=&sort=&dir=` → a validated table query. */
+/** F6: `?q=&species=&due=&sort=&dir=` → a validated table query. */
 export function parsePetTableQuery(params: URLSearchParams): PetTableQuery {
   return normalizePetTableQuery({
     q: params.get('q') ?? '',
     species: params.get('species') ?? FILTER_ALL,
     due: (params.get('due') ?? FILTER_ALL) as PetDueFilter,
-    pet: params.get('pet') ?? FILTER_ALL,
     sort: (params.get('sort') ?? DEFAULT_PET_TABLE_QUERY.sort) as PetSortKey,
     dir: (params.get('dir') ?? undefined) as SortDirection | undefined,
   })
@@ -115,10 +110,6 @@ export function serializePetTableQuery(query: Partial<PetTableQuery>): URLSearch
   }
   if (normalized.due !== FILTER_ALL) {
     params.set('due', normalized.due)
-  }
-  const pet = serializeFilterValue(normalized.pet)
-  if (pet !== null) {
-    params.set('pet', pet)
   }
   // Keep the sort/direction pair readable: a non-default direction names its
   // column even when that column is the default one (`?sort=name&dir=desc`).
@@ -213,7 +204,7 @@ export function buildPetTableRows(
 
 export function filterPetRows(
   rows: readonly PetTableRow[],
-  query: Pick<PetTableQuery, 'q' | 'species' | 'due' | 'pet'>,
+  query: Pick<PetTableQuery, 'q' | 'species' | 'due'>,
 ): PetTableRow[] {
   const needle = query.q.trim().toLowerCase()
   return rows.filter((row) => {
@@ -226,23 +217,13 @@ export function filterPetRows(
     if (query.due !== FILTER_ALL && row.dueStatus !== query.due) {
       return false
     }
-    if (query.pet !== FILTER_ALL && row.id !== query.pet) {
-      return false
-    }
     return true
   })
 }
 
 /** True when any filter (not the sort) is narrowing the table. */
-export function hasPetFilters(
-  query: Pick<PetTableQuery, 'q' | 'species' | 'due' | 'pet'>,
-): boolean {
-  return (
-    query.q.trim() !== '' ||
-    query.species !== FILTER_ALL ||
-    query.due !== FILTER_ALL ||
-    query.pet !== FILTER_ALL
-  )
+export function hasPetFilters(query: Pick<PetTableQuery, 'q' | 'species' | 'due'>): boolean {
+  return query.q.trim() !== '' || query.species !== FILTER_ALL || query.due !== FILTER_ALL
 }
 
 /** The species present in the household, plus any legacy value outside the list. */

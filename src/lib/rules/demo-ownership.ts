@@ -7,6 +7,12 @@
  * these fixed lists, never by a prefix test or a range. The `demo-*` prefix is
  * only a readability aid.
  *
+ * The household is the six-pet Daniel Ludwig demo (decision 6): 6 pets,
+ * 40 vaccinations, 30 clinical notes, 24 appointments and 60 journal entries
+ * (160 non-owner rows). The row plan below is frozen data, and every id is
+ * derived from it with a literal per-row slug — still enumerable and exact, so
+ * clear/reseed can never widen to a range (R7).
+ *
  * Also carries the seed's deterministic `createdAt` contract (strictly
  * increasing, at most the seed instant) so same-millisecond ties cannot make
  * the newest-dose tie-break tests order-dependent (01 D6a / 06 §4).
@@ -18,27 +24,106 @@ import { instantMs } from './calendar'
 import { DEFAULT_OWNER_NAME, DEMO_OWNER_PERSONA_NAME } from './constants'
 import type { IsoInstant, Owner, OwnerDraft } from './types'
 
-export const demoPetIds = ['demo-pet-bella', 'demo-pet-miso'] as const
+/** The six demo pets, in seed order. The slug is a readability aid only. */
+export const DEMO_PET_SLUGS = ['bella', 'miso', 'coco', 'nala', 'pepper', 'juniper'] as const
 
-export const demoVaccinationIds = [
-  'demo-vaccination-rabies',
-  'demo-vaccination-dhpp',
-  'demo-vaccination-fvrcp',
-  'demo-vaccination-felv',
+export type DemoPetSlug = (typeof DEMO_PET_SLUGS)[number]
+
+/**
+ * The frozen row plan. The per-pet counts are the whole contract: every id list
+ * below is derived from them, so the seeded rows and the ownership lists cannot
+ * drift apart without failing a test.
+ */
+export const DEMO_VACCINATION_COUNTS: Readonly<Record<DemoPetSlug, number>> = {
+  bella: 8,
+  miso: 7,
+  coco: 7,
+  nala: 7,
+  pepper: 6,
+  juniper: 5,
+}
+
+export const DEMO_HEALTH_RECORD_COUNTS: Readonly<Record<DemoPetSlug, number>> = {
+  bella: 5,
+  miso: 5,
+  coco: 5,
+  nala: 5,
+  pepper: 5,
+  juniper: 5,
+}
+
+export const DEMO_JOURNAL_COUNTS: Readonly<Record<DemoPetSlug, number>> = {
+  bella: 10,
+  miso: 10,
+  coco: 10,
+  nala: 10,
+  pepper: 10,
+  juniper: 10,
+}
+
+export const DEMO_APPOINTMENT_COUNT = 24
+
+/** `demo-vaccination-bella-01` … one literal id per planned row. */
+function perPetIds(prefix: string, counts: Readonly<Record<DemoPetSlug, number>>): string[] {
+  return DEMO_PET_SLUGS.flatMap((slug) =>
+    Array.from(
+      { length: counts[slug] },
+      (_, index) => `${prefix}${slug}-${String(index + 1).padStart(2, '0')}`,
+    ),
+  )
+}
+
+export const demoPetIds = [
+  'demo-pet-bella',
+  'demo-pet-miso',
+  'demo-pet-coco',
+  'demo-pet-nala',
+  'demo-pet-pepper',
+  'demo-pet-juniper',
 ] as const
 
-export const demoHealthRecordIds = ['demo-record-otitis', 'demo-record-annual'] as const
+export const demoVaccinationIds = perPetIds('demo-vaccination-', DEMO_VACCINATION_COUNTS)
 
-export const demoAppointmentIds = ['demo-appointment-wellness', 'demo-appointment-dental'] as const
+export const demoHealthRecordIds = perPetIds('demo-record-', DEMO_HEALTH_RECORD_COUNTS)
 
-export const demoJournalEntryIds = [
-  'demo-journal-walk',
-  'demo-journal-fed',
-  'demo-journal-note',
-  'demo-journal-symptom',
-] as const
+export const demoAppointmentIds: readonly string[] = Array.from(
+  { length: DEMO_APPOINTMENT_COUNT },
+  (_, index) => `demo-appointment-${String(index + 1).padStart(2, '0')}`,
+)
+
+export const demoJournalEntryIds = perPetIds('demo-journal-', DEMO_JOURNAL_COUNTS)
+
+/** The seed's total non-owner row count (160 for the current household). */
+export const TOTAL_DEMO_ROWS =
+  demoPetIds.length +
+  demoVaccinationIds.length +
+  demoHealthRecordIds.length +
+  demoAppointmentIds.length +
+  demoJournalEntryIds.length
+
+/** Per-store counts, so a test never restates a literal the seed can change. */
+export const DEMO_ROW_COUNTS = {
+  pets: demoPetIds.length,
+  vaccinations: demoVaccinationIds.length,
+  healthRecords: demoHealthRecordIds.length,
+  appointments: demoAppointmentIds.length,
+  journalEntries: demoJournalEntryIds.length,
+} as const
 
 export const demoOwnerPersonaName = DEMO_OWNER_PERSONA_NAME
+
+/**
+ * The contact details the seed writes for Daniel Ludwig. They are part of the
+ * persona, not a placeholder: clearing the sample restores "My household" only
+ * while the stored fields still equal these values (a user edit is kept).
+ *
+ * The v1 `Owner` row has no address field (02 §3 parity schema), so the demo
+ * persona cannot carry one.
+ */
+export const demoOwnerContact = Object.freeze({
+  email: 'daniel.ludwig@example.com',
+  phone: '+63 917 555 0142',
+})
 
 export type DemoTable = 'pet' | 'vaccination' | 'healthRecord' | 'appointment' | 'journalEntry'
 
@@ -148,13 +233,22 @@ export function assertStrictlyIncreasingCreatedAt(
 }
 
 /**
- * Clearing sample data restores the placeholder owner only when the demo
- * persona is untouched (no contact details typed) — D5/D11 parity.
+ * Clearing sample data restores the placeholder owner only while the demo
+ * persona is untouched — D5/D11 parity. "Untouched" means the name is the demo
+ * persona and the contact fields are either still empty (a household seeded by
+ * an older build) or exactly what the seed wrote (decision 6 persona). Any
+ * typed value keeps the row, so clearing never drops owner data.
  */
 export function planDemoOwnerRestore(
   owner: Pick<Owner, 'name' | 'email' | 'phone'>,
 ): OwnerDraft | null {
-  const isUntouchedPersona =
-    owner.name === demoOwnerPersonaName && owner.email.trim() === '' && owner.phone.trim() === ''
-  return isUntouchedPersona ? { name: DEFAULT_OWNER_NAME, email: '', phone: '' } : null
+  if (owner.name !== demoOwnerPersonaName) {
+    return null
+  }
+  const email = owner.email.trim()
+  const phone = owner.phone.trim()
+  const isUntouchedContact =
+    (email === '' || email === demoOwnerContact.email) &&
+    (phone === '' || phone === demoOwnerContact.phone)
+  return isUntouchedContact ? { name: DEFAULT_OWNER_NAME, email: '', phone: '' } : null
 }

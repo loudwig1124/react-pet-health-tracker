@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { Outlet, useLoaderData, useLocation, useMatches, useNavigate } from 'react-router'
+import { Outlet, useLoaderData, useLocation, useNavigate } from 'react-router'
 
 import { useDesktopOverlays } from '@/app/desktop-overlays'
 import {
@@ -10,17 +10,12 @@ import {
   type FirstRunSnapshot,
 } from '@/app/first-run-state'
 import { AppProviders } from '@/app/providers'
-import { AppHeader } from '@/components/layout/AppHeader'
 import { AppSidebar } from '@/components/layout/AppSidebar'
+import { AppTopNav } from '@/components/layout/AppTopNav'
 import { Skeleton } from '@/components/ui/skeleton'
 import { applyDensity } from '@/lib/density'
 import { useDensity } from '@/lib/hooks/useDensity'
 import { useSidebarModel } from '@/lib/hooks/useSidebar'
-import { routeHandleFrom, type RouteHandle } from '@/lib/shell'
-
-const FALLBACK_HANDLE: RouteHandle = {
-  title: 'Pet Health Tracker',
-}
 
 /** The takeover is only needed on a fresh/reset household: lazy, like a route. */
 const FirstRunTakeover = lazy(() => import('@/app/first-run-takeover'))
@@ -64,7 +59,6 @@ const CommandPalette = lazy(() =>
 export function AppShell() {
   const navigate = useNavigate()
   const location = useLocation()
-  const matches = useMatches()
   const sidebar = useSidebarModel()
   const scrollRef = useRef<HTMLElement>(null)
   const density = useDensity()
@@ -84,8 +78,6 @@ export function AppShell() {
           ownerName: snapshot.ownerName,
           resetRequested,
         })
-
-  const handle = routeHandleFrom(matches) ?? FALLBACK_HANDLE
 
   const overlays = useDesktopOverlays()
 
@@ -130,7 +122,7 @@ export function AppShell() {
           className="app-scroll relative h-svh min-w-0 flex-1"
           data-testid="app-scroll"
         >
-          <AppHeader title={handle.title} />
+          <AppTopNav />
           <div
             data-testid="app-content"
             className="w-full min-w-0 shrink-0 px-[var(--page-gutter)] pt-6 pb-10 transition-[padding] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)]"

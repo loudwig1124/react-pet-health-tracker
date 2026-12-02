@@ -2,53 +2,22 @@ import { createBrowserRouter, type RouteObject } from 'react-router'
 
 import { AppShell } from '@/components/layout/AppShell'
 import { bootDatabase } from '@/lib/db/boot'
-import type { RouteHandle } from '@/lib/shell'
 
 import { StorageErrorBoundary } from './error-boundary'
 import { loadFirstRunSnapshot } from './first-run-state'
 import { HydrateFallback } from './hydrate-fallback'
 
 /**
- * Route tree (03 §2, D2): a pathless shell layout keeps AppShell mounted while
+ * Route tree (07 §3.3): the pathless shell layout keeps AppShell mounted while
  * every destination is a lazy child, so table/calendar/palette/motion code can
  * never land in the initial chunk (D8). The root loader is the DB prerequisite
- * gate only — data reads stay in Dexie live queries (D2 risk).
+ * gate only — data reads stay in Dexie live queries.
+ *
+ * The path is the pet scope: `/pets/:petId` is the overview and the four
+ * sibling segments are the scoped sections. `/pets/:petId/health` and
+ * `/pets/:petId/overview` are legacy deep links that redirect (replace) to the
+ * overview; any other unknown segment falls through to the 404.
  */
-const dashboardHandle: RouteHandle = {
-  title: 'Dashboard',
-}
-
-const petsHandle: RouteHandle = {
-  title: 'Pets',
-}
-
-const petDetailHandle: RouteHandle = {
-  title: 'Pet',
-}
-
-const appointmentsHandle: RouteHandle = {
-  title: 'Appointments',
-}
-
-const vaccinationsHandle: RouteHandle = {
-  title: 'Vaccinations',
-}
-
-const recordsHandle: RouteHandle = {
-  title: 'Health records',
-}
-
-const journalHandle: RouteHandle = {
-  title: 'Journal',
-}
-
-const profileHandle: RouteHandle = {
-  title: 'Profile',
-}
-
-const notFoundHandle: RouteHandle = {
-  title: 'Page not found',
-}
 
 export const appRoutes: RouteObject[] = [
   {
@@ -65,48 +34,63 @@ export const appRoutes: RouteObject[] = [
     children: [
       {
         index: true,
-        handle: dashboardHandle,
         lazy: () => import('@/routes/dashboard/route'),
       },
       {
         path: 'pets',
-        handle: petsHandle,
         lazy: () => import('@/routes/pets/route'),
       },
       {
-        path: 'pets/:petId/:tab?',
-        handle: petDetailHandle,
+        path: 'pets/:petId',
         lazy: () => import('@/routes/pets.$petId/route'),
       },
       {
+        path: 'pets/:petId/appointments',
+        lazy: () => import('@/routes/pets.$petId/appointments'),
+      },
+      {
+        path: 'pets/:petId/vaccinations',
+        lazy: () => import('@/routes/pets.$petId/vaccinations'),
+      },
+      {
+        path: 'pets/:petId/records',
+        lazy: () => import('@/routes/pets.$petId/records'),
+      },
+      {
+        path: 'pets/:petId/journal',
+        lazy: () => import('@/routes/pets.$petId/journal'),
+      },
+      {
+        path: 'pets/:petId/health',
+        lazy: () => import('@/routes/pets.$petId/legacy-redirect'),
+      },
+      {
+        path: 'pets/:petId/overview',
+        lazy: () => import('@/routes/pets.$petId/legacy-redirect'),
+      },
+      {
         path: 'appointments',
-        handle: appointmentsHandle,
         lazy: () => import('@/routes/appointments/route'),
       },
       {
         path: 'vaccinations',
-        handle: vaccinationsHandle,
         lazy: () => import('@/routes/vaccinations/route'),
       },
       {
         path: 'records',
-        handle: recordsHandle,
         lazy: () => import('@/routes/records/route'),
       },
       {
         path: 'journal',
-        handle: journalHandle,
         lazy: () => import('@/routes/journal/route'),
       },
       {
         path: 'profile',
-        handle: profileHandle,
         lazy: () => import('@/routes/profile/route'),
       },
       {
         // `/settings` intentionally falls through here: Settings lives in Profile.
         path: '*',
-        handle: notFoundHandle,
         lazy: () => import('@/routes/not-found'),
       },
     ],

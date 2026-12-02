@@ -7,15 +7,12 @@
  * instead of throwing — while serialising only writes non-default values, which
  * keeps shared links short.
  *
- * The pet filter keeps R10's three-way distinction:
- * - no `pet` parameter at all = no request (the household view);
- * - `?pet=all` = explicitly every pet (clears a stale filter);
- * - `?pet=<id>` = that pet.
+ * Pet scope is not URL query state: it is the path (`/pets/:id/<section>`), and
+ * the household routes have no pet filter at all (decision A, T6-01).
  */
 
 import { isDateKey } from '@/lib/rules/calendar'
 import { VACCINATION_DUE_STATUSES } from '@/lib/rules/constants'
-import { PET_FILTER_ALL } from '@/lib/rules/handoff'
 import type { DateKey, VaccinationDueStatus } from '@/lib/rules/types'
 
 export type SortDirection = 'asc' | 'desc'
@@ -64,10 +61,6 @@ export type AppointmentSortKey = (typeof APPOINTMENT_SORT_KEYS)[number]
 export interface AppointmentSearch {
   status: AppointmentSegment
   view: AppointmentView
-  /** `undefined` = no parameter, `'all'` = explicit all pets, else the pet id. */
-  petParam: 'all' | string | undefined
-  /** The resolved filter: `null` means every pet. */
-  petId: string | null
   day: DateKey | null
   sort: AppointmentSortKey
   dir: SortDirection
@@ -76,8 +69,6 @@ export interface AppointmentSearch {
 export const DEFAULT_APPOINTMENT_SEARCH: AppointmentSearch = Object.freeze({
   status: 'upcoming',
   view: 'table',
-  petParam: undefined,
-  petId: null,
   day: null,
   sort: 'when',
   dir: 'asc',
@@ -113,9 +104,6 @@ export function parseAppointmentSearch(params: URLSearchParams): AppointmentSear
   const view = isAppointmentView(params.get('view'))
     ? (params.get('view') as AppointmentView)
     : 'table'
-  const rawPet = params.get('pet')?.trim() ?? ''
-  const petParam = rawPet === '' ? undefined : rawPet === PET_FILTER_ALL ? PET_FILTER_ALL : rawPet
-  const petId = petParam === undefined || petParam === PET_FILTER_ALL ? null : petParam
   const rawDay = params.get('day')?.trim() ?? ''
   const day = rawDay !== '' && isDateKey(rawDay) ? rawDay : null
   const sort = isAppointmentSortKey(params.get('sort'))
@@ -123,7 +111,7 @@ export function parseAppointmentSearch(params: URLSearchParams): AppointmentSear
     : 'when'
   const dir = parseSortDirection(params.get('dir')) ?? defaultAppointmentDirection(status, sort)
 
-  return { status, view, petParam, petId, day, sort, dir }
+  return { status, view, day, sort, dir }
 }
 
 export function serializeAppointmentSearch(search: AppointmentSearch): URLSearchParams {
@@ -133,9 +121,6 @@ export function serializeAppointmentSearch(search: AppointmentSearch): URLSearch
   }
   if (search.view !== 'table') {
     params.set('view', search.view)
-  }
-  if (search.petParam !== undefined) {
-    params.set('pet', search.petParam)
   }
   if (search.day !== null) {
     params.set('day', search.day)
@@ -157,8 +142,6 @@ export type VaccinationSortKey = (typeof VACCINATION_SORT_KEYS)[number]
 export interface VaccinationSearch {
   /** `null` = every status. */
   status: VaccinationDueStatus | null
-  petParam: 'all' | string | undefined
-  petId: string | null
   /** The shared `vaccineKey()` value (`type:<id>` / `name:<name>`). */
   vaccineKey: string | null
   sort: VaccinationSortKey
@@ -167,8 +150,6 @@ export interface VaccinationSearch {
 
 export const DEFAULT_VACCINATION_SEARCH: VaccinationSearch = Object.freeze({
   status: null,
-  petParam: undefined,
-  petId: null,
   vaccineKey: null,
   sort: 'given',
   dir: 'desc',
@@ -192,26 +173,20 @@ export function parseVaccinationSearch(params: URLSearchParams): VaccinationSear
   const status = isVaccinationDueStatus(params.get('status'))
     ? (params.get('status') as VaccinationDueStatus)
     : null
-  const rawPet = params.get('pet')?.trim() ?? ''
-  const petParam = rawPet === '' ? undefined : rawPet === PET_FILTER_ALL ? PET_FILTER_ALL : rawPet
-  const petId = petParam === undefined || petParam === PET_FILTER_ALL ? null : petParam
   const rawVaccine = params.get('vaccine')?.trim() ?? ''
-  const vaccineKey = rawVaccine === '' || rawVaccine === PET_FILTER_ALL ? null : rawVaccine
+  const vaccineKey = rawVaccine === '' ? null : rawVaccine
   const sort = isVaccinationSortKey(params.get('sort'))
     ? (params.get('sort') as VaccinationSortKey)
     : 'given'
   const dir = parseSortDirection(params.get('dir')) ?? defaultVaccinationDirection(sort)
 
-  return { status, petParam, petId, vaccineKey, sort, dir }
+  return { status, vaccineKey, sort, dir }
 }
 
 export function serializeVaccinationSearch(search: VaccinationSearch): URLSearchParams {
   const params = new URLSearchParams()
   if (search.status !== null) {
     params.set('status', search.status)
-  }
-  if (search.petParam !== undefined) {
-    params.set('pet', search.petParam)
   }
   if (search.vaccineKey !== null) {
     params.set('vaccine', search.vaccineKey)

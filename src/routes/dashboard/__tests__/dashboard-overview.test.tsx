@@ -30,6 +30,8 @@ const TODAY = todayKey(NOW)
 interface SeededAttention {
   attentionBella: string
   attentionMiso: string
+  bellaId: string
+  misoId: string
 }
 
 async function seedHousehold(): Promise<SeededAttention> {
@@ -115,6 +117,8 @@ async function seedHousehold(): Promise<SeededAttention> {
   return {
     attentionBella: bellaDose.id,
     attentionMiso: misoDose.id,
+    bellaId: bella.id,
+    misoId: miso.id,
   }
 }
 
@@ -190,16 +194,10 @@ describe('F1 dashboard overview (05 F1, 06 M5)', () => {
 
     expect(bellaRow).toHaveTextContent('Bella · Rabies')
     expect(bellaRow).toHaveTextContent('35 days overdue')
-    expect(bellaRow).toHaveAttribute(
-      'href',
-      expect.stringContaining('/vaccinations?status=overdue&pet='),
-    )
+    expect(bellaRow).toHaveAttribute('href', `/pets/${ids.bellaId}/vaccinations?status=overdue`)
     expect(misoRow).toHaveTextContent('Miso · FeLV')
     expect(misoRow).toHaveTextContent('due in 10 days')
-    expect(misoRow).toHaveAttribute(
-      'href',
-      expect.stringContaining('/vaccinations?status=due_soon&pet='),
-    )
+    expect(misoRow).toHaveAttribute('href', `/pets/${ids.misoId}/vaccinations?status=due_soon`)
   })
 
   it('shows every visit on the earliest upcoming day, and the newest journal entries', async () => {

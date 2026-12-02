@@ -60,20 +60,20 @@ test('former shortcuts are inert on the dashboard: no palette, sheet, navigation
   const sidebar = page.getByTestId('app-sidebar')
   const title = page.getByTestId('page-title')
   await expect(sidebar).toHaveAttribute('data-state', 'expanded')
-  await expect(title).toHaveText('Dashboard')
+  await expect(title).toHaveText('Home')
 
   await pressFormerKeys(page)
 
   await expect(page.getByTestId('command-palette')).toHaveCount(0)
   await expect(page.getByTestId('shortcut-sheet')).toHaveCount(0)
   await expect(page.getByText('Keyboard shortcuts')).toHaveCount(0)
-  await expect(title).toHaveText('Dashboard')
+  await expect(title).toHaveText('Home')
   await expect(page).toHaveURL(/\/$/)
   await expect(sidebar).toHaveAttribute('data-state', 'expanded')
 
   // The page is still alive and the mouse affordances do the former jobs.
-  await page.getByTestId('nav-pets').click()
-  await expect(title).toHaveText('Pets')
+  await page.getByTestId('sidebar-all-pets').click()
+  await expect(title).toHaveText('All pets')
   await page.getByTestId('header-search').click()
   await expect(page.getByTestId('command-palette')).toBeVisible()
   await page.keyboard.press('Escape')
@@ -90,7 +90,7 @@ test('former shortcuts are inert on a table route too', async ({ page }) => {
 
   await expect(page.getByTestId('command-palette')).toHaveCount(0)
   await expect(page.getByTestId('shortcut-sheet')).toHaveCount(0)
-  await expect(title).toHaveText('Pets')
+  await expect(title).toHaveText('All pets')
   await expect(page).toHaveURL(/\/pets$/)
   await expect(sidebar).toHaveAttribute('data-state', 'expanded')
 
@@ -103,5 +103,5 @@ test('former shortcuts are inert on a table route too', async ({ page }) => {
   await expect(search).toHaveValue('2')
   await search.press('n')
   await expect(search).toHaveValue('2n')
-  await expect(title).toHaveText('Pets')
+  await expect(title).toHaveText('All pets')
 })

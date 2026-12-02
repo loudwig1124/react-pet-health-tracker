@@ -31,7 +31,7 @@ export interface BookingDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   pets: readonly Pet[]
-  /** Preselected pet (the active pet filter), else the first pet. */
+  /** Preselected pet (the path's pet on a scoped page), else the first pet. */
   defaultPetId: string | null
   today: string
   onBooked: (appointment: Appointment) => void

@@ -1,83 +1,227 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react'
-import { render } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { RouterProvider, createMemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { appRoutes } from '@/app/router'
 import { saveOwner } from '@/lib/db/repositories/owners'
+import { createPet } from '@/lib/db/repositories/pets'
+import type { Pet } from '@/lib/rules/types'
 import { resetDatabaseForTests } from '@/test/db-utils'
 
 function renderApp(initialPath = '/') {
   const router = createMemoryRouter(appRoutes, { initialEntries: [initialPath] })
-  return render(<RouterProvider router={router} />)
+  render(<RouterProvider router={router} />)
+  return router
 }
 
 async function waitForShell(): Promise<void> {
   await screen.findByTestId('page-title')
 }
 
-describe('AppShell (M1)', () => {
+interface Seeded {
+  bella: Pet
+  miso: Pet
+}
+
+async function seedPets(): Promise<Seeded> {
+  await saveOwner({ name: 'Test Owner', email: '', phone: '' })
+  const bella = await createPet({
+    name: 'Bella',
+    species: 'Dog',
+    breed: 'Golden Retriever mix',
+    sex: 'female',
+    dateOfBirth: '2022-01-01',
+    weightKg: 12.4,
+    microchip: null,
+  })
+  const miso = await createPet({
+    name: 'Miso',
+    species: 'Cat',
+    breed: null,
+    sex: 'male',
+    dateOfBirth: '2023-02-01',
+    weightKg: 4.2,
+    microchip: null,
+  })
+  return { bella, miso }
+}
+
+describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
+  let seeded: Seeded
+
   beforeEach(async () => {
     window.innerWidth = 1440
     window.localStorage.clear()
     await resetDatabaseForTests()
-    // M4 introduces the first-run takeover for an unnamed, pet-less household.
-    // These are shell tests, so give the household a name (the gate then stays
-    // closed); first-run has its own suite.
-    await saveOwner({ name: 'Test Owner', email: '', phone: '' })
+    seeded = await seedPets()
   })
 
-  it('renders the six destinations with icons and the pinned owner footer', async () => {
+  it('renders the five sections, the pets sidebar and the profile avatar', async () => {
     renderApp('/')
     await waitForShell()
 
-    const destinations = ['dashboard', 'pets', 'appointments', 'vaccinations', 'records', 'journal']
-    for (const key of destinations) {
-      const navItem = screen.getByTestId(`nav-${key}`)
-      expect(navItem).toBeInTheDocument()
-      expect(navItem.querySelector('svg')).not.toBeNull()
+    for (const key of ['home', 'appointments', 'vaccinations', 'records', 'journal']) {
+      expect(screen.getByTestId(`topnav-${key}`)).toBeInTheDocument()
     }
+    expect(screen.queryByTestId('nav-dashboard')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('nav-pets')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('nav-profile')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('footer-owner-name')).not.toBeInTheDocument()
 
-    expect(screen.getByTestId('nav-profile')).toHaveAttribute('href', '/profile')
-    expect(screen.getByTestId('app-sidebar').getAttribute('data-state')).toBe('expanded')
-    // The DB boot guarantees an owner row; the footer shows it live.
-    await waitFor(() => {
-      expect(screen.getByTestId('footer-owner-name')).toHaveTextContent('Test Owner')
-    })
+    expect(await screen.findByTestId('header-profile')).toHaveAttribute('href', '/profile')
+    expect(screen.getByTestId('sidebar-brand')).toHaveAttribute('aria-label', 'PetLog — Home')
+    expect(screen.getByTestId('header-theme-toggle')).toHaveAccessibleName('Theme: system (light)')
+    expect(screen.getByTestId('sidebar-all-pets')).toHaveAttribute('href', '/pets')
+    expect(screen.getByTestId('sidebar-add-pet')).toBeInTheDocument()
+
+    expect(await screen.findByTestId(`sidebar-pet-${seeded.bella.id}`)).toHaveTextContent('Bella')
+    expect(screen.getByTestId(`sidebar-pet-${seeded.miso.id}`)).toHaveTextContent('Miso')
+    expect(screen.queryByTestId('sidebar-pets-empty')).not.toBeInTheDocument()
   })
 
-  it('deep-links into the pet route and reloads its parameters', async () => {
-    renderApp('/pets/demo-pet-bella/vaccinations')
+  it('marks Home current on the household home and updates document.title', async () => {
+    renderApp('/')
     await waitForShell()
 
-    const detail = await screen.findByTestId('pet-detail-route')
-    expect(detail).toHaveAttribute('data-pet-id', 'demo-pet-bella')
-    expect(detail).toHaveAttribute('data-pet-tab', 'vaccinations')
-    expect(screen.getByTestId('page-title')).toHaveTextContent('Pet')
+    expect(screen.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByTestId('topnav-appointments')).not.toHaveAttribute('aria-current')
+    await waitFor(() => expect(document.title).toBe('Home · PetLog'))
   })
 
-  it('has no /settings route — Settings lives inside Profile', async () => {
-    renderApp('/settings')
+  it('keeps the pet scope across sections and Home clears it (decisions A/1)', async () => {
+    const router = renderApp(`/pets/${seeded.bella.id}`)
+    await waitForShell()
+    expect(screen.getByTestId('page-title')).toHaveTextContent('Bella')
+    expect(screen.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
+
+    fireEvent.click(screen.getByTestId('topnav-journal'))
+    await waitFor(() =>
+      expect(router.state.location.pathname).toBe(`/pets/${seeded.bella.id}/journal`),
+    )
+    expect(screen.getByTestId('topnav-journal')).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByTestId('pet-section-journal')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByTestId('topnav-home'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+    expect(screen.getByTestId('page-title')).toHaveTextContent('Home')
+    expect(screen.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('opens household sections when no pet is selected', async () => {
+    const router = renderApp('/')
     await waitForShell()
 
-    expect(await screen.findByTestId('not-found')).toBeInTheDocument()
-    expect(screen.getByTestId('page-title')).toHaveTextContent('Page not found')
-    expect(screen.getByTestId('app-sidebar')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('topnav-vaccinations'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/vaccinations'))
+    expect(screen.getByTestId('topnav-vaccinations')).toHaveAttribute('aria-current', 'page')
+    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Vaccinations'))
   })
 
-  it('stays expanded down to 1024 and only forces the rail below it', async () => {
+  it('returns the active pet to its overview but keeps the section for another pet (decision 2)', async () => {
+    const router = renderApp(`/pets/${seeded.bella.id}/vaccinations`)
+    await waitForShell()
+    await screen.findByTestId(`sidebar-pet-${seeded.miso.id}`)
+
+    fireEvent.click(screen.getByTestId(`sidebar-pet-${seeded.miso.id}`))
+    await waitFor(() =>
+      expect(router.state.location.pathname).toBe(`/pets/${seeded.miso.id}/vaccinations`),
+    )
+
+    fireEvent.click(screen.getByTestId(`sidebar-pet-${seeded.miso.id}`))
+    await waitFor(() => expect(router.state.location.pathname).toBe(`/pets/${seeded.miso.id}`))
+    expect(await screen.findByTestId('page-title')).toHaveTextContent('Miso')
+  })
+
+  it('marks the active pet in the sidebar and exposes it to assistive tech', async () => {
+    const router = renderApp(`/pets/${seeded.bella.id}/records`)
+    await waitForShell()
+
+    const active = await screen.findByTestId(`sidebar-pet-${seeded.bella.id}`)
+    await waitFor(() => expect(active).toHaveAttribute('data-active', 'true'))
+    expect(active).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByTestId(`sidebar-pet-${seeded.miso.id}`)).toHaveAttribute(
+      'data-active',
+      'false',
+    )
+    expect(router.state.location.pathname).toBe(`/pets/${seeded.bella.id}/records`)
+  })
+
+  it('adds a pet from the sidebar and selects the new pet (decision 3)', async () => {
+    const router = renderApp('/')
+    await waitForShell()
+
+    fireEvent.click(screen.getByTestId('sidebar-add-pet'))
+    const form = await screen.findByTestId('pet-form')
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Coco' } })
+    fireEvent.change(screen.getByLabelText('Species'), { target: { value: 'Dog' } })
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '2022-05-01' } })
+    fireEvent.change(screen.getByLabelText('Weight (kg)'), { target: { value: '8.1' } })
+    fireEvent.click(screen.getByTestId('pet-form-submit'))
+
+    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/pets\/[^/]+$/u))
+    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Coco'))
+    expect(form).not.toBeInTheDocument()
+  })
+
+  it('selects a pet created from /pets?new=1 (All-pets + palette path)', async () => {
+    const router = renderApp('/pets?new=1')
+    await waitForShell()
+
+    await screen.findByTestId('pet-form')
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Coco' } })
+    fireEvent.change(screen.getByLabelText('Species'), { target: { value: 'Dog' } })
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '2022-05-01' } })
+    fireEvent.change(screen.getByLabelText('Weight (kg)'), { target: { value: '8.1' } })
+    fireEvent.click(screen.getByTestId('pet-form-submit'))
+
+    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/pets\/[^/]+$/u))
+    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Coco'))
+  })
+
+  it('offers the empty state and the same add action when there are no pets', async () => {
+    await resetDatabaseForTests()
+    await saveOwner({ name: 'Test Owner', email: '', phone: '' })
+    renderApp('/')
+    await waitForShell()
+
+    expect(await screen.findByTestId('sidebar-pets-empty')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('sidebar-add-pet'))
+    expect(await screen.findByTestId('pet-form')).toBeInTheDocument()
+  })
+
+  it('shows the filter only past 8 pets', async () => {
+    for (let index = 0; index < 7; index += 1) {
+      await createPet({
+        name: `Pet ${index}`,
+        species: 'Cat',
+        breed: null,
+        sex: 'unknown',
+        dateOfBirth: '2023-01-01',
+        weightKg: 4,
+        microchip: null,
+      })
+    }
+    renderApp('/')
+    await waitForShell()
+
+    const filter = await screen.findByTestId('sidebar-pet-filter')
+    fireEvent.change(filter, { target: { value: 'bella' } })
+    await waitFor(() => expect(screen.getByTestId(`sidebar-pet-${seeded.bella.id}`)).toBeVisible())
+    expect(screen.queryByTestId(`sidebar-pet-${seeded.miso.id}`)).not.toBeInTheDocument()
+  })
+
+  it('stays expanded down to 1024 and forces the rail below it', async () => {
     renderApp('/')
     await waitForShell()
     const sidebar = screen.getByTestId('app-sidebar')
     expect(sidebar).toHaveAttribute('data-state', 'expanded')
 
-    // 1024 is the floor, not a collapse band: the sidebar stays put.
     act(() => {
       window.innerWidth = 1024
       window.dispatchEvent(new Event('resize'))
     })
     await waitFor(() => expect(sidebar).toHaveAttribute('data-state', 'expanded'))
-    expect(screen.getByTestId('nav-profile')).toBeInTheDocument()
+    expect(await screen.findByTestId('header-profile')).toBeInTheDocument()
 
     act(() => {
       window.innerWidth = 900
@@ -86,7 +230,14 @@ describe('AppShell (M1)', () => {
     await waitFor(() => expect(sidebar).toHaveAttribute('data-state', 'collapsed'))
     // Below 1024 the rail is forced, so the expand trigger must not be offered.
     expect(screen.queryByTestId('sidebar-toggle')).not.toBeInTheDocument()
-    expect(screen.getByTestId('nav-profile')).toBeInTheDocument()
+    // The top nav stays usable and the pets become 40 px avatar tiles.
+    expect(screen.getByTestId('topnav-journal')).toBeInTheDocument()
+    await waitFor(() =>
+      expect(screen.getByTestId(`sidebar-pet-${seeded.bella.id}`)).toHaveAttribute(
+        'aria-label',
+        expect.stringContaining('Bella'),
+      ),
+    )
 
     act(() => {
       window.innerWidth = 1440
@@ -95,28 +246,56 @@ describe('AppShell (M1)', () => {
     await waitFor(() => expect(sidebar).toHaveAttribute('data-state', 'expanded'))
   })
 
-  it('navigates by clicking the sidebar and toggles the rail from the header', async () => {
+  it('toggles the rail from the sidebar brand row', async () => {
     renderApp('/')
     await waitForShell()
-
-    fireEvent.click(screen.getByTestId('nav-pets'))
-    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Pets'))
-
-    fireEvent.click(screen.getByTestId('nav-journal'))
-    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Journal'))
-
     const sidebar = screen.getByTestId('app-sidebar')
+
     fireEvent.click(screen.getByTestId('sidebar-toggle'))
     await waitFor(() => expect(sidebar).toHaveAttribute('data-state', 'collapsed'))
     fireEvent.click(screen.getByTestId('sidebar-toggle'))
     await waitFor(() => expect(sidebar).toHaveAttribute('data-state', 'expanded'))
   })
 
-  it('opens the command palette from the header Search button', async () => {
+  it('keeps /settings a 404 inside the shell', async () => {
+    renderApp('/settings')
+    await waitForShell()
+
+    expect(await screen.findByTestId('not-found')).toBeInTheDocument()
+    expect(screen.getByTestId('page-title')).toHaveTextContent('Page not found')
+    expect(screen.getByTestId('app-sidebar')).toBeInTheDocument()
+    expect(screen.getByTestId('topnav-home')).toBeInTheDocument()
+  })
+
+  it('opens the command palette from the top nav search', async () => {
     renderApp('/')
     await waitForShell()
 
     fireEvent.click(screen.getByTestId('header-search'))
     expect(await screen.findByTestId('command-palette')).toBeInTheDocument()
+  })
+
+  it('cycles the tri-state theme from the top nav (system → light → dark)', async () => {
+    renderApp('/')
+    await waitForShell()
+
+    const toggle = screen.getByTestId('header-theme-toggle')
+    expect(toggle).toHaveAccessibleName('Theme: system (light)')
+    expect(toggle).toHaveAttribute('aria-description', 'Switch to light theme')
+    expect(toggle).not.toHaveAttribute('aria-pressed')
+
+    fireEvent.click(toggle)
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: light'))
+    expect(window.localStorage.getItem('pet-health.theme.v1')).toBe('light')
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
+
+    fireEvent.click(toggle)
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: dark'))
+    expect(window.localStorage.getItem('pet-health.theme.v1')).toBe('dark')
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+
+    fireEvent.click(toggle)
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: system (light)'))
+    expect(window.localStorage.getItem('pet-health.theme.v1')).toBe('system')
   })
 })

@@ -13,11 +13,11 @@ import { resetDatabaseForTests } from '@/test/db-utils'
 
 import { VaccinationsPage } from '../VaccinationsPage'
 
-function renderPage(search = ''): ReturnType<typeof render> {
+function renderPage(search = '', petId?: string): ReturnType<typeof render> {
   return render(
     <MemoryRouter initialEntries={[`/vaccinations${search}`]}>
       <Routes>
-        <Route path="/vaccinations" element={<VaccinationsPage />} />
+        <Route path="/vaccinations" element={<VaccinationsPage petId={petId} />} />
       </Routes>
       {/* The page raises toasts through the shell store, so the Toaster has to
           be mounted here for the Undo affordance to exist. */}
@@ -103,19 +103,17 @@ describe('/vaccinations (M3)', () => {
     expect(within(rows[1] as HTMLElement).getByTestId('due-chip-superseded')).toBeInTheDocument()
   })
 
-  it('expresses the pet hand-off as ?pet=<id> and as ?pet=all', async () => {
+  it('ignores a legacy ?pet= and scopes by the path prop (T6-01)', async () => {
     const bella = await seedOverduePet('Bella')
     const miso = await seedOverduePet('Miso')
 
-    const all = renderPage('?pet=all')
-    await all.findByTestId('vaccinations-table')
-    expect(all.getAllByTestId(/^vaccination-row-/)).toHaveLength(2)
-    expect(
-      (within(all.container).getByTestId('vaccinations-filter-pet') as HTMLSelectElement).value,
-    ).toBe('all')
-    all.unmount()
+    const household = renderPage(`?pet=${bella.petId}`)
+    await household.findByTestId('vaccinations-table')
+    expect(household.getAllByTestId(/^vaccination-row-/)).toHaveLength(2)
+    expect(household.queryByTestId('vaccinations-filter-pet')).not.toBeInTheDocument()
+    household.unmount()
 
-    const one = renderPage(`?pet=${bella.petId}`)
+    const one = renderPage('', bella.petId)
     const bellaRow = await one.findByTestId(`vaccination-row-${bella.doseId}`)
     expect(bellaRow).toBeInTheDocument()
     expect(one.getAllByTestId(/^vaccination-row-/)).toHaveLength(1)
@@ -124,7 +122,7 @@ describe('/vaccinations (M3)', () => {
 
   it('prefills the next due date from the catalog interval and saves a dose', async () => {
     const { petId, doseId } = await seedOverduePet()
-    renderPage(`?pet=${petId}`)
+    renderPage('', petId)
     await screen.findByTestId(`vaccination-row-${doseId}`)
 
     fireEvent.click(screen.getByTestId(`vaccination-add-dose-${doseId}`))
@@ -148,7 +146,7 @@ describe('/vaccinations (M3)', () => {
 
   it('corrects a misclicked dose from the row and re-derives the status', async () => {
     const { petId, doseId } = await seedOverduePet()
-    renderPage(`?pet=${petId}`)
+    renderPage('', petId)
 
     const row = await screen.findByTestId(`vaccination-row-${doseId}`)
     expect(within(row).getByTestId('due-chip-overdue')).toBeInTheDocument()
@@ -175,7 +173,7 @@ describe('/vaccinations (M3)', () => {
 
   it('deletes a dose only after the second confirmation click', async () => {
     const { petId, doseId } = await seedOverduePet()
-    renderPage(`?pet=${petId}`)
+    renderPage('', petId)
     await screen.findByTestId(`vaccination-row-${doseId}`)
 
     fireEvent.click(screen.getByTestId(`vaccination-edit-${doseId}`))
@@ -195,7 +193,7 @@ describe('/vaccinations (M3)', () => {
 
   it('offers Undo after a dose is recorded', async () => {
     const { petId, doseId } = await seedOverduePet()
-    renderPage(`?pet=${petId}`)
+    renderPage('', petId)
     await screen.findByTestId(`vaccination-row-${doseId}`)
 
     fireEvent.click(screen.getByTestId(`vaccination-add-dose-${doseId}`))

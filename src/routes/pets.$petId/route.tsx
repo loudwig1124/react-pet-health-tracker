@@ -1,6 +1,5 @@
 /**
- * `/pets/:petId/:tab?` — the deep-linkable pet page (03 §2–§3). The M1 shell
- * test still finds `pet-detail-route` + `data-pet-id`/`data-pet-tab` on the real
- * page, so the route contract is unchanged while the screen is now real.
+ * `/pets/:petId` — the pet overview (07 §3.3). The lazy boundary is this module,
+ * so the pet's data reads, dialogs and rules stay out of the eager shell.
  */
 export { PetDetailPage as Component } from './page'

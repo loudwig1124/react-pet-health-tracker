@@ -32,8 +32,8 @@ export function StorageErrorBoundary() {
         <p className="text-overline text-status-overdue">Storage unavailable</p>
         <h1 className="text-title mt-2">{title}</h1>
         <p className="text-body text-muted-foreground mt-3">
-          Pet Health Tracker keeps the whole household in this browser&apos;s own storage — no
-          server, no account. The browser refused to open it, so nothing can be read or saved.
+          PetLog keeps the whole household in this browser&apos;s own storage — no server, no
+          account. The browser refused to open it, so nothing can be read or saved.
         </p>
         <p className="bg-muted text-small text-muted-foreground mt-3 rounded-lg px-3 py-2">
           {detail}

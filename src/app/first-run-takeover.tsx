@@ -1,7 +1,9 @@
-import { Check, PawPrint } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useState } from 'react'
 
 import { clearFirstRunRequest, type FirstRunSnapshot } from '@/app/first-run-state'
+import { PetLogMark } from '@/components/brand/PetLogMark'
+import { PetLogWordmark } from '@/components/brand/PetLogWordmark'
 import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -126,7 +128,7 @@ export default function FirstRunTakeover({ snapshot, onComplete }: FirstRunTakeo
       ownerSaved = true
       await createPet(validation.value)
       clearFirstRunRequest()
-      showToast({ title: 'Household created', description: 'Welcome to Pet Health Tracker.' })
+      showToast({ title: 'Household created', description: 'Welcome to PetLog.' })
       onComplete()
     } catch (cause) {
       // Do not leave a half-created household: the gate hides as soon as the
@@ -159,7 +161,7 @@ export default function FirstRunTakeover({ snapshot, onComplete }: FirstRunTakeo
       clearFirstRunRequest()
       showToast({
         title: 'Sample household loaded',
-        description: 'Bella and Miso are ready to explore — turn it off in Profile.',
+        description: 'Six sample pets are ready to explore — turn it off in Profile.',
       })
       onComplete()
     } catch (cause) {
@@ -178,10 +180,8 @@ export default function FirstRunTakeover({ snapshot, onComplete }: FirstRunTakeo
         <aside className="bg-secondary relative hidden overflow-hidden p-8 lg:flex lg:flex-col lg:gap-6 lg:p-10">
           <DotPattern className="text-primary/10" width={18} height={18} cx={1} cy={1} cr={1} />
           <div className="relative flex items-center gap-2.5">
-            <span className="bg-accent-soft text-primary flex size-9 items-center justify-center rounded-lg">
-              <PawPrint aria-hidden="true" className="size-4.5" strokeWidth={2.25} />
-            </span>
-            <span className="text-small font-semibold tracking-tight">Pet Health Tracker</span>
+            <PetLogMark size={36} />
+            <PetLogWordmark className="text-[19px]" />
           </div>
 
           <div className="relative flex flex-col gap-3">

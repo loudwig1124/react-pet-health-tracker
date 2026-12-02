@@ -10,10 +10,12 @@ import { createPet, deletePet, getPet } from '@/lib/db/repositories/pets'
 import { appendVaccination } from '@/lib/db/repositories/vaccinations'
 import { clearDemoHousehold, seedDemoHousehold } from '@/lib/db/seed/demo'
 import {
+  DEMO_ROW_COUNTS,
   assertStrictlyIncreasingCreatedAt,
   demoAppointmentIds,
   demoHealthRecordIds,
   demoJournalEntryIds,
+  demoOwnerContact,
   demoPetIds,
   demoVaccinationIds,
 } from '@/lib/rules/demo-ownership'
@@ -79,15 +81,18 @@ describe('demo seed (R7)', () => {
     expect(new Set(seededRows.map((row) => row.createdAt)).size).toBe(seededRows.length)
 
     const owner = await getOwner()
-    expect(owner?.name).toBe('Maria Santos')
+    expect(owner?.name).toBe('Daniel Ludwig')
+    expect(owner?.email).toBe(demoOwnerContact.email)
+    expect(owner?.phone).toBe(demoOwnerContact.phone)
   })
 
   it('is idempotent and only ever owns the listed rows', async () => {
     await seedDemoHousehold(SEED_NOW)
     const second = await seedDemoHousehold(SEED_NOW)
     expect(second).toBe(false)
-    expect(await db.pet.count()).toBe(2)
-    expect(await db.vaccination.count()).toBe(4)
+    expect(await db.pet.count()).toBe(DEMO_ROW_COUNTS.pets)
+    expect(await db.vaccination.count()).toBe(DEMO_ROW_COUNTS.vaccinations)
+    expect(await db.journal_entry.count()).toBe(DEMO_ROW_COUNTS.journalEntries)
   })
 
   it('clearing removes exactly the demo rows and keeps user rows (bug D1)', async () => {
@@ -252,7 +257,7 @@ describe('reset household (R8)', () => {
     expect(await db.journal_entry.count()).toBe(0)
     expect(await db.vaccination.count()).toBe(0)
     expect(await db.health_record.count()).toBe(0)
-    expect((await getOwner())?.name).toBe('Maria Santos')
+    expect((await getOwner())?.name).toBe('Daniel Ludwig')
   })
 
   it('blanks the owner when "also forget" is checked', async () => {

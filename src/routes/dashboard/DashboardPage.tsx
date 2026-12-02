@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 
+import { PageHeading } from '@/components/app/PageHeading'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useOwnerIdentity } from '@/lib/hooks/useOwnerIdentity'
 import { DEFAULT_OWNER_NAME } from '@/lib/rules/constants'
@@ -30,6 +31,7 @@ export function DashboardPage() {
   if (owner === undefined) {
     return (
       <div data-testid="dashboard-page" className="flex flex-col gap-6">
+        <PageHeading section="home" title="Home" />
         <Skeleton className="h-16 max-w-md rounded-xl" />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {[0, 1, 2, 3].map((index) => (
@@ -45,8 +47,8 @@ export function DashboardPage() {
 
   return (
     <div data-testid="dashboard-page" className="flex flex-col gap-6">
+      <PageHeading section="home" title="Home" meta={formatWeekdayDate(now)} />
       <section className="flex flex-col gap-1" aria-label="Household summary">
-        <p className="text-caption text-muted-foreground">{formatWeekdayDate(now)}</p>
         <h2 className="text-title" data-testid="dashboard-greeting">
           {greetingForDate(now)}
           {name === null ? '' : `, ${name}`}

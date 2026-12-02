@@ -34,12 +34,15 @@ describe('first run (M4)', () => {
     await userEvent.click(screen.getByTestId('first-run-create'))
 
     await waitFor(() => {
-      expect(screen.getByTestId('page-title')).toHaveTextContent('Dashboard')
+      expect(screen.getByTestId('page-title')).toHaveTextContent('Home')
     })
     expect(screen.getByTestId('app-shell')).toBeInTheDocument()
     expect(await screen.findByTestId('dashboard-greeting')).toHaveTextContent('Daniel')
     await waitFor(() => {
-      expect(screen.getByTestId('footer-owner-name')).toHaveTextContent('Daniel Reyes')
+      expect(screen.getByTestId('header-profile')).toHaveAttribute(
+        'aria-label',
+        'Profile — Daniel Reyes',
+      )
     })
     // Never the old placeholder name.
     expect(screen.queryByText('My household')).not.toBeInTheDocument()
@@ -48,10 +51,13 @@ describe('first run (M4)', () => {
     first.unmount()
     renderApp('/')
     await waitFor(() => {
-      expect(screen.getByTestId('footer-owner-name')).toHaveTextContent('Daniel Reyes')
+      expect(screen.getByTestId('header-profile')).toHaveAttribute(
+        'aria-label',
+        'Profile — Daniel Reyes',
+      )
     })
     expect(screen.queryByTestId('first-run')).not.toBeInTheDocument()
-    expect(screen.getByTestId('page-title')).toHaveTextContent('Dashboard')
+    expect(screen.getByTestId('page-title')).toHaveTextContent('Home')
   })
 
   it('returns to first run after a reset, prefilled with the live owner name', async () => {
@@ -78,7 +84,7 @@ describe('first run (M4)', () => {
     await userEvent.type(screen.getByLabelText('Pet name'), 'Miso')
     await userEvent.click(screen.getByTestId('first-run-create'))
     await waitFor(() => {
-      expect(screen.getByTestId('page-title')).toHaveTextContent('Dashboard')
+      expect(screen.getByTestId('page-title')).toHaveTextContent('Home')
     })
     expect(screen.queryByTestId('first-run')).not.toBeInTheDocument()
   })
@@ -90,11 +96,14 @@ describe('first run (M4)', () => {
     await userEvent.click(screen.getByTestId('first-run-sample'))
 
     await waitFor(() => {
-      expect(screen.getByTestId('page-title')).toHaveTextContent('Dashboard')
+      expect(screen.getByTestId('page-title')).toHaveTextContent('Home')
     })
     // The demo persona names an otherwise untouched placeholder owner.
     await waitFor(() => {
-      expect(screen.getByTestId('footer-owner-name')).toHaveTextContent('Maria Santos')
+      expect(screen.getByTestId('header-profile')).toHaveAttribute(
+        'aria-label',
+        'Profile — Daniel Ludwig',
+      )
     })
     expect(await screen.findByTestId('dashboard-pets')).toHaveTextContent('Bella')
     expect(screen.getByTestId('dashboard-pets')).toHaveTextContent('Miso')

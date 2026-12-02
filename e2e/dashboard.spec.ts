@@ -80,6 +80,18 @@ test('counters match the rules and each one drills into its filtered view', asyn
   await expect(page.getByTestId('vaccinations-table')).not.toContainText('FeLV')
 })
 
+test('a Home attention row opens the pet-scoped vaccinations path', async ({ page }) => {
+  await seedHousehold(page, dueData)
+  await openApp(page, '/')
+
+  await page.getByTestId('attention-row-e2e-dose-rabies').click()
+  await expect(page).toHaveURL(/\/pets\/e2e-pet-bella\/vaccinations\?status=overdue$/)
+  await expect(page.getByTestId('page-title')).toHaveText('Bella')
+  await expect(page.getByTestId('pet-section-vaccinations')).toBeVisible()
+  await expect(page.getByTestId('topnav-vaccinations')).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByTestId('vaccinations-table')).toContainText('Rabies')
+})
+
 test('sidebar badges split overdue/due-soon and hide zero counts', async ({ page }) => {
   await seedHousehold(page, dueData)
   await openApp(page, '/')
@@ -189,7 +201,7 @@ test('the header Search button opens the palette; arrows, Enter and Escape work 
   await page.getByTestId('command-input').fill('Bella')
   await page.keyboard.press('Enter')
   await expect(page.getByTestId('command-palette')).toHaveCount(0)
-  await expect(page).toHaveURL(/\/pets\/e2e-pet-bella(\/health)?$/)
+  await expect(page).toHaveURL(/\/pets\/e2e-pet-bella$/)
   await expect(page.getByTestId('pet-name')).toHaveText('Bella')
 
   // Escape closes without navigating (dialog-level key, not a global shortcut).

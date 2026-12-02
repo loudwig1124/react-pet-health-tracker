@@ -11,7 +11,7 @@ import {
  * Ordered as the gate acceptance reads: a re-vaccinated pet clears overdue,
  * filter/sort URL state survives reload, a visit is booked → completed,
  * cancelled with a stored reason, and no-show is rejected before the scheduled
- * instant but allowed after it. Calendar lazy-loading and the `?pet=all`
+ * instant but allowed after it. Calendar lazy-loading and the pet-scope path
  * hand-off are asserted here too.
  */
 import { expect, test } from './support/fixtures'
@@ -138,7 +138,7 @@ test.describe('vaccinations', () => {
     await expect(page.locator('[data-testid^="vaccination-row-"]')).toHaveCount(0)
   })
 
-  test('status, pet and sort state live in the URL and survive reload', async ({ page }) => {
+  test('status state lives in the URL; there is no query pet scope', async ({ page }) => {
     await seedHousehold(page, {
       pets: [BISCUIT, { id: 'e2e-pet-miso', name: 'Miso', species: 'Cat', weightKg: 4.2 }],
       vaccinations: [
@@ -153,17 +153,18 @@ test.describe('vaccinations', () => {
       ],
     })
     await openApp(page, '/vaccinations')
+    await expect(page.getByTestId('vaccinations-filter-pet')).toHaveCount(0)
 
-    await page.getByTestId('vaccinations-filter-pet').selectOption('e2e-pet-miso')
-    await expect(page).toHaveURL(/pet=e2e-pet-miso/)
-
+    await page.getByTestId('vaccinations-filter-status').selectOption('up_to_date')
+    await expect(page).toHaveURL(/status=up_to_date/)
     await page.reload()
-    await expect(page.getByTestId('vaccinations-filter-pet')).toHaveValue('e2e-pet-miso')
+    await expect(page.getByTestId('vaccinations-filter-status')).toHaveValue('up_to_date')
     await expect(page.getByTestId('vaccinations-table').getByText('Miso')).toBeVisible()
 
-    // `?pet=all` is the explicit "no filter" sentinel (R10), not absent.
-    await page.goto('/vaccinations?pet=all')
-    await expect(page.getByTestId('vaccinations-filter-pet')).toHaveValue('all')
+    // A stale/lib bookmarked ?pet= is ignored — the path is the only pet scope.
+    await page.goto('/vaccinations?pet=e2e-pet-miso')
+    await expect(page.getByTestId('vaccinations-filter-pet')).toHaveCount(0)
+    await expect(page.getByTestId('vaccinations-table').getByText('Miso')).toBeVisible()
   })
 })
 
@@ -333,17 +334,19 @@ test.describe('appointments', () => {
     await expectNoHorizontalOverflow(page, 'appointments calendar')
   })
 
-  test('the household hand-off keeps an explicit ?pet=all', async ({ page }) => {
+  test('the household list ignores a legacy ?pet= and offers no pet filter', async ({ page }) => {
     await seedHousehold(page, {
       pets: [BISCUIT, { id: 'e2e-pet-miso', name: 'Miso', species: 'Cat', weightKg: 4.2 }],
     })
-    await openApp(page, '/appointments?pet=all')
-    await expect(page.getByTestId('appointments-filter-pet')).toHaveValue('all')
+    await openApp(page, '/appointments?pet=e2e-pet-miso')
+    await expect(page.getByTestId('appointments-filter-pet')).toHaveCount(0)
+    await expect(page.getByTestId('appointments-status-upcoming')).toBeVisible()
+    await expect(page).toHaveURL(/\/appointments\?pet=e2e-pet-miso$/)
   })
 })
 
-test.describe('pet-detail schedule tabs (M3 wiring)', () => {
-  test('vaccinations tab deep-links, shows only that pet, and locks the add form', async ({
+test.describe('scoped schedule sections', () => {
+  test('scoped vaccinations deep-link shows only that pet, and locks the add form', async ({
     page,
   }) => {
     await seedHousehold(page, {
@@ -377,31 +380,31 @@ test.describe('pet-detail schedule tabs (M3 wiring)', () => {
     })
 
     await openApp(page, `/pets/${BELLA.id}/vaccinations`)
-    await expect(page.getByTestId('pet-panel-vaccinations')).toBeVisible()
-    await expect(page.getByTestId('pet-tab-vaccinations')).toHaveAttribute('aria-selected', 'true')
-    await expect(page.getByTestId('pet-vaccinations-count')).toContainText('2 doses')
+    await expect(page.getByTestId('pet-section-vaccinations')).toBeVisible()
+    await expect(page.getByTestId('page-title')).toHaveText(BELLA.name)
+    await expect(page.getByTestId('topnav-vaccinations')).toHaveAttribute('aria-current', 'page')
+    // The scoped summary describes this pet (2 doses), never the household.
+    await expect(page.getByTestId('vaccinations-count')).toContainText('2 doses')
     // The newest dose is current; the old one is history, never "overdue".
     await expect(page.getByTestId('due-chip-superseded')).toHaveCount(1)
     await expect(page.getByTestId('due-chip-up_to_date')).toHaveCount(1)
     await expect(page.getByTestId('due-chip-overdue')).toHaveCount(0)
-    await expect(page.getByTestId('pet-panel-vaccinations')).not.toContainText('Miso')
+    await expect(page.getByTestId('vaccinations-table')).not.toContainText('Miso')
 
     // A pet with no doses gets its own empty state, not the household one.
     await openApp(page, `/pets/${COCO.id}/vaccinations`)
-    await expect(page.getByTestId('pet-vaccinations-empty')).toContainText(
-      'No doses recorded for Coco yet',
+    await expect(page.getByTestId('vaccinations-count')).toContainText('0 doses')
+    await expect(page.getByTestId('vaccinations-empty')).toContainText(
+      'No vaccinations recorded yet',
     )
 
-    // Add from the tab: the pet is locked to the tab's pet.
-    await openApp(page, `/pets/${COCO.id}/vaccinations`)
-    await page.getByTestId('pet-vaccination-add').click()
+    // Add from the scoped page: the pet is prefilled to the path's pet.
+    await page.getByTestId('vaccination-add').click()
     await expect(page.getByTestId('vaccination-form')).toBeVisible()
     await expect(page.getByTestId('vaccination-pet')).toHaveValue(COCO.id)
   })
 
-  test('appointments tab deep-links, keeps the past segment in the URL, and locks booking', async ({
-    page,
-  }) => {
+  test('scoped appointments deep-link keeps the past segment in the URL', async ({ page }) => {
     await seedHousehold(page, {
       pets: [BELLA, MISO],
       appointments: [
@@ -428,23 +431,24 @@ test.describe('pet-detail schedule tabs (M3 wiring)', () => {
     })
 
     await openApp(page, `/pets/${BELLA.id}/appointments`)
-    await expect(page.getByTestId('pet-panel-appointments')).toBeVisible()
-    await expect(page.getByTestId('pet-tab-appointments')).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByTestId('pet-section-appointments')).toBeVisible()
+    await expect(page.getByTestId('page-title')).toHaveText(BELLA.name)
+    await expect(page.getByTestId('topnav-appointments')).toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('appointment-row-e2e-bella-upcoming')).toBeVisible()
     await expect(page.getByTestId('appointment-row-e2e-bella-completed')).toHaveCount(0)
-    await expect(page.getByTestId('pet-panel-appointments')).not.toContainText('Cat check')
+    await expect(page.getByTestId('pet-section-appointments')).not.toContainText('Cat check')
 
     // Past segment is URL state and survives reload.
-    await page.getByTestId('pet-appointments-status-past').click()
+    await page.getByTestId('appointments-status-past').click()
     await expect(page).toHaveURL(/status=past/)
     await expect(page.getByTestId('appointment-row-e2e-bella-completed')).toBeVisible()
     await page.reload()
     await expect(page).toHaveURL(/status=past/)
     await expect(page.getByTestId('appointment-row-e2e-bella-completed')).toBeVisible()
 
-    // Booking from the tab keeps the pet locked to this tab.
+    // Booking from the scoped page prefills the path's pet.
     await openApp(page, `/pets/${MISO.id}/appointments`)
-    await page.getByTestId('pet-appointment-book').click()
+    await page.getByTestId('appointment-book').click()
     await expect(page.getByTestId('booking-form')).toBeVisible()
     await expect(page.getByTestId('booking-pet')).toHaveValue(MISO.id)
   })

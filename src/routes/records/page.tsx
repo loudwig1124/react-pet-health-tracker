@@ -5,6 +5,10 @@
  * there is no edit or delete path in this page or its table. Sort and filters
  * live in the URL (05 F6), and the list itself is a plain sorted table — no
  * TanStack in this route chunk (04 §2.2).
+ *
+ * Passing `petId` renders the scoped route: the path fixes the pet. The
+ * household list has no pet filter (the path is the only pet scope), so a
+ * legacy `?pet=` is ignored (decision A, T6-01).
  */
 import { FileHeart, Plus, Search } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
@@ -13,11 +17,10 @@ import { Link, useSearchParams } from 'react-router'
 import { EmptyState } from '@/components/app/EmptyState'
 import { HealthRecordDialog } from '@/components/app/HealthRecordDialog'
 import { ListErrorState, TableSkeleton } from '@/components/app/ListStates'
-import { PageAction } from '@/components/app/PageAction'
+import { PageHeading } from '@/components/app/PageHeading'
 import { RecordsTable } from '@/components/app/RecordsTable'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import {
   appendHealthRecord,
   deleteHealthRecord,
@@ -26,9 +29,7 @@ import {
 import { useCreateIntent } from '@/lib/hooks/useCreateIntent'
 import { useRecordsPageData } from '@/lib/hooks/useRecordsPageData'
 import {
-  FILTER_ALL,
   filterRecordRows,
-  hasRecordFilters,
   normalizeRecordsTableQuery,
   parseRecordsTableQuery,
   serializeRecordsTableQuery,
@@ -42,7 +43,13 @@ function pluralNotes(count: number): string {
   return `${count} ${count === 1 ? 'note' : 'notes'}`
 }
 
-export function RecordsPage() {
+export interface RecordsPageProps {
+  /** Set by `/pets/:petId/records`: the path is the scope. */
+  petId?: string
+}
+
+export function RecordsPage({ petId }: RecordsPageProps = {}) {
+  const fixedPetId = petId ?? null
   const live = useRecordsPageData()
   const [searchParams, setSearchParams] = useSearchParams()
   const query = useMemo(() => parseRecordsTableQuery(searchParams), [searchParams])
@@ -59,14 +66,18 @@ export function RecordsPage() {
   )
 
   const data = live.status === 'ready' ? live.data : null
-  const filteredRows = data === null ? [] : filterRecordRows(data.rows, query)
+  // The path is the only pet scope; the household view has no pet filter.
+  const scopedRows =
+    data === null
+      ? []
+      : fixedPetId === null
+        ? data.rows
+        : data.rows.filter((row) => row.petId === fixedPetId)
+  const filteredRows = filterRecordRows(scopedRows, query)
   const hasPets = data !== null && data.pets.length > 0
-  const hasRecords = data !== null && data.rows.length > 0
-  const filtersActive = hasRecordFilters(query)
-  const defaultPetId =
-    data !== null && query.pet !== FILTER_ALL && data.pets.some((pet) => pet.id === query.pet)
-      ? query.pet
-      : null
+  const hasRecords = scopedRows.length > 0
+  const filtersActive = query.q.trim() !== ''
+  const defaultPetId = fixedPetId
 
   const openAdd = (): void => setAdding(true)
 
@@ -78,18 +89,27 @@ export function RecordsPage() {
   }, live.status === 'ready')
 
   return (
-    <section className="flex flex-col gap-[var(--section-gap)]" data-testid="records-page">
-      <PageAction>
-        <Button
-          type="button"
-          data-testid="record-add"
-          disabled={live.status !== 'ready' || !hasPets}
-          onClick={openAdd}
-        >
-          <Plus aria-hidden="true" />
-          Add record
-        </Button>
-      </PageAction>
+    <section
+      className="flex flex-col gap-[var(--section-gap)]"
+      data-testid={fixedPetId === null ? 'records-page' : 'pet-section-records'}
+      data-pet-section={fixedPetId === null ? undefined : 'records'}
+    >
+      <PageHeading
+        section="records"
+        petId={fixedPetId}
+        title="Health Records"
+        actions={
+          <Button
+            type="button"
+            data-testid="record-add"
+            disabled={live.status !== 'ready' || !hasPets}
+            onClick={openAdd}
+          >
+            <Plus aria-hidden="true" />
+            Add record
+          </Button>
+        }
+      />
 
       {hasRecords ? (
         <div className="border-border bg-card flex flex-wrap items-end gap-3 rounded-xl border p-3">
@@ -113,31 +133,12 @@ export function RecordsPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label htmlFor="records-pet" className="text-caption text-muted-foreground">
-              Filter by pet
-            </label>
-            <NativeSelect
-              id="records-pet"
-              className="w-[180px]"
-              value={query.pet}
-              onChange={(event) => updateQuery({ pet: event.target.value })}
-            >
-              <NativeSelectOption value={FILTER_ALL}>All pets</NativeSelectOption>
-              {(data?.pets ?? []).map((pet) => (
-                <NativeSelectOption key={pet.id} value={pet.id}>
-                  {pet.name}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
-          </div>
-
           {filtersActive ? (
             <Button
               type="button"
               variant="outline"
               data-testid="records-clear-filters"
-              onClick={() => updateQuery({ q: '', pet: FILTER_ALL })}
+              onClick={() => updateQuery({ q: '' })}
             >
               Clear filters
             </Button>
@@ -195,13 +196,13 @@ export function RecordsPage() {
         <EmptyState
           testId="records-filter-empty"
           title="Nothing matches these filters"
-          description="No clinical note matches the current search or pet filter. The household still has notes."
+          description="No clinical note matches the current search. The household still has notes."
           action={
             <Button
               type="button"
               variant="outline"
               data-testid="records-filter-empty-clear"
-              onClick={() => updateQuery({ q: '', pet: FILTER_ALL })}
+              onClick={() => updateQuery({ q: '' })}
             >
               Clear filters
             </Button>

@@ -102,4 +102,4 @@ export const SPECIES_OPTIONS = [
 export const DEFAULT_OWNER_NAME = 'My household'
 
 /** The demo persona's name; only ever replaces an untouched placeholder (R7). */
-export const DEMO_OWNER_PERSONA_NAME = 'Maria Santos'
+export const DEMO_OWNER_PERSONA_NAME = 'Daniel Ludwig'

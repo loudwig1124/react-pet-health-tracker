@@ -47,20 +47,20 @@ test('dashboard: 1440 → 1024 → 900 keeps the rail, avatar footer and no over
     await expectNoHorizontalOverflow(page, `dashboard @${size.width}`)
 
     if (size.width < 1024) {
-      // Forced rail: the footer is the avatar only, but it is still reachable
-      // and announces the owner (03 §2).
+      // Forced rail: the top nav and the avatar stay reachable at every width.
       await expect(page.getByTestId('footer-owner-name')).toHaveCount(0)
-      await expect(page.getByTestId('nav-profile')).toBeVisible()
-      const label = await page.getByTestId('nav-profile').getAttribute('aria-label')
+      await expect(page.getByTestId('header-profile')).toBeVisible()
+      const label = await page.getByTestId('header-profile').getAttribute('aria-label')
       expect(label ?? '').toMatch(/profile/i)
       await expect(page.getByTestId('sidebar-toggle')).toHaveCount(0)
+      await expect(page.getByTestId('topnav-journal')).toBeVisible()
     }
   }
 
-  // Back up: the rail expands again at 1440 and the footer shows the name.
+  // Back up: the rail expands again at 1440 and the avatar stays in the nav.
   await page.setViewportSize({ width: 1440, height: 900 })
   await expect(page.getByTestId('app-sidebar')).toHaveAttribute('data-state', 'expanded')
-  await expect(page.getByTestId('footer-owner-name')).toBeVisible()
+  await expect(page.getByTestId('header-profile')).toBeVisible()
   await expectNoHorizontalOverflow(page, 'dashboard @1440 again')
 })
 
@@ -75,7 +75,7 @@ test('a table (/pets) collapses the rail and never scrolls the page sideways', a
     await expect(page.getByTestId('pets-table')).toBeVisible()
     await expectNoHorizontalOverflow(page, `pets table @${size.width}`)
     if (size.width < 1024) {
-      await expect(page.getByTestId('footer-owner-name')).toHaveCount(0)
+      await expect(page.getByTestId('header-profile')).toBeVisible()
     }
   }
 })
@@ -104,17 +104,24 @@ test('the journal editor converts to a Sheet below 1280 and back', async ({ page
   await expect(page.getByTestId('journal-sheet')).toHaveCount(0)
 })
 
-test('a pet detail keeps the rail, tabs and layout at every width', async ({ page }) => {
+test('a pet overview and its scoped sections keep the layout at every width', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await openApp(page, `/pets/${RESIZE_PET.id}/health`)
+  await openApp(page, `/pets/${RESIZE_PET.id}`)
   await expect(page.getByTestId('pet-detail')).toBeVisible()
+  await expect(page.getByTestId('pet-section-overview')).toBeVisible()
 
   for (const size of SIZES) {
     await page.setViewportSize({ width: size.width, height: size.height })
     await expect(page.getByTestId('app-sidebar')).toHaveAttribute('data-state', size.sidebar)
     await expect(page.getByTestId('pet-name')).toHaveText(RESIZE_PET.name)
     await expect(page.getByTestId('pet-about')).toBeVisible()
-    await expect(page.getByTestId('pet-tabs')).toBeVisible()
+    await expect(page.getByTestId('topnav-vaccinations')).toBeVisible()
     await expectNoHorizontalOverflow(page, `pet detail @${size.width}`)
   }
+
+  // The top nav is the per-pet navigation: the same item opens the scoped section.
+  await page.getByTestId('topnav-vaccinations').click()
+  await expect(page).toHaveURL(new RegExp(`/pets/${RESIZE_PET.id}/vaccinations$`))
+  await expect(page.getByTestId('pet-section-vaccinations')).toBeVisible()
+  await expectNoHorizontalOverflow(page, 'scoped vaccinations @1440')
 })

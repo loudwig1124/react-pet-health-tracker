@@ -69,27 +69,13 @@ beforeEach(async () => {
 })
 
 describe('/appointments (M3)', () => {
-  it('expresses the pet hand-off as ?pet=<id> and as ?pet=all', async () => {
+  it('ignores a legacy ?pet=: the path is the only pet scope (T6-01)', async () => {
     const seeded = await seedUpcomingVisits()
 
-    const all = renderPage('?status=upcoming&pet=all')
-    await all.findByTestId(`appointment-row-${seeded.bellaVisit}`)
-    expect(all.getAllByTestId(/^appointment-row-/)).toHaveLength(2)
-    expect(
-      (within(all.container).getByTestId('appointments-filter-pet') as HTMLSelectElement).value,
-    ).toBe('all')
-    all.unmount()
-
-    const one = renderPage(`?status=upcoming&pet=${seeded.bellaId}`)
-    await one.findByTestId(`appointment-row-${seeded.bellaVisit}`)
-    expect(one.getAllByTestId(/^appointment-row-/)).toHaveLength(1)
-    expect(one.queryByTestId(`appointment-row-${seeded.misoVisit}`)).not.toBeInTheDocument()
-    one.unmount()
-
-    // No `pet` parameter at all also means every pet (the default household view).
-    const household = renderPage('?status=upcoming')
+    const household = renderPage(`?status=upcoming&pet=${seeded.bellaId}`)
     await household.findByTestId(`appointment-row-${seeded.misoVisit}`)
     expect(household.getAllByTestId(/^appointment-row-/)).toHaveLength(2)
+    expect(household.queryByTestId('appointments-filter-pet')).not.toBeInTheDocument()
   })
 
   it('restores the sort from the URL', async () => {

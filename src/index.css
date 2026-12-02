@@ -4,9 +4,11 @@
 @import './styles/tokens.css';
 
 /*
- * Light theme only in v1 (04 §1.1). The `dark` variant is kept defined because
- * several vendored shadcn primitives carry `dark:` classes; the app never adds
- * the class, so those branches stay inert.
+ * Two themes (decision 8, 07 §4). `dark:` utilities and the token palette both
+ * key off the `.dark` class on <html> — the shadcn/Tailwind v4 convention and
+ * exactly what the theme toggle (and any Magic UI toggler) writes. The class is
+ * applied before first paint by the inline script in index.html, so no
+ * component has to guard against a flash.
  */
 @custom-variant dark (&:is(.dark *));
 
@@ -101,6 +103,22 @@
   }
 
   /*
+   * Top-nav active indicator (07 §3.1): the accent pill is paired with a 2 px
+   * underline and the item also carries `aria-current` + a heavier weight, so
+   * "where am I" is never colour-only.
+   */
+  .app-topnav-item[data-active='true']::after {
+    position: absolute;
+    right: 10px;
+    bottom: 2px;
+    left: 10px;
+    height: 2px;
+    border-radius: var(--radius-avatar);
+    background: var(--primary);
+    content: '';
+  }
+
+  /*
    * Sticky identity columns (`StickyTable`). The pinned cell paints the table's
    * own surface — paper for the borderless pets/records tables, card inside the
    * card-wrapped schedule tables — so it is invisible at rest. The soft right
@@ -117,7 +135,7 @@
   [data-sticky-scrolled='true'] .table-sticky-identity {
     box-shadow:
       inset -1px 0 0 var(--hairline),
-      6px 0 12px -6px color-mix(in srgb, var(--ink) 30%, transparent);
+      var(--shadow-sticky);
   }
 
   /* Route change: 80 ms out → 200 ms in (03 §4). Transform/opacity only. */
@@ -164,6 +182,41 @@
 }
 
 /*
+ * Theme-switch reveal (decision 8, 07 §4.5). The vendored Magic UI
+ * `AnimatedThemeToggler` snapshots the page with the View Transitions API and
+ * writes the button's centre + farthest-corner radius into `--theme-toggle-*`;
+ * the new frame is then revealed by a clip-path circle growing from the control
+ * in 400 ms. Pure CSS, no dependency. `mix-blend-mode: normal` keeps the dark
+ * palette from collapsing into a plus-lighter smear, and both pseudo-elements
+ * opt out of the default cross-fade.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-circle var(--theme-toggle-duration, 400ms) var(--ease-detail) both;
+}
+
+@keyframes theme-circle {
+  from {
+    clip-path: circle(0px at var(--theme-toggle-x, 50%) var(--theme-toggle-y, 50%));
+  }
+  to {
+    clip-path: circle(
+      var(--theme-toggle-r, 150vmax) at var(--theme-toggle-x, 50%) var(--theme-toggle-y, 50%)
+    );
+  }
+}
+
+/*
  * Reduced motion: instant or ≤80 ms opacity swaps, no slides/scales/stagger,
  * static skeletons, no smooth scrolling (03 §4, 04 §1.4).
  */
@@ -191,5 +244,11 @@
   .app-page {
     animation: none;
     opacity: 1;
+  }
+
+  /* No circular reveal either when motion is reduced (07 §4.5). */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

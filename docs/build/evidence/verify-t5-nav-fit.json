@@ -1,0 +1,9 @@
+{
+  "viewport": 1024,
+  "navClientWidth": 521,
+  "navScrollWidth": 521,
+  "overflowPx": 0,
+  "journalRightOutsidePx": 0,
+  "journalVisiblePx": 80,
+  "journalWidthPx": 70
+}

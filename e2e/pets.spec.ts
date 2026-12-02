@@ -49,13 +49,6 @@ async function fillPetForm(
   }
 }
 
-async function firstPetRowId(page: Parameters<typeof openApp>[0]): Promise<string> {
-  const row = page.locator('[data-testid^="pet-row-"]').first()
-  await expect(row).toBeVisible()
-  const testId = await row.getAttribute('data-testid')
-  return (testId ?? '').replace('pet-row-', '')
-}
-
 test.describe('pets', () => {
   test('create → edit → delete a pet through the dialogs', async ({ page }) => {
     await seedHousehold(page, { pets: [] })
@@ -76,14 +69,11 @@ test.describe('pets', () => {
     await page.getByTestId('pet-form-submit').click()
     await expect(page.getByTestId('pet-form')).toHaveCount(0)
 
-    const id = await firstPetRowId(page)
-    await expect(page.getByTestId(`pet-row-${id}`)).toContainText('Coco')
-    await expect(page.getByTestId(`pet-row-${id}`)).toContainText('8.1 kg')
-
-    // Row opens the path-addressable detail page.
-    await page.getByTestId(`pet-row-${id}`).click()
-    await expect(page).toHaveURL(new RegExp(`/pets/${id}/health$`))
+    // Decision 3: creating from /pets selects the new pet (overview).
+    await expect(page).toHaveURL(/\/pets\/[^/]+$/)
+    const id = page.url().split('/').pop() ?? ''
     await expect(page.getByTestId('pet-name')).toHaveText('Coco')
+    await expect(page.getByTestId('pet-meta')).toContainText('8.1 kg')
 
     // Edit.
     await page.getByTestId('pet-edit').click()
@@ -222,16 +212,10 @@ test.describe('pets', () => {
     await expect(nameHeader).toHaveAttribute('aria-sort', 'descending')
     await expect(page.locator('[data-testid^="pet-row-"]').first()).toContainText('Miso')
 
-    // Per-pet filter: explicit `?pet=` selection.
-    await page.locator('#pets-pet').selectOption(MISO.id)
-    await expect(page).toHaveURL(/pet=e2e-pet-miso/)
-    await expect(page.locator('[data-testid^="pet-row-"]')).toHaveCount(1)
+    // There is no query pet scope on /pets — the sidebar/path selects a pet.
+    await expect(page.locator('#pets-pet')).toHaveCount(0)
 
     // Species filter + reload restores the view.
-    await page.getByTestId('pets-clear-filters').click()
-    // Wait for the replace-state navigation to settle before the next control,
-    // otherwise the two URL writes can commit out of order.
-    await expect(page.locator('#pets-pet')).toHaveValue('all')
     await page.locator('#pets-species').selectOption('Dog')
     await expect(page).toHaveURL(/species=Dog/)
     await page.reload()
@@ -281,14 +265,14 @@ test.describe('pets', () => {
     await expect(page.getByTestId(`record-row-${recordId}`)).toContainText('Bacterial otitis')
     expect(await countStore(page, 'health_record')).toBe(1)
 
-    // The same note appears on the pet's Records tab.
+    // The same note appears on the pet's scoped Records section.
     await openApp(page, `/pets/${BELLA.id}/records`)
-    await expect(page.getByTestId('pet-records-list')).toContainText('Bacterial otitis')
+    await expect(page.getByTestId('records-list')).toContainText('Bacterial otitis')
   })
 
   test('a pet detail deep link for a missing pet explains itself', async ({ page }) => {
     await seedHousehold(page, { pets: [] })
-    await openApp(page, '/pets/missing-pet/health')
+    await openApp(page, '/pets/missing-pet')
     await expect(page.getByTestId('pet-not-found')).toBeVisible()
   })
 })

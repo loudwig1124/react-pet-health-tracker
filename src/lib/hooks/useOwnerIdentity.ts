@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { readOwnerIdentity, type OwnerIdentity } from '@/lib/db/repositories/household-status'
 
 /**
- * The owner's name/email/phone, live, for the eager shell (sidebar footer) and
+ * The owner's name/email/phone, live, for the eager shell (top-nav avatar) and
  * the dashboard greeting.
  *
  * Reads the light owner projection rather than `useOwner` (which imports the

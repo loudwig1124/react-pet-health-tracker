@@ -4,13 +4,13 @@ import { describe, expect, it } from 'vitest'
 import { petVaccinationDueStatus } from '@/lib/rules/vaccination-due'
 
 import { db } from '../db'
+import { createPet } from '../repositories/pets'
 import {
   appendVaccination,
   deleteVaccination,
   listVaccinationsForPet,
   updateVaccination,
 } from '../repositories/vaccinations'
-import { createPet } from '../repositories/pets'
 import { makePetDraft, resetDatabaseBeforeEach } from './test-utils'
 
 resetDatabaseBeforeEach()

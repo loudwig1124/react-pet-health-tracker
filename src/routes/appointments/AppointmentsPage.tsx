@@ -3,10 +3,8 @@ import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/app/EmptyState'
-import { PageAction } from '@/components/app/PageAction'
+import { PageHeading } from '@/components/app/PageHeading'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useAnnouncement } from '@/lib/hooks/useAnnouncement'
@@ -65,12 +63,20 @@ function TableSkeleton() {
 
 /**
  * `/appointments` — Upcoming/Past segmented table, the month calendar and the
- * booking/visit actions (03 §2–§3, F5/F6). View, segment, pet filter, selected
- * day and sort all live in the URL: `?status=&view=&pet=&day=&sort=&dir=`, with
- * `?pet=all` meaning "explicitly every pet" so a household hand-off can clear a
- * stale pet filter (R10).
+ * booking/visit actions (03 §2–§3, F5/F6). View, segment, selected day and sort
+ * live in the URL: `?status=&view=&day=&sort=&dir=`.
+ *
+ * The same component renders the household route and the scoped route. The
+ * path is the only pet scope: passing `petId` fixes it, the household list has
+ * no pet filter, and a legacy `?pet=` is ignored (decision A, T6-01).
  */
-export function AppointmentsPage() {
+export interface AppointmentsPageProps {
+  /** Set by `/pets/:petId/appointments`: the path is the scope. */
+  petId?: string
+}
+
+export function AppointmentsPage({ petId }: AppointmentsPageProps = {}) {
+  const fixedPetId = petId ?? null
   const { state, now, retry } = useAppointmentsData()
   const [searchParams, setSearchParams] = useSearchParams()
   const search = useMemo(() => parseAppointmentSearch(searchParams), [searchParams])
@@ -103,14 +109,19 @@ export function AppointmentsPage() {
     return toAppointmentViews([...data.upcoming, ...data.past], data.pets, now)
   }, [data, now])
 
+  // The scoped page describes its pet, not the household.
+  const scopeViews = useMemo(
+    () => (data === null ? [] : filterAppointmentViewsByPet(allViews, fixedPetId)),
+    [allViews, data, fixedPetId],
+  )
   const partition = useMemo(() => partitionAppointmentViews(allViews), [allViews])
   const segmentViews = useMemo(
     () => appointmentViewsForSegment(partition, search.status),
     [partition, search.status],
   )
   const petFiltered = useMemo(
-    () => filterAppointmentViewsByPet(segmentViews, search.petId),
-    [segmentViews, search.petId],
+    () => filterAppointmentViewsByPet(segmentViews, fixedPetId),
+    [segmentViews, fixedPetId],
   )
   const visible = useMemo(
     () =>
@@ -127,8 +138,8 @@ export function AppointmentsPage() {
     [allViews, selectedId],
   )
   const unknownPet =
-    search.petId !== null && data !== null && !pets.some((pet) => pet.id === search.petId)
-  const filtersActive = search.petId !== null || search.day !== null
+    fixedPetId !== null && data !== null && !pets.some((pet) => pet.id === fixedPetId)
+  const filtersActive = search.day !== null
 
   const changeStatus = useCallback(
     (status: AppointmentSegment) => {
@@ -155,7 +166,7 @@ export function AppointmentsPage() {
   )
 
   const clearFilters = useCallback(() => {
-    updateSearch({ petParam: undefined, petId: null, day: null })
+    updateSearch({ day: null })
   }, [updateSearch])
 
   const selectDay = useCallback(
@@ -176,8 +187,6 @@ export function AppointmentsPage() {
         ...search,
         status: 'upcoming',
         day: null,
-        petParam: appointment.petId ?? 'all',
-        petId: appointment.petId,
         dir: search.sort === 'when' ? 'asc' : search.dir,
       }),
     )
@@ -197,7 +206,7 @@ export function AppointmentsPage() {
     if (data === null) {
       return null
     }
-    if (allViews.length === 0) {
+    if (scopeViews.length === 0) {
       return (
         <EmptyState
           testId="appointments-empty"
@@ -213,11 +222,7 @@ export function AppointmentsPage() {
               <Button asChild>
                 <Link to="/pets">Add a pet</Link>
               </Button>
-            ) : (
-              <Button type="button" onClick={() => setBookingOpen(true)}>
-                Book visit
-              </Button>
-            )
+            ) : undefined
           }
         />
       )
@@ -245,13 +250,22 @@ export function AppointmentsPage() {
   })()
 
   return (
-    <div className="flex flex-col gap-[var(--section-gap)]">
-      <PageAction>
-        <Button type="button" data-testid="appointment-book" onClick={() => setBookingOpen(true)}>
-          <CalendarDays aria-hidden="true" />
-          Book visit
-        </Button>
-      </PageAction>
+    <div
+      className="flex flex-col gap-[var(--section-gap)]"
+      data-testid={fixedPetId === null ? undefined : 'pet-section-appointments'}
+      data-pet-section={fixedPetId === null ? undefined : 'appointments'}
+    >
+      <PageHeading
+        section="appointments"
+        petId={fixedPetId}
+        title="Appointments"
+        actions={
+          <Button type="button" data-testid="appointment-book" onClick={() => setBookingOpen(true)}>
+            <CalendarDays aria-hidden="true" />
+            Book visit
+          </Button>
+        }
+      />
 
       <p
         role="status"
@@ -285,35 +299,6 @@ export function AppointmentsPage() {
               Past
             </ToggleGroupItem>
           </ToggleGroup>
-
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="appointments-filter-pet" className="text-caption text-muted-foreground">
-              Pet
-            </Label>
-            <NativeSelect
-              id="appointments-filter-pet"
-              data-testid="appointments-filter-pet"
-              value={search.petId ?? 'all'}
-              onChange={(event) => {
-                const value = event.target.value
-                if (value === 'all') {
-                  updateSearch({ petParam: 'all', petId: null })
-                } else {
-                  updateSearch({ petParam: value, petId: value })
-                }
-              }}
-            >
-              <NativeSelectOption value="all">All pets</NativeSelectOption>
-              {pets.map((pet) => (
-                <NativeSelectOption key={pet.id} value={pet.id}>
-                  {pet.name}
-                </NativeSelectOption>
-              ))}
-              {unknownPet && search.petId !== null ? (
-                <NativeSelectOption value={search.petId}>Pet not found</NativeSelectOption>
-              ) : null}
-            </NativeSelect>
-          </div>
 
           <ToggleGroup
             type="single"
@@ -443,7 +428,7 @@ export function AppointmentsPage() {
           open
           onOpenChange={setBookingOpen}
           pets={pets}
-          defaultPetId={search.petId}
+          defaultPetId={fixedPetId}
           today={today}
           onBooked={handleBooked}
         />

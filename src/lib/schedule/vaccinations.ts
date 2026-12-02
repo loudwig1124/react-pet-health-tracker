@@ -116,10 +116,11 @@ export function toVaccinationViews(
 /** Applies the URL filters. The status filter is the pet's status (R1). */
 export function filterVaccinationViews(
   views: readonly VaccinationView[],
-  search: Pick<VaccinationSearch, 'petId' | 'status' | 'vaccineKey'>,
+  search: Pick<VaccinationSearch, 'status' | 'vaccineKey'>,
+  petId: string | null = null,
 ): VaccinationView[] {
   return views.filter((view) => {
-    if (search.petId !== null && view.dose.petId !== search.petId) {
+    if (petId !== null && view.dose.petId !== petId) {
       return false
     }
     if (search.status !== null && view.petStatus !== search.status) {

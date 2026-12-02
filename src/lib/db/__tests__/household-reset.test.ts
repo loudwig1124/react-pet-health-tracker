@@ -1,6 +1,8 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 
+import { DEMO_ROW_COUNTS } from '@/lib/rules/demo-ownership'
+
 import { db } from '../db'
 import { createAppointment } from '../repositories/appointments'
 import { appendHealthRecord } from '../repositories/health-records'
@@ -101,7 +103,8 @@ describe('R8 reset household · deletes rows, keeps the owner by default', () =>
 
   it('accepts: a reset removes a seeded demo household without touching the persona when keeping details', async () => {
     await seedDemoHousehold(NOW)
-    expect(await db.pet.count()).toBe(2)
+    expect(await db.pet.count()).toBe(DEMO_ROW_COUNTS.pets)
+    expect(await db.vaccination.count()).toBe(DEMO_ROW_COUNTS.vaccinations)
 
     await resetHousehold({ forgetOwner: false }, NOW)
 
@@ -111,6 +114,6 @@ describe('R8 reset household · deletes rows, keeps the owner by default', () =>
     expect(await db.appointment.count()).toBe(0)
     expect(await db.journal_entry.count()).toBe(0)
     // Only the "forget" checkbox blanks the owner; reset does not restore by accident.
-    expect((await getOwner())?.name).toBe('Maria Santos')
+    expect((await getOwner())?.name).toBe('Daniel Ludwig')
   })
 })

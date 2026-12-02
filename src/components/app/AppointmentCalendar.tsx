@@ -96,7 +96,7 @@ export default function AppointmentCalendar({
       data-selected-day={selectedDay ?? ''}
       className={cn(
         'border-border bg-card rounded-xl border p-3',
-        'shadow-[0_1px_2px_rgb(0_0_0/0.03)]',
+        'shadow-[var(--shadow-card)]',
         className,
       )}
     >

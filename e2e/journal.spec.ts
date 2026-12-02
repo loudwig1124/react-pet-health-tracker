@@ -88,7 +88,7 @@ test.describe('journal', () => {
     await expect(page.getByTestId(`journal-entry-${id}`)).toHaveCount(0)
   })
 
-  test('pet and kind filters survive a reload', async ({ page }) => {
+  test('the kind filter survives a reload; there is no query pet scope', async ({ page }) => {
     await openApp(page, '/journal')
     await createJournalEntryViaUi(page, {
       petId: BISCUIT.id,
@@ -103,21 +103,17 @@ test.describe('journal', () => {
       time: '18:30',
     })
 
-    await page.getByTestId('journal-filter-pet').selectOption(MISO.id)
+    await expect(page.getByTestId('journal-filter-pet')).toHaveCount(0)
     await page.getByTestId('journal-filter-kind').selectOption('fed')
-    await expect(page).toHaveURL(/pet=e2e-pet-miso/)
     await expect(page).toHaveURL(/kind=fed/)
 
     await page.reload()
-    await expect(page.getByTestId('journal-filter-pet')).toHaveValue(MISO.id)
     await expect(page.getByTestId('journal-filter-kind')).toHaveValue('fed')
     await expect(page.getByTestId('journal-feed')).toContainText('Miso had dinner')
     await expect(page.getByTestId('journal-feed')).not.toContainText('Walk with Biscuit')
   })
 
-  test('pet detail Journal tab reuses the feed, editor and quick log for one pet', async ({
-    page,
-  }) => {
+  test('scoped journal reuses the feed, editor and quick log for one pet', async ({ page }) => {
     await openApp(page, '/journal')
     const id = await createJournalEntryViaUi(page, {
       petId: BISCUIT.id,
@@ -125,33 +121,32 @@ test.describe('journal', () => {
       note: 'Tab-scoped limping note',
     })
 
-    // Deep link + the pet's tab marked active; the filter is the same data layer.
+    // Deep link + the pet's section marked active; the path is the filter.
     await page.goto('/pets/e2e-pet-biscuit/journal')
-    await expect(page.getByTestId('page-title')).toHaveText('Pet')
-    await expect(page.getByTestId('pet-tab-journal')).toHaveAttribute('aria-current', 'page')
-    await expect(page.getByTestId('pet-panel-journal')).toBeVisible()
-    await expect(page.getByTestId('pet-journal-feed')).toContainText('Tab-scoped limping note')
+    await expect(page.getByTestId('page-title')).toHaveText('Biscuit')
+    await expect(page.getByTestId('topnav-journal')).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('pet-section-journal')).toBeVisible()
+    await expect(page.getByTestId('journal-feed')).toContainText('Tab-scoped limping note')
 
-    // The shared inline editor opens from a row inside the tab.
+    // The shared inline editor opens from a row inside the scoped feed.
     await page.getByTestId(`journal-entry-${id}`).click()
     const editor = page.getByTestId('journal-editor')
     await expect(editor).toHaveAttribute('data-mode', 'inline')
-    await expect(editor.locator('[id="pet-journal-inline-kind"]')).toBeDisabled()
-    await editor.locator('[id="pet-journal-inline-notes"]').fill('Tab edit: still limping')
+    await editor.locator('[id="journal-inline-notes"]').fill('Scoped edit: still limping')
     await page.getByTestId('journal-save').click()
-    await expect(page.getByTestId('pet-journal-feed')).toContainText('Tab edit: still limping')
+    await expect(page.getByTestId('journal-feed')).toContainText('Scoped edit: still limping')
 
     // Quick log is preselected to this pet and the live query shows it at once.
     await page.getByTestId('quick-log-fed').click()
-    await expect(page.getByTestId(`pet-journal-day-${localDateISO(0)}`)).toContainText('Fed')
+    await expect(page.getByTestId(`journal-day-${localDateISO(0)}`)).toContainText('Fed')
 
-    // Deep link survives reload, and an unknown pet keeps the not-found state.
+    // Deep link survives reload, and an unknown pet gets one clear state.
     await page.reload()
-    await expect(page.getByTestId('pet-panel-journal')).toBeVisible()
-    await expect(page.getByTestId('pet-journal-feed')).toContainText('Tab edit: still limping')
+    await expect(page.getByTestId('pet-section-journal')).toBeVisible()
+    await expect(page.getByTestId('journal-feed')).toContainText('Scoped edit: still limping')
 
     await page.goto('/pets/e2e-not-a-pet/journal')
-    await expect(page.getByTestId('pet-not-found')).toBeVisible()
+    await expect(page.getByTestId('pet-section-missing')).toBeVisible()
   })
 
   test('offers exactly one Log entry action, shared by the header and ?new=1', async ({ page }) => {
@@ -161,7 +156,7 @@ test.describe('journal', () => {
     await openApp(page, '/journal')
     await expect(page.getByRole('button', { name: 'Log entry' })).toHaveCount(1)
     await expect(page.getByTestId('journal-add')).toHaveCount(0)
-    await expect(page.getByTestId('journal-filter-pet')).toBeVisible()
+    await expect(page.getByTestId('journal-filter-pet')).toHaveCount(0)
     await expect(page.getByTestId('journal-filter-kind')).toBeVisible()
     await expect(page.getByRole('searchbox', { name: 'Search journal' })).toBeVisible()
     await expect(page.getByTestId('journal-count')).toBeVisible()
@@ -191,7 +186,7 @@ test.describe('journal', () => {
   })
 })
 
-test.describe('pet-detail journal tab (M4 wiring)', () => {
+test.describe('scoped journal section', () => {
   test('deep-links to one pet, shows only its entries, and quick-logs into that pet', async ({
     page,
   }) => {
@@ -216,11 +211,11 @@ test.describe('pet-detail journal tab (M4 wiring)', () => {
     await seedHousehold(page, { pets: [BISCUIT, MISO], journal: entries })
 
     await openApp(page, `/pets/${BISCUIT.id}/journal`)
-    await expect(page.getByTestId('pet-tab-journal')).toHaveAttribute('aria-selected', 'true')
-    await expect(page.getByTestId('pet-journal-feed')).toContainText('Biscuit park loop')
-    await expect(page.getByTestId('pet-panel-journal')).not.toContainText('Miso dinner')
+    await expect(page.getByTestId('topnav-journal')).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('journal-feed')).toContainText('Biscuit park loop')
+    await expect(page.getByTestId('pet-section-journal')).not.toContainText('Miso dinner')
 
-    // Quick log from the tab writes through the same path, for this pet only.
+    // Quick log from the scoped page writes through the same path, for this pet.
     await page.getByTestId('quick-log-walk').click()
     await expect
       .poll(
@@ -230,14 +225,14 @@ test.describe('pet-detail journal tab (M4 wiring)', () => {
           ).length,
       )
       .toBe(2)
-    await expect(page.getByTestId('pet-journal-feed')).toContainText('Walk')
+    await expect(page.getByTestId('journal-feed')).toContainText('Walk')
 
-    // Edit an entry in the tab's inline editor.
+    // Edit an entry in the scoped page's inline editor.
     await page.getByTestId('journal-entry-e2e-journal-bella-walk').click()
     const editor = page.getByTestId('journal-editor')
     await expect(editor).toHaveAttribute('data-mode', 'inline')
-    await editor.locator('[id="pet-journal-inline-notes"]').fill('Biscuit park loop, edited')
+    await editor.locator('[id="journal-inline-notes"]').fill('Biscuit park loop, edited')
     await page.getByTestId('journal-save').click()
-    await expect(page.getByTestId('pet-journal-feed')).toContainText('Biscuit park loop, edited')
+    await expect(page.getByTestId('journal-feed')).toContainText('Biscuit park loop, edited')
   })
 })

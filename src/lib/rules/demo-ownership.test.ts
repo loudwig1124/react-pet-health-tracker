@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  DEMO_APPOINTMENT_COUNT,
   DEMO_CREATED_AT_STEP_MS,
+  DEMO_HEALTH_RECORD_COUNTS,
+  DEMO_JOURNAL_COUNTS,
+  DEMO_ROW_COUNTS,
+  DEMO_VACCINATION_COUNTS,
+  TOTAL_DEMO_ROWS,
   allDemoIds,
   assertStrictlyIncreasingCreatedAt,
   createDemoCreatedAt,
@@ -9,6 +15,7 @@ import {
   demoHealthRecordIds,
   demoIdsFor,
   demoJournalEntryIds,
+  demoOwnerContact,
   demoOwnerPersonaName,
   demoPetIds,
   demoVaccinationIds,
@@ -23,26 +30,54 @@ import {
 const SEED_NOW = '2026-11-25T08:00:00.000Z'
 
 describe('R7 demo ownership · exact id lists', () => {
-  it('accepts: the fixed demo-* lists match the seed contract', () => {
-    expect(demoPetIds).toEqual(['demo-pet-bella', 'demo-pet-miso'])
-    expect(demoVaccinationIds).toEqual([
-      'demo-vaccination-rabies',
-      'demo-vaccination-dhpp',
-      'demo-vaccination-fvrcp',
-      'demo-vaccination-felv',
+  it('accepts: the six-pet household matches the frozen demo spec', () => {
+    expect(demoPetIds).toEqual([
+      'demo-pet-bella',
+      'demo-pet-miso',
+      'demo-pet-coco',
+      'demo-pet-nala',
+      'demo-pet-pepper',
+      'demo-pet-juniper',
     ])
-    expect(demoHealthRecordIds).toEqual(['demo-record-otitis', 'demo-record-annual'])
-    expect(demoAppointmentIds).toEqual(['demo-appointment-wellness', 'demo-appointment-dental'])
-    expect(demoJournalEntryIds).toEqual([
-      'demo-journal-walk',
-      'demo-journal-fed',
-      'demo-journal-note',
-      'demo-journal-symptom',
-    ])
-    expect(demoOwnerPersonaName).toBe('Maria Santos')
+    expect(demoOwnerPersonaName).toBe('Daniel Ludwig')
+
+    // Every row count is the frozen plan, and the ids are literal `demo-*`
+    // strings — never an id range (bug D1).
+    expect(demoVaccinationIds).toHaveLength(
+      Object.values(DEMO_VACCINATION_COUNTS).reduce((sum, count) => sum + count, 0),
+    )
+    expect(demoVaccinationIds).toHaveLength(40)
+    expect(demoHealthRecordIds).toHaveLength(
+      Object.values(DEMO_HEALTH_RECORD_COUNTS).reduce((sum, count) => sum + count, 0),
+    )
+    expect(demoHealthRecordIds).toHaveLength(30)
+    expect(demoAppointmentIds).toHaveLength(DEMO_APPOINTMENT_COUNT)
+    expect(demoAppointmentIds).toHaveLength(24)
+    expect(demoJournalEntryIds).toHaveLength(
+      Object.values(DEMO_JOURNAL_COUNTS).reduce((sum, count) => sum + count, 0),
+    )
+    expect(demoJournalEntryIds).toHaveLength(60)
+
+    expect(DEMO_ROW_COUNTS).toEqual({
+      pets: 6,
+      vaccinations: 40,
+      healthRecords: 30,
+      appointments: 24,
+      journalEntries: 60,
+    })
+    expect(TOTAL_DEMO_ROWS).toBe(160)
+    expect(allDemoIds()).toHaveLength(TOTAL_DEMO_ROWS)
     for (const id of allDemoIds()) {
       expect(id.startsWith('demo-')).toBe(true)
+      expect(id.length).toBeGreaterThan('demo-'.length)
     }
+    // Spot-check the generated literal shape the seeder indexes by order.
+    expect(demoVaccinationIds.slice(0, 2)).toEqual([
+      'demo-vaccination-bella-01',
+      'demo-vaccination-bella-02',
+    ])
+    expect(demoJournalEntryIds.slice(-1)).toEqual(['demo-journal-juniper-10'])
+    expect(demoAppointmentIds.slice(0, 2)).toEqual(['demo-appointment-01', 'demo-appointment-02'])
   })
 
   it('rejects: duplicate demo ids would make clear/reseed ambiguous', () => {
@@ -62,16 +97,14 @@ describe('R7 demo ownership · exact id lists', () => {
   it('accepts: clearing removes exactly the listed ids and user rows survive', () => {
     const userPet = { id: '6f1c2f3e-0000-4000-8000-000000000001', name: 'Owner pet' }
     const holder = { id: '6f1c2f3e-0000-4000-8000-000000000002', name: 'Owner appointment' }
-    const rows = [
-      { id: demoPetIds[0], name: 'Bella' },
-      { id: demoPetIds[1], name: 'Miso' },
-      userPet,
-    ]
+    const seeded = demoPetIds.map((id) => ({ id, name: `Demo pet ${id}` }))
+    const rows = [...seeded, userPet]
     const { demo, user } = partitionDemoRows(rows, 'pet')
     expect(demo.map((row) => row.id)).toEqual([...demoPetIds])
     expect(user).toEqual([userPet])
 
-    const appointmentRows = [{ id: demoAppointmentIds[0] }, holder]
+    const [firstAppointmentId = 'demo-appointment-01'] = demoAppointmentIds
+    const appointmentRows = [{ id: firstAppointmentId }, holder]
     expect(partitionDemoRows(appointmentRows, 'appointment').user).toEqual([holder])
   })
 
@@ -104,7 +137,7 @@ describe('R7 demo ownership · exact id lists', () => {
     expect(partitionDemoRows(reseeded, 'pet').demo.map((row) => row.id)).toEqual([...demoPetIds])
     expect(clear(reseeded)).toEqual([])
     expect(missingDemoIds(seed(), 'pet')).toEqual([])
-    expect(missingDemoIds([{ id: demoPetIds[0] }], 'pet')).toEqual([demoPetIds[1]])
+    expect(missingDemoIds([{ id: demoPetIds[0] }], 'pet')).toEqual(demoPetIds.slice(1))
   })
 })
 
@@ -151,25 +184,38 @@ describe('R7 demo ownership · strictly increasing seed createdAt', () => {
 
 describe('R7 demo ownership · restoring the placeholder owner', () => {
   it('accepts: an untouched demo persona returns to "My household"', () => {
-    expect(planDemoOwnerRestore({ name: 'Maria Santos', email: '', phone: '' })).toEqual({
+    expect(planDemoOwnerRestore({ name: 'Daniel Ludwig', email: '', phone: '' })).toEqual({
       name: 'My household',
       email: '',
       phone: '',
     })
-    expect(planDemoOwnerRestore({ name: 'Maria Santos', email: '  ', phone: ' ' })).toEqual({
+    expect(planDemoOwnerRestore({ name: 'Daniel Ludwig', email: '  ', phone: ' ' })).toEqual({
       name: 'My household',
       email: '',
       phone: '',
     })
+    // The seeded persona's own contact details are still "untouched".
+    expect(
+      planDemoOwnerRestore({
+        name: 'Daniel Ludwig',
+        email: demoOwnerContact.email,
+        phone: demoOwnerContact.phone,
+      }),
+    ).toEqual({ name: 'My household', email: '', phone: '' })
+  })
+
+  it('accepts: the demo persona carries plausible contact details', () => {
+    expect(demoOwnerContact.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/)
+    expect(demoOwnerContact.phone).toMatch(/^\+?[\d ()-]{7,}$/)
   })
 
   it('rejects: a typed name or any contact detail is left alone', () => {
     expect(planDemoOwnerRestore({ name: 'Daniel Cruz', email: '', phone: '' })).toBeNull()
     expect(
-      planDemoOwnerRestore({ name: 'Maria Santos', email: 'maria@example.com', phone: '' }),
+      planDemoOwnerRestore({ name: 'Daniel Ludwig', email: 'daniel@example.com', phone: '' }),
     ).toBeNull()
     expect(
-      planDemoOwnerRestore({ name: 'Maria Santos', email: '', phone: '0917 555 0100' }),
+      planDemoOwnerRestore({ name: 'Daniel Ludwig', email: '', phone: '0917 555 0100' }),
     ).toBeNull()
   })
 })

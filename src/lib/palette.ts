@@ -19,7 +19,7 @@ import { localDayOfInstant } from '@/lib/rules/calendar'
 import { APPOINTMENT_STATUS_LABELS, JOURNAL_KIND_LABELS } from '@/lib/rules/constants'
 import { healthRecordTitle } from '@/lib/rules/health-records'
 import type { Appointment, HealthRecord, JournalEntry, Pet } from '@/lib/rules/types'
-import { APP_DESTINATIONS, PROFILE_PATH, type AppDestinationKey } from '@/lib/shell'
+import { PETS_PATH, PROFILE_PATH, SECTIONS, type SectionKey } from '@/lib/shell'
 
 /**
  * Group keys double as the stable `command-group-<key>` test hooks the QA
@@ -64,9 +64,8 @@ export interface PaletteItem {
   keywords: string
 }
 
-const NAV_DESCRIPTIONS: Record<AppDestinationKey, string> = {
-  dashboard: 'Counters, needs attention and recent entries',
-  pets: 'The household table, sortable and filterable',
+const NAV_DESCRIPTIONS: Record<SectionKey, string> = {
+  home: 'Counters, needs attention and recent entries',
   appointments: 'Upcoming and past vet visits',
   vaccinations: 'Every dose on record with its due status',
   records: 'Append-only clinical notes',
@@ -108,16 +107,24 @@ export function buildPaletteItems(sources: PaletteSources): PaletteItem[] {
   const petNames = new Map(sources.pets.map((pet) => [pet.id, pet.name] as const))
   const items: PaletteItem[] = []
 
-  for (const destination of APP_DESTINATIONS) {
+  for (const section of SECTIONS) {
     items.push({
-      id: `nav:${destination.path}`,
+      id: `nav:${section.path}`,
       group: 'navigate',
-      label: destination.label,
-      description: NAV_DESCRIPTIONS[destination.key],
-      to: destination.path,
+      label: section.label,
+      description: NAV_DESCRIPTIONS[section.key],
+      to: section.path,
       keywords: 'go open page',
     })
   }
+  items.push({
+    id: `nav:${PETS_PATH}`,
+    group: 'navigate',
+    label: 'All pets',
+    description: 'The household table, sortable and filterable',
+    to: PETS_PATH,
+    keywords: 'go open pets household manage add',
+  })
   items.push({
     id: `nav:${PROFILE_PATH}`,
     group: 'navigate',

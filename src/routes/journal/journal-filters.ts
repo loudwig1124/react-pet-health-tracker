@@ -1,28 +1,21 @@
 /**
  * Journal feed filters and their URL contract (03 §2–§3, F6).
  *
- * The per-pet filter is the URL-addressable part the milestone requires: a
- * reload or a bookmark comes back to the same pet's entries. Kind and the free
- * text search ride in the URL too, so the whole filtered view survives a
- * reload without extra state.
- *
- * `?pet=all` is accepted as the explicit "every pet" value (R10's hand-off
- * sentinel) while an absent `pet` means the same thing; writing always removes
- * the parameter for "all" so a filter is never ambiguous.
+ * Pet scope is the path (`/pets/:id/journal`), never a query parameter
+ * (decision A, T6-01): the scoped page passes its path pet into
+ * `filterJournalEntries`. Kind and the free text search ride in the URL so the
+ * filtered view survives a reload.
  */
 import { JOURNAL_KINDS } from '@/lib/rules/constants'
 import type { JournalEntry, JournalKind } from '@/lib/rules/types'
 
 export interface JournalFilters {
-  /** `null` = every pet. */
-  petId: string | null
   /** `null` = every kind. */
   kind: JournalKind | null
   search: string
 }
 
 export const EMPTY_JOURNAL_FILTERS: JournalFilters = Object.freeze({
-  petId: null,
   kind: null,
   search: '',
 })
@@ -32,10 +25,8 @@ function isJournalKind(value: string): value is JournalKind {
 }
 
 export function parseJournalFilters(params: URLSearchParams): JournalFilters {
-  const pet = params.get('pet')
   const kind = params.get('kind')
   return {
-    petId: pet === null || pet === '' || pet === 'all' ? null : pet,
     kind: kind !== null && isJournalKind(kind) ? kind : null,
     search: params.get('q') ?? '',
   }
@@ -50,9 +41,6 @@ export function writeJournalFilters(
   next.delete('pet')
   next.delete('kind')
   next.delete('q')
-  if (filters.petId !== null) {
-    next.set('pet', filters.petId)
-  }
   if (filters.kind !== null) {
     next.set('kind', filters.kind)
   }
@@ -66,10 +54,11 @@ export function writeJournalFilters(
 export function filterJournalEntries(
   entries: readonly JournalEntry[],
   filters: JournalFilters,
+  petId: string | null = null,
 ): JournalEntry[] {
   const query = filters.search.trim().toLowerCase()
   return entries.filter((entry) => {
-    if (filters.petId !== null && entry.petId !== filters.petId) {
+    if (petId !== null && entry.petId !== petId) {
       return false
     }
     if (filters.kind !== null && entry.kind !== filters.kind) {
@@ -86,5 +75,5 @@ export function filterJournalEntries(
 }
 
 export function hasActiveFilters(filters: JournalFilters): boolean {
-  return filters.petId !== null || filters.kind !== null || filters.search.trim() !== ''
+  return filters.kind !== null || filters.search.trim() !== ''
 }
