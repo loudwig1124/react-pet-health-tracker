@@ -272,7 +272,11 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
     await waitForShell()
 
     fireEvent.click(screen.getByTestId('header-search'))
-    expect(await screen.findByTestId('command-palette')).toBeInTheDocument()
+    // The palette is a lazy chunk: a cold CI runner needs longer than the 1 s
+    // default before its first paint, and this assertion has flaked twice there.
+    expect(
+      await screen.findByTestId('command-palette', undefined, { timeout: 5000 }),
+    ).toBeInTheDocument()
   })
 
   it('cycles the tri-state theme from the top nav (system → light → dark)', async () => {
