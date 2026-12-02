@@ -6,6 +6,7 @@ import { useSearchParams } from 'react-router'
 import { EmptyState } from '@/components/app/EmptyState'
 import { JournalEditor } from '@/components/app/JournalEditor'
 import { JournalEntryRow } from '@/components/app/JournalEntryRow'
+import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { PageHeading } from '@/components/app/PageHeading'
 import { QuickLogBar } from '@/components/app/QuickLogBar'
 import {
@@ -366,6 +367,8 @@ export function JournalPage({ petId }: JournalPageProps = {}) {
           </Button>
         }
       />
+
+      <LegacyPetNotice />
 
       {fixedPetId === null ? null : (
         <QuickLogBar

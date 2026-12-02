@@ -61,7 +61,7 @@ describe('first run (M4)', () => {
   })
 
   it('returns to first run after a reset, prefilled with the live owner name', async () => {
-    await saveOwner({ name: 'Daniel Reyes', email: 'daniel@example.com', phone: '' })
+    await saveOwner({ name: 'Daniel Reyes', email: 'daniel@example.com', phone: '', address: '' })
     await createPet({
       name: 'Bella',
       species: 'Dog',

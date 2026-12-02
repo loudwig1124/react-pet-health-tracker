@@ -4,8 +4,8 @@
  * Delete every appointment, then every pet (IndexedDB has no cascades, so the
  * repository does the explicit multi-step delete: the pet delete removes its
  * journal entries, vaccinations and clinical notes and keeps its appointments
- * with `petId = null`), turn sample data off, and blank name/email/phone only
- * when "also forget my details" was checked. A reset is not undoable, so the UI
+ * with `petId = null`), turn sample data off, and blank name/email/phone/address
+ * only when "also forget my details" was checked. A reset is not undoable, so the UI
  * always confirms first.
  *
  * Pure: this module plans the write; the household repository executes it.
@@ -54,6 +54,8 @@ export function planHouseholdReset(options: { forgetOwner: boolean }): Household
   }
   return {
     operations,
-    ownerPatch: options.forgetOwner ? { name: DEFAULT_OWNER_NAME, email: '', phone: '' } : null,
+    ownerPatch: options.forgetOwner
+      ? { name: DEFAULT_OWNER_NAME, email: '', phone: '', address: '' }
+      : null,
   }
 }

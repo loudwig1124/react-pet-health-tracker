@@ -65,9 +65,10 @@ export default function FirstRunTakeover({ snapshot, onComplete }: FirstRunTakeo
   const baseOwner = (name: string): OwnerDraft => ({
     name: name.trim(),
     // Profile contacts survive this form (02 §1: "saves owner, keeps existing
-    // email/phone"); the first-run fields never overwrite them.
+    // email/phone/address"); the first-run fields never overwrite them.
     email: snapshot.ownerEmail,
     phone: snapshot.ownerPhone,
+    address: snapshot.ownerAddress,
   })
 
   async function createHousehold(): Promise<void> {
@@ -121,6 +122,7 @@ export default function FirstRunTakeover({ snapshot, onComplete }: FirstRunTakeo
       name: snapshot.ownerName,
       email: snapshot.ownerEmail,
       phone: snapshot.ownerPhone,
+      address: snapshot.ownerAddress,
     }
     let ownerSaved = false
     try {
@@ -151,6 +153,7 @@ export default function FirstRunTakeover({ snapshot, onComplete }: FirstRunTakeo
       name: snapshot.ownerName,
       email: snapshot.ownerEmail,
       phone: snapshot.ownerPhone,
+      address: snapshot.ownerAddress,
     }
     try {
       if (trimmedOwner !== '') {

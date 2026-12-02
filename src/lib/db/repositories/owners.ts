@@ -37,6 +37,7 @@ export async function ensureOwner(now: Date = new Date()): Promise<Owner> {
         name: DEFAULT_OWNER_NAME,
         email: '',
         phone: '',
+        address: '',
         createdAt: instant,
         updatedAt: instant,
       },

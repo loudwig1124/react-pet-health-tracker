@@ -27,6 +27,7 @@ export interface FirstRunSnapshot {
   ownerName: string
   ownerEmail: string
   ownerPhone: string
+  ownerAddress: string
 }
 
 /** The live household facts the gate needs; also the root route's loader value. */
@@ -37,6 +38,7 @@ export async function loadFirstRunSnapshot(): Promise<FirstRunSnapshot> {
     ownerName: owner?.name ?? '',
     ownerEmail: owner?.email ?? '',
     ownerPhone: owner?.phone ?? '',
+    ownerAddress: owner?.address ?? '',
   }
 }
 

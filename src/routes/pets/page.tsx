@@ -13,6 +13,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 
 import { DeletePetDialog } from '@/components/app/DeletePetDialog'
 import { EmptyState } from '@/components/app/EmptyState'
+import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { ListErrorState, TableSkeleton } from '@/components/app/ListStates'
 import { PageHeading } from '@/components/app/PageHeading'
 import { PetFormDialog } from '@/components/app/PetFormDialog'
@@ -117,6 +118,8 @@ export function PetsPage() {
           </Button>
         }
       />
+
+      <LegacyPetNotice />
 
       {data !== null && hasPets ? (
         <div className="border-border bg-card flex flex-wrap items-end gap-3 rounded-xl border p-3">

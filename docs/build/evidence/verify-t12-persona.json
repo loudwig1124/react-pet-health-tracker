@@ -1,0 +1,38 @@
+{
+  "cleared": {
+    "id": "owner",
+    "name": "My household",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "createdAt": "2026-12-02T11:01:18.834Z",
+    "updatedAt": "2026-12-02T11:01:23.346Z"
+  },
+  "seededAgain": {
+    "id": "owner",
+    "name": "Daniel Ludwig",
+    "email": "daniel.ludwig@example.com",
+    "phone": "+63 917 555 0142",
+    "address": "18 Rosario Street, Barangay Poblacion, Makati City 1210",
+    "createdAt": "2026-12-02T11:01:18.834Z",
+    "updatedAt": "2026-12-02T11:01:24.478Z"
+  },
+  "restored": {
+    "id": "owner",
+    "name": "Daniel Ludwig",
+    "email": "daniel.ludwig@example.com",
+    "phone": "+63 917 555 0142",
+    "address": "18 Rosario Street, Barangay Poblacion, Makati City 1210",
+    "createdAt": "2026-12-02T11:01:18.834Z",
+    "updatedAt": "2026-12-02T11:01:28.570Z"
+  },
+  "kept": {
+    "id": "owner",
+    "name": "Dana Ludwig",
+    "email": "daniel.ludwig@example.com",
+    "phone": "+63 917 555 0142",
+    "address": "99 Custom Road",
+    "createdAt": "2026-12-02T11:01:18.834Z",
+    "updatedAt": "2026-12-02T11:01:28.904Z"
+  }
+}

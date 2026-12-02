@@ -1,0 +1,16 @@
+{
+  "version": 20,
+  "owner": {
+    "id": "owner",
+    "name": "Maria Santos",
+    "email": "maria@example.com",
+    "phone": "+63 917 555 0100",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-02T00:00:00.000Z",
+    "address": ""
+  },
+  "petIds": [
+    "v1-pet-biscuit"
+  ],
+  "fixture": "IDB v10 / Dexie v1 shape"
+}

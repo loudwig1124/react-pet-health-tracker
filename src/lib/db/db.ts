@@ -1,5 +1,9 @@
 /**
- * Dexie v1 — the seven household entities over IndexedDB (01 D6, 02 §3–§4).
+ * Dexie v2 — the seven household entities over IndexedDB (01 D6, 02 §3–§4).
+ *
+ * v2 added only the optional `owner.address` (owner decision Q1); the seven
+ * stores and their indexes are unchanged from v1, and the upgrade backfills
+ * `''` so a v1 household keeps every existing row.
  *
  * Indexes mirror 02 §4 risk 3: compound indexes for the two ordered per-pet
  * lists (`[petId+occurredAt]`, `[petId+recordedOn]`, `[petId+vaccinationDate]`)
@@ -53,6 +57,23 @@ export class PetHealthDB extends Dexie {
       appointment: 'id, petId, scheduledAt, status, [status+scheduledAt]',
       vaccine_type: 'id, &name, sortOrder',
     })
+    /**
+     * v2 adds `owner.address` (owner decision Q1). No store or index changes, so
+     * the schema above is still authoritative; the upgrade only backfills the
+     * new field so a household stored by v1 opens with an empty address and its
+     * name/email/phone intact. `owner-address.test` proves it with a raw v1 row.
+     */
+    this.version(2).upgrade((tx) =>
+      tx
+        .table<Owner, string>('owner')
+        .toCollection()
+        .modify((row) => {
+          const owner = row as Owner & { address?: string }
+          if (typeof owner.address !== 'string') {
+            owner.address = ''
+          }
+        }),
+    )
   }
 }
 

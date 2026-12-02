@@ -26,7 +26,12 @@ function renderProfile() {
 }
 
 async function seedHousehold() {
-  await saveOwner({ name: 'Daniel Reyes', email: 'daniel@example.com', phone: '+63 917 555 0100' })
+  await saveOwner({
+    name: 'Daniel Reyes',
+    email: 'daniel@example.com',
+    phone: '+63 917 555 0100',
+    address: '18 Rosario Street, Makati City',
+  })
   return createPet({
     name: 'Coco',
     species: 'Dog',
@@ -59,6 +64,9 @@ describe('/profile (M4)', () => {
     expect(await screen.findByTestId('profile-owner-name')).toHaveTextContent('Daniel Reyes')
     expect(screen.getByTestId('profile-page')).toBeInTheDocument()
     expect(screen.getByTestId('profile-owner-email')).toHaveTextContent('daniel@example.com')
+    expect(screen.getByTestId('profile-owner-address')).toHaveTextContent(
+      '18 Rosario Street, Makati City',
+    )
     expect(screen.getByTestId('profile-pets')).toHaveTextContent('Coco')
 
     for (const testId of [
@@ -94,7 +102,7 @@ describe('/profile (M4)', () => {
     })
   })
 
-  it('keeps the stored email and phone when only the owner name changes', async () => {
+  it('keeps the stored email, phone and address when only the owner name changes', async () => {
     renderProfile()
     await screen.findByTestId('profile-owner-edit')
 
@@ -110,7 +118,31 @@ describe('/profile (M4)', () => {
     const owner = await getOwner()
     expect(owner?.email).toBe('daniel@example.com')
     expect(owner?.phone).toBe('+63 917 555 0100')
+    expect(owner?.address).toBe('18 Rosario Street, Makati City')
     expect(await screen.findByTestId('profile-owner-name')).toHaveTextContent('Dana Reyes')
+  })
+
+  it('saves the optional address and shows it live on the profile', async () => {
+    renderProfile()
+    await screen.findByTestId('profile-owner-edit')
+
+    await userEvent.click(screen.getByTestId('profile-owner-edit'))
+    const address = await screen.findByLabelText('Address')
+    await userEvent.clear(address)
+    await userEvent.type(address, '12 Calle Verde, Cebu City')
+    await userEvent.click(screen.getByTestId('profile-owner-save'))
+
+    await waitFor(async () => {
+      expect((await getOwner())?.address).toBe('12 Calle Verde, Cebu City')
+    })
+    expect(await screen.findByTestId('profile-owner-address')).toHaveTextContent(
+      '12 Calle Verde, Cebu City',
+    )
+    // The rest of the profile survived the address edit.
+    const owner = await getOwner()
+    expect(owner?.name).toBe('Daniel Reyes')
+    expect(owner?.email).toBe('daniel@example.com')
+    expect(owner?.phone).toBe('+63 917 555 0100')
   })
 
   it('toggles the sample household without touching user rows', async () => {

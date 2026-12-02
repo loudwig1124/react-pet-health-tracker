@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/app/EmptyState'
+import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { PageHeading } from '@/components/app/PageHeading'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -196,6 +197,8 @@ export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
           </Button>
         }
       />
+
+      <LegacyPetNotice />
 
       <p
         role="status"

@@ -161,7 +161,7 @@ Ids and timestamps are storage fields; form drafts carry neither. Every entity i
 
 | Entity | Fields and constraints |
 | --- | --- |
-| `Owner` | `id`, `name` (trimmed, non-empty), `email` (default `''`), `phone` (default `''`), `createdAt`, `updatedAt`. Exactly one row (fixed key) |
+| `Owner` | `id`, `name` (trimmed, non-empty), `email` (default `''`), `phone` (default `''`), `address` (default `''`, trimmed, ≤200 — the brief's fifth owner attribute, added in Dexie v2 by owner decision Q1), `createdAt`, `updatedAt`. Exactly one row (fixed key) |
 | `Pet` | `id`, `ownerId`, `name` (1–40), `species` (1–30), `breed?` (≤40), `sex` (`male/female/unknown`), `dateOfBirth` (date, ≤ today, ≥ **exactly** today−40 y — see the R9 note below), `weightKg` (>0, ≤300), `microchip?` (9–15 digits, **unique**), `createdAt`, `updatedAt`. **No photo field** |
 | `JournalEntry` | `id`, `petId` (required, cascade), `kind` (`walk/fed/meds/grooming/training/note/symptom`), `occurredAt` (instant), `note?`, `durationMinutes?` (integer > 0), `createdAt`, `updatedAt` |
 | `HealthRecord` | `id`, `petId` (required, cascade), `recordedOn` (date), `condition?`, `diagnosis?` (at least one non-empty), `treatment?`, `prescribedMedication?`, `vetName?`, `createdAt`. **No `updatedAt`** — a correction keeps `createdAt`, so the row's position in the history is stable |

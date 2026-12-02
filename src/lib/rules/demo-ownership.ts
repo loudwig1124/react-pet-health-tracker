@@ -115,14 +115,13 @@ export const demoOwnerPersonaName = DEMO_OWNER_PERSONA_NAME
 /**
  * The contact details the seed writes for Daniel Ludwig. They are part of the
  * persona, not a placeholder: clearing the sample restores "My household" only
- * while the stored fields still equal these values (a user edit is kept).
- *
- * The v1 `Owner` row has no address field (02 §3 parity schema), so the demo
- * persona cannot carry one.
+ * while the stored fields still equal these values (a user edit is kept — even
+ * a user edit to one of the fields).
  */
 export const demoOwnerContact = Object.freeze({
   email: 'daniel.ludwig@example.com',
   phone: '+63 917 555 0142',
+  address: '18 Rosario Street, Barangay Poblacion, Makati City 1210',
 })
 
 export type DemoTable = 'pet' | 'vaccination' | 'healthRecord' | 'appointment' | 'journalEntry'
@@ -235,20 +234,23 @@ export function assertStrictlyIncreasingCreatedAt(
 /**
  * Clearing sample data restores the placeholder owner only while the demo
  * persona is untouched — D5/D11 parity. "Untouched" means the name is the demo
- * persona and the contact fields are either still empty (a household seeded by
+ * persona and every contact field is either still empty (a household seeded by
  * an older build) or exactly what the seed wrote (decision 6 persona). Any
  * typed value keeps the row, so clearing never drops owner data.
  */
 export function planDemoOwnerRestore(
-  owner: Pick<Owner, 'name' | 'email' | 'phone'>,
+  owner: Pick<Owner, 'name' | 'email' | 'phone' | 'address'>,
 ): OwnerDraft | null {
   if (owner.name !== demoOwnerPersonaName) {
     return null
   }
   const email = owner.email.trim()
   const phone = owner.phone.trim()
+  // `?? ''` keeps a raw fixture row (or a pre-upgrade read) from throwing.
+  const address = (owner.address ?? '').trim()
   const isUntouchedContact =
     (email === '' || email === demoOwnerContact.email) &&
-    (phone === '' || phone === demoOwnerContact.phone)
-  return isUntouchedContact ? { name: DEFAULT_OWNER_NAME, email: '', phone: '' } : null
+    (phone === '' || phone === demoOwnerContact.phone) &&
+    (address === '' || address === demoOwnerContact.address)
+  return isUntouchedContact ? { name: DEFAULT_OWNER_NAME, email: '', phone: '', address: '' } : null
 }

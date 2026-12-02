@@ -245,6 +245,35 @@ That is the trade the owner chose over the append-only rule.
 
 Final numbers after this change: **172.5 kB** first load, 69/69 e2e, 406 Vitest tests.
 
+### 5e · Owner address (owner decision Q1, 2026-12-02)
+
+The brief lists five owner attributes; the Release-one schema only stored three (name, email, phone).
+The owner approved adding the address, and this is what shipped:
+
+- **Schema, end to end** — `Owner`, `OwnerDraft`, `ownerSchema` and `ownerDraftSchema` carry
+  `address: string`: optional free text, trimmed, 0–200 characters, empty allowed. A name-only edit
+  keeps the stored address, exactly like email and phone.
+- **Dexie v1 → v2** — the database moves to **version 2** with an `upgrade()` that backfills
+  `address: ''` on the existing owner row. No store or index changes, so an existing household opens
+  with its name/email/phone and every pet/visit/note/journal row untouched; a migration fixture seeds
+  a raw v1-shaped owner and proves the row survives the upgrade.
+- **Profile** — the edit dialog has an optional **Address** field, and the owner card shows the value
+  with an “Add an address” affordance when it is empty (matching email/phone).
+- **Demo persona** — Daniel Ludwig now ships with `18 Rosario Street, Barangay Poblacion, Makati City
+  1210`. Clearing the sample household still restores the placeholder exactly (the “untouched persona”
+  check compares all three contact fields, so a user edit to any of them is kept).
+
+Evidence: `owner-address.test.ts` (round-trip, trim, empty allowed, >200 rejected, boot default),
+`owner-migration.test.ts` (v1 owner → v2 with `address: ''` and name/email/phone intact; a stored
+address survives reopening), `profile-page.test.tsx` (address saves and renders live; name-only edit
+keeps it), `OwnerFormDialog.test.tsx`, `demo-seed.test.ts`, and
+`preferences.spec.ts › owner name and address edits persist across reload`.
+
+**Honest limitation:** a grandfathered v1 household gets an empty address, not a guessed one; the
+field is plain free text (no structured country/postcode parsing) — the notebook only ever displays
+and stores it. The brief's five owner attributes (name, email, phone, address and the single household
+profile those fields live on) are now complete.
+
 ## 6 · Demo script — from a fresh build
 
 ```bash

@@ -1,0 +1,14 @@
+{
+  "seededAddress": "18 Rosario Street, Barangay Poblacion, Makati City 1210",
+  "afterSave": "221B Baker Street, Marylebone, London NW1 6XE",
+  "afterClear": "",
+  "afterNameOnlyEdit": {
+    "id": "owner",
+    "name": "Daniel A. Ludwig",
+    "email": "daniel.ludwig@example.com",
+    "phone": "+63 917 555 0142",
+    "address": "1 Test Lane",
+    "createdAt": "2026-12-02T11:01:05.598Z",
+    "updatedAt": "2026-12-02T11:01:14.951Z"
+  }
+}

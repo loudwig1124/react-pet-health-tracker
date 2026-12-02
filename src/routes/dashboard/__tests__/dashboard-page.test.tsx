@@ -25,7 +25,7 @@ describe('dashboard quick log (M4)', () => {
     window.innerWidth = 1440
     window.localStorage.clear()
     await resetDatabaseForTests()
-    await saveOwner({ name: 'Daniel Reyes', email: 'daniel@example.com', phone: '' })
+    await saveOwner({ name: 'Daniel Reyes', email: 'daniel@example.com', phone: '', address: '' })
     await createPet({
       name: 'Bella',
       species: 'Dog',
@@ -76,7 +76,7 @@ describe('dashboard quick log (M4)', () => {
 
   it('shows the empty-state when the household has no pets', async () => {
     await resetDatabaseForTests()
-    await saveOwner({ name: 'Daniel Reyes', email: '', phone: '' })
+    await saveOwner({ name: 'Daniel Reyes', email: '', phone: '', address: '' })
     renderDashboard()
 
     expect(await screen.findByTestId('dashboard-pets-empty')).toBeInTheDocument()

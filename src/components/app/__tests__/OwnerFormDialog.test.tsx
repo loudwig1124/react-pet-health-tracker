@@ -10,15 +10,16 @@ const owner: Owner = {
   name: 'Daniel Reyes',
   email: 'daniel@example.com',
   phone: '+63 917 555 0100',
+  address: '18 Rosario Street, Makati City',
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
 }
 
 describe('OwnerFormDialog', () => {
   it('keeps the stored email and phone when only the name changes', async () => {
-    const onSave = vi.fn<(draft: { name: string; email: string; phone: string }) => Promise<void>>(
-      () => Promise.resolve(),
-    )
+    const onSave = vi.fn<
+      (draft: { name: string; email: string; phone: string; address: string }) => Promise<void>
+    >(() => Promise.resolve())
     const onOpenChange = vi.fn()
 
     render(<OwnerFormDialog open owner={owner} onOpenChange={onOpenChange} onSave={onSave} />)
@@ -33,6 +34,7 @@ describe('OwnerFormDialog', () => {
       name: 'Dana Reyes',
       email: 'daniel@example.com',
       phone: '+63 917 555 0100',
+      address: '18 Rosario Street, Makati City',
     })
   })
 

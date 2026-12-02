@@ -16,6 +16,7 @@ import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/app/EmptyState'
 import { HealthRecordDialog } from '@/components/app/HealthRecordDialog'
+import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { ListErrorState, TableSkeleton } from '@/components/app/ListStates'
 import { PageHeading } from '@/components/app/PageHeading'
 import { RecordsTable } from '@/components/app/RecordsTable'
@@ -110,6 +111,8 @@ export function RecordsPage({ petId }: RecordsPageProps = {}) {
           </Button>
         }
       />
+
+      <LegacyPetNotice />
 
       {hasRecords ? (
         <div className="border-border bg-card flex flex-wrap items-end gap-3 rounded-xl border p-3">

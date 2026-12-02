@@ -18,7 +18,7 @@ describe('density in the shell (03 §6)', () => {
     delete document.documentElement.dataset.density
     await resetDatabaseForTests()
     // A named, pet-less household keeps the first-run takeover closed.
-    await saveOwner({ name: 'Test Owner', email: '', phone: '' })
+    await saveOwner({ name: 'Test Owner', email: '', phone: '', address: '' })
   })
 
   it('applies the persisted density as a data attribute before measuring spacing', async () => {

@@ -18,7 +18,7 @@ function LocationProbe() {
 }
 
 async function seedSearchable(): Promise<{ petId: string }> {
-  await saveOwner({ name: 'Daniel Reyes', email: '', phone: '' })
+  await saveOwner({ name: 'Daniel Reyes', email: '', phone: '', address: '' })
   const bella = await createPet({
     name: 'Bella',
     species: 'Dog',

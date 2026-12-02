@@ -3,6 +3,7 @@ import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/app/EmptyState'
+import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { PageHeading } from '@/components/app/PageHeading'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -266,6 +267,8 @@ export function AppointmentsPage({ petId }: AppointmentsPageProps = {}) {
           </Button>
         }
       />
+
+      <LegacyPetNotice />
 
       <p
         role="status"

@@ -379,31 +379,37 @@ describe('R7/R8 demo clear · exact ids, user rows survive', () => {
     expect(seeded?.name).toBe('Daniel Ludwig')
     expect(seeded?.email).toBe(demoOwnerContact.email)
     expect(seeded?.phone).toBe(demoOwnerContact.phone)
+    expect(seeded?.address).toBe(demoOwnerContact.address)
 
     // Untouched persona (name + the contacts the seed wrote) → placeholder back.
     await clearDemoHousehold(SEED_NOW)
-    expect((await getOwner())?.name).toBe('My household')
-    expect((await getOwner())?.email).toBe('')
-    expect((await getOwner())?.phone).toBe('')
+    const restored = await getOwner()
+    expect(restored?.name).toBe('My household')
+    expect(restored?.email).toBe('')
+    expect(restored?.phone).toBe('')
+    expect(restored?.address).toBe('')
   })
 
   it('accepts: clearing keeps a typed owner name or contact detail', async () => {
     await seedDemoHousehold(SEED_NOW)
 
-    await saveOwner({ name: 'Daniel Ludwig', email: 'daniel@example.com', phone: '' }, SEED_NOW)
+    await saveOwner(
+      { name: 'Daniel Ludwig', email: 'daniel@example.com', phone: '', address: '' },
+      SEED_NOW,
+    )
     await clearDemoHousehold(SEED_NOW)
     expect((await getOwner())?.name).toBe('Daniel Ludwig')
     expect((await getOwner())?.email).toBe('daniel@example.com')
 
     await db.owner.clear()
     await seedDemoHousehold(SEED_NOW)
-    await saveOwner({ name: 'Dana Ludwig', email: '', phone: '' }, SEED_NOW)
+    await saveOwner({ name: 'Dana Ludwig', email: '', phone: '', address: '' }, SEED_NOW)
     await clearDemoHousehold(SEED_NOW)
     expect((await getOwner())?.name).toBe('Dana Ludwig')
   })
 
   it('rejects: seeding never overwrites a name the owner typed', async () => {
-    await saveOwner({ name: 'Dana Ludwig', email: '', phone: '' }, SEED_NOW)
+    await saveOwner({ name: 'Dana Ludwig', email: '', phone: '', address: '' }, SEED_NOW)
     await seedDemoHousehold(SEED_NOW)
     expect((await getOwner())?.name).toBe('Dana Ludwig')
   })

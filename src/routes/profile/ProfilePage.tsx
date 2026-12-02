@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Mail, PawPrint, Phone } from 'lucide-react'
+import { Mail, MapPin, PawPrint, Phone } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
@@ -53,7 +53,7 @@ function initials(name: string): string {
  * reset with the forget-details checkbox, and a version line with live counts.
  *
  * The owner row is always read live; the edit dialog saves the whole draft so a
- * name-only change keeps the stored email and phone.
+ * name-only change keeps the stored email, phone and address.
  */
 export function ProfilePage() {
   const owner = useOwner()
@@ -179,6 +179,15 @@ export function ProfilePage() {
                 setOwnerDialogOpen(true)
               }}
               testId="profile-owner-phone"
+            />
+            <ContactLine
+              icon={<MapPin aria-hidden="true" className="size-3.5" />}
+              value={owner.address ?? ''}
+              emptyLabel="Add an address"
+              onAdd={() => {
+                setOwnerDialogOpen(true)
+              }}
+              testId="profile-owner-address"
             />
           </div>
         </CardContent>

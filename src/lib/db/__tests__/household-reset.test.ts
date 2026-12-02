@@ -71,7 +71,7 @@ async function fillHousehold(): Promise<void> {
 
 describe('R8 reset household · deletes rows, keeps the owner by default', () => {
   it('accepts: a reset empties the store, keeps the typed owner and turns sample data off', async () => {
-    await saveOwner({ name: 'Daniel', email: 'daniel@example.com', phone: '' }, NOW)
+    await saveOwner({ name: 'Daniel', email: 'daniel@example.com', phone: '', address: '' }, NOW)
     await fillHousehold()
     saveSettings({ sampleDataEnabled: true })
 
@@ -89,7 +89,10 @@ describe('R8 reset household · deletes rows, keeps the owner by default', () =>
   })
 
   it('accepts: "also forget my details" blanks the name and both contact fields', async () => {
-    await saveOwner({ name: 'Daniel', email: 'daniel@example.com', phone: '0917 555 0100' }, NOW)
+    await saveOwner(
+      { name: 'Daniel', email: 'daniel@example.com', phone: '0917 555 0100', address: '' },
+      NOW,
+    )
     await fillHousehold()
 
     await resetHousehold({ forgetOwner: true }, NOW)

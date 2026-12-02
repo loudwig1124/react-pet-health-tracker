@@ -119,8 +119,8 @@ describe('db schema indexes', () => {
     await resetDatabaseForTests()
   })
 
-  it('declares v1 with seven stores and the documented indexes', () => {
-    expect(db.verno).toBe(1)
+  it('declares v2 with the seven v1 stores and the documented indexes', () => {
+    expect(db.verno).toBe(2)
     expect(db.tables.map((table) => table.name).sort()).toEqual([
       'appointment',
       'health_record',
@@ -136,6 +136,8 @@ describe('db schema indexes', () => {
     const unique = (tableName: string, indexName: string): boolean =>
       db.table(tableName).schema.indexes.some((index) => index.name === indexName && index.unique)
 
+    // v2 added only `owner.address` (a non-indexed field): no store moved.
+    expect(indexNames('owner')).toEqual([])
     expect(indexNames('pet')).toContain('microchip')
     expect(unique('pet', 'microchip')).toBe(true)
     expect(indexNames('vaccine_type')).toContain('name')

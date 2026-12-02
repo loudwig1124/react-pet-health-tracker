@@ -70,6 +70,7 @@ export async function seedDemoHousehold(now: Date = new Date()): Promise<boolean
           name: demoOwnerPersonaName,
           email: demoOwnerContact.email,
           phone: demoOwnerContact.phone,
+          address: demoOwnerContact.address,
           updatedAt: seedIso,
         })
       }

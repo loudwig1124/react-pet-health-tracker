@@ -18,7 +18,7 @@ async function waitForShell(): Promise<void> {
 }
 
 async function seed(): Promise<void> {
-  await saveOwner({ name: 'Test Owner', email: '', phone: '' })
+  await saveOwner({ name: 'Test Owner', email: '', phone: '', address: '' })
   await createPet({
     name: 'Bella',
     species: 'Dog',

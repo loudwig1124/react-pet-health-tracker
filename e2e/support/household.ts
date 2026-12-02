@@ -125,6 +125,8 @@ interface SeedHouseholdOptions {
   journal?: SeedJournalEntry[]
   records?: SeedHealthRecord[]
   ownerName?: string
+  /** Optional owner address; the fixture writes `''` by default. */
+  ownerAddress?: string
 }
 
 /**
@@ -144,6 +146,7 @@ export async function seedHousehold(page: Page, options: SeedHouseholdOptions): 
       name: options.ownerName ?? TEST_OWNER_NAME,
       email: '',
       phone: '',
+      address: options.ownerAddress ?? '',
       createdAt: now,
       updatedAt: now,
     },

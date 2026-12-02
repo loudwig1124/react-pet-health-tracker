@@ -26,6 +26,7 @@ export interface OwnerIdentity {
   name: string
   email: string
   phone: string
+  address: string
 }
 
 /** True when the household has at least one pet. */
@@ -33,13 +34,19 @@ export async function hasAnyPet(): Promise<boolean> {
   return (await db.pet.count()) > 0
 }
 
-/** The three owner fields the sidebar/first-run gate render; null when absent. */
+/** The owner fields the sidebar/first-run gate render; null when absent. */
 export async function readOwnerIdentity(): Promise<OwnerIdentity | null> {
   const owner = await db.owner.get(OWNER_ID)
   if (owner === undefined) {
     return null
   }
-  return { name: owner.name, email: owner.email, phone: owner.phone }
+  // `?? ''` covers a v1 row read before the v2 upgrade callback lands.
+  return {
+    name: owner.name,
+    email: owner.email,
+    phone: owner.phone,
+    address: owner.address ?? '',
+  }
 }
 
 /**
@@ -59,6 +66,7 @@ export async function ensureOwnerRow(now: Date = new Date()): Promise<Owner> {
       name: DEFAULT_OWNER_NAME,
       email: '',
       phone: '',
+      address: '',
       createdAt: instant,
       updatedAt: instant,
     }

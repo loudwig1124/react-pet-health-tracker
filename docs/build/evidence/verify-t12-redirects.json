@@ -1,0 +1,10 @@
+{
+  "historyBefore": 3,
+  "historyAfter": 7,
+  "sections": [
+    "appointments",
+    "vaccinations",
+    "records",
+    "journal"
+  ]
+}

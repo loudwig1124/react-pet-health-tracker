@@ -84,6 +84,7 @@ describe('demo seed (R7)', () => {
     expect(owner?.name).toBe('Daniel Ludwig')
     expect(owner?.email).toBe(demoOwnerContact.email)
     expect(owner?.phone).toBe(demoOwnerContact.phone)
+    expect(owner?.address).toBe(demoOwnerContact.address)
   })
 
   it('is idempotent and only ever owns the listed rows', async () => {

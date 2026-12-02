@@ -184,15 +184,21 @@ describe('R7 demo ownership · strictly increasing seed createdAt', () => {
 
 describe('R7 demo ownership · restoring the placeholder owner', () => {
   it('accepts: an untouched demo persona returns to "My household"', () => {
-    expect(planDemoOwnerRestore({ name: 'Daniel Ludwig', email: '', phone: '' })).toEqual({
+    expect(
+      planDemoOwnerRestore({ name: 'Daniel Ludwig', email: '', phone: '', address: '' }),
+    ).toEqual({
       name: 'My household',
       email: '',
       phone: '',
+      address: '',
     })
-    expect(planDemoOwnerRestore({ name: 'Daniel Ludwig', email: '  ', phone: ' ' })).toEqual({
+    expect(
+      planDemoOwnerRestore({ name: 'Daniel Ludwig', email: '  ', phone: ' ', address: ' ' }),
+    ).toEqual({
       name: 'My household',
       email: '',
       phone: '',
+      address: '',
     })
     // The seeded persona's own contact details are still "untouched".
     expect(
@@ -200,22 +206,48 @@ describe('R7 demo ownership · restoring the placeholder owner', () => {
         name: 'Daniel Ludwig',
         email: demoOwnerContact.email,
         phone: demoOwnerContact.phone,
+        address: demoOwnerContact.address,
       }),
-    ).toEqual({ name: 'My household', email: '', phone: '' })
+    ).toEqual({ name: 'My household', email: '', phone: '', address: '' })
   })
 
-  it('accepts: the demo persona carries plausible contact details', () => {
+  it('accepts: the demo persona carries plausible contact details and address', () => {
     expect(demoOwnerContact.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/)
     expect(demoOwnerContact.phone).toMatch(/^\+?[\d ()-]{7,}$/)
+    expect(demoOwnerContact.address.length).toBeGreaterThan(10)
+    expect(demoOwnerContact.address.length).toBeLessThanOrEqual(200)
+  })
+
+  it('rejects: a typed address keeps the owner row, even when the rest matches', () => {
+    expect(
+      planDemoOwnerRestore({
+        name: 'Daniel Ludwig',
+        email: demoOwnerContact.email,
+        phone: demoOwnerContact.phone,
+        address: '1 Somewhere Else, Cebu City',
+      }),
+    ).toBeNull()
   })
 
   it('rejects: a typed name or any contact detail is left alone', () => {
-    expect(planDemoOwnerRestore({ name: 'Daniel Cruz', email: '', phone: '' })).toBeNull()
     expect(
-      planDemoOwnerRestore({ name: 'Daniel Ludwig', email: 'daniel@example.com', phone: '' }),
+      planDemoOwnerRestore({ name: 'Daniel Cruz', email: '', phone: '', address: '' }),
     ).toBeNull()
     expect(
-      planDemoOwnerRestore({ name: 'Daniel Ludwig', email: '', phone: '0917 555 0100' }),
+      planDemoOwnerRestore({
+        name: 'Daniel Ludwig',
+        email: 'daniel@example.com',
+        phone: '',
+        address: '',
+      }),
+    ).toBeNull()
+    expect(
+      planDemoOwnerRestore({
+        name: 'Daniel Ludwig',
+        email: '',
+        phone: '0917 555 0100',
+        address: '',
+      }),
     ).toBeNull()
   })
 })

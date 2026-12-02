@@ -23,9 +23,10 @@ export interface OwnerFormDialogProps {
 }
 
 /**
- * The Profile owner dialog (02 §1, 03 §2). All three fields are present on
- * mount and saved together, so editing only the name keeps the stored email and
- * phone instead of blanking them — the concrete acceptance rule for M4.
+ * The Profile owner dialog (02 §1, 03 §2; owner decision Q1 for the address).
+ * All four fields are present on mount and saved together, so editing only the
+ * name keeps the stored email, phone and address instead of blanking them — the
+ * concrete acceptance rule for M4.
  *
  * `DialogContent` unmounts when closed, so each open starts from the live owner
  * row and can never show a stale name.
@@ -37,8 +38,8 @@ export function OwnerFormDialog({ open, owner, onOpenChange, onSave }: OwnerForm
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
           <DialogDescription>
-            Your name appears in the sidebar and the dashboard greeting. Email and phone are
-            optional.
+            Your name appears in the sidebar and the dashboard greeting. Email, phone and address
+            are optional.
           </DialogDescription>
         </DialogHeader>
         <OwnerForm owner={owner} onSave={onSave} onDone={() => onOpenChange(false)} />
@@ -59,6 +60,7 @@ function OwnerForm({
   const [name, setName] = useState(owner.name === DEFAULT_OWNER_NAME ? '' : owner.name)
   const [email, setEmail] = useState(owner.email)
   const [phone, setPhone] = useState(owner.phone)
+  const [address, setAddress] = useState(owner.address ?? '')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -71,7 +73,12 @@ function OwnerForm({
     setPending(true)
     setError(null)
     try {
-      await onSave({ name: trimmedName, email: email.trim(), phone: phone.trim() })
+      await onSave({
+        name: trimmedName,
+        email: email.trim(),
+        phone: phone.trim(),
+        address: address.trim(),
+      })
       onDone()
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not save your profile.')
@@ -129,6 +136,21 @@ function OwnerForm({
           value={phone}
           onChange={(event) => {
             setPhone(event.currentTarget.value)
+          }}
+        />
+      </Field>
+
+      <Field>
+        <FieldLabel htmlFor="profile-owner-address">Address</FieldLabel>
+        <Input
+          id="profile-owner-address"
+          data-testid="profile-owner-address"
+          autoComplete="street-address"
+          placeholder="optional"
+          maxLength={200}
+          value={address}
+          onChange={(event) => {
+            setAddress(event.currentTarget.value)
           }}
         />
       </Field>

@@ -23,22 +23,28 @@ test.describe('profile and preferences', () => {
     await seedHousehold(page, { pets: [BISCUIT] })
   })
 
-  test('owner name edits persist across reload', async ({ page }) => {
+  test('owner name and address edits persist across reload', async ({ page }) => {
     await openApp(page, '/profile')
     // The display <p> and the dialog <input> share the hook; scope by container.
     const display = page.getByTestId('profile-owner').getByTestId('profile-owner-name')
+    const address = page.getByTestId('profile-owner').getByTestId('profile-owner-address')
     await expect(display).toHaveText(TEST_OWNER_NAME)
+    await expect(address).toContainText('Add an address')
 
     await page.getByTestId('profile-owner-edit').click()
     const dialog = page.getByRole('dialog')
     await dialog.getByTestId('profile-owner-name').fill('Jordan Lee')
+    await dialog.getByTestId('profile-owner-address').fill('18 Rosario Street, Makati City')
     await page.getByTestId('profile-owner-save').click()
     await expect(display).toHaveText('Jordan Lee')
+    await expect(address).toContainText('18 Rosario Street, Makati City')
 
     await page.reload()
     await expect(display).toHaveText('Jordan Lee')
-    const owners = await readStore<{ name: string }>(page, 'owner')
+    await expect(address).toContainText('18 Rosario Street, Makati City')
+    const owners = await readStore<{ name: string; address: string }>(page, 'owner')
     expect(owners[0]?.name).toBe('Jordan Lee')
+    expect(owners[0]?.address).toBe('18 Rosario Street, Makati City')
   })
 
   test('due-soon window, weight unit and density persist and re-render open screens', async ({
@@ -130,10 +136,14 @@ test.describe('profile and preferences', () => {
 
     await waitForFirstRun(page)
     await expect(page.getByTestId('first-run-name')).toHaveValue('')
-    const owners = await readStore<{ name: string; email: string; phone: string }>(page, 'owner')
+    const owners = await readStore<{ name: string; email: string; phone: string; address: string }>(
+      page,
+      'owner',
+    )
     expect(owners[0]?.name).toBe('My household')
     expect(owners[0]?.email).toBe('')
     expect(owners[0]?.phone).toBe('')
+    expect(owners[0]?.address).toBe('')
   })
 })
 
@@ -202,6 +212,7 @@ test('a named owner with no pets does not get ambushed by first run', async ({ p
       name: TEST_OWNER_NAME,
       email: '',
       phone: '',
+      address: '',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     },

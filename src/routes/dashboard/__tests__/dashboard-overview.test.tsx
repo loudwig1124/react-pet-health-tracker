@@ -35,7 +35,7 @@ interface SeededAttention {
 }
 
 async function seedHousehold(): Promise<SeededAttention> {
-  await saveOwner({ name: 'Daniel Reyes', email: '', phone: '' })
+  await saveOwner({ name: 'Daniel Reyes', email: '', phone: '', address: '' })
   const bella = await createPet({
     name: 'Bella',
     species: 'Dog',
@@ -215,7 +215,7 @@ describe('F1 dashboard overview (05 F1, 06 M5)', () => {
   })
 
   it('renders the empty household as zeros plus the first-pet call to action', async () => {
-    await saveOwner({ name: 'Daniel Reyes', email: '', phone: '' })
+    await saveOwner({ name: 'Daniel Reyes', email: '', phone: '', address: '' })
     renderDashboard()
 
     const counters = await screen.findByTestId('dashboard-counters')

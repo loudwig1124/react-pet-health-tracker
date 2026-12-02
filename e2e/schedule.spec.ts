@@ -138,7 +138,7 @@ test.describe('vaccinations', () => {
     await expect(page.locator('[data-testid^="vaccination-row-"]')).toHaveCount(0)
   })
 
-  test('status state lives in the URL; there is no query pet scope', async ({ page }) => {
+  test('status state lives in the URL; the path is the only pet scope', async ({ page }) => {
     await seedHousehold(page, {
       pets: [BISCUIT, { id: 'e2e-pet-miso', name: 'Miso', species: 'Cat', weightKg: 4.2 }],
       vaccinations: [
@@ -161,8 +161,10 @@ test.describe('vaccinations', () => {
     await expect(page.getByTestId('vaccinations-filter-status')).toHaveValue('up_to_date')
     await expect(page.getByTestId('vaccinations-table').getByText('Miso')).toBeVisible()
 
-    // A stale/lib bookmarked ?pet= is ignored — the path is the only pet scope.
+    // A stale bookmarked ?pet= redirects to the path scope (Q2): same dose
+    // table, pet fixed by the path, no query pet filter to fall out of sync.
     await page.goto('/vaccinations?pet=e2e-pet-miso')
+    await expect(page).toHaveURL(/\/pets\/e2e-pet-miso\/vaccinations$/)
     await expect(page.getByTestId('vaccinations-filter-pet')).toHaveCount(0)
     await expect(page.getByTestId('vaccinations-table').getByText('Miso')).toBeVisible()
   })
@@ -334,14 +336,18 @@ test.describe('appointments', () => {
     await expectNoHorizontalOverflow(page, 'appointments calendar')
   })
 
-  test('the household list ignores a legacy ?pet= and offers no pet filter', async ({ page }) => {
+  test('a legacy ?pet= link redirects to the scoped list and offers no pet filter', async ({
+    page,
+  }) => {
     await seedHousehold(page, {
       pets: [BISCUIT, { id: 'e2e-pet-miso', name: 'Miso', species: 'Cat', weightKg: 4.2 }],
     })
-    await openApp(page, '/appointments?pet=e2e-pet-miso')
+    await page.goto('/appointments?pet=e2e-pet-miso')
+    await expect(page).toHaveURL(/\/pets\/e2e-pet-miso\/appointments$/)
+    await expect(page.getByTestId('pet-section-appointments')).toBeVisible()
     await expect(page.getByTestId('appointments-filter-pet')).toHaveCount(0)
     await expect(page.getByTestId('appointments-status-upcoming')).toBeVisible()
-    await expect(page).toHaveURL(/\/appointments\?pet=e2e-pet-miso$/)
+    await expect(page.getByTestId('page-title')).toHaveText('Miso')
   })
 })
 

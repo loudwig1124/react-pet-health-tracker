@@ -36,11 +36,18 @@ export const appointmentStatusSchema = z.enum(APPOINTMENT_STATUSES)
 
 /* ------------------------------------------------------------------ Owner */
 
+/**
+ * `owner.address` — optional free text (owner decision Q1): trimmed, may be
+ * empty, and capped at 200 chars. Dexie v2 backfills `''` on old rows.
+ */
+export const ownerAddressSchema = z.string().trim().max(200)
+
 export const ownerSchema = z.object({
   id: idSchema,
   name: trimmed(1, 80),
   email: z.string().trim(),
   phone: z.string().trim(),
+  address: ownerAddressSchema,
   createdAt: isoInstantSchema,
   updatedAt: isoInstantSchema,
 })
@@ -49,6 +56,7 @@ export const ownerDraftSchema = z.object({
   name: trimmed(1, 80),
   email: z.string().trim(),
   phone: z.string().trim(),
+  address: ownerAddressSchema,
 })
 
 /* -------------------------------------------------------------------- Pet */

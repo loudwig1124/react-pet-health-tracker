@@ -24,7 +24,7 @@ interface Seeded {
 }
 
 async function seedPets(): Promise<Seeded> {
-  await saveOwner({ name: 'Test Owner', email: '', phone: '' })
+  await saveOwner({ name: 'Test Owner', email: '', phone: '', address: '' })
   const bella = await createPet({
     name: 'Bella',
     species: 'Dog',
@@ -180,7 +180,7 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
 
   it('offers the empty state and the same add action when there are no pets', async () => {
     await resetDatabaseForTests()
-    await saveOwner({ name: 'Test Owner', email: '', phone: '' })
+    await saveOwner({ name: 'Test Owner', email: '', phone: '', address: '' })
     renderApp('/')
     await waitForShell()
 

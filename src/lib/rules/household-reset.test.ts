@@ -12,9 +12,14 @@ describe('R8 reset household', () => {
     expect(plan.operations).not.toContain('blank-owner')
   })
 
-  it('accepts: "also forget my details" blanks name, email and phone', () => {
+  it('accepts: "also forget my details" blanks name, email, phone and address', () => {
     const plan = planHouseholdReset({ forgetOwner: true })
-    expect(plan.ownerPatch).toEqual({ name: 'My household', email: '', phone: '' })
+    expect(plan.ownerPatch).toEqual({
+      name: 'My household',
+      email: '',
+      phone: '',
+      address: '',
+    })
     expect(plan.operations[plan.operations.length - 1]).toBe('blank-owner')
   })
 

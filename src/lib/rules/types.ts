@@ -38,6 +38,8 @@ export interface Owner {
   name: string
   email: string
   phone: string
+  /** Optional free text (0–200 chars, trimmed); the brief's fifth owner attribute. */
+  address: string
   createdAt: IsoInstant
   updatedAt: IsoInstant
 }
@@ -46,6 +48,7 @@ export interface OwnerDraft {
   name: string
   email: string
   phone: string
+  address: string
 }
 
 /** A household pet. Deliberately has **no** photo field in v1 (02 §0). */
