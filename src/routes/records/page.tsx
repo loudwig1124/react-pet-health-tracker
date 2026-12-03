@@ -19,7 +19,7 @@ import { HealthRecordDialog } from '@/components/app/HealthRecordDialog'
 import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { ListErrorState, TableSkeleton } from '@/components/app/ListStates'
 import { RecordsTable } from '@/components/app/RecordsTable'
-import { PageToolbar } from '@/components/layout/PageToolbar'
+import { PageHead } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -28,6 +28,7 @@ import {
   updateHealthRecord,
 } from '@/lib/db/repositories/health-records'
 import { useCreateIntent } from '@/lib/hooks/useCreateIntent'
+import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { useRecordsPageData } from '@/lib/hooks/useRecordsPageData'
 import {
   filterRecordRows,
@@ -39,9 +40,16 @@ import {
   type SortDirection,
 } from '@/lib/records-table'
 import type { HealthRecord } from '@/lib/rules/types'
+import { sectionLabel } from '@/lib/shell'
+
+import { HealthRecordCards } from './components/HealthRecordCards'
 
 function pluralNotes(count: number): string {
   return `${count} ${count === 1 ? 'note' : 'notes'}`
+}
+
+function pluralPets(count: number): string {
+  return `${count} ${count === 1 ? 'pet' : 'pets'}`
 }
 
 export interface RecordsPageProps {
@@ -51,6 +59,7 @@ export interface RecordsPageProps {
 
 export function RecordsPage({ petId }: RecordsPageProps = {}) {
   const fixedPetId = petId ?? null
+  const isMobile = useIsMobile()
   const live = useRecordsPageData()
   const [searchParams, setSearchParams] = useSearchParams()
   const query = useMemo(() => parseRecordsTableQuery(searchParams), [searchParams])
@@ -80,6 +89,18 @@ export function RecordsPage({ petId }: RecordsPageProps = {}) {
   const filtersActive = query.q.trim() !== ''
   const defaultPetId = fixedPetId
 
+  // Plan 09 §Meta: notes + (household only) pets — the h1 names the section and
+  // the band breadcrumb names the pet. The old separate count line is gone.
+  const meta =
+    data === null ? null : (
+      <span data-testid="records-count">
+        {filtersActive
+          ? `${filteredRows.length} of ${pluralNotes(scopedRows.length)}`
+          : pluralNotes(scopedRows.length)}
+        {fixedPetId === null ? ` · ${pluralPets(data.pets.length)}` : ''}
+      </span>
+    )
+
   const openAdd = (): void => setAdding(true)
 
   // The palette's "Add record" create command lands here. Needs a pet.
@@ -95,64 +116,65 @@ export function RecordsPage({ petId }: RecordsPageProps = {}) {
       data-testid={fixedPetId === null ? 'records-page' : 'pet-section-records'}
       data-pet-section={fixedPetId === null ? undefined : 'records'}
     >
-      <PageToolbar
-        actions={
-          <Button
-            type="button"
-            data-testid="record-add"
-            disabled={live.status !== 'ready' || !hasPets}
-            onClick={openAdd}
-          >
-            <Plus aria-hidden="true" />
-            Add record
-          </Button>
-        }
-      />
-
-      <LegacyPetNotice />
-
-      {hasRecords ? (
-        <div className="border-border bg-card flex flex-wrap items-end gap-3 rounded-xl border p-3">
-          <div className="flex min-w-[220px] flex-1 flex-col gap-1">
-            <label htmlFor="records-search" className="text-caption text-muted-foreground">
-              Search records
-            </label>
-            <div className="relative">
-              <Search
-                aria-hidden="true"
-                className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2"
-              />
-              <Input
-                id="records-search"
-                type="search"
-                value={query.q}
-                placeholder="Condition, diagnosis, treatment, vet or pet"
-                className="pl-8"
-                onChange={(event) => updateQuery({ q: event.target.value })}
-              />
-            </div>
-          </div>
-
-          {filtersActive ? (
+      {/* Head + search card carry the approved V1 mockup spacing (plan 09
+       * revised): 8 px title→meta inside the head, 24 px head→search card. */}
+      <div className="flex flex-col gap-6">
+        <PageHead
+          title={sectionLabel('records')}
+          meta={meta}
+          actions={
             <Button
               type="button"
-              variant="outline"
-              data-testid="records-clear-filters"
-              onClick={() => updateQuery({ q: '' })}
+              data-testid="record-add"
+              disabled={live.status !== 'ready' || !hasPets}
+              onClick={openAdd}
             >
-              Clear filters
+              <Plus aria-hidden="true" />
+              Add record
             </Button>
-          ) : null}
-        </div>
-      ) : null}
+          }
+        />
 
-      <p className="text-caption text-muted-foreground" data-testid="records-count">
-        {data === null
-          ? 'Loading the clinical history…'
-          : hasRecords
-            ? `${pluralNotes(filteredRows.length)} shown${filtersActive ? ` of ${pluralNotes(data.rows.length)}` : ''} · append-only`
-            : 'The household has no clinical notes yet.'}
-      </p>
+        <LegacyPetNotice />
+
+        {hasRecords ? (
+          <div
+            data-testid="page-secondary"
+            className="border-border bg-card flex flex-wrap items-end gap-3 rounded-xl border p-3"
+          >
+            <div className="flex min-w-[220px] flex-1 flex-col gap-1">
+              <label htmlFor="records-search" className="text-caption text-muted-foreground">
+                Search records
+              </label>
+              <div className="relative">
+                <Search
+                  aria-hidden="true"
+                  className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2"
+                />
+                <Input
+                  id="records-search"
+                  type="search"
+                  value={query.q}
+                  placeholder="Condition, diagnosis, treatment, vet or pet"
+                  className="pl-8"
+                  onChange={(event) => updateQuery({ q: event.target.value })}
+                />
+              </div>
+            </div>
+
+            {filtersActive ? (
+              <Button
+                type="button"
+                variant="outline"
+                data-testid="records-clear-filters"
+                onClick={() => updateQuery({ q: '' })}
+              >
+                Clear filters
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
 
       {live.status === 'loading' ? <TableSkeleton testId="records-loading" columns={6} /> : null}
 
@@ -211,14 +233,25 @@ export function RecordsPage({ petId }: RecordsPageProps = {}) {
       ) : null}
 
       {data !== null && hasRecords && filteredRows.length > 0 ? (
-        <RecordsTable
-          rows={filteredRows}
-          query={query}
-          onSortChange={(sort: RecordSortKey, dir: SortDirection) =>
-            updateQuery({ sort, dir }, { replace: false })
-          }
-          onEdit={(record) => setEditingRecord(record)}
-        />
+        isMobile ? (
+          <HealthRecordCards
+            rows={filteredRows}
+            query={query}
+            onSortChange={(sort: RecordSortKey, dir: SortDirection) =>
+              updateQuery({ sort, dir }, { replace: false })
+            }
+            onEdit={(record) => setEditingRecord(record)}
+          />
+        ) : (
+          <RecordsTable
+            rows={filteredRows}
+            query={query}
+            onSortChange={(sort: RecordSortKey, dir: SortDirection) =>
+              updateQuery({ sort, dir }, { replace: false })
+            }
+            onEdit={(record) => setEditingRecord(record)}
+          />
+        )
       ) : null}
 
       {adding && data !== null ? (

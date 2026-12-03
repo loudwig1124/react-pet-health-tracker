@@ -17,12 +17,14 @@ import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { ListErrorState, TableSkeleton } from '@/components/app/ListStates'
 import { PetFormDialog } from '@/components/app/PetFormDialog'
 import { PetsTable } from '@/components/app/PetsTable'
+import { HiddenPageTitle } from '@/components/layout/PageToolbar'
 import { PageToolbar } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { createPet, deletePet, updatePet } from '@/lib/db/repositories/pets'
 import { useCreateIntent } from '@/lib/hooks/useCreateIntent'
+import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { usePetsPageData } from '@/lib/hooks/usePetsPageData'
 import { useSettings } from '@/lib/hooks/useSettings'
 import {
@@ -41,6 +43,8 @@ import {
 } from '@/lib/pets-table'
 import { VACCINATION_DUE_STATUS_LABELS } from '@/lib/rules/constants'
 import type { Pet } from '@/lib/rules/types'
+
+import { PetsCards } from './components/PetsCards'
 
 const DUE_FILTER_LABELS: Record<PetDueFilter, string> = {
   all: 'Any status',
@@ -63,6 +67,11 @@ export function PetsPage() {
   const live = usePetsPageData(settings)
   const [searchParams, setSearchParams] = useSearchParams()
   const query = useMemo(() => parsePetTableQuery(searchParams), [searchParams])
+
+  // Plan 13 P2/P3 (t27 F1): below 768 px the household is a card list — the
+  // desktop table's Edit/Delete sat outside a phone viewport. Same rows, same
+  // callbacks; only the frame differs.
+  const isMobile = useIsMobile()
 
   const [editorOpen, setEditorOpen] = useState(false)
   const [editingPet, setEditingPet] = useState<Pet | null>(null)
@@ -99,6 +108,8 @@ export function PetsPage() {
 
   return (
     <section className="flex flex-col gap-[var(--section-gap)]" data-testid="pets-page">
+      {/* Plan 09: the route owns the heading; All pets has no visible one. */}
+      <HiddenPageTitle>All pets</HiddenPageTitle>
       <PageToolbar
         meta={
           data === null
@@ -240,15 +251,27 @@ export function PetsPage() {
       ) : null}
 
       {data !== null && hasPets && filteredRows.length > 0 ? (
-        <PetsTable
-          rows={filteredRows}
-          query={query}
-          onSortChange={(sort: PetSortKey, dir: SortDirection) =>
-            updateQuery({ sort, dir }, { replace: false })
-          }
-          onEdit={openEdit}
-          onDelete={setDeletingPet}
-        />
+        isMobile ? (
+          <PetsCards
+            rows={filteredRows}
+            query={query}
+            onSortChange={(sort: PetSortKey, dir: SortDirection) =>
+              updateQuery({ sort, dir }, { replace: false })
+            }
+            onEdit={openEdit}
+            onDelete={setDeletingPet}
+          />
+        ) : (
+          <PetsTable
+            rows={filteredRows}
+            query={query}
+            onSortChange={(sort: PetSortKey, dir: SortDirection) =>
+              updateQuery({ sort, dir }, { replace: false })
+            }
+            onEdit={openEdit}
+            onDelete={setDeletingPet}
+          />
+        )
       ) : null}
 
       {editorOpen && data !== null ? (

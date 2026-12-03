@@ -73,16 +73,38 @@ describe('theme preference (decision 8, 07 §4.5)', () => {
     expect(resolveTheme('dark', false)).toBe('dark')
   })
 
-  it('cycles system → light → dark → system, so the OS stays reachable', () => {
-    expect(nextThemePreference('system')).toBe('light')
+  it('one click writes the explicit opposite of the resolved appearance (t12)', () => {
+    // The owner report: dark used to write `system`, which resolves back to
+    // dark on a dark OS, so the first click repainted nothing.
+    expect(nextThemePreference('dark')).toBe('light')
     expect(nextThemePreference('light')).toBe('dark')
-    expect(nextThemePreference('dark')).toBe('system')
+    // `system` stays the first-run default; it is resolved before the click.
+    expect(nextThemePreference(resolveTheme('system', true))).toBe('light')
+    expect(nextThemePreference(resolveTheme('system', false))).toBe('dark')
   })
 
-  it('names the next action in the toggle label and title', () => {
-    expect(themeToggleLabel('system')).toBe('Switch to light theme')
+  it('every (preference, OS) pair changes the appearance in exactly one click', () => {
+    for (const preference of THEME_PREFERENCES) {
+      for (const prefersDark of [false, true]) {
+        const resolved = resolveTheme(preference, prefersDark)
+        const next = nextThemePreference(resolved)
+        const context = `${preference} on a ${prefersDark ? 'dark' : 'light'} OS`
+        expect(next, context).not.toBe('system')
+        expect(resolveTheme(next, prefersDark), context).not.toBe(resolved)
+      }
+    }
+  })
+
+  it('names the next action in the toggle label and title, never `system`', () => {
+    expect(themeToggleLabel('dark')).toBe('Switch to light theme')
     expect(themeToggleLabel('light')).toBe('Switch to dark theme')
-    expect(themeToggleLabel('dark')).toBe('Switch to system theme')
+    expect(themeToggleLabel(resolveTheme('system', true))).toBe('Switch to light theme')
+    expect(themeToggleLabel(resolveTheme('system', false))).toBe('Switch to dark theme')
+    for (const preference of THEME_PREFERENCES) {
+      for (const prefersDark of [false, true]) {
+        expect(themeToggleLabel(resolveTheme(preference, prefersDark))).not.toMatch(/system/i)
+      }
+    }
   })
 })
 
@@ -151,6 +173,22 @@ describe('theme store (07 §4.5 — pre-paint safe)', () => {
     unsubscribe()
     saveThemePreference('light')
     expect(listener).toHaveBeenCalledTimes(1)
+  })
+
+  it('persists the explicit choice a click writes, so a reload keeps it', () => {
+    mockPrefersDark(true)
+    resetThemeForTests()
+
+    expect(getThemePreference()).toBe('system')
+    const clicked = nextThemePreference(resolveTheme(getThemePreference(), true))
+    expect(saveThemePreference(clicked)).toBe('light')
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('light')
+
+    // A reload re-reads the stored explicit choice instead of falling back to
+    // the dark OS again — the same path the pre-paint script takes.
+    resetThemeForTests()
+    expect(initTheme()).toBe('light')
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 
   it('picks up another tab writing the same key', () => {

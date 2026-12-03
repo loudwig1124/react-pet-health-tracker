@@ -12,9 +12,11 @@ import {
 import { AppProviders } from '@/app/providers'
 import { AppSidebar } from '@/components/layout/AppSidebar'
 import { AppTopNav } from '@/components/layout/AppTopNav'
+import { MobileShell } from '@/components/layout/MobileShell'
 import { Skeleton } from '@/components/ui/skeleton'
 import { applyDensity } from '@/lib/density'
 import { useDensity } from '@/lib/hooks/useDensity'
+import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { useSidebarModel } from '@/lib/hooks/useSidebar'
 
 /** The takeover is only needed on a fresh/reset household: lazy, like a route. */
@@ -50,9 +52,10 @@ const CommandPalette = lazy(() =>
  * left pin keeps the nav row at a stable x. Route children are lazy; only the
  * shell is eager (D8).
  *
- * The content no longer renders a heading of its own: `PageHeading` is gone, the
- * band prints the page's only `h1`, and a skip link is the first focusable
- * control so keyboard users can jump past the band and the pets column.
+ * The content owns the page heading now (plan 09): each section page prints a
+ * visible `h1` in its page head, every other route owns a sr-only one, and the
+ * band renders none. A skip link is the first focusable control so keyboard
+ * users can jump past the band and the pets column.
  *
  * M4 adds three cross-cutting pieces here:
  * - the first-run **mode** (03 §5): no pets + an unnamed/reset household hides
@@ -66,6 +69,10 @@ export function AppShell() {
   const sidebar = useSidebarModel()
   const scrollRef = useRef<HTMLElement>(null)
   const density = useDensity()
+  // Plan 13: the one breakpoint. Below 768 px the frame is MobileShell; the
+  // desktop markup below is untouched, so 768 px and up renders exactly as it
+  // always has.
+  const isMobile = useIsMobile()
 
   // The root loader has already opened the DB and read this snapshot, so the
   // first paint decides first-run vs shell without a flash; the live query then
@@ -106,6 +113,20 @@ export function AppShell() {
             }}
           />
         </Suspense>
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
+      </AppProviders>
+    )
+  }
+
+  // Plan 13 P0: one breakpoint, additive. Below 768 px the mobile frame owns
+  // the top bar, the content pane and the bottom tab bar; the desktop frame
+  // below is byte-identical from 768 px up (no desktop class or metric moved).
+  if (isMobile) {
+    return (
+      <AppProviders>
+        <MobileShell />
         <Suspense fallback={null}>
           <Toaster />
         </Suspense>

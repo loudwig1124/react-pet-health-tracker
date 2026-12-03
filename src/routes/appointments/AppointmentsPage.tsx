@@ -4,12 +4,13 @@ import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/app/EmptyState'
 import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
-import { PageToolbar } from '@/components/layout/PageToolbar'
+import { PageHead } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useAnnouncement } from '@/lib/hooks/useAnnouncement'
 import { useCreateIntent } from '@/lib/hooks/useCreateIntent'
+import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import type { Appointment, DateKey } from '@/lib/rules/types'
 import {
   appointmentSortChange,
@@ -31,8 +32,10 @@ import {
   type AppointmentSegment,
   type AppointmentSortKey,
 } from '@/lib/schedule/query'
+import { sectionLabel } from '@/lib/shell'
 
 import { AppointmentActionsDialog } from './components/AppointmentActionsDialog'
+import { AppointmentCards } from './components/AppointmentCards'
 import { AppointmentTable } from './components/AppointmentTable'
 import { BookingDialog } from './components/BookingDialog'
 import { useAppointmentsData } from './useAppointmentsData'
@@ -46,6 +49,10 @@ const AppointmentCalendar = lazy(() => import('@/components/app/AppointmentCalen
 
 function monthOf(day: DateKey): DateKey {
   return `${day.slice(0, 8)}01`
+}
+
+function visitCount(count: number): string {
+  return `${count} ${count === 1 ? 'visit' : 'visits'}`
 }
 
 function TableSkeleton() {
@@ -78,6 +85,7 @@ export interface AppointmentsPageProps {
 
 export function AppointmentsPage({ petId }: AppointmentsPageProps = {}) {
   const fixedPetId = petId ?? null
+  const isMobile = useIsMobile()
   const { state, now, retry } = useAppointmentsData()
   const [searchParams, setSearchParams] = useSearchParams()
   const search = useMemo(() => parseAppointmentSearch(searchParams), [searchParams])
@@ -203,6 +211,21 @@ export function AppointmentsPage({ petId }: AppointmentsPageProps = {}) {
     })
   }
 
+  // Plan 09 §Meta: scope + amount only. The pet and the section are already in
+  // the band, so a scoped page states its visit count and a household page adds
+  // the upcoming amount; the count left the secondary row for this line.
+  const meta =
+    data === null ? null : (
+      <span data-testid="appointments-count">
+        {filtersActive
+          ? `${visible.length} of ${visitCount(petFiltered.length)}`
+          : visitCount(fixedPetId === null ? allViews.length : scopeViews.length)}
+        {fixedPetId === null && !filtersActive && partition.upcoming.length > 0
+          ? ` · ${partition.upcoming.length} upcoming`
+          : ''}
+      </span>
+    )
+
   const emptyContent = (() => {
     if (data === null) {
       return null
@@ -256,28 +279,36 @@ export function AppointmentsPage({ petId }: AppointmentsPageProps = {}) {
       data-testid={fixedPetId === null ? undefined : 'pet-section-appointments'}
       data-pet-section={fixedPetId === null ? undefined : 'appointments'}
     >
-      <PageToolbar
-        actions={
-          <Button type="button" data-testid="appointment-book" onClick={() => setBookingOpen(true)}>
-            <CalendarDays aria-hidden="true" />
-            Book visit
-          </Button>
-        }
-      />
+      {/* Head + secondary row carry the approved V1 mockup spacing (plan 09
+       * revised): 8 px title→meta inside the head, 24 px head→secondary row. */}
+      <div className="flex flex-col gap-6">
+        <PageHead
+          title={sectionLabel('appointments')}
+          meta={meta}
+          actions={
+            <Button
+              type="button"
+              data-testid="appointment-book"
+              onClick={() => setBookingOpen(true)}
+            >
+              <CalendarDays aria-hidden="true" />
+              Book visit
+            </Button>
+          }
+        />
 
-      <LegacyPetNotice />
+        <LegacyPetNotice />
 
-      <p
-        role="status"
-        aria-live="polite"
-        data-testid="appointments-announcement"
-        className={message === null ? 'sr-only' : 'text-small text-status-up-to-date'}
-      >
-        {message}
-      </p>
+        <p
+          role="status"
+          aria-live="polite"
+          data-testid="appointments-announcement"
+          className={message === null ? 'sr-only' : 'text-small text-status-up-to-date'}
+        >
+          {message}
+        </p>
 
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex flex-wrap items-end gap-3">
+        <div data-testid="page-secondary" className="flex flex-wrap items-end gap-3">
           <ToggleGroup
             type="single"
             value={search.status}
@@ -334,15 +365,6 @@ export function AppointmentsPage({ petId }: AppointmentsPageProps = {}) {
             </Button>
           ) : null}
         </div>
-
-        <p
-          className="text-small text-muted-foreground tabular-nums"
-          data-testid="appointments-count"
-        >
-          {visible.length}
-          {visible.length === 1 ? ' visit' : ' visits'}
-          {filtersActive ? ` of ${segmentViews.length}` : ''}
-        </p>
       </div>
 
       {search.day === null ? null : (
@@ -378,14 +400,25 @@ export function AppointmentsPage({ petId }: AppointmentsPageProps = {}) {
       ) : null}
 
       {state.kind === 'ready' && search.view === 'table' ? (
-        <AppointmentTable
-          views={visible}
-          sort={search.sort}
-          direction={search.dir}
-          onSort={changeSort}
-          onManage={(view) => setSelectedId(view.appointment.id)}
-          emptyContent={visible.length === 0 ? emptyContent : undefined}
-        />
+        isMobile ? (
+          <AppointmentCards
+            views={visible}
+            sort={search.sort}
+            direction={search.dir}
+            onSort={changeSort}
+            onManage={(view) => setSelectedId(view.appointment.id)}
+            emptyContent={visible.length === 0 ? emptyContent : undefined}
+          />
+        ) : (
+          <AppointmentTable
+            views={visible}
+            sort={search.sort}
+            direction={search.dir}
+            onSort={changeSort}
+            onManage={(view) => setSelectedId(view.appointment.id)}
+            emptyContent={visible.length === 0 ? emptyContent : undefined}
+          />
+        )
       ) : null}
 
       {state.kind === 'ready' && search.view === 'calendar' ? (
@@ -407,18 +440,33 @@ export function AppointmentsPage({ petId }: AppointmentsPageProps = {}) {
             />
           </Suspense>
 
-          <div className="flex min-w-0 flex-col gap-3">
-            <h2 className="text-heading">
-              {search.day === null ? 'All visits in this segment' : formatDateKey(search.day)}
-            </h2>
-            <AppointmentTable
-              views={visible}
-              sort={search.sort}
-              direction={search.dir}
-              onSort={changeSort}
-              onManage={(view) => setSelectedId(view.appointment.id)}
-              emptyContent={visible.length === 0 ? emptyContent : undefined}
-            />
+          {/*
+           * No visible segment heading here (owner request, t15): the table card
+           * starts on the calendar card's top edge. A selected day stays visible
+           * in the toolbar's `appointments-day-chip` (and the calendar footer),
+           * so nothing is lost by dropping the old "All visits in this segment"
+           * h2; the table keeps its aria-label for screen readers.
+           */}
+          <div className="flex min-w-0 flex-col">
+            {isMobile ? (
+              <AppointmentCards
+                views={visible}
+                sort={search.sort}
+                direction={search.dir}
+                onSort={changeSort}
+                onManage={(view) => setSelectedId(view.appointment.id)}
+                emptyContent={visible.length === 0 ? emptyContent : undefined}
+              />
+            ) : (
+              <AppointmentTable
+                views={visible}
+                sort={search.sort}
+                direction={search.dir}
+                onSort={changeSort}
+                onManage={(view) => setSelectedId(view.appointment.id)}
+                emptyContent={visible.length === 0 ? emptyContent : undefined}
+              />
+            )}
           </div>
         </div>
       ) : null}

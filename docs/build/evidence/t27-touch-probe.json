@@ -1,0 +1,333 @@
+{
+  "task": "t27-touch-probe",
+  "capturedAt": "2026-12-03T16:58:44.741Z",
+  "sheet": {
+    "vaccinationActions": [
+      {
+        "tag": "button",
+        "testid": "vaccination-manage-edit-demo-vaccination-miso-07",
+        "label": "Edit this dose",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": "vaccination-manage-add-demo-vaccination-miso-07",
+        "label": "Add a dose for Miso",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Close",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Close",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "vaccinationForm": [
+      {
+        "tag": "select",
+        "testid": "vaccination-pet",
+        "label": "BellaCocoJuniperMisoNalaPepper",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "select",
+        "testid": "vaccination-vaccine",
+        "label": "Rabies (core)DHPP (core)LeptospirosisBor",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": "vaccination-date",
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": "vaccination-next-due",
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": "vaccination-vet",
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": "vaccination-delete",
+        "label": "Delete dose",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Cancel",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": "vaccination-submit",
+        "label": "Save changes",
+        "width": 358,
+        "height": 44
+      }
+    ],
+    "recordForm": [
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Select a pet…BellaCocoJuniperMisoNalaPep",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "textarea",
+        "testid": null,
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": "record-form-cancel",
+        "label": "Cancel",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": "record-submit",
+        "label": "Add record",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Close",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "bookingForm": [
+      {
+        "tag": "select",
+        "testid": "booking-pet",
+        "label": "BellaCocoJuniperMisoNalaPepper",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": "booking-clinic",
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": "booking-purpose",
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": "booking-date",
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "input",
+        "testid": "booking-time",
+        "label": "",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Cancel",
+        "width": 358,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "testid": "booking-submit",
+        "label": "Book visit",
+        "width": 358,
+        "height": 44
+      }
+    ]
+  },
+  "homeCalendar": {
+    "dayButtons": [
+      {
+        "label": "Tuesday, December 1st, 2026",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "label": "Wednesday, December 2nd, 2026",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "label": "Thursday, December 3rd, 2026",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "label": "Today, Friday, December 4th, 2",
+        "width": 24,
+        "height": 24
+      }
+    ],
+    "nav": {
+      "width": 28,
+      "height": 28
+    }
+  },
+  "filters": {
+    "/vaccinations": [
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-status",
+        "label": "All statusesOverdueDue soonUp to date",
+        "width": 119,
+        "height": 32
+      },
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-vaccine",
+        "label": "All vaccinesBordetellaDewormingDHPPFeLVF",
+        "width": 131,
+        "height": 32
+      }
+    ],
+    "/appointments": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "width": 87.5,
+        "height": 32
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "width": 48.9,
+        "height": 32
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "width": 55.4,
+        "height": 32
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "width": 79.3,
+        "height": 32
+      }
+    ],
+    "/records": [
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "width": 332,
+        "height": 32
+      }
+    ],
+    "/journal": [
+      {
+        "tag": "select",
+        "testid": "journal-filter-kind",
+        "label": "Filter by kind",
+        "width": 144,
+        "height": 28
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "Search journal",
+        "width": 224,
+        "height": 32
+      }
+    ],
+    "/pets": []
+  },
+  "desktopCardTops": {
+    "vaccinations": {
+      "top": 258,
+      "left": 304,
+      "width": 1112,
+      "height": 401.5
+    },
+    "appointments": {
+      "top": 240,
+      "left": 304,
+      "width": 1112,
+      "height": 86.5
+    }
+  }
+}

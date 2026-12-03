@@ -79,24 +79,33 @@ export function PetDetailPage() {
   const [addingRecord, setAddingRecord] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
-  const shell = (content: ReactNode) => (
+  // Plan 09: the route owns the one h1; the pet home has no visible heading, so
+  // it is sr-only and carries the pet name (the band keeps the breadcrumb only).
+  const shell = (title: ReactNode, content: ReactNode) => (
     <div data-testid="pet-detail-route" data-pet-id={petId} data-pet-section="overview">
+      <h1 data-testid="page-title" className="sr-only">
+        {title}
+      </h1>
       {content}
     </div>
   )
 
   if (live.status === 'loading') {
-    return shell(<PageSkeleton variant="detail" />)
+    return shell('Pet overview', <PageSkeleton variant="detail" />)
   }
 
   if (live.status === 'error') {
-    return shell(<ListErrorState what="this pet" error={live.error} onRetry={live.retry} />)
+    return shell(
+      'Pet overview',
+      <ListErrorState what="this pet" error={live.error} onRetry={live.retry} />,
+    )
   }
 
   const data = live.data
   const pet = data.pet
   if (pet === null) {
     return shell(
+      'Pet not found',
       <div data-testid="pet-not-found">
         <EmptyState
           icon={<PawPrint aria-hidden="true" />}
@@ -145,14 +154,15 @@ export function PetDetailPage() {
     .join(' · ')
 
   return shell(
+    <span data-testid="pet-name">{pet.name}</span>,
     <>
       <div data-testid="pet-detail" data-pet-id={pet.id} className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3" data-testid="pet-header">
           <div className="flex min-w-0 items-center gap-3">
             <PetAvatar pet={pet} size="lg" />
             <div className="flex min-w-0 flex-col gap-1">
-              {/* The band prints the pet name (`page-title`/`pet-name`); the
-                  content keeps the descriptor line and the two state badges. */}
+              {/* The route's sr-only h1 carries the pet name (`page-title`/
+                  `pet-name`); the content keeps the descriptor and badges. */}
               <p className="text-small text-muted-foreground" data-testid="pet-meta">
                 {meta}
               </p>
@@ -438,9 +448,12 @@ function OverviewPanel({ data, nextAppointment, lastVisit, onViewRecords }: Over
 
 function SummaryCard({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="border-border bg-card flex flex-col gap-1 rounded-xl border p-4">
+    // `min-w-0` on the grid item: a long value (a date-time, a clinic name) must
+    // truncate inside the column instead of widening the 360 px page (t31 touch
+    // audit caught a 2 px pane overflow here on the pet overview).
+    <div className="border-border bg-card flex min-w-0 flex-col gap-1 rounded-xl border p-4">
       <p className="text-caption text-muted-foreground">{label}</p>
-      <p className="text-small font-medium">{value}</p>
+      <p className="text-small truncate font-medium">{value}</p>
       <p className="text-caption text-muted-foreground truncate">{hint}</p>
     </div>
   )

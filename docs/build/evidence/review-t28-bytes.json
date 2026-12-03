@@ -1,0 +1,252 @@
+{
+  "task": "t28-review-mobile-bytes",
+  "reviewedAt": "2026-12-04T02:13:31+08:00",
+  "verifierBuild": {
+    "task": "t32",
+    "buildTimestamp": "2026-12-04 01:46:52 (local)",
+    "frozenDist": "/tmp/t32-dist-Iuh7YE",
+    "frozenManifestSha256": "0ba5a1edbb2a6860f3e0d39e837d811efbf3eb1a94517594ef0339e588e73e6a",
+    "currentDistManifestSha256": "0ba5a1edbb2a6860f3e0d39e837d811efbf3eb1a94517594ef0339e588e73e6a",
+    "gate": "typecheck 0; lint 0 errors/8 pre-existing warnings; format 294; unit 75 files/565; build 187.5/200 kB, CSS 17.6/35, all JS 348.2/87; Playwright serial 153/153 (mobile 15/7/16/3/2)",
+    "evidence": "docs/build/evidence/t32-report.md"
+  },
+  "postBuildWrites": [
+    "docs/build/evidence/t27-verify.mjs",
+    "docs/build/evidence/t27-touch-probe.mjs"
+  ],
+  "probes": [
+    "docs/build/evidence/t28-probe.mjs",
+    "t28-probe.json",
+    "t28-probe-extra.mjs",
+    "t28-probe-extra.json",
+    "t28-probe-forms.mjs",
+    "t28-probe-forms.json"
+  ],
+  "reviewedSource": [
+    {
+      "path": "src/components/layout/MobileShell.tsx",
+      "sha256": "d6b79fd05ab346a0a573cf337a71028dbcf16a7793262d83f6771c239ee04fb3",
+      "mtime": "2026-12-03T22:55:29+08:00"
+    },
+    {
+      "path": "src/components/layout/MobileTabBar.tsx",
+      "sha256": "4ad827d350f1835b198af93ba7f314268f43fee8a43b4b1761cea27337d27bf7",
+      "mtime": "2026-12-03T23:05:17+08:00"
+    },
+    {
+      "path": "src/components/layout/ScopeSwitcher.tsx",
+      "sha256": "37b8b97cd5e2998937ec06bc4212440c7b0db293dec6842a4383a63f260f4b09",
+      "mtime": "2026-12-03T22:59:03+08:00"
+    },
+    {
+      "path": "src/lib/hooks/useIsMobile.ts",
+      "sha256": "fe829dddca96bccfa6c254db0e1bfd7d5cceb3b877292eadaf52845dad0fcce7",
+      "mtime": "2026-12-03T22:53:35+08:00"
+    },
+    {
+      "path": "src/components/layout/AppShell.tsx",
+      "sha256": "a8a80a9054d1d571defe855f2c79c318aa484dd3ba88cec082422400e345d207",
+      "mtime": "2026-12-03T23:28:10+08:00"
+    },
+    {
+      "path": "src/index.css",
+      "sha256": "0c78077de960b79edfe8540c35b407260b531f1e2588826508809b30eaee8d58",
+      "mtime": "2026-12-03T22:54:30+08:00"
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "sha256": "8d1ac44340f65425857e8936438e4827fae9c76efdf87f912a34b3c7d8d316f5",
+      "mtime": "2026-12-03T22:54:30+08:00"
+    },
+    {
+      "path": "src/routes/dashboard/DashboardOverview.tsx",
+      "sha256": "0745b865ead3474f41abcb3e43278ca173a9a49b6d7a863e009d56bbecbda755",
+      "mtime": "2026-12-04T01:18:35+08:00"
+    },
+    {
+      "path": "src/routes/dashboard/HomeKpiStrip.tsx",
+      "sha256": "9759bf5838a0581b1a2af739b2a61a1bfcdedf70ea3d59cf1d46de7d80b4f745",
+      "mtime": "2026-12-03T23:48:01+08:00"
+    },
+    {
+      "path": "src/routes/dashboard/HomeCalendarCard.tsx",
+      "sha256": "fbb1923a67f2e3d0ae440445d36bd222eb232a54d1b9d9115479f0fe96054b70",
+      "mtime": "2026-12-04T01:10:42+08:00"
+    },
+    {
+      "path": "src/routes/dashboard/NextAppointmentsCard.tsx",
+      "sha256": "c4470367324e47b8fa5b6ee8942d7ee515a75515ff9a3ee753b7d4286b63b793",
+      "mtime": "2026-12-04T01:08:44+08:00"
+    },
+    {
+      "path": "src/components/layout/PageToolbar.tsx",
+      "sha256": "29eda232f19d6494c069a979b1cd6dae629a9d34af843a2dfa3f28cfd078a2f9",
+      "mtime": "2026-12-03T23:48:20+08:00"
+    },
+    {
+      "path": "src/components/app/AppointmentCalendar.tsx",
+      "sha256": "06495150220a473a4b831748140b1500af6e5867ee0ef7a493555c126df92d38",
+      "mtime": "2026-12-04T01:09:02+08:00"
+    },
+    {
+      "path": "src/components/app/QuickLogBar.tsx",
+      "sha256": "b6c40659ac77bf45ed8de0ddd061bfe40fbf46690a903fb3b153fbd011d258e5",
+      "mtime": "2026-12-04T01:08:44+08:00"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "sha256": "e1e5c58dc57a645ca1be39b3ee9ff03f32e7f6f23e4fe633abb4b5f07f44597d",
+      "mtime": "2026-12-04T01:08:18+08:00"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "sha256": "af30331e178fd05a84aac466e6247d0a7a69f0c93e72bc59871e8bdd89c34ce2",
+      "mtime": "2026-12-04T01:08:18+08:00"
+    },
+    {
+      "path": "src/components/ui/native-select.tsx",
+      "sha256": "3de87c6685d2712a372783a49998e895d1f9b4c9b7d77eb0efa33fab36e238cc",
+      "mtime": "2026-12-04T01:08:18+08:00"
+    },
+    {
+      "path": "src/components/ui/toggle.tsx",
+      "sha256": "018d59574e1b20fbb53aea7a7d2dc1237ca9cd0e499d3bab870318cd3c1a1d1a",
+      "mtime": "2026-12-04T01:08:18+08:00"
+    },
+    {
+      "path": "src/components/ui/dialog-sheet.tsx",
+      "sha256": "7b245371a21ee9ba48378d9f7ada4c0f443d6f4d2948e560284deb286abb3e33",
+      "mtime": "2026-12-03T23:55:45+08:00"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "sha256": "03da2267b9a77869ad7be99ca1a022da65998a8312ad5c12790ff097d8adbdad",
+      "mtime": "2026-12-02T16:03:14+08:00"
+    },
+    {
+      "path": "src/components/ui/__tests__/dialog-sheet.test.tsx",
+      "sha256": "a990448ba68f094be49a38de57ac78e95491585cb6c79873c873c3ee155af66b",
+      "mtime": "2026-12-03T23:53:02+08:00"
+    },
+    {
+      "path": "src/routes/vaccinations/VaccinationsPage.tsx",
+      "sha256": "7085e1e2bf3617b0707e90c0292d59b4e517acfd11030676a443c5e2869e81ff",
+      "mtime": "2026-12-03T23:56:43+08:00"
+    },
+    {
+      "path": "src/routes/vaccinations/components/VaccinationCards.tsx",
+      "sha256": "9e2fc2db52a02ba1c006e24f43e0705e08897628b76032c548f6156770b7a97d",
+      "mtime": "2026-12-04T00:07:17+08:00"
+    },
+    {
+      "path": "src/routes/appointments/AppointmentsPage.tsx",
+      "sha256": "738b2e87704d49c1caaf2562f93d170cfae781ea4bf264edc3d862a0afc875da",
+      "mtime": "2026-12-03T23:57:01+08:00"
+    },
+    {
+      "path": "src/routes/appointments/components/AppointmentCards.tsx",
+      "sha256": "2c80c3c4f1d85541599e7fbe6dc7f2a5f4a03fe4c0ef15279516d7fb08e32bc1",
+      "mtime": "2026-12-04T00:01:15+08:00"
+    },
+    {
+      "path": "src/routes/records/page.tsx",
+      "sha256": "414ca83c7160fc2c73fb2e906a85469d9b89981b1e54941ca086e420658b0b5d",
+      "mtime": "2026-12-03T23:57:18+08:00"
+    },
+    {
+      "path": "src/routes/records/components/HealthRecordCards.tsx",
+      "sha256": "86c667d957498e676aec4d3d67f88f265b1ac3ab55ef47fa07fa0db06ca43ecd",
+      "mtime": "2026-12-04T00:07:17+08:00"
+    },
+    {
+      "path": "src/routes/pets/page.tsx",
+      "sha256": "f8105172eb91f10cbde523144a0afd729bbaeefd85cdaf973263106daf8c5396",
+      "mtime": "2026-12-04T01:09:33+08:00"
+    },
+    {
+      "path": "src/routes/pets/components/PetsCards.tsx",
+      "sha256": "b37ae213d0e7778450808519d6ff12f40f774ff72c3164e2934d845cfdae8c00",
+      "mtime": "2026-12-04T01:09:23+08:00"
+    },
+    {
+      "path": "src/routes/pets.$petId/page.tsx",
+      "sha256": "a611eefb4cd17ef5f12df644733862bbb15b7dac6ff25bf748b3dc11a5aecf68",
+      "mtime": "2026-12-04T01:15:55+08:00"
+    },
+    {
+      "path": "src/routes/profile/ProfilePage.tsx",
+      "sha256": "ec0ac7671decfe7b36e8a29a7d67d49002d080c231cad4e0d3d76a2bb287f8fc",
+      "mtime": "2026-12-04T01:08:44+08:00"
+    },
+    {
+      "path": "src/routes/journal/JournalPage.tsx",
+      "sha256": "b30444b04a436eef8018ebbb01b6a01c83175f79f39407b2e2a15d266e1ce3b2",
+      "mtime": "2026-12-03T19:47:17+08:00"
+    },
+    {
+      "path": "src/components/app/PetFormDialog.tsx",
+      "sha256": "54d527e90db505f19897e3cf00f451fe6602476397b7f716a956dc33b1bd5136",
+      "mtime": "2026-11-25T13:01:35+08:00"
+    },
+    {
+      "path": "src/components/app/OwnerFormDialog.tsx",
+      "sha256": "dda0c70f59c952fc33da4356bdacf4614a981efbe6f684f4c34d3b8b3593c5f9",
+      "mtime": "2026-12-02T18:38:13+08:00"
+    },
+    {
+      "path": "src/components/app/DeletePetDialog.tsx",
+      "sha256": "2445b6ddf9847b17e11af2080ae984aa536d063c0303942a37adaaefd46b83ab",
+      "mtime": "2026-11-25T12:51:58+08:00"
+    },
+    {
+      "path": "src/components/app/ResetHouseholdDialog.tsx",
+      "sha256": "6db646e20de84c530501f107d9b900725e35394e7f140b6143bdec44335bb2ba",
+      "mtime": "2026-11-25T12:51:46+08:00"
+    },
+    {
+      "path": "src/components/layout/CommandPalette.tsx",
+      "sha256": "c84ea658069e63f6e44a22264ced9f335df91bfdae1ffc80ae8354ef52e53c42",
+      "mtime": "2026-12-03T08:11:27+08:00"
+    },
+    {
+      "path": "src/components/layout/__tests__/scope-switcher.test.ts",
+      "sha256": "2c52200b75ff3300b3c2f29e811e5a0e1b7245c841e91b79dffc8a389b6664bc",
+      "mtime": "2026-12-03T22:53:15+08:00"
+    },
+    {
+      "path": "src/lib/hooks/__tests__/useIsMobile.test.ts",
+      "sha256": "982cce4d95698693fc924c2a4c17c1baa8b41d0b093a601bb9ee85463ca1d03f",
+      "mtime": "2026-12-03T22:53:35+08:00"
+    },
+    {
+      "path": "e2e/mobile.spec.ts",
+      "sha256": "33bf3323eb025417476df23773b1cf900ca467ab7e2675462b2cdea77933a6b7",
+      "mtime": "2026-12-03T23:49:30+08:00"
+    },
+    {
+      "path": "e2e/mobile-home.spec.ts",
+      "sha256": "a262a2b5d9bf866096fcbfeab71e3f2654b7fbfdc4c816abd01b01d82d9b791a",
+      "mtime": "2026-12-04T01:14:09+08:00"
+    },
+    {
+      "path": "e2e/mobile-cards.spec.ts",
+      "sha256": "538971803069cf93da5e7f6820f3087391e2fe33541749dc0f1b51b22c34c622",
+      "mtime": "2026-12-04T00:21:06+08:00"
+    },
+    {
+      "path": "e2e/mobile-pets.spec.ts",
+      "sha256": "1f4bfb3a154a4ba1cc8658ce9d467a13cb77411f3657fadde113fd3a3ff3c40c",
+      "mtime": "2026-12-04T01:13:25+08:00"
+    },
+    {
+      "path": "e2e/mobile-touch.spec.ts",
+      "sha256": "7cbb83675084d331e991c77ad0190d3ff661ee8898e872c0e10977d3f2470119",
+      "mtime": "2026-12-04T01:18:03+08:00"
+    },
+    {
+      "path": "e2e/shell.spec.ts",
+      "sha256": "21909c88a475c80d2a0a0b4224e9c3f71def2c0ee180a9723b54d3c98d93ac7a",
+      "mtime": "2026-12-04T01:40:39+08:00"
+    }
+  ]
+}

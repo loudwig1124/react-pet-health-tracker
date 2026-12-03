@@ -51,10 +51,11 @@ export interface AppTopNavProps {
  *             6 px accent dot and extra inline air; hover is ink only, no fill
  *   trailing  search, theme and the owner avatar (unchanged)
  *
- * The page's one `h1` is still here, sr-only: `page-title` keeps its id and the
- * old per-route strings (Home / Bella / Journal / …) for the existing text
- * assertions, but nothing visible prints a section title. `aria-current="page"`
- * sits on the current link, which is unique on every section route.
+ * Heading ownership moved to the routes (plan 09): section pages print their
+ * visible `h1` in the content, the other routes own a sr-only one. The band
+ * renders **no** heading and keeps only the path model's document title.
+ * `aria-current="page"` sits on the current link, which is unique on every
+ * section route.
  */
 export function AppTopNav({ sidebarOpen, showSidebarToggle, onToggleSidebar }: AppTopNavProps) {
   const { pathname } = useLocation()
@@ -74,7 +75,8 @@ export function AppTopNav({ sidebarOpen, showSidebarToggle, onToggleSidebar }: A
       ? { label: 'Overview', href: `${PETS_PATH}/${encodeURIComponent(scope.petId)}` }
       : { label: 'Home', href: '/' }
 
-  // The band owns the one h1, so it also owns the document title.
+  // The page's h1 lives in the route now (plan 09); the band still derives the
+  // document title from the same path model.
   useEffect(() => {
     document.title = band.documentTitle
   }, [band.documentTitle])
@@ -88,15 +90,6 @@ export function AppTopNav({ sidebarOpen, showSidebarToggle, onToggleSidebar }: A
         data-testid="band-row"
         className="flex h-full w-full min-w-0 items-center gap-1 px-[var(--page-gutter)] transition-[padding] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)] xl:gap-3"
       >
-        {/*
-         * nav 02: the one h1 is visually hidden but still first in DOM order,
-         * so the page announces its identity before the section list. It keeps
-         * `page-title` and its per-route strings.
-         */}
-        <h1 data-testid="page-title" className="sr-only">
-          {band.pet === null ? band.title : <span data-testid="pet-name">{band.pet.name}</span>}
-        </h1>
-
         {showSidebarToggle ? (
           <>
             {/*
@@ -196,7 +189,11 @@ export function AppTopNav({ sidebarOpen, showSidebarToggle, onToggleSidebar }: A
                 {badgeKind === null ? null : (
                   <span className="ml-0 flex shrink-0 items-center xl:ml-0.5">
                     <Suspense fallback={null}>
-                      <NavAttentionBadge kind={badgeKind} />
+                      <NavAttentionBadge
+                        kind={badgeKind}
+                        petId={scope.petId}
+                        scopeName={band.pet?.name ?? null}
+                      />
                     </Suspense>
                   </span>
                 )}

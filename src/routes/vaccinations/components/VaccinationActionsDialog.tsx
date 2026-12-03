@@ -13,12 +13,12 @@ import { DueStatusChip } from '@/components/app/ScheduleChips'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { DialogSheetContent } from '@/components/ui/dialog-sheet'
 import type { Vaccination } from '@/lib/rules/types'
 import { formatDateKey } from '@/lib/schedule/format'
 import type { VaccinationView } from '@/lib/schedule/vaccinations'
@@ -45,7 +45,7 @@ export function VaccinationActionsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
+      <DialogSheetContent
         className="sm:max-w-md"
         data-testid="vaccination-actions-dialog"
         data-dose-id={dose.id}
@@ -99,7 +99,7 @@ export function VaccinationActionsDialog({
             Close
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </DialogSheetContent>
     </Dialog>
   )
 }

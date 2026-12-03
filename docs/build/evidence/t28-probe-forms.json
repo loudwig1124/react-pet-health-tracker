@@ -1,0 +1,211 @@
+{
+  "task": "t28-review-mobile-dialogs",
+  "occurredAt": "2026-12-03T18:10:36.196Z",
+  "petForm360": {
+    "rect": {
+      "left": 16,
+      "top": -17.875,
+      "right": 344,
+      "bottom": 817.875,
+      "width": 328,
+      "height": 835.75
+    },
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "overflowY": "visible",
+    "maxHeight": "none",
+    "scrollHeight": 836,
+    "clientHeight": 836,
+    "offscreenTop": true,
+    "offscreenBottom": true,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "id": "pet-name",
+        "text": "",
+        "top": 105.375,
+        "bottom": 149.375,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "id": "pet-species",
+        "text": "Select a species…DogCatR",
+        "top": 192.625,
+        "bottom": 236.625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "id": "pet-breed",
+        "text": "",
+        "top": 279.875,
+        "bottom": 323.875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "id": "pet-sex",
+        "text": "MaleFemaleUnknown",
+        "top": 367.125,
+        "bottom": 411.125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "id": "pet-dob",
+        "text": "",
+        "top": 454.375,
+        "bottom": 498.375,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "id": "pet-weight",
+        "text": "",
+        "top": 541.625,
+        "bottom": 585.625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "id": "pet-microchip",
+        "text": "",
+        "top": 628.875,
+        "bottom": 672.875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Cancel",
+        "top": 757.875,
+        "bottom": 801.875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Save pet",
+        "top": 705.875,
+        "bottom": 749.875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Close",
+        "top": -9.875,
+        "bottom": 34.125,
+        "height": 44
+      }
+    ]
+  },
+  "petForm390": {
+    "rect": {
+      "left": 16,
+      "top": 4.125,
+      "right": 374,
+      "bottom": 839.875,
+      "width": 358,
+      "height": 835.75
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "overflowY": "visible",
+    "maxHeight": "none",
+    "scrollHeight": 836,
+    "clientHeight": 836,
+    "offscreenTop": false,
+    "offscreenBottom": false,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "id": "pet-name",
+        "text": "",
+        "top": 127.375,
+        "bottom": 171.375,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "id": "pet-species",
+        "text": "Select a species…DogCatR",
+        "top": 214.625,
+        "bottom": 258.625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "id": "pet-breed",
+        "text": "",
+        "top": 301.875,
+        "bottom": 345.875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "id": "pet-sex",
+        "text": "MaleFemaleUnknown",
+        "top": 389.125,
+        "bottom": 433.125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "id": "pet-dob",
+        "text": "",
+        "top": 476.375,
+        "bottom": 520.375,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "id": "pet-weight",
+        "text": "",
+        "top": 563.625,
+        "bottom": 607.625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "id": "pet-microchip",
+        "text": "",
+        "top": 650.875,
+        "bottom": 694.875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Cancel",
+        "top": 779.875,
+        "bottom": 823.875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Save pet",
+        "top": 727.875,
+        "bottom": 771.875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "text": "Close",
+        "top": 12.125,
+        "bottom": 56.125,
+        "height": 44
+      }
+    ]
+  },
+  "ownerForm360": {
+    "skipped": "no owner-edit trigger found"
+  }
+}

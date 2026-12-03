@@ -1,0 +1,1238 @@
+{
+  "task": "t14-verify-band",
+  "capturedAt": "2026-12-03T12:55:36.267Z",
+  "frames": {
+    "petBella": {
+      "header": {
+        "left": 280,
+        "top": 0,
+        "right": 1440,
+        "bottom": 76,
+        "width": 1160,
+        "height": 76
+      },
+      "nav": {
+        "box": {
+          "left": 519.67,
+          "top": 19.5,
+          "right": 1231.88,
+          "bottom": 55.5,
+          "width": 712.2,
+          "height": 36
+        },
+        "clientWidth": 712,
+        "scrollWidth": 712
+      },
+      "links": [
+        {
+          "testId": "topnav-home",
+          "label": "Overview",
+          "href": "/pets/e2e-badge-bella",
+          "current": null,
+          "box": {
+            "left": 519.67,
+            "top": 19.5,
+            "right": 593.45,
+            "bottom": 55.5,
+            "width": 73.78,
+            "height": 36
+          }
+        },
+        {
+          "testId": "topnav-appointments",
+          "label": "Appointments",
+          "href": "/pets/e2e-badge-bella/appointments",
+          "current": null,
+          "box": {
+            "left": 595.45,
+            "top": 19.5,
+            "right": 720.38,
+            "bottom": 55.5,
+            "width": 124.92,
+            "height": 36
+          }
+        },
+        {
+          "testId": "topnav-vaccinations",
+          "label": "Vaccinations",
+          "href": "/pets/e2e-badge-bella/vaccinations",
+          "current": "page",
+          "box": {
+            "left": 722.38,
+            "top": 19.5,
+            "right": 881.7,
+            "bottom": 55.5,
+            "width": 159.33,
+            "height": 36
+          }
+        },
+        {
+          "testId": "topnav-records",
+          "label": "Health Records",
+          "href": "/pets/e2e-badge-bella/records",
+          "current": null,
+          "box": {
+            "left": 883.7,
+            "top": 19.5,
+            "right": 994.53,
+            "bottom": 55.5,
+            "width": 110.83,
+            "height": 36
+          }
+        },
+        {
+          "testId": "topnav-journal",
+          "label": "Journal",
+          "href": "/pets/e2e-badge-bella/journal",
+          "current": null,
+          "box": {
+            "left": 996.53,
+            "top": 19.5,
+            "right": 1058.69,
+            "bottom": 55.5,
+            "width": 62.16,
+            "height": 36
+          }
+        }
+      ],
+      "firstLinkLeft": 519.67,
+      "lastLinkRight": 1058.69,
+      "actionsLeft": 1243.88,
+      "theme": {
+        "left": 1338,
+        "top": 19.5,
+        "right": 1374,
+        "bottom": 55.5,
+        "width": 36,
+        "height": 36
+      },
+      "avatar": {
+        "left": 1380,
+        "top": 19.5,
+        "right": 1416,
+        "bottom": 55.5,
+        "width": 36,
+        "height": 36
+      },
+      "overline": {
+        "text": "Household›Bella",
+        "householdHref": "/",
+        "householdFontSize": "11px"
+      },
+      "badges": [
+        {
+          "id": "nav-badge-appointments",
+          "count": "1",
+          "box": {
+            "left": 696.38,
+            "top": 29.5,
+            "right": 712.38,
+            "bottom": 45.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "1",
+          "box": {
+            "left": 853.7,
+            "top": 29.5,
+            "right": 869.7,
+            "bottom": 45.5,
+            "width": 16,
+            "height": 16
+          }
+        }
+      ],
+      "clipped": [],
+      "appointmentsBadgeGrowth": {
+        "wrapperWidth": 16,
+        "linkColumnGap": "4px",
+        "wrapperMarginLeft": "2px",
+        "expectedGrowth": 22
+      },
+      "documentOverflow": 0
+    },
+    "comparison": {
+      "reference": {
+        "headerHeight": 76,
+        "firstLinkLeft": 519.67,
+        "lastLinkRight": 1042.6875,
+        "actionsLeft": 1243.875
+      },
+      "measured": {
+        "headerHeight": 76,
+        "firstLinkLeft": 519.67,
+        "lastLinkRight": 1058.69,
+        "actionsLeft": 1243.88,
+        "appointmentsBadgeWidth": 16,
+        "appointmentsBadgeGrowth": {
+          "wrapperWidth": 16,
+          "linkColumnGap": "4px",
+          "wrapperMarginLeft": "2px",
+          "expectedGrowth": 22
+        },
+        "expectedLastLinkRight": 1058.6875
+      },
+      "deltas": {
+        "headerHeight": 0,
+        "firstLinkLeft": 0,
+        "lastLinkRight": 16.002500000000055,
+        "lastLinkRightMinusBadge": 0.0025000000000545697,
+        "actionsLeft": 0.005000000000109139
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "dark start: dark class + dark canvas",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "dark start: explicit dark preference stored",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "dark start: accessible name states the next action",
+      "pass": true,
+      "detail": {
+        "ariaLabel": "Switch to light theme",
+        "title": "Switch to light theme",
+        "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+      }
+    },
+    {
+      "name": "pre-paint inline script present in the served HTML",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "dark → light in one click (class)",
+      "pass": true,
+      "detail": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 1,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "dark → light: canvas repainted light",
+      "pass": true,
+      "detail": "rgb(250, 248, 245)"
+    },
+    {
+      "name": "dark → light: exactly one view transition call",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "dark → light: explicit light preference stored",
+      "pass": true,
+      "detail": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 1,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "light state: accessible name states the next action",
+      "pass": true,
+      "detail": {
+        "ariaLabel": "Switch to dark theme",
+        "title": "Switch to dark theme",
+        "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+      }
+    },
+    {
+      "name": "light → dark in one click (class)",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 2,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "light → dark: canvas repainted dark",
+      "pass": true,
+      "detail": "rgb(20, 23, 26)"
+    },
+    {
+      "name": "light → dark: two total view transition calls",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "name": "light → dark: explicit dark preference stored",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 2,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "reload: theme correct after load",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "reload: first animation frame is already dark (no light flash)",
+      "pass": true,
+      "detail": {
+        "label": "first-rAF",
+        "className": "dark",
+        "dataTheme": "dark",
+        "preference": "dark",
+        "bodyBg": "rgb(20, 23, 26)"
+      }
+    },
+    {
+      "name": "reload: explicit preference persisted",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "light start: light canvas + next-action name",
+      "pass": true,
+      "detail": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "light → dark: canvas repainted dark",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 1,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "stored explicit preference persists after reload",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "reduced motion: one click flips dark → light",
+      "pass": true,
+      "detail": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "reduced motion: no View Transition call",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "no startViewTransition: fallback flips dark → light",
+      "pass": true,
+      "detail": {
+        "noVtBefore": "undefined",
+        "noVtAfter": {
+          "darkClass": false,
+          "bodyBg": "rgb(250, 248, 245)",
+          "preference": "light"
+        }
+      }
+    },
+    {
+      "name": "no startViewTransition: no console/page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "theme flow: no console/page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "household /appointments: badge = Upcoming list length",
+      "pass": true,
+      "detail": {
+        "appointments": {
+          "count": "2",
+          "title": "Household · 2 scheduled visits",
+          "ariaLabel": "Household · 2 scheduled visits",
+          "text": "2",
+          "box": {
+            "left": 720.9,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "vaccinations": {
+          "count": "2",
+          "title": "Household · 1 overdue · 1 due soon",
+          "ariaLabel": "Household · 1 overdue · 1 due soon",
+          "text": "2",
+          "box": {
+            "left": 843.8,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "appointmentRows": 2,
+        "vaccinationAttentionRows": 0,
+        "pathname": "/appointments",
+        "pageMeta": "5 visits · 2 upcoming"
+      }
+    },
+    {
+      "name": "household /appointments: tooltip names the scope",
+      "pass": true,
+      "detail": {
+        "count": "2",
+        "title": "Household · 2 scheduled visits",
+        "ariaLabel": "Household · 2 scheduled visits",
+        "text": "2",
+        "box": {
+          "left": 720.9,
+          "top": 29.5,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "name": "household /vaccinations: badge = overdue + due-soon rows",
+      "pass": true,
+      "detail": {
+        "appointments": {
+          "count": "2",
+          "title": "Household · 2 scheduled visits",
+          "ariaLabel": "Household · 2 scheduled visits",
+          "text": "2",
+          "box": {
+            "left": 679.8,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "vaccinations": {
+          "count": "2",
+          "title": "Household · 1 overdue · 1 due soon",
+          "ariaLabel": "Household · 1 overdue · 1 due soon",
+          "text": "2",
+          "box": {
+            "left": 837.2,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "appointmentRows": 0,
+        "vaccinationAttentionRows": 2,
+        "pathname": "/vaccinations",
+        "pageMeta": "2 doses · 1 overdue"
+      }
+    },
+    {
+      "name": "household /vaccinations: tooltip split names the scope",
+      "pass": true,
+      "detail": {
+        "count": "2",
+        "title": "Household · 1 overdue · 1 due soon",
+        "ariaLabel": "Household · 1 overdue · 1 due soon",
+        "text": "2",
+        "box": {
+          "left": 837.2,
+          "top": 29.5,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "name": "Bella /appointments: badge = scoped Upcoming rows",
+      "pass": true,
+      "detail": {
+        "appointments": {
+          "count": "1",
+          "title": "Bella · 1 scheduled visit",
+          "ariaLabel": "Bella · 1 scheduled visit",
+          "text": "1",
+          "box": {
+            "left": 737.4,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "vaccinations": {
+          "count": "1",
+          "title": "Bella · 1 overdue · 0 due soon",
+          "ariaLabel": "Bella · 1 overdue · 0 due soon",
+          "text": "1",
+          "box": {
+            "left": 860.3,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "appointmentRows": 1,
+        "vaccinationAttentionRows": 0,
+        "pathname": "/pets/e2e-badge-bella/appointments",
+        "pageMeta": "3 visits"
+      }
+    },
+    {
+      "name": "Bella /appointments: appointments tooltip names the pet",
+      "pass": true,
+      "detail": {
+        "count": "1",
+        "title": "Bella · 1 scheduled visit",
+        "ariaLabel": "Bella · 1 scheduled visit",
+        "text": "1",
+        "box": {
+          "left": 737.4,
+          "top": 29.5,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "name": "Bella /appointments: vaccinations badge is scoped",
+      "pass": true,
+      "detail": {
+        "count": "1",
+        "title": "Bella · 1 overdue · 0 due soon",
+        "ariaLabel": "Bella · 1 overdue · 0 due soon",
+        "text": "1",
+        "box": {
+          "left": 860.3,
+          "top": 29.5,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "name": "Bella /vaccinations: badge = scoped attention rows",
+      "pass": true,
+      "detail": {
+        "appointments": {
+          "count": "1",
+          "title": "Bella · 1 scheduled visit",
+          "ariaLabel": "Bella · 1 scheduled visit",
+          "text": "1",
+          "box": {
+            "left": 696.4,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "vaccinations": {
+          "count": "1",
+          "title": "Bella · 1 overdue · 0 due soon",
+          "ariaLabel": "Bella · 1 overdue · 0 due soon",
+          "text": "1",
+          "box": {
+            "left": 853.7,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "appointmentRows": 0,
+        "vaccinationAttentionRows": 1,
+        "pathname": "/pets/e2e-badge-bella/vaccinations",
+        "pageMeta": "1 dose · 1 overdue"
+      }
+    },
+    {
+      "name": "Miso: scoped badges + copy",
+      "pass": true,
+      "detail": {
+        "appointments": {
+          "count": "1",
+          "title": "Miso · 1 scheduled visit",
+          "ariaLabel": "Miso · 1 scheduled visit",
+          "text": "1",
+          "box": {
+            "left": 688.7,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "vaccinations": {
+          "count": "1",
+          "title": "Miso · 0 overdue · 1 due soon",
+          "ariaLabel": "Miso · 0 overdue · 1 due soon",
+          "text": "1",
+          "box": {
+            "left": 846,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "appointmentRows": 0,
+        "vaccinationAttentionRows": 1,
+        "pathname": "/pets/e2e-badge-miso/vaccinations",
+        "pageMeta": "1 dose"
+      }
+    },
+    {
+      "name": "Coco: zero hides both badges",
+      "pass": true,
+      "detail": {
+        "appointments": null,
+        "vaccinations": null,
+        "appointmentRows": 0,
+        "vaccinationAttentionRows": 0,
+        "pathname": "/pets/e2e-badge-coco",
+        "pageMeta": null
+      }
+    },
+    {
+      "name": "household → pet → household restores both counts",
+      "pass": true,
+      "detail": {
+        "appointments": {
+          "count": "2",
+          "title": "Household · 2 scheduled visits",
+          "ariaLabel": "Household · 2 scheduled visits",
+          "text": "2",
+          "box": {
+            "left": 709.1,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "vaccinations": {
+          "count": "2",
+          "title": "Household · 1 overdue · 1 due soon",
+          "ariaLabel": "Household · 1 overdue · 1 due soon",
+          "text": "2",
+          "box": {
+            "left": 828,
+            "top": 29.5,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "appointmentRows": 0,
+        "vaccinationAttentionRows": 0,
+        "pathname": "/",
+        "pageMeta": null
+      }
+    },
+    {
+      "name": "zero upcoming visits hides the appointments badge",
+      "pass": true,
+      "detail": {
+        "badge": null,
+        "pathname": "/appointments"
+      }
+    },
+    {
+      "name": "booking increments the badge without a reload",
+      "pass": true,
+      "detail": {
+        "count": "1",
+        "title": "Household · 1 scheduled visit",
+        "pathname": "/appointments",
+        "noReloadMarker": "kept"
+      }
+    },
+    {
+      "name": "default table view: no segment heading",
+      "pass": true,
+      "detail": {
+        "calendar": null,
+        "tableCard": {
+          "top": 236,
+          "bottom": 547.5,
+          "left": 304,
+          "right": 1416,
+          "height": 311.5
+        },
+        "topDelta": null,
+        "stackedGap": null,
+        "headingPresent": false,
+        "tableAriaLabel": "Vet appointments",
+        "tabsTop": 180,
+        "pageMeta": "24 visits · 6 upcoming",
+        "dayChip": null,
+        "filteredRows": 6,
+        "calendarText": false,
+        "documentOverflow": 0
+      }
+    },
+    {
+      "name": "default table view: tabs still at 180",
+      "pass": true,
+      "detail": 180
+    },
+    {
+      "name": "1440 calendar: no segment heading",
+      "pass": true,
+      "detail": {
+        "calendar": {
+          "top": 236,
+          "bottom": 547.5,
+          "left": 304,
+          "right": 604,
+          "height": 311.5
+        },
+        "tableCard": {
+          "top": 236,
+          "bottom": 547.5,
+          "left": 620,
+          "right": 1416,
+          "height": 311.5
+        },
+        "topDelta": 0,
+        "stackedGap": -311.5,
+        "headingPresent": false,
+        "tableAriaLabel": "Vet appointments",
+        "tabsTop": 180,
+        "pageMeta": "24 visits · 6 upcoming",
+        "dayChip": null,
+        "filteredRows": 6,
+        "calendarText": false,
+        "documentOverflow": 0
+      }
+    },
+    {
+      "name": "1440 calendar: table top = calendar top (≤1 px)",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "1440 calendar: table keeps aria-label \"Vet appointments\"",
+      "pass": true,
+      "detail": "Vet appointments"
+    },
+    {
+      "name": "1440 calendar: tabs unchanged at 180",
+      "pass": true,
+      "detail": 180
+    },
+    {
+      "name": "1440 calendar: page meta still the demo counts",
+      "pass": true,
+      "detail": "24 visits · 6 upcoming"
+    },
+    {
+      "name": "1440 calendar: no document overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "1280 calendar: table top = calendar top (≤1 px)",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "1280 calendar: no segment heading",
+      "pass": true,
+      "detail": {
+        "calendar": {
+          "top": 236,
+          "bottom": 547.5,
+          "left": 304,
+          "right": 604,
+          "height": 311.5
+        },
+        "tableCard": {
+          "top": 236,
+          "bottom": 547.5,
+          "left": 620,
+          "right": 1256,
+          "height": 311.5
+        },
+        "topDelta": 0,
+        "stackedGap": -311.5,
+        "headingPresent": false,
+        "tableAriaLabel": "Vet appointments",
+        "tabsTop": 180,
+        "pageMeta": "24 visits · 6 upcoming",
+        "dayChip": null,
+        "filteredRows": 6,
+        "calendarText": false,
+        "documentOverflow": 0
+      }
+    },
+    {
+      "name": "1024 calendar: stacked gap = 16 px",
+      "pass": true,
+      "detail": 16
+    },
+    {
+      "name": "1024 calendar: no segment heading",
+      "pass": true,
+      "detail": {
+        "calendar": {
+          "top": 236,
+          "bottom": 506,
+          "left": 272,
+          "right": 1000,
+          "height": 270
+        },
+        "tableCard": {
+          "top": 522,
+          "bottom": 833.5,
+          "left": 272,
+          "right": 1000,
+          "height": 311.5
+        },
+        "topDelta": 286,
+        "stackedGap": 16,
+        "headingPresent": false,
+        "tableAriaLabel": "Vet appointments",
+        "tabsTop": 180,
+        "pageMeta": "24 visits · 6 upcoming",
+        "dayChip": null,
+        "filteredRows": 6,
+        "calendarText": false,
+        "documentOverflow": 0
+      }
+    },
+    {
+      "name": "1024 calendar: calendar on the 272 gutter",
+      "pass": true,
+      "detail": 272
+    },
+    {
+      "name": "1024 calendar: no document overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "day selected: day chip visible",
+      "pass": true,
+      "detail": {
+        "top": 236,
+        "bottom": 264,
+        "left": 304,
+        "right": 423.3,
+        "height": 28
+      }
+    },
+    {
+      "name": "day selected: calendar footer names the day",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "day selected: filtered table has one row",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "day selected: table still aligned with the calendar",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "day selected: table aria-label kept",
+      "pass": true,
+      "detail": "Vet appointments"
+    },
+    {
+      "name": "band: header stays 76 px",
+      "pass": true,
+      "detail": 76
+    },
+    {
+      "name": "band: first nav link unmoved (519.67)",
+      "pass": true,
+      "detail": 519.67
+    },
+    {
+      "name": "band: nav growth equals the added appointments badge width (wrapper/gap pre-existed)",
+      "pass": true,
+      "detail": {
+        "lastLinkRight": 1058.69,
+        "expectedLastLinkRight": 1058.6875,
+        "badgeWidth": 16
+      }
+    },
+    {
+      "name": "band: right cluster unmoved (1243.875)",
+      "pass": true,
+      "detail": 1243.88
+    },
+    {
+      "name": "band: breadcrumb unchanged",
+      "pass": true,
+      "detail": {
+        "text": "Household›Bella",
+        "householdHref": "/",
+        "householdFontSize": "11px"
+      }
+    },
+    {
+      "name": "band: no clipped nav item",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "band: no document overflow",
+      "pass": true,
+      "detail": 0
+    }
+  ]
+}

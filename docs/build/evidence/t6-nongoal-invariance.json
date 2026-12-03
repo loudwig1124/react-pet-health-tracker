@@ -1,0 +1,174 @@
+{
+  "pets": {
+    "removed": true,
+    "equal": true,
+    "boxesEqual": true,
+    "before": {
+      "toolbar": {
+        "left": 304,
+        "top": 100,
+        "right": 1416,
+        "bottom": 132,
+        "width": 1112,
+        "height": 32
+      },
+      "meta": {
+        "left": 304,
+        "top": 107,
+        "right": 508.453125,
+        "bottom": 125,
+        "width": 204.453125,
+        "height": 18
+      },
+      "actions": {
+        "left": 1320.203125,
+        "top": 100,
+        "right": 1416,
+        "bottom": 132,
+        "width": 95.796875,
+        "height": 32
+      },
+      "firstCard": {
+        "left": 304,
+        "top": 298,
+        "right": 1416,
+        "bottom": 635.5,
+        "width": 1112,
+        "height": 337.5
+      },
+      "h1": {
+        "left": 303,
+        "top": 99,
+        "right": 304,
+        "bottom": 100,
+        "width": 1,
+        "height": 1
+      },
+      "h1Position": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "clip": "inset(50%)",
+        "overflow": "hidden"
+      },
+      "documentOverflow": 0
+    },
+    "after": {
+      "toolbar": {
+        "left": 304,
+        "top": 100,
+        "right": 1416,
+        "bottom": 132,
+        "width": 1112,
+        "height": 32
+      },
+      "meta": {
+        "left": 304,
+        "top": 107,
+        "right": 508.453125,
+        "bottom": 125,
+        "width": 204.453125,
+        "height": 18
+      },
+      "actions": {
+        "left": 1320.203125,
+        "top": 100,
+        "right": 1416,
+        "bottom": 132,
+        "width": 95.796875,
+        "height": 32
+      },
+      "firstCard": {
+        "left": 304,
+        "top": 298,
+        "right": 1416,
+        "bottom": 635.5,
+        "width": 1112,
+        "height": 337.5
+      },
+      "h1": null,
+      "h1Position": null,
+      "documentOverflow": 0
+    },
+    "h1CountAfter": 0
+  },
+  "profile": {
+    "removed": true,
+    "equal": true,
+    "boxesEqual": true,
+    "before": {
+      "toolbar": {
+        "left": 476,
+        "top": 100,
+        "right": 1244,
+        "bottom": 118,
+        "width": 768,
+        "height": 18
+      },
+      "meta": {
+        "left": 476,
+        "top": 100,
+        "right": 835.984375,
+        "bottom": 118,
+        "width": 359.984375,
+        "height": 18
+      },
+      "actions": null,
+      "firstCard": {
+        "left": 476,
+        "top": 142,
+        "right": 1244,
+        "bottom": 368,
+        "width": 768,
+        "height": 226
+      },
+      "h1": {
+        "left": 475,
+        "top": 99,
+        "right": 476,
+        "bottom": 100,
+        "width": 1,
+        "height": 1
+      },
+      "h1Position": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "clip": "inset(50%)",
+        "overflow": "hidden"
+      },
+      "documentOverflow": 0
+    },
+    "after": {
+      "toolbar": {
+        "left": 476,
+        "top": 100,
+        "right": 1244,
+        "bottom": 118,
+        "width": 768,
+        "height": 18
+      },
+      "meta": {
+        "left": 476,
+        "top": 100,
+        "right": 835.984375,
+        "bottom": 118,
+        "width": 359.984375,
+        "height": 18
+      },
+      "actions": null,
+      "firstCard": {
+        "left": 476,
+        "top": 142,
+        "right": 1244,
+        "bottom": 368,
+        "width": 768,
+        "height": 226
+      },
+      "h1": null,
+      "h1Position": null,
+      "documentOverflow": 0
+    },
+    "h1CountAfter": 0
+  }
+}

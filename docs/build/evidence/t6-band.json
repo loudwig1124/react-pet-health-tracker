@@ -1,0 +1,901 @@
+{
+  "task": "t6-verify",
+  "base": "http://127.0.0.1:4452",
+  "capturedAt": "2026-12-03T11:38:11.446Z",
+  "current": {
+    "1440-light": {
+      "path": "/pets/demo-pet-bella/vaccinations",
+      "theme": "light",
+      "viewport": 1440,
+      "header": {
+        "left": 280,
+        "top": 0,
+        "right": 1440,
+        "bottom": 76,
+        "width": 1160,
+        "height": 76
+      },
+      "headerHeight": 76,
+      "nav": {
+        "box": {
+          "left": 519.67,
+          "top": 19.5,
+          "right": 1231.88,
+          "bottom": 55.5,
+          "width": 712.2,
+          "height": 36
+        },
+        "clientWidth": 712,
+        "scrollWidth": 712,
+        "centerY": 37.5,
+        "lastLinkRight": 1042.69,
+        "clipped": [],
+        "links": [
+          {
+            "testId": "topnav-home",
+            "label": "Overview",
+            "href": "/pets/demo-pet-bella",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px",
+            "box": {
+              "left": 519.67,
+              "top": 19.5,
+              "right": 593.45,
+              "bottom": 55.5,
+              "width": 73.78,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "href": "/pets/demo-pet-bella/appointments",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px",
+            "box": {
+              "left": 595.45,
+              "top": 19.5,
+              "right": 704.38,
+              "bottom": 55.5,
+              "width": 108.92,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "href": "/pets/demo-pet-bella/vaccinations",
+            "ariaCurrent": "page",
+            "weight": "700",
+            "fontSize": "16px",
+            "box": {
+              "left": 706.38,
+              "top": 19.5,
+              "right": 865.7,
+              "bottom": 55.5,
+              "width": 159.33,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "href": "/pets/demo-pet-bella/records",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px",
+            "box": {
+              "left": 867.7,
+              "top": 19.5,
+              "right": 978.53,
+              "bottom": 55.5,
+              "width": 110.83,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "href": "/pets/demo-pet-bella/journal",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px",
+            "box": {
+              "left": 980.53,
+              "top": 19.5,
+              "right": 1042.69,
+              "bottom": 55.5,
+              "width": 62.16,
+              "height": 36
+            }
+          }
+        ],
+        "linkSignature": [
+          {
+            "testId": "topnav-home",
+            "label": "Overview",
+            "href": "/pets/demo-pet-bella",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px"
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "href": "/pets/demo-pet-bella/appointments",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px"
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "href": "/pets/demo-pet-bella/vaccinations",
+            "ariaCurrent": "page",
+            "weight": "700",
+            "fontSize": "16px"
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "href": "/pets/demo-pet-bella/records",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px"
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "href": "/pets/demo-pet-bella/journal",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px"
+          }
+        ]
+      },
+      "overline": {
+        "text": "Household›Bella",
+        "dataBreadcrumb": "true",
+        "display": "block",
+        "linkCount": 1,
+        "householdHref": "/",
+        "householdLabel": "Household home",
+        "householdFontSize": "11px",
+        "separatorDisplay": "block",
+        "petNameDisplay": "block"
+      },
+      "rightCluster": {
+        "actions": {
+          "left": 1243.88,
+          "top": 19.5,
+          "right": 1416,
+          "bottom": 55.5,
+          "width": 172.13,
+          "height": 36
+        },
+        "search": {
+          "left": 1243.88,
+          "top": 19.5,
+          "right": 1332,
+          "bottom": 55.5,
+          "width": 88.13,
+          "height": 36
+        },
+        "theme": {
+          "left": 1338,
+          "top": 19.5,
+          "right": 1374,
+          "bottom": 55.5,
+          "width": 36,
+          "height": 36
+        },
+        "avatar": {
+          "left": 1380,
+          "top": 19.5,
+          "right": 1416,
+          "bottom": 55.5,
+          "width": 36,
+          "height": 36
+        }
+      },
+      "marks": {
+        "petlogMark": 1,
+        "bandBrand": 0
+      },
+      "headerHeadingCount": 0,
+      "h1Count": 1,
+      "pageTitle": {
+        "text": "Vaccinations",
+        "width": 137.13,
+        "height": 30,
+        "srOnly": false
+      },
+      "badges": [
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "5",
+          "visible": true
+        }
+      ],
+      "documentOverflow": 0,
+      "headerOverflow": 0
+    },
+    "1440-dark": {
+      "path": "/pets/demo-pet-bella/vaccinations",
+      "theme": "dark",
+      "viewport": 1440,
+      "header": {
+        "left": 280,
+        "top": 0,
+        "right": 1440,
+        "bottom": 76,
+        "width": 1160,
+        "height": 76
+      },
+      "headerHeight": 76,
+      "nav": {
+        "box": {
+          "left": 519.67,
+          "top": 19.5,
+          "right": 1231.88,
+          "bottom": 55.5,
+          "width": 712.2,
+          "height": 36
+        },
+        "clientWidth": 712,
+        "scrollWidth": 712,
+        "centerY": 37.5,
+        "lastLinkRight": 1042.69,
+        "clipped": [],
+        "links": [
+          {
+            "testId": "topnav-home",
+            "label": "Overview",
+            "href": "/pets/demo-pet-bella",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px",
+            "box": {
+              "left": 519.67,
+              "top": 19.5,
+              "right": 593.45,
+              "bottom": 55.5,
+              "width": 73.78,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "href": "/pets/demo-pet-bella/appointments",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px",
+            "box": {
+              "left": 595.45,
+              "top": 19.5,
+              "right": 704.38,
+              "bottom": 55.5,
+              "width": 108.92,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "href": "/pets/demo-pet-bella/vaccinations",
+            "ariaCurrent": "page",
+            "weight": "700",
+            "fontSize": "16px",
+            "box": {
+              "left": 706.38,
+              "top": 19.5,
+              "right": 865.7,
+              "bottom": 55.5,
+              "width": 159.33,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "href": "/pets/demo-pet-bella/records",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px",
+            "box": {
+              "left": 867.7,
+              "top": 19.5,
+              "right": 978.53,
+              "bottom": 55.5,
+              "width": 110.83,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "href": "/pets/demo-pet-bella/journal",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px",
+            "box": {
+              "left": 980.53,
+              "top": 19.5,
+              "right": 1042.69,
+              "bottom": 55.5,
+              "width": 62.16,
+              "height": 36
+            }
+          }
+        ],
+        "linkSignature": [
+          {
+            "testId": "topnav-home",
+            "label": "Overview",
+            "href": "/pets/demo-pet-bella",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px"
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "href": "/pets/demo-pet-bella/appointments",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px"
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "href": "/pets/demo-pet-bella/vaccinations",
+            "ariaCurrent": "page",
+            "weight": "700",
+            "fontSize": "16px"
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "href": "/pets/demo-pet-bella/records",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px"
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "href": "/pets/demo-pet-bella/journal",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "13px"
+          }
+        ]
+      },
+      "overline": {
+        "text": "Household›Bella",
+        "dataBreadcrumb": "true",
+        "display": "block",
+        "linkCount": 1,
+        "householdHref": "/",
+        "householdLabel": "Household home",
+        "householdFontSize": "11px",
+        "separatorDisplay": "block",
+        "petNameDisplay": "block"
+      },
+      "rightCluster": {
+        "actions": {
+          "left": 1243.88,
+          "top": 19.5,
+          "right": 1416,
+          "bottom": 55.5,
+          "width": 172.13,
+          "height": 36
+        },
+        "search": {
+          "left": 1243.88,
+          "top": 19.5,
+          "right": 1332,
+          "bottom": 55.5,
+          "width": 88.13,
+          "height": 36
+        },
+        "theme": {
+          "left": 1338,
+          "top": 19.5,
+          "right": 1374,
+          "bottom": 55.5,
+          "width": 36,
+          "height": 36
+        },
+        "avatar": {
+          "left": 1380,
+          "top": 19.5,
+          "right": 1416,
+          "bottom": 55.5,
+          "width": 36,
+          "height": 36
+        }
+      },
+      "marks": {
+        "petlogMark": 1,
+        "bandBrand": 0
+      },
+      "headerHeadingCount": 0,
+      "h1Count": 1,
+      "pageTitle": {
+        "text": "Vaccinations",
+        "width": 137.13,
+        "height": 30,
+        "srOnly": false
+      },
+      "badges": [
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "5",
+          "visible": true
+        }
+      ],
+      "documentOverflow": 0,
+      "headerOverflow": 0
+    },
+    "1024-light": {
+      "path": "/pets/demo-pet-bella/vaccinations",
+      "theme": "light",
+      "viewport": 1024,
+      "header": {
+        "left": 248,
+        "top": 0,
+        "right": 1024,
+        "bottom": 76,
+        "width": 776,
+        "height": 76
+      },
+      "headerHeight": 76,
+      "nav": {
+        "box": {
+          "left": 399.31,
+          "top": 19.5,
+          "right": 874,
+          "bottom": 55.5,
+          "width": 474.69,
+          "height": 36
+        },
+        "clientWidth": 475,
+        "scrollWidth": 475,
+        "centerY": 37.5,
+        "lastLinkRight": 865.72,
+        "clipped": [],
+        "links": [
+          {
+            "testId": "topnav-home",
+            "label": "Overview",
+            "href": "/pets/demo-pet-bella",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "12px",
+            "box": {
+              "left": 399.31,
+              "top": 19.5,
+              "right": 461.2,
+              "bottom": 55.5,
+              "width": 61.89,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "href": "/pets/demo-pet-bella/appointments",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "12px",
+            "box": {
+              "left": 461.2,
+              "top": 19.5,
+              "right": 570.28,
+              "bottom": 55.5,
+              "width": 109.08,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "href": "/pets/demo-pet-bella/vaccinations",
+            "ariaCurrent": "page",
+            "weight": "700",
+            "fontSize": "15px",
+            "box": {
+              "left": 570.28,
+              "top": 19.5,
+              "right": 718.11,
+              "bottom": 55.5,
+              "width": 147.83,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "href": "/pets/demo-pet-bella/records",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "12px",
+            "box": {
+              "left": 718.11,
+              "top": 19.5,
+              "right": 814.63,
+              "bottom": 55.5,
+              "width": 96.52,
+              "height": 36
+            }
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "href": "/pets/demo-pet-bella/journal",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "12px",
+            "box": {
+              "left": 814.63,
+              "top": 19.5,
+              "right": 865.72,
+              "bottom": 55.5,
+              "width": 51.09,
+              "height": 36
+            }
+          }
+        ],
+        "linkSignature": [
+          {
+            "testId": "topnav-home",
+            "label": "Overview",
+            "href": "/pets/demo-pet-bella",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "12px"
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "href": "/pets/demo-pet-bella/appointments",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "12px"
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "href": "/pets/demo-pet-bella/vaccinations",
+            "ariaCurrent": "page",
+            "weight": "700",
+            "fontSize": "15px"
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "href": "/pets/demo-pet-bella/records",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "12px"
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "href": "/pets/demo-pet-bella/journal",
+            "ariaCurrent": null,
+            "weight": "500",
+            "fontSize": "12px"
+          }
+        ]
+      },
+      "overline": {
+        "text": "Household›Bella",
+        "dataBreadcrumb": "true",
+        "display": "block",
+        "linkCount": 1,
+        "householdHref": "/",
+        "householdLabel": "Household home",
+        "householdFontSize": "10px",
+        "separatorDisplay": "none",
+        "petNameDisplay": "none"
+      },
+      "rightCluster": {
+        "actions": {
+          "left": 878,
+          "top": 19.5,
+          "right": 1000,
+          "bottom": 55.5,
+          "width": 122,
+          "height": 36
+        },
+        "search": {
+          "left": 878,
+          "top": 19.5,
+          "right": 916,
+          "bottom": 55.5,
+          "width": 38,
+          "height": 36
+        },
+        "theme": {
+          "left": 922,
+          "top": 19.5,
+          "right": 958,
+          "bottom": 55.5,
+          "width": 36,
+          "height": 36
+        },
+        "avatar": {
+          "left": 964,
+          "top": 19.5,
+          "right": 1000,
+          "bottom": 55.5,
+          "width": 36,
+          "height": 36
+        }
+      },
+      "marks": {
+        "petlogMark": 1,
+        "bandBrand": 0
+      },
+      "headerHeadingCount": 0,
+      "h1Count": 1,
+      "pageTitle": {
+        "text": "Vaccinations",
+        "width": 137.13,
+        "height": 30,
+        "srOnly": false
+      },
+      "badges": [
+        {
+          "id": "nav-badge-appointments",
+          "count": "1",
+          "visible": true
+        },
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "5",
+          "visible": true
+        }
+      ],
+      "documentOverflow": 0,
+      "headerOverflow": 0
+    }
+  },
+  "preChange": {
+    "1440-light": {
+      "navClientWidth": 712,
+      "navScrollWidth": 712,
+      "lastLinkRight": 1042.6875,
+      "actionsLeft": 1243.875,
+      "current": "topnav-vaccinations",
+      "navLinkSignature": [
+        {
+          "testId": "topnav-home",
+          "label": "Overview",
+          "href": "/pets/demo-pet-bella",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "13px"
+        },
+        {
+          "testId": "topnav-appointments",
+          "label": "Appointments",
+          "href": "/pets/demo-pet-bella/appointments",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "13px"
+        },
+        {
+          "testId": "topnav-vaccinations",
+          "label": "Vaccinations",
+          "href": "/pets/demo-pet-bella/vaccinations",
+          "ariaCurrent": "page",
+          "weight": "700",
+          "fontSize": "16px"
+        },
+        {
+          "testId": "topnav-records",
+          "label": "Health Records",
+          "href": "/pets/demo-pet-bella/records",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "13px"
+        },
+        {
+          "testId": "topnav-journal",
+          "label": "Journal",
+          "href": "/pets/demo-pet-bella/journal",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "13px"
+        }
+      ],
+      "overlineText": "Household›Bella",
+      "overlineHouseholdHref": "/",
+      "overlineHouseholdFontSize": "11px",
+      "badgeCounts": {
+        "nav-badge-vaccinations": "5"
+      },
+      "documentOverflow": 0,
+      "headerOverflow": 0
+    },
+    "1440-dark": {
+      "navClientWidth": 712,
+      "navScrollWidth": 712,
+      "lastLinkRight": 1042.6875,
+      "actionsLeft": 1243.875,
+      "current": "topnav-vaccinations",
+      "navLinkSignature": [
+        {
+          "testId": "topnav-home",
+          "label": "Overview",
+          "href": "/pets/demo-pet-bella",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "13px"
+        },
+        {
+          "testId": "topnav-appointments",
+          "label": "Appointments",
+          "href": "/pets/demo-pet-bella/appointments",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "13px"
+        },
+        {
+          "testId": "topnav-vaccinations",
+          "label": "Vaccinations",
+          "href": "/pets/demo-pet-bella/vaccinations",
+          "ariaCurrent": "page",
+          "weight": "700",
+          "fontSize": "16px"
+        },
+        {
+          "testId": "topnav-records",
+          "label": "Health Records",
+          "href": "/pets/demo-pet-bella/records",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "13px"
+        },
+        {
+          "testId": "topnav-journal",
+          "label": "Journal",
+          "href": "/pets/demo-pet-bella/journal",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "13px"
+        }
+      ],
+      "overlineText": "Household›Bella",
+      "overlineHouseholdHref": "/",
+      "overlineHouseholdFontSize": "11px",
+      "badgeCounts": {
+        "nav-badge-vaccinations": "5"
+      },
+      "documentOverflow": 0,
+      "headerOverflow": 0
+    },
+    "1024-light": {
+      "navClientWidth": 475,
+      "navScrollWidth": 475,
+      "lastLinkRight": 865.71875,
+      "actionsLeft": 878,
+      "current": "topnav-vaccinations",
+      "navLinkSignature": [
+        {
+          "testId": "topnav-home",
+          "label": "Overview",
+          "href": "/pets/demo-pet-bella",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "12px"
+        },
+        {
+          "testId": "topnav-appointments",
+          "label": "Appointments",
+          "href": "/pets/demo-pet-bella/appointments",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "12px"
+        },
+        {
+          "testId": "topnav-vaccinations",
+          "label": "Vaccinations",
+          "href": "/pets/demo-pet-bella/vaccinations",
+          "ariaCurrent": "page",
+          "weight": "700",
+          "fontSize": "15px"
+        },
+        {
+          "testId": "topnav-records",
+          "label": "Health Records",
+          "href": "/pets/demo-pet-bella/records",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "12px"
+        },
+        {
+          "testId": "topnav-journal",
+          "label": "Journal",
+          "href": "/pets/demo-pet-bella/journal",
+          "ariaCurrent": null,
+          "weight": "500",
+          "fontSize": "12px"
+        }
+      ],
+      "overlineText": "Household›Bella",
+      "overlineHouseholdHref": "/",
+      "overlineHouseholdFontSize": "10px",
+      "badgeCounts": {
+        "nav-badge-appointments": "1",
+        "nav-badge-vaccinations": "5"
+      },
+      "documentOverflow": 0,
+      "headerOverflow": 0
+    }
+  },
+  "deltas": {
+    "1440-light": {
+      "headerHeight": {
+        "after": 76
+      },
+      "navClientWidth": 0,
+      "navScrollWidth": 0,
+      "lastLinkRight": 0,
+      "actionsLeft": 0.01,
+      "current": 0,
+      "navLinkSignature": 0,
+      "overlineText": 0,
+      "overlineHouseholdHref": 0,
+      "overlineHouseholdFontSize": 0,
+      "badgeCounts": 0,
+      "documentOverflow": 0,
+      "headerOverflow": 0
+    },
+    "1440-dark": {
+      "headerHeight": {
+        "after": 76
+      },
+      "navClientWidth": 0,
+      "navScrollWidth": 0,
+      "lastLinkRight": 0,
+      "actionsLeft": 0.01,
+      "current": 0,
+      "navLinkSignature": 0,
+      "overlineText": 0,
+      "overlineHouseholdHref": 0,
+      "overlineHouseholdFontSize": 0,
+      "badgeCounts": 0,
+      "documentOverflow": 0,
+      "headerOverflow": 0
+    },
+    "1024-light": {
+      "headerHeight": {
+        "after": 76
+      },
+      "navClientWidth": 0,
+      "navScrollWidth": 0,
+      "lastLinkRight": 0,
+      "actionsLeft": 0,
+      "current": 0,
+      "navLinkSignature": 0,
+      "overlineText": 0,
+      "overlineHouseholdHref": 0,
+      "overlineHouseholdFontSize": 0,
+      "badgeCounts": 0,
+      "documentOverflow": 0,
+      "headerOverflow": 0
+    }
+  },
+  "files": {
+    "1440-light": "docs/build/shots/t6-band-1440-light.png vs t24-pet-section-1440-light.png",
+    "1440-dark": "docs/build/shots/t6-band-1440-dark.png vs t24-pet-section-1440-dark.png",
+    "1024-light": "docs/build/shots/t6-band-1024-light.png vs t24-band-1024-both-badges-light.png"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "task": "t28-review-mobile-overlays",
+  "occurredAt": "2026-12-03T18:09:01.897Z",
+  "band1440": {
+    "headerHeight": 76,
+    "lastLinkRight": 1058.6875,
+    "lastLinkTestId": "topnav-journal",
+    "links": [
+      "topnav-home",
+      "topnav-appointments",
+      "topnav-vaccinations",
+      "topnav-records",
+      "topnav-journal"
+    ]
+  },
+  "journalSheet390": {
+    "sheet": {
+      "left": 97.5,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 292.5,
+      "height": 844
+    },
+    "side": "right",
+    "isBottomSheet": null,
+    "overflowY": "auto",
+    "paddingBottom": "0px",
+    "save": {
+      "left": 114.5,
+      "top": 574.25,
+      "right": 206.53125,
+      "bottom": 618.25,
+      "width": 92.03125,
+      "height": 44
+    },
+    "textarea": {
+      "width": 259.5,
+      "height": 64
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "petForm390": {
+    "dialog": {
+      "left": 16,
+      "top": 4.125,
+      "right": 374,
+      "bottom": 839.875,
+      "width": 358,
+      "height": 835.75
+    },
+    "slot": "dialog-content",
+    "sheetAttr": null,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "sampleSwitch390": {
+    "controlRole": "switch",
+    "control": {
+      "width": 32,
+      "height": 18.390625,
+      "left": 32,
+      "top": 1459
+    },
+    "row": {
+      "width": 326,
+      "height": 94.390625
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  }
+}

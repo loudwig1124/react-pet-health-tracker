@@ -27,11 +27,6 @@ const FROZEN_NOW = new Date('2026-11-26T09:00:00')
 const NOW = FROZEN_NOW
 const TODAY = todayKey(NOW)
 
-/** A local wall-clock instant, stored the way the journal repository stores it. */
-function localInstant(year: number, month: number, day: number, hour = 10): string {
-  return new Date(year, month - 1, day, hour, 0, 0, 0).toISOString()
-}
-
 interface SeededAttention {
   attentionBella: string
   attentionMiso: string
@@ -147,7 +142,11 @@ describe('F1 dashboard overview (05 F1, 06 M5)', () => {
     await seedHousehold()
     renderDashboard()
 
-    const counters = await screen.findByTestId('dashboard-counters')
+    // The lazy island + cold IndexedDB can exceed the 1 s default on a loaded
+    // machine; the assertion is about content, not latency.
+    const counters = await screen.findByTestId('dashboard-counters', undefined, {
+      timeout: 5_000,
+    })
     expect(counters).toBeInTheDocument()
 
     const petsCounter = within(counters).getByTestId('counter-pets')
@@ -170,110 +169,77 @@ describe('F1 dashboard overview (05 F1, 06 M5)', () => {
     expect(overdueCounter).toHaveTextContent(/overdue/i)
   })
 
-  it('draws the six-month due forecast from the doses the counters already read', async () => {
+  it('renders the plan-12 rows: next appointments + calendar, then attention + journal', async () => {
     await seedHousehold()
     renderDashboard()
 
-    const forecast = await screen.findByTestId('due-forecast')
-    // Bella is 35 days overdue; Miso is due in 10 days, which is December.
-    expect(within(forecast).getByTestId('forecast-bar-overdue')).toHaveAttribute('data-value', '1')
-    expect(within(forecast).getByTestId('forecast-bar-2026-11')).toHaveAttribute('data-value', '0')
-    expect(within(forecast).getByTestId('forecast-bar-2026-12')).toHaveAttribute('data-value', '1')
-    expect(within(forecast).getByTestId('forecast-bar-2027-01')).toHaveAttribute('data-value', '0')
-
-    // The chart is an image with a real description, and the legend prints the
-    // counts as text — colour is never the only carrier.
-    expect(
-      within(forecast).getByRole('img', { name: 'Doses due, next six months' }),
-    ).toBeInTheDocument()
-    expect(forecast).toHaveTextContent('1 overdue dose')
-    expect(forecast).toHaveTextContent('1 due soon')
-    expect(forecast).toHaveTextContent('December is the heavy month — 1 dose.')
-    expect(within(forecast).getByRole('link', { name: 'Vaccinations' })).toHaveAttribute(
+    const row1 = await screen.findByTestId('dashboard-appointments-row')
+    const next = within(row1).getByTestId('next-appointments')
+    expect(within(next).getByTestId('dashboard-next-appointments-count')).toHaveTextContent('2')
+    const visits = within(next).getAllByTestId(/^next-appointment-/)
+    expect(visits).toHaveLength(2)
+    // Soonest first: Bella at 10:00 leads Miso at 11:00.
+    expect(visits[0]).toHaveTextContent('Bella')
+    expect(visits[1]).toHaveTextContent('Miso')
+    expect(within(visits[0]!).getByText('Scheduled')).toBeInTheDocument()
+    expect(within(next).getByRole('link', { name: 'All appointments' })).toHaveAttribute(
       'href',
-      '/vaccinations',
+      '/appointments',
     )
+    const calendarCard = within(row1).getByTestId('home-calendar')
+    const calendar = await within(calendarCard).findByTestId('appointments-calendar', undefined, {
+      timeout: 5_000,
+    })
+    expect(calendar).toHaveAttribute('data-month', `${TODAY.slice(0, 7)}-01`)
+    // Both seeded visits land today, so the visible month marks exactly one day.
+    expect(within(calendarCard).getByTestId('dashboard-calendar-count')).toHaveTextContent('1')
+    expect(calendar.querySelectorAll('[class*="after:bg-primary"]')).toHaveLength(1)
+    // The habit is one caption line, not a chart.
+    expect(within(calendarCard).getByTestId('home-calendar-caption')).toHaveTextContent(
+      '2 entries · 2 this week',
+    )
+    expect(within(row1).queryAllByRole('img')).toHaveLength(0)
+    expect(screen.queryByTestId('logging-rhythm')).not.toBeInTheDocument()
+
+    const row2 = await screen.findByTestId('dashboard-cards')
+    expect(within(row2).getByTestId('attention-rail')).toBeInTheDocument()
+    const recent = within(row2).getByTestId('recent-journal')
+    expect(within(recent).getAllByTestId(/recent-journal-row-/)).toHaveLength(2)
+    expect(recent).toHaveTextContent('Evening walk')
+
+    // Plan 11 removed the forecast and the Next visit card entirely.
+    expect(screen.queryByTestId('due-forecast')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('next-visit')).not.toBeInTheDocument()
   })
 
-  it('paints every forecast bar solid — no per-bar opacity — and names the accent in the legend', async () => {
+  it('caps Next appointments at four rows while the header counts all of them', async () => {
     const ids = await seedHousehold()
-    // A later-month dose gives the accent tone a bar to paint (the seeded pair
-    // only covers overdue + the next month).
-    await appendVaccination(
-      {
-        petId: ids.bellaId,
-        vaccineTypeId: null,
-        vaccineName: 'FVRCP',
-        vaccinationDate: addDays(TODAY, -300),
-        nextDueDate: addDays(TODAY, 40),
-        vetName: null,
-      },
-      NOW,
-    )
-    renderDashboard()
-
-    const forecast = await screen.findByTestId('due-forecast')
-    const pathOf = (key: string): SVGPathElement | null =>
-      within(forecast).getByTestId(`forecast-bar-${key}`).querySelector('path')
-
-    // Status bars keep their status colour; the forward month is the accent at
-    // full strength (no fill-opacity), so dark cannot read as disabled.
-    expect(pathOf('overdue')).toHaveAttribute('fill', 'var(--status-overdue)')
-    expect(pathOf('2026-12')).toHaveAttribute('fill', 'var(--status-due-soon)')
-    expect(pathOf('2027-01')).toHaveAttribute('fill', 'var(--brand-accent)')
-
-    for (const bar of within(forecast).getAllByTestId(/^forecast-bar-/)) {
-      const path = bar.querySelector('path')
-      expect(path).not.toBeNull()
-      expect(path).not.toHaveAttribute('fill-opacity')
-    }
-
-    // The legend names every colour it uses, including the accent months.
-    expect(forecast).toHaveTextContent('1 overdue dose')
-    expect(forecast).toHaveTextContent('1 due soon')
-    expect(forecast).toHaveTextContent('months ahead')
-    expect(forecast).toHaveTextContent('December is the heavy month — 1 dose.')
-  })
-
-  it('draws the ten-week logging rhythm from the wider journal read', async () => {
-    const ids = await seedHousehold()
-    // Rows older than the newest six: only the wider journal read can see them,
-    // and without them the rhythm would flatten to the limit.
-    for (const day of [18, 19, 20]) {
-      await createJournalEntry(
+    // Four more future visits: six upcoming in total, two past the cap.
+    for (let index = 0; index < 4; index += 1) {
+      await createAppointment(
         {
-          petId: ids.bellaId,
-          kind: 'walk',
-          occurredAt: localInstant(2026, 11, day),
-          note: `Last week ${day}`,
-          durationMinutes: null,
-        },
-        NOW,
-      )
-    }
-    for (const day of [21, 22]) {
-      await createJournalEntry(
-        {
-          petId: ids.bellaId,
-          kind: 'walk',
-          occurredAt: localInstant(2026, 9, day),
-          note: `Oldest week ${day}`,
-          durationMinutes: null,
+          petId: index % 2 === 0 ? ids.bellaId : ids.misoId,
+          clinicName: 'Paws & Claws',
+          purpose: `Later visit ${index + 1}`,
+          scheduledAt: new Date(NOW.getTime() + (index + 3) * 3_600_000).toISOString(),
         },
         NOW,
       )
     }
     renderDashboard()
 
-    const rhythm = await screen.findByTestId('logging-rhythm')
-    expect(within(rhythm).getByTestId('logging-total')).toHaveTextContent('7')
-    expect(rhythm).toHaveTextContent('entries · 90 days')
-    expect(rhythm).toHaveTextContent('2 this week')
-    expect(rhythm).toHaveTextContent('3 last week')
-    expect(rhythm).toHaveTextContent('0.5 / week')
-    expect(
-      within(rhythm).getByRole('img', { name: 'Journal entries per week' }),
-    ).toBeInTheDocument()
+    const card = await screen.findByTestId('next-appointments')
+    expect(within(card).getByTestId('dashboard-next-appointments-count')).toHaveTextContent('6')
+    const rows = within(card).getAllByTestId(/^next-appointment-/)
+    expect(rows).toHaveLength(4)
+    // Soonest first, still.
+    expect(rows[0]).toHaveTextContent('Bella')
+    expect(rows[1]).toHaveTextContent('Miso')
+    // Columns are When · Pet · Status; the trimmed set never prints clinic/purpose.
+    expect(rows[0]).toHaveTextContent(/\d{1,2}:\d{2}/u)
+    expect(within(rows[0]!).getByText('Scheduled')).toBeInTheDocument()
+    expect(card).not.toHaveTextContent('Paws & Claws')
+    expect(card).not.toHaveTextContent('Annual wellness check')
   })
 
   it('lists the actual doses in the needs-attention rail, with per-row drill-downs', async () => {
@@ -290,20 +256,6 @@ describe('F1 dashboard overview (05 F1, 06 M5)', () => {
     expect(misoRow).toHaveTextContent('Miso · FeLV')
     expect(misoRow).toHaveTextContent('due in 10 days')
     expect(misoRow).toHaveAttribute('href', `/pets/${ids.misoId}/vaccinations?status=due_soon`)
-  })
-
-  it('shows every visit on the earliest upcoming day, and the newest journal entries', async () => {
-    await seedHousehold()
-    renderDashboard()
-
-    const nextVisit = await screen.findByTestId('next-visit')
-    expect(nextVisit).toHaveTextContent('Annual wellness check')
-    expect(nextVisit).toHaveTextContent('Dental cleaning')
-    expect(nextVisit).toHaveTextContent('Bella')
-
-    const recent = await screen.findByTestId('recent-journal')
-    expect(within(recent).getAllByTestId(/recent-journal-row-/)).toHaveLength(2)
-    expect(recent).toHaveTextContent('Evening walk')
   })
 
   it('renders the empty household as zero counters and designed chart panels', async () => {
@@ -323,30 +275,27 @@ describe('F1 dashboard overview (05 F1, 06 M5)', () => {
     )
     expect(screen.getByTestId('dashboard-onboarding-add')).toHaveAttribute('href', '/pets?new=1')
 
-    const forecast = await screen.findByTestId('due-forecast')
-    expect(within(forecast).getByTestId('due-forecast-empty')).toHaveTextContent(
-      'No doses on record',
+    const next = await screen.findByTestId('next-appointments')
+    expect(within(next).getByTestId('next-appointments-empty')).toHaveTextContent(
+      'No upcoming visits',
     )
-    expect(within(forecast).queryByRole('img')).not.toBeInTheDocument()
-    expect(within(forecast).getByTestId('due-forecast-empty-action')).toHaveAttribute(
+    expect(within(next).getByTestId('next-appointments-book')).toHaveAttribute(
       'href',
-      '/vaccinations?new=1',
+      '/appointments?new=1',
     )
 
-    const rhythm = await screen.findByTestId('logging-rhythm')
-    expect(within(rhythm).getByTestId('logging-rhythm-empty')).toHaveTextContent(
-      'Nothing logged yet',
+    const calendarCard = await screen.findByTestId('home-calendar')
+    expect(within(calendarCard).getByTestId('home-calendar-caption')).toHaveTextContent(
+      '0 entries · 0 this week',
     )
-    expect(within(rhythm).queryByRole('img')).not.toBeInTheDocument()
-    expect(within(rhythm).getByTestId('logging-rhythm-empty-action')).toHaveAttribute(
-      'href',
-      '/journal',
-    )
+    expect(within(calendarCard).queryByTestId('dashboard-calendar-count')).not.toBeInTheDocument()
+    expect(within(calendarCard).queryByRole('img')).not.toBeInTheDocument()
 
     expect(await screen.findByTestId('attention-empty')).toHaveTextContent(
       'Nothing needs attention',
     )
-    expect(await screen.findByTestId('next-visit-empty')).toBeInTheDocument()
+    expect(screen.queryByTestId('next-visit')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('due-forecast')).not.toBeInTheDocument()
     // No journal rows: the logging panel already says it, so there is no second
     // empty list card.
     expect(screen.queryByTestId('recent-journal')).not.toBeInTheDocument()

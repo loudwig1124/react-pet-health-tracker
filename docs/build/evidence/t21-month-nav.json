@@ -1,0 +1,71 @@
+{
+  "task": "t21-month-nav-probe",
+  "capturedAt": "2026-12-03T14:52:39.079Z",
+  "base": "http://127.0.0.1:4581",
+  "results": [
+    {
+      "scope": "home",
+      "selector": "[data-testid=\"home-calendar\"] [data-testid=\"appointments-calendar\"]",
+      "before": "2026-12-01",
+      "hits": [
+        {
+          "label": "Go to the Previous Month",
+          "box": {
+            "left": 1048.4375,
+            "top": 369,
+            "right": 1076.4375,
+            "bottom": 397
+          },
+          "hit": "DIV.flex h-7 items-center justify-center font-semibold",
+          "hitText": "December 2026"
+        },
+        {
+          "label": "Go to the Next Month",
+          "box": {
+            "left": 1371,
+            "top": 369,
+            "right": 1399,
+            "bottom": 397
+          },
+          "hit": "DIV.flex h-7 items-center justify-center font-semibold",
+          "hitText": "December 2026"
+        }
+      ],
+      "pointerClicked": false,
+      "afterPointer": "2026-12-01",
+      "afterKeyboard": "2027-01-01"
+    },
+    {
+      "scope": "appointments",
+      "selector": "[data-testid=\"appointments-calendar\"]",
+      "before": "2026-12-01",
+      "hits": [
+        {
+          "label": "Go to the Previous Month",
+          "box": {
+            "left": 317,
+            "top": 251,
+            "right": 349,
+            "bottom": 283
+          },
+          "hit": "DIV.flex h-9 items-center justify-center font-semibold",
+          "hitText": "December 2026"
+        },
+        {
+          "label": "Go to the Next Month",
+          "box": {
+            "left": 559,
+            "top": 251,
+            "right": 591,
+            "bottom": 283
+          },
+          "hit": "DIV.flex h-9 items-center justify-center font-semibold",
+          "hitText": "December 2026"
+        }
+      ],
+      "pointerClicked": false,
+      "afterPointer": "2026-12-01",
+      "afterKeyboard": "2027-01-01"
+    }
+  ]
+}

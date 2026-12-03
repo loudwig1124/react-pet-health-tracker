@@ -17,7 +17,7 @@
 
 import { dueDatePhrase } from '@/lib/due-phrase'
 import { addDays, compareDateKeys, localDayOfInstant, todayKey } from '@/lib/rules/calendar'
-import type { Appointment, DateKey, IsoInstant, Pet, Vaccination } from '@/lib/rules/types'
+import type { Appointment, DateKey, Pet, Vaccination } from '@/lib/rules/types'
 import {
   currentDoses,
   doseDueStatus,
@@ -83,8 +83,17 @@ export interface HouseholdAttention {
   dueSoonPets: number
   /** Every current dose that needs attention, worst first (the F1 rail). */
   attention: AttentionDose[]
-  /** Scheduled visits whose local day is today (F2 appointments badge). */
+  /**
+   * Scheduled visits whose local day is today. Kept for the dashboard's "today"
+   * reads; the F2 appointments badge counts `upcomingVisits` (t13).
+   */
   todayVisits: number
+  /**
+   * Scheduled visits strictly after `now` — the same rule the repository's
+   * Upcoming view and `/appointments` apply. This backs the Appointments badge
+   * (t13); the hook narrows the appointments to the current pet scope.
+   */
+  upcomingVisits: number
   /** Scheduled visits whose local day falls in the Monday–Sunday week (counter 4). */
   visitsThisWeek: number
   today: DateKey
@@ -103,6 +112,15 @@ export interface HouseholdAttentionInput {
 const ATTENTION_RANK: Record<AttentionDose['status'], number> = {
   overdue: 0,
   due_soon: 1,
+}
+
+/**
+ * The Upcoming rule shared by the repository, `/appointments` and the F2 badge:
+ * a visit is upcoming when it is still `scheduled` and its instant is strictly
+ * after the clock (02 §3). ISO-instant string comparison, as the repository does.
+ */
+export function isUpcomingVisit(appointment: Appointment, now: Date): boolean {
+  return appointment.status === 'scheduled' && appointment.scheduledAt > now.toISOString()
 }
 
 /** Every scheduled visit's local day, keyed by appointment id. */
@@ -191,9 +209,13 @@ export function computeHouseholdAttention(input: HouseholdAttentionInput): House
   const days = scheduledDays(input.appointments)
   let todayVisits = 0
   let visitsThisWeek = 0
+  let upcomingVisits = 0
   for (const appointment of input.appointments) {
     if (appointment.status !== 'scheduled') {
       continue
+    }
+    if (isUpcomingVisit(appointment, input.now)) {
+      upcomingVisits += 1
     }
     const day = days.get(appointment.id)
     if (day === undefined) {
@@ -213,57 +235,9 @@ export function computeHouseholdAttention(input: HouseholdAttentionInput): House
     dueSoonPets,
     attention,
     todayVisits,
+    upcomingVisits,
     visitsThisWeek,
     today,
     week,
-  }
-}
-
-export interface UpcomingVisit {
-  appointment: Appointment
-  petLabel: string
-  day: DateKey
-}
-
-export interface NextVisitDay {
-  day: DateKey
-  visits: UpcomingVisit[]
-}
-
-/**
- * "Next visit lists every visit on the earliest upcoming day" (03 §3). A visit
- * is upcoming by the same rule the repository uses: scheduled and strictly after
- * `now`; `Household` names a visit whose pet was deleted.
- */
-export function nextVisitDay(
-  appointments: readonly Appointment[],
-  pets: readonly AttentionPet[],
-  now: Date,
-): NextVisitDay | null {
-  const nowIso: IsoInstant = now.toISOString()
-  const petNames = new Map(pets.map((pet) => [pet.id, pet.name] as const))
-
-  const upcoming = appointments
-    .filter((appointment) => appointment.status === 'scheduled' && appointment.scheduledAt > nowIso)
-    .map((appointment) => ({
-      appointment,
-      petLabel:
-        appointment.petId === null ? 'Household' : (petNames.get(appointment.petId) ?? 'Household'),
-      day: localDayOfInstant(appointment.scheduledAt),
-    }))
-    .sort(
-      (left, right) =>
-        left.day.localeCompare(right.day) ||
-        left.appointment.scheduledAt.localeCompare(right.appointment.scheduledAt) ||
-        left.appointment.id.localeCompare(right.appointment.id),
-    )
-
-  const first = upcoming[0]
-  if (first === undefined) {
-    return null
-  }
-  return {
-    day: first.day,
-    visits: upcoming.filter((visit) => visit.day === first.day),
   }
 }

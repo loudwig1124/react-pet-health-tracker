@@ -1,0 +1,88 @@
+{
+  "task": "t5-section-page-head",
+  "viewport": "1024x768",
+  "rule": "choose the larger size that keeps the meta on one line at 1024; mockup spacing puts the table tops at 254/236 with tolerance ≤ 256",
+  "note": "tableTopLimit null / gateApplied false = the 256 px mockup tolerance does not apply to Records (taller search card) or Journal (no table); both sizes are still measured and reported for those two pages against their own geometry.",
+  "evidence": [
+    {
+      "section": "appointments",
+      "viewport": "1024x768",
+      "chosen": {
+        "fontSize": "24px",
+        "lineHeight": "30px",
+        "metaLines": 1,
+        "tableTop": 236
+      },
+      "fallback": {
+        "fontSize": "20px",
+        "lineHeight": "26px",
+        "metaLines": 1,
+        "tableTop": 233
+      },
+      "tableTopLimit": 256,
+      "gateApplied": true,
+      "chosenIsLarger": true,
+      "chosenPasses": true
+    },
+    {
+      "section": "vaccinations",
+      "viewport": "1024x768",
+      "chosen": {
+        "fontSize": "24px",
+        "lineHeight": "30px",
+        "metaLines": 1,
+        "tableTop": 254
+      },
+      "fallback": {
+        "fontSize": "20px",
+        "lineHeight": "26px",
+        "metaLines": 1,
+        "tableTop": 251
+      },
+      "tableTopLimit": 256,
+      "gateApplied": true,
+      "chosenIsLarger": true,
+      "chosenPasses": true
+    },
+    {
+      "section": "records",
+      "viewport": "1024x768",
+      "chosen": {
+        "fontSize": "24px",
+        "lineHeight": "30px",
+        "metaLines": 1,
+        "tableTop": 282
+      },
+      "fallback": {
+        "fontSize": "20px",
+        "lineHeight": "26px",
+        "metaLines": 1,
+        "tableTop": 278
+      },
+      "tableTopLimit": null,
+      "gateApplied": false,
+      "chosenIsLarger": true,
+      "chosenPasses": true
+    },
+    {
+      "section": "journal",
+      "viewport": "1024x768",
+      "chosen": {
+        "fontSize": "24px",
+        "lineHeight": "30px",
+        "metaLines": 1,
+        "tableTop": 306
+      },
+      "fallback": {
+        "fontSize": "20px",
+        "lineHeight": "26px",
+        "metaLines": 1,
+        "tableTop": 302
+      },
+      "tableTopLimit": null,
+      "gateApplied": false,
+      "chosenIsLarger": true,
+      "chosenPasses": true
+    }
+  ]
+}

@@ -166,7 +166,7 @@ re-captured screenshots**, not only by the suite:
 
 | Defect | Fixed in | Before (evidence) | After (evidence) |
 | --- | --- | --- | --- |
-| Dashboard left-column void under “Next visit”; duplicated “Pets · 3 pets” | t11 (desktop-dev) | `shots/m5-1440-dashboard.png`, `shots/m5-1024-dashboard.png` | `shots/m6-1440-dashboard.png`, `shots/m6-1024-dashboard.png` (+ `shots/polish-1280-dashboard.png`) |
+| Dashboard left-column void under “Next visit” (that card was later removed by plan 11); duplicated “Pets · 3 pets” | t11 (desktop-dev) | `shots/m5-1440-dashboard.png`, `shots/m5-1024-dashboard.png` | `shots/m6-1440-dashboard.png`, `shots/m6-1024-dashboard.png` (+ `shots/polish-1280-dashboard.png`) |
 | `/journal` showed two primary “Log entry” buttons | t12 (journal-dev) | `shots/m5-1440-journal.png`, `shots/m5-1024-journal.png` | `shots/m6-1440-journal.png`, `shots/m6-1024-journal.png` |
 | Pets pinned identity column painted an opaque band at rest | t13 (pets-dev) | `shots/m5-1440-pets.png`, `shots/m5-1024-pets.png` | `shots/m6-1440-pets.png`, `shots/m6-1024-pets.png` |
 
@@ -383,17 +383,22 @@ documented limitations above and the deferred v1.1 features named in `00-PLAN.md
 | --- | --- |
 | Verdict | **PASS — PetLog delivery accepted** |
 | Date | 2026-12-03 (Asia/Manila) |
-| Signed by | verifier (final gate t31) · reviewer (delivery re-read t32) |
-| Frozen tree | `pet-health-react/` after t5–t31 (nav 02 band, option C first slot + Household breadcrumb, About Species/Breed, Home KPI strip 40 px numbers/caption grammar, MERGE-01 repair + guard); no `src/**` change in this docs pass |
-| Final gate | **514 Vitest · 92/92 Playwright (Chromium) · 184.7 kB first load (200) · 16.6 kB CSS (35)** |
-| Gate reports | [`GATE-t5`](./GATE-t5.md) · [`GATE-t10`](./GATE-t10.md) · [`GATE-t12`](./GATE-t12.md) · [`verify-t3`](./evidence/verify-t3-report.md) · [`verify-t8`](./evidence/verify-t8-report.md) · [`verify-t21`](./evidence/verify-t21-report.md) · [`verify-t24`](./evidence/verify-t24-report.md) · [`verify-t28`](./evidence/verify-t28-report.md) · [`verify-t31`](./evidence/verify-t31-report.md) |
+| Signed by | verifier (final gate t31; Home rounds, see the gate reports) · reviewer (delivery re-read t32) · this Home docs refresh |
+| Frozen tree | `pet-health-react/` after t5–t31 plus the plan-09 section page head and the plan-11/12 Home work (composition, dead-code cleanup, calendar, shared-calendar pointer fix); no `src/**` change in this docs pass |
+| Final gate | **current full gate (Home round, build 23:32:18): 552 Vitest (71 files) · 125/125 Playwright (Chromium, 22 specs) · 187.4 kB first load (200) · 17.1 kB CSS (35)** |
+| Gate reports | [`GATE-t5`](./GATE-t5.md) · [`GATE-t10`](./GATE-t10.md) · [`GATE-t12`](./GATE-t12.md) · [`verify-t3`](./evidence/verify-t3-report.md) · [`verify-t8`](./evidence/verify-t8-report.md) · [`verify-t21`](./evidence/verify-t21-report.md) · [`verify-t24`](./evidence/verify-t24-report.md) · [`verify-t28`](./evidence/verify-t28-report.md) · [`verify-t31`](./evidence/verify-t31-report.md) · [`t18`](./evidence/t18-report.md) (plan 11) · [`t21`](./evidence/t21-report.md) (Home calendar) · [`t30`](./evidence/t30-report.md) (calendar pointers) |
 | Independent review | [`review-t9`](./evidence/review-t9-report.md) (t4 closed) · [`review-t26`](./evidence/review-t26-report.md) (delivery) · [`review-t29`](./evidence/review-t29-report.md) (strip delta; MERGE-01 raised) · t32 (this record) |
 
 ### 9.1 · What shipped since release one
 
 - **PetLog identity + raster mark.** The visible product is **PetLog**; internal data identifiers are unchanged (`pet-health` IndexedDB, `pet-health.*` storage keys, package/repo). The owner's two-swoosh artwork ships as `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png` and `icon-512.png` (rounded corners masked); `PetLogMark` paints the 192 px export, the wordmark sits in the sidebar brand row, and there is **exactly one mark** in the shell (the band draws no logo). See [07](../plan/07-petlog-redesign.md) and the README identity section.
-- **Dark theme + pre-paint script.** A second palette in `src/styles/tokens.css` (`:root.dark`), applied by the inline pre-paint script before the first frame (no flash) and the header tri-state toggle (system → light → dark; `pet-health.theme.v1`). The whole app — band, sidebar, cards, charts, chips — was captured in both themes; no light surface survives in dark.
-- **nav 02 · Weight & Air band + D1 Quiet sidebar + KPI Home.** One **76 px** band with **no visible page title and no icons** in the section nav ([02 design notes](../design/nav/02-weight-air/NOTES.md)): the leading **sidebar toggle** (34 px, `aria-expanded` + `aria-controls="pets-sidebar"`; absent below 1024) + a 1×24 hairline rule, then the **scope line** — `Household · N pets` on household routes, or the **breadcrumb** `Household › Bella` on pet paths (the `Household` half is a link home; full at ≥1280, degraded to the plain `Household` link at 1024, hidden below 1024). Then **five text links on every route**: the **first slot is scope-relative** (`Home` at household level, `Overview` inside a pet), and the current item is **16/700 ink + a 6 px accent dot** (15/700 at 1024), siblings 13/500 muted (12/500 at 1024); hover is ink only and **no state paints a fill, underline, 2 px rule or caret**. The right cluster is **Search / theme / avatar only** (Search icon 36 px; label ≥1440). The one `h1` is **visually hidden** (`page-title`, first in DOM, old strings); the pet descriptor lives in the **About card** (Owner, Born, **Species**, **Breed**, Age, Sex, Microchip; breed falls back to “Not recorded”). The sidebar is **pets-only** (brand row, `PETS`, All pets + count, 52 px pet rows with status right-aligned in tabular figures, Add pet under the last row; 280 px ≥1280 / 248 px 1024–1279 / 72 px rail) and selection is **700 weight + a 2 px accent avatar ring — no fill**. Home is the flat KPI strip with **overline labels**, a **7-bucket solid due forecast** (overdue + six forward months; every positive bar solid; the zero month keeps the approved dashed placeholder; heavy month named in the annotation; legend overdue/due-soon/months ahead) and the 10-week logging rhythm (hand-rolled SVG, no chart library). The vaccinations table has **one Manage action per row** (Edit this dose / Add a dose); the palette opens from header Search and shows focus through the caret + accent search glyph.
+- **Dark theme + pre-paint script.** A second palette in `src/styles/tokens.css` (`:root.dark`), applied by the inline pre-paint script before the first frame (no flash) and the header tri-state toggle (system → light → dark; `pet-health.theme.v1`). The whole app — band, sidebar, cards, calendar, tables, chips — was captured in both themes; no light surface survives in dark.
+- **nav 02 · Weight & Air band + D1 Quiet sidebar + KPI Home.** One **76 px** band with **no visible page title and no icons** in the section nav ([02 design notes](../design/nav/02-weight-air/NOTES.md)): the leading **sidebar toggle** (34 px, `aria-expanded` + `aria-controls="pets-sidebar"`; absent below 1024) + a 1×24 hairline rule, then the **scope line** — `Household · N pets` on household routes, or the **breadcrumb** `Household › Bella` on pet paths (the `Household` half is a link home; full at ≥1280, degraded to the plain `Household` link at 1024, hidden below 1024). Then **five text links on every route**: the **first slot is scope-relative** (`Home` at household level, `Overview` inside a pet), and the current item is **16/700 ink + a 6 px accent dot** (15/700 at 1024), siblings 13/500 muted (12/500 at 1024); hover is ink only and **no state paints a fill, underline, 2 px rule or caret**. The right cluster is **Search / theme / avatar only** (Search icon 36 px; label ≥1440). The route's one `h1` is `page-title`: the visible V1 section head on the four section pages ([plan 09](../plan/09-section-page-head.md)), visually hidden on the heading-free routes; the pet descriptor lives in the **About card** (Owner, Born, **Species**, **Breed**, Age, Sex, Microchip; breed falls back to “Not recorded”). The sidebar is **pets-only** (brand row, `PETS`, All pets + count, 52 px pet rows with status right-aligned in tabular figures, Add pet under the last row; 280 px ≥1280 / 248 px 1024–1279 / 72 px rail) and selection is **700 weight + a 2 px accent avatar ring — no fill**. Home is the flat KPI strip with **overline labels** over the plan-11/12 composition — **Next appointments + Calendar** (both 280 px; the calendar marks the month's visit days and a day click deep-links to the filtered `/appointments?day=…`) and **Needs attention + Recent journal** (natural, 186 px) — with the logging habit as one caption line on the calendar card and **no chart on Home**. The vaccinations table has **one Manage action per row** (Edit this dose / Add a dose); the palette opens from header Search and shows focus through the caret + accent search glyph.
+- **Home composition + Home calendar (plan 11 implemented; plan 12 is the documentation reference).** Below the greeting row and the KPI strip, Home is two content rows, and the written record matches the delivered code exactly ([plan 11](../plan/11-home-composition.md) marked implemented; Flutter comparison reference [plan 12](../plan/12-flutter-parity.md)):
+  - **Row 1 — Next appointments (wide) + Calendar (narrow), pinned 280 px.** `NextAppointmentsCard` shows at most **4** upcoming visits, soonest first, columns `When · Pet · Status`, with the full count in the header chip, `All appointments` as the header link and the `No upcoming visits` + `Book visit` empty state; the rows come from the dashboard's already-loaded appointments via `buildUpcomingAppointments` (no second query). `HomeCalendarCard` wraps the **same shared `AppointmentCalendar` the Appointments page uses** (one implementation; the optional `compact` prop is the only difference): the visible month's scheduled-visit days are marked (fixture **6**: 04–09 Dec; demo **6**: 05, 07, 10, 14, 19, 24 Dec), the header carries the count chip, a day click deep-links to `/appointments?day=YYYY-MM-DD` (fixture `2026-12-04` → one filtered row; Back restores Home unchanged), and month arrows work by real pointer and keyboard. The **logging habit is one caption line** on that card (`6 entries · 6 this week` fixture; `60 entries · 14 this week` demo) from the existing `buildLoggingRhythm`; `LoggingRhythmCard` and the chart are gone.
+  - **Row 2 — Needs attention (wide) + Recent journal (narrow), natural height.** Measured **186 px** at 1440 with the journal card stretched to the row (Home-round fixture); the attention rail keeps its live dose list and `View all vaccinations`, the journal its 3–6 rows by breakpoint and `View all`.
+  - **Measured and removed.** Row 1 is **280.0 px on both cards** with equal tops/bottoms at 1440 light/dark and 1280 (Δ 0); row 2 is natural (186 px at 1440 and 167 px at 1280 in the Home-round fixture; the demo household's longer lists make it 320 px). Below 1200 the rows collapse and the calendar + Recent journal hide, while Next appointments + Needs attention stay; no document overflow at 1440/1280/1024. The due forecast and the Next visit card are **deleted, not hidden** (`DueForecastCard`, `NextVisit`, `buildDueForecast`, `nextVisitDay`), and no `due-forecast` / `forecast-bar-*` / `logging-rhythm` / `next-visit` node exists; `svg[role="img"]` on Home is **0**.
+  - **Evidence.** Reports [`t18`](./evidence/t18-report.md) (54/54 checks) and [`t21`](./evidence/t21-report.md) (44/44 checks; raw [`t21-home-calendar.json`](./evidence/t21-home-calendar.json)); frames `docs/build/shots/t21-home-1440-light.png`, `-1440-dark.png`, `-1280-light.png`, `-1024-light.png`, `t21-home-calendar-1440.png`, `t21-home-demo-1440-light.png` and `t21-appointments-day-1440.png`. The gate on that tree: **552 Vitest tests (71 files) · 125/125 Playwright · 187.4/200 kB first load · 17.1/35 kB CSS**.
 - **KPI strip polish + MERGE-01 repair.** The Home strip leads with **40 px / 700 / tabular** numbers (strip-only `--text-kpi`; the greeting stays 28 px), one caption grammar — *Pets in the household / Pets with a past-due dose / Pets due within the N-day window / Visits booked Mon–Sun* — with no repeated count, and the hover/focus arrow retained. The t29 whole-tree review found the same `tailwind-merge` size/colour trap outside the strip; **t30** repaired all seven sites (sidebar status/Add pet/empty state, records cells, journal chips, attention detail) with the t27 pattern (size in a plain class/wrapper, colour through `cn()`) and added `src/lib/__tests__/class-merge-guard.test.ts` (source guard; 66 files / **514** tests) plus `e2e/typography.spec.ts` (rendered sizes both themes; full suite **92/92**). **t31** verified the seven rendered sizes (12/13/12/13/13/13/12 px), the guard RED→GREEN probe, and no collateral.
 
 - **Path scope + removed `?pet=` scheme.** `/pets/:petId` and the four `/pets/:petId/{appointments,vaccinations,records,journal}` sections are the only pet scope; the household `?pet=` query filter was removed and legacy links redirect (replace-state) to the scoped path, preserving other query state. Unknown ids land on the household view with a visible `role="status"` notice, not a 404. See [`GATE-t12`](./GATE-t12.md) §5.
@@ -411,9 +416,13 @@ documented limitations above and the deferred v1.1 features named in `00-PLAN.md
 | t8 (nav 01 title band) | 511 | 84/84 | 185.2 kB | 16.8 kB | the pre-nav-02 shell; largest lazy 24.3/90 |
 | t21 (nav 02 / option C) | 512 | 87/87 | 184.6 kB | 16.6 kB | one verifier defect (About card) fixed by t22 |
 | t28 (KPI strip) | 513 | 90/90 | 184.7 kB | 16.6 kB | 40 px numbers, one caption grammar, arrow retained; zero month dashed; 0 console/page errors |
-| **t31 (final)** | **514** | **92/92** | **184.7 kB** | **16.6 kB** | MERGE-01 repair + guard (66 files/514); largest lazy 24.3/90; all JS 345.2 kB/84; 0 console/page errors |
+| t31 (v2 shell delivery) | 514 | 92/92 | 184.7 kB | 16.6 kB | MERGE-01 repair + guard (66 files/514); largest lazy 24.3/90; all JS 345.2 kB/84; 0 console/page errors |
+| Home round · plan 11 (build 21:15:58; `t18-report`) | 540 | 111/111 | 185.2 kB | 16.7 kB | Next appointments + Logging row 1 280 px, row 2 186 px; forecast + Next visit deleted; 69 unit files; all JS 343.8 kB/85 |
+| **Home round · calendar (build 23:32:18; `t21-report`) — current** | **552** | **125/125** | **187.4 kB** | **17.1 kB** | the shared Calendar replaces the logging chart (row 1 280 px, row 2 186 px); 71 unit files; 22 specs; all JS **344.9 kB/85**; largest lazy 24.3/90; 320 DOM nodes; 0 console/page errors |
 
-**Honest limits:** the final Playwright run is **Chromium-only** (Safari/Firefox untested); the t8 verifier applied **one labelled `oxfmt` repair** to `src/lib/__tests__/shell.test.ts` (whitespace only, diff [`t8-format-repair.diff`](./evidence/t8-format-repair.diff); t7's format claim was stale) and re-ran the gate; and the **1024 band is metric-compressed** to fit five links + both badges (active 15/700, rest 12/500, breadcrumb 10 px; measured 475/475 with 12.3 px slack — no clip, but dense). Focus states were first captured in the P4 phase (the t3/t24 frames are the record). The MERGE-01 source guard scans `src/**/*.tsx` `cn()` calls and excludes variant-prefixed classes by design (they merge in their own group); the rendered `e2e/typography.spec.ts` covers the seven repaired surfaces in both themes.
+The two Home-round rows are the later plan-11/12 work; `t18-report` and `t21-report` are its evidence filenames (task numbers recur across rounds, so the rows are labelled by build and report).
+
+**Honest limits:** every gate in this table is **Chromium-only** (Safari/Firefox untested); the t8 verifier applied **one labelled `oxfmt` repair** to `src/lib/__tests__/shell.test.ts` (whitespace only, diff [`t8-format-repair.diff`](./evidence/t8-format-repair.diff); t7's format claim was stale) and re-ran the gate; and the **1024 band is metric-compressed** to fit five links + both badges (active 15/700, rest 12/500, breadcrumb 10 px; measured 475/475 with 12.3 px slack — no clip, but dense). The current Home-round gate (23:32:18) ran its unit step with `--maxWorkers=2` because the host was heavily loaded: **552/552** passed there, while the canonical default-parallel `pnpm test` flaked on unrelated lazy-chunk/Suspense timing tests in the same period (each passed in isolation); format:check was **282 files clean**. Focus states were first captured in the P4 phase (the t3/t24 frames are the record). The MERGE-01 source guard scans `src/**/*.tsx` `cn()` calls and excludes variant-prefixed classes by design (they merge in their own group); the rendered `e2e/typography.spec.ts` covers the seven repaired surfaces in both themes.
 
 ### 9.3 · Supersession inventory
 
@@ -424,9 +433,11 @@ documented limitations above and the deferred v1.1 features named in `00-PLAN.md
 | `layout.spec.ts:160` | “the header hosts no toggle” reverses; the header hosts the **only** toggle and the sidebar none | nav 01 decision, retained by nav 02: the band owns the only toggle (leading edge); the sidebar keeps none |
 
 The second documented supersession — the old h1 pin at `main.left + 24` — is **obsolete rather than
-relaxed**: nav 02 has no visible title, so there is nothing to pin; the sr-only h1 is asserted ≤1×1 and
-the replacements are stricter in the ways that matter (toggle at the gutter + 1×24 rule, scope-line/nav
-start stability, exactly one current link, the 1024 five-link fit). It was re-declared in t12 → t15 → t16
+relaxed**: the nav 02 band has no visible title, so there is nothing to pin there; the Home h1 is sr-only and
+asserted ≤1×1, and the replacements are stricter in the ways that matter (toggle at the gutter + 1×24 rule,
+scope-line/nav start stability, exactly one current link, the 1024 five-link fit). Plan 09 later restored a
+visible section head, so on the four section pages the single `h1` is the route-owned page head, not a band
+title (see [plan 09](../plan/09-section-page-head.md)). It was re-declared in t12 → t15 → t16
 → t20; see [`verify-t21`](./evidence/verify-t21-report.md) §4. Changed assertions since the t11 tree are
 listed there (layout, shell, dashboard, journal, schedule); no `test.skip`, `.only` or `fixme` exists in
 the suite, and no other assertion was silently relaxed.
@@ -438,12 +449,18 @@ the suite, and no other assertion was silently relaxed.
 - **Sections set** — exactly one current nav link when the route maps to one: a section route marks its
   section, `/` marks `Home`, a pet home marks the first slot (`Overview`); `/pets`, `/profile` and the
   404 mark none (the first slot is at rest). The current item is 16/700 + the 6 px dot +
-  `aria-current="page"`; the sr-only h1 is never `aria-current`.
+  `aria-current="page"`; the route h1 is never `aria-current`.
 - **Pets set** — exactly one sidebar row (`sidebar-pet-<id>`) when a pet is selected; none on household
   routes. The sidebar marker is **kept**: a pet route has 2 `aria-current` nodes by design, one per set —
   not a defect and not a duplicate to remove.
 
 ### 9.5 · Known and open (recorded, not fixed in code by this docs pass)
+
+- **Home row 2 is natural height (accepted).** Since plan 11 the row is no longer stretched to a chart: at
+  1440 the fixture measures **186 px** for both cards with the `Recent journal` card stretching to the row
+  (t21), and 167 px at 1280. When one list is shorter than the other, page background shows under the shorter
+  card — data-dependent and accepted, not a defect. The old “background strip under `Recent journal`” note is
+  obsolete (the journal card now stretches).
 
 1. **Stale code comments (doc-only).** `src/lib/shell.ts:132-141` still describes the nav 01 promotion
    rule (“the current section is promoted into the h1”); `src/lib/shell.ts:167-168` repeats it in the
@@ -451,14 +468,14 @@ the suite, and no other assertion was silently relaxed.
    row is “four (or five) siblings”. nav 02 keeps all five on every route and has no visible title.
    Comments only; a one-line doc pass on the next code touch is enough.
 2. **Per-set `aria-current` cardinality assertion (test-only).** The permanent specs assert the expected
-   current element (and the sr-only h1 not-current); `layout.spec` asserts exactly one current link in
+   current element (and the route h1 not-current); `layout.spec` asserts exactly one current link in
    its viewport loop, but there is no count assertion per set in the suite — “exactly one
    `[aria-current="page"]` inside `#topnav` / `#pets-sidebar`” is evidenced by the t21/t24 harness JSON.
    Recommend adding one count assertion per set.
-3. **Demo-date rollover (cosmetic).** The demo seed is relative to “today”; post-midnight captures show
-   2/3/4/5/1/0/7 where the fixed-date design mock reads 2/3/7/2/1/0/7. The 7-bar contract (overdue +
-   six forward months) and labels are correct; the design's digits are tied to its fixed mock date. Not
-   a defect.
+3. **Demo-date rollover (cosmetic).** The demo seed is relative to “today”, so post-midnight captures of the
+   Home calendar mark different days than a fixed-date design mock (the design's dates are tied to its mock
+   date). The shipped contract — the visible month's scheduled-and-future visit days are marked and the count
+   chip matches — is correct; not a defect.
 4. **1024 band density (accepted compression).** At 1024 with five links and both badges the band
    compresses the active label to 15/700, siblings to 12/500 and the breadcrumb to a 10 px `Household`
    link; it fits (475/475, 12.3 px slack, no clip) but is visibly denser than 1440. Recorded as the
@@ -474,8 +491,18 @@ the suite, and no other assertion was silently relaxed.
   fixed by t22; t24 ran the delivery-candidate gate; t28 verified the KPI strip delta; t31 verified the
   MERGE-01 repair, the seven rendered sizes and the guard RED→GREEN probe. The only verifier repair in the cycle is the
   t8 whitespace `oxfmt` fix noted above.
-- **Docs re-read (t25/t32):** t25 updated plans 00–06, this document, `e2e/README.md` and `README.md` to nav 02;
+- **Home rounds (plan 11/12; reports [`t18`](./evidence/t18-report.md), [`t21`](./evidence/t21-report.md), [`t30`](./evidence/t30-report.md)):** plan 11 composition (Next appointments + Logging row 1
+  280 px; forecast and Next visit deleted), the dead `nextVisitDay` cleanup (t19), the calendar-for-logging
+  change with marked visit days, day deep link and the one caption line (t20/t21), and the shared month
+  arrows' pointer fix + re-verification (t29/t30). Evidence: [`t18`](./evidence/t18-report.md),
+  [`t21`](./evidence/t21-report.md), [`t30`](./evidence/t30-report.md); each report lists the assertions it
+  changed. No gate was skipped.
+- **Docs re-read (t25/t32 plus this Home docs pass):** t25 updated plans 00–06, this document, `e2e/README.md` and `README.md` to nav 02;
   t32 refreshed the final gate numbers (514/92/92/184.7/16.6), added the KPI strip + MERGE-01 record, and
-  kept release one as history. No `src/**` or test file was changed by either docs pass; no git command was run.
-  The four low items above are recorded, not silently fixed.
+  kept release one as history. **This Home docs pass refreshed the Home record**: ACCEPTANCE §9, `README.md` and
+  `e2e/README.md` now describe the shipped composition (Next appointments + Calendar, logging as one caption
+  line), list the removed `DueForecastCard` / `NextVisit` / `LoggingRhythmCard` and the new
+  `NextAppointmentsCard` / `HomeCalendarCard`, cite the current gate numbers, mark plan 11 implemented and
+  name plan 12 as the Flutter documentation reference. No `src/**` or test file was changed by any docs pass;
+  no git command was run. The four low items above are recorded, not silently fixed.
 - **No agent committed anything.** The owner authorises the delivery commit.

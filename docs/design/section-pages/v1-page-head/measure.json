@@ -1,0 +1,2573 @@
+{
+  "variant": "v1-page-head",
+  "title": "V1 page head \u2014 Appointments / Vaccinations (pet scope, Bella)",
+  "source": {
+    "html": "index.html",
+    "url": "file:///Users/daniel/Documents/Coding%20Projects/School/School%20Project%20(AppDev)/pet-health-react/docs/design/section-pages/v1-page-head/index.html",
+    "renderedFrom": "file://"
+  },
+  "renderedAt": "2026-12-03T07:42:17.307Z",
+  "deviceScaleFactor": 1,
+  "pages": {
+    "vaccinations": {
+      "1440-light": {
+        "page": "vaccinations",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 280,
+          "bottom": 900,
+          "width": 280,
+          "height": 900,
+          "borderRight": "1px"
+        },
+        "band": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76,
+          "borderBottomWidth": "1px",
+          "borderBottomColor": "rgb(236, 231, 225)",
+          "background": "rgb(250, 248, 245)",
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "bandContent": {
+          "toggle": {
+            "left": 304,
+            "top": 20.5,
+            "right": 338,
+            "bottom": 54.5,
+            "width": 34,
+            "height": 34
+          },
+          "rule": {
+            "left": 350,
+            "top": 25.5,
+            "right": 351,
+            "bottom": 49.5,
+            "width": 1,
+            "height": 24
+          },
+          "overline": {
+            "left": 363,
+            "top": 30.5,
+            "right": 507.7,
+            "bottom": 44.5,
+            "width": 144.7,
+            "height": 14,
+            "text": "Household \u203a Bella",
+            "fontSize": "11px",
+            "letterSpacing": "1.54px",
+            "displayed": true
+          },
+          "nav": {
+            "left": 519.7,
+            "top": 19.5,
+            "right": 1231.9,
+            "bottom": 55.5,
+            "width": 712.2,
+            "height": 36
+          },
+          "current": {
+            "left": 706.4,
+            "top": 19.5,
+            "right": 865.7,
+            "bottom": 55.5,
+            "width": 159.3,
+            "height": 36,
+            "label": "Vaccinations",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "color": "rgb(27, 26, 24)",
+            "dot": {
+              "left": 718.4,
+              "top": 34.5,
+              "right": 724.4,
+              "bottom": 40.5,
+              "width": 6,
+              "height": 6
+            },
+            "badge": {
+              "left": 837.7,
+              "top": 29.5,
+              "right": 853.7,
+              "bottom": 45.5,
+              "width": 16,
+              "height": 16
+            }
+          },
+          "actions": {
+            "box": {
+              "left": 1243.9,
+              "top": 19.5,
+              "right": 1416,
+              "bottom": 55.5,
+              "width": 172.1,
+              "height": 36
+            },
+            "search": {
+              "left": 1243.9,
+              "top": 19.5,
+              "right": 1332,
+              "bottom": 55.5,
+              "width": 88.1,
+              "height": 36,
+              "labelDisplay": "block"
+            },
+            "theme": {
+              "left": 1338,
+              "top": 19.5,
+              "right": 1374,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            },
+            "owner": {
+              "left": 1380,
+              "top": 19.5,
+              "right": 1416,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            }
+          }
+        },
+        "content": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1160,
+          "height": 824,
+          "paddingTop": "24px",
+          "paddingLeft": "24px",
+          "paddingRight": "24px",
+          "scrollHeight": 824,
+          "clientHeight": 824
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "top": 100,
+            "right": 1416,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "title": {
+            "left": 304,
+            "top": 100,
+            "right": 486.7,
+            "bottom": 130,
+            "width": 182.7,
+            "height": 30,
+            "text": "Vaccinations",
+            "textWidth": 137.1,
+            "fontSize": "24px",
+            "lineHeight": "30px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.24px",
+            "color": "rgb(27, 26, 24)"
+          },
+          "meta": {
+            "left": 304,
+            "top": 138,
+            "right": 486.7,
+            "bottom": 156,
+            "width": 182.7,
+            "height": 18,
+            "text": "Bella \u00b7 8 doses \u00b7 1 overdue",
+            "textWidth": 182.7,
+            "fontSize": "13px",
+            "lineHeight": "18px",
+            "color": "rgb(107, 102, 96)",
+            "overdueColor": "rgb(179, 38, 30)"
+          },
+          "blockHeight": 56
+        },
+        "action": {
+          "left": 1266.6,
+          "top": 112,
+          "right": 1416,
+          "bottom": 144,
+          "width": 149.4,
+          "height": 32,
+          "centerY": 128,
+          "text": "Add vaccination",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "backgroundColor": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)",
+          "borderRadius": "10px",
+          "icon": {
+            "left": 1277.6,
+            "top": 120,
+            "right": 1293.6,
+            "bottom": 136,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "headCenter": {
+          "headCenterY": 128,
+          "deltaActionVsHead": 0
+        },
+        "secondaryRow": {
+          "left": 304,
+          "top": 180,
+          "right": 1416,
+          "bottom": 230,
+          "width": 1112,
+          "height": 50,
+          "controls": [
+            {
+              "left": 304,
+              "top": 198,
+              "right": 423,
+              "bottom": 230,
+              "width": 119,
+              "height": "32px",
+              "value": "All statuses",
+              "fontSize": "14px"
+            },
+            {
+              "left": 435,
+              "top": 198,
+              "right": 566,
+              "bottom": 230,
+              "width": 131,
+              "height": "32px",
+              "value": "All vaccines",
+              "fontSize": "14px"
+            }
+          ],
+          "groups": []
+        },
+        "table": {
+          "card": {
+            "left": 304,
+            "top": 254,
+            "right": 1416,
+            "bottom": 655.5,
+            "width": 1112,
+            "height": 401.5,
+            "borderRadius": "16px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderColor": "rgb(236, 231, 225)"
+          },
+          "headerRow": {
+            "left": 305,
+            "top": 255,
+            "right": 1415,
+            "bottom": 295,
+            "width": 1110,
+            "height": 40
+          },
+          "firstRow": {
+            "left": 305,
+            "top": 295,
+            "right": 1415,
+            "bottom": 340,
+            "width": 1110,
+            "height": 45
+          },
+          "rowCount": 8,
+          "lastRowBottom": 654.5,
+          "headerLabels": [
+            "Pet",
+            "Vaccine",
+            "Given",
+            "Next due",
+            "Status",
+            "Vet",
+            "Actions"
+          ],
+          "firstRowText": [
+            "Bella",
+            "Deworming",
+            "19 Oct 2026",
+            "17 Jan 2027",
+            "Up to date",
+            "Dr. Ana Cruz",
+            "Manage"
+          ]
+        },
+        "alignments": {
+          "leftEdges": {
+            "title": 304,
+            "meta": 304,
+            "secondaryRow": 304,
+            "table": 304
+          },
+          "rightEdges": {
+            "action": 1416,
+            "table": 1416
+          },
+          "bandBottomY": 76,
+          "firstContentRowY": 100,
+          "secondaryRowY": 180,
+          "tableTopY": 254
+        }
+      },
+      "1440-dark": {
+        "page": "vaccinations",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 280,
+          "bottom": 900,
+          "width": 280,
+          "height": 900,
+          "borderRight": "1px"
+        },
+        "band": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76,
+          "borderBottomWidth": "1px",
+          "borderBottomColor": "rgb(46, 52, 58)",
+          "background": "rgb(20, 23, 26)",
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "bandContent": {
+          "toggle": {
+            "left": 304,
+            "top": 20.5,
+            "right": 338,
+            "bottom": 54.5,
+            "width": 34,
+            "height": 34
+          },
+          "rule": {
+            "left": 350,
+            "top": 25.5,
+            "right": 351,
+            "bottom": 49.5,
+            "width": 1,
+            "height": 24
+          },
+          "overline": {
+            "left": 363,
+            "top": 30.5,
+            "right": 507.7,
+            "bottom": 44.5,
+            "width": 144.7,
+            "height": 14,
+            "text": "Household \u203a Bella",
+            "fontSize": "11px",
+            "letterSpacing": "1.54px",
+            "displayed": true
+          },
+          "nav": {
+            "left": 519.7,
+            "top": 19.5,
+            "right": 1231.9,
+            "bottom": 55.5,
+            "width": 712.2,
+            "height": 36
+          },
+          "current": {
+            "left": 706.4,
+            "top": 19.5,
+            "right": 865.7,
+            "bottom": 55.5,
+            "width": 159.3,
+            "height": 36,
+            "label": "Vaccinations",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "color": "rgb(244, 241, 236)",
+            "dot": {
+              "left": 718.4,
+              "top": 34.5,
+              "right": 724.4,
+              "bottom": 40.5,
+              "width": 6,
+              "height": 6
+            },
+            "badge": {
+              "left": 837.7,
+              "top": 29.5,
+              "right": 853.7,
+              "bottom": 45.5,
+              "width": 16,
+              "height": 16
+            }
+          },
+          "actions": {
+            "box": {
+              "left": 1243.9,
+              "top": 19.5,
+              "right": 1416,
+              "bottom": 55.5,
+              "width": 172.1,
+              "height": 36
+            },
+            "search": {
+              "left": 1243.9,
+              "top": 19.5,
+              "right": 1332,
+              "bottom": 55.5,
+              "width": 88.1,
+              "height": 36,
+              "labelDisplay": "block"
+            },
+            "theme": {
+              "left": 1338,
+              "top": 19.5,
+              "right": 1374,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            },
+            "owner": {
+              "left": 1380,
+              "top": 19.5,
+              "right": 1416,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            }
+          }
+        },
+        "content": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1160,
+          "height": 824,
+          "paddingTop": "24px",
+          "paddingLeft": "24px",
+          "paddingRight": "24px",
+          "scrollHeight": 824,
+          "clientHeight": 824
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "top": 100,
+            "right": 1416,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "title": {
+            "left": 304,
+            "top": 100,
+            "right": 486.7,
+            "bottom": 130,
+            "width": 182.7,
+            "height": 30,
+            "text": "Vaccinations",
+            "textWidth": 137.1,
+            "fontSize": "24px",
+            "lineHeight": "30px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.24px",
+            "color": "rgb(244, 241, 236)"
+          },
+          "meta": {
+            "left": 304,
+            "top": 138,
+            "right": 486.7,
+            "bottom": 156,
+            "width": 182.7,
+            "height": 18,
+            "text": "Bella \u00b7 8 doses \u00b7 1 overdue",
+            "textWidth": 182.7,
+            "fontSize": "13px",
+            "lineHeight": "18px",
+            "color": "rgb(169, 163, 155)",
+            "overdueColor": "rgb(255, 122, 112)"
+          },
+          "blockHeight": 56
+        },
+        "action": {
+          "left": 1266.6,
+          "top": 112,
+          "right": 1416,
+          "bottom": 144,
+          "width": 149.4,
+          "height": 32,
+          "centerY": 128,
+          "text": "Add vaccination",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "backgroundColor": "rgb(87, 199, 182)",
+          "color": "rgb(13, 17, 19)",
+          "borderRadius": "10px",
+          "icon": {
+            "left": 1277.6,
+            "top": 120,
+            "right": 1293.6,
+            "bottom": 136,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "headCenter": {
+          "headCenterY": 128,
+          "deltaActionVsHead": 0
+        },
+        "secondaryRow": {
+          "left": 304,
+          "top": 180,
+          "right": 1416,
+          "bottom": 230,
+          "width": 1112,
+          "height": 50,
+          "controls": [
+            {
+              "left": 304,
+              "top": 198,
+              "right": 423,
+              "bottom": 230,
+              "width": 119,
+              "height": "32px",
+              "value": "All statuses",
+              "fontSize": "14px"
+            },
+            {
+              "left": 435,
+              "top": 198,
+              "right": 566,
+              "bottom": 230,
+              "width": 131,
+              "height": "32px",
+              "value": "All vaccines",
+              "fontSize": "14px"
+            }
+          ],
+          "groups": []
+        },
+        "table": {
+          "card": {
+            "left": 304,
+            "top": 254,
+            "right": 1416,
+            "bottom": 655.5,
+            "width": 1112,
+            "height": 401.5,
+            "borderRadius": "16px",
+            "backgroundColor": "rgb(29, 34, 39)",
+            "borderColor": "rgb(46, 52, 58)"
+          },
+          "headerRow": {
+            "left": 305,
+            "top": 255,
+            "right": 1415,
+            "bottom": 295,
+            "width": 1110,
+            "height": 40
+          },
+          "firstRow": {
+            "left": 305,
+            "top": 295,
+            "right": 1415,
+            "bottom": 340,
+            "width": 1110,
+            "height": 45
+          },
+          "rowCount": 8,
+          "lastRowBottom": 654.5,
+          "headerLabels": [
+            "Pet",
+            "Vaccine",
+            "Given",
+            "Next due",
+            "Status",
+            "Vet",
+            "Actions"
+          ],
+          "firstRowText": [
+            "Bella",
+            "Deworming",
+            "19 Oct 2026",
+            "17 Jan 2027",
+            "Up to date",
+            "Dr. Ana Cruz",
+            "Manage"
+          ]
+        },
+        "alignments": {
+          "leftEdges": {
+            "title": 304,
+            "meta": 304,
+            "secondaryRow": 304,
+            "table": 304
+          },
+          "rightEdges": {
+            "action": 1416,
+            "table": 1416
+          },
+          "bandBottomY": 76,
+          "firstContentRowY": 100,
+          "secondaryRowY": 180,
+          "tableTopY": 254
+        }
+      },
+      "1024-light": {
+        "page": "vaccinations",
+        "theme": "light",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "documentScrollWidth": 1024,
+        "documentScrollHeight": 768,
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 248,
+          "bottom": 768,
+          "width": 248,
+          "height": 768,
+          "borderRight": "1px"
+        },
+        "band": {
+          "left": 248,
+          "top": 0,
+          "right": 1024,
+          "bottom": 76,
+          "width": 776,
+          "height": 76,
+          "borderBottomWidth": "1px",
+          "borderBottomColor": "rgb(236, 231, 225)",
+          "background": "rgb(250, 248, 245)",
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "bandContent": {
+          "toggle": {
+            "left": 272,
+            "top": 20.5,
+            "right": 306,
+            "bottom": 54.5,
+            "width": 34,
+            "height": 34
+          },
+          "rule": {
+            "left": 310,
+            "top": 25.5,
+            "right": 311,
+            "bottom": 49.5,
+            "width": 1,
+            "height": 24
+          },
+          "overline": {
+            "left": 315,
+            "top": 30.5,
+            "right": 394.1,
+            "bottom": 44.5,
+            "width": 79.1,
+            "height": 14,
+            "text": "Household \u203a Bella",
+            "fontSize": "10px",
+            "letterSpacing": "1.4px",
+            "displayed": true
+          },
+          "nav": {
+            "left": 398.1,
+            "top": 19.5,
+            "right": 874,
+            "bottom": 55.5,
+            "width": 475.9,
+            "height": 36
+          },
+          "current": {
+            "left": 553,
+            "top": 19.5,
+            "right": 702.9,
+            "bottom": 55.5,
+            "width": 149.8,
+            "height": 36,
+            "label": "Vaccinations",
+            "fontSize": "15px",
+            "fontWeight": "700",
+            "color": "rgb(27, 26, 24)",
+            "dot": {
+              "left": 563,
+              "top": 34.5,
+              "right": 569,
+              "bottom": 40.5,
+              "width": 6,
+              "height": 6
+            },
+            "badge": {
+              "left": 676.9,
+              "top": 29.5,
+              "right": 692.9,
+              "bottom": 45.5,
+              "width": 16,
+              "height": 16
+            }
+          },
+          "actions": {
+            "box": {
+              "left": 878,
+              "top": 19.5,
+              "right": 1000,
+              "bottom": 55.5,
+              "width": 122,
+              "height": 36
+            },
+            "search": {
+              "left": 878,
+              "top": 19.5,
+              "right": 916,
+              "bottom": 55.5,
+              "width": 38,
+              "height": 36,
+              "labelDisplay": "none"
+            },
+            "theme": {
+              "left": 922,
+              "top": 19.5,
+              "right": 958,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            },
+            "owner": {
+              "left": 964,
+              "top": 19.5,
+              "right": 1000,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            }
+          }
+        },
+        "content": {
+          "left": 248,
+          "top": 76,
+          "right": 1024,
+          "bottom": 768,
+          "width": 776,
+          "height": 692,
+          "paddingTop": "24px",
+          "paddingLeft": "24px",
+          "paddingRight": "24px",
+          "scrollHeight": 692,
+          "clientHeight": 692
+        },
+        "head": {
+          "box": {
+            "left": 272,
+            "top": 100,
+            "right": 1000,
+            "bottom": 156,
+            "width": 728,
+            "height": 56
+          },
+          "title": {
+            "left": 272,
+            "top": 100,
+            "right": 454.7,
+            "bottom": 130,
+            "width": 182.7,
+            "height": 30,
+            "text": "Vaccinations",
+            "textWidth": 137.1,
+            "fontSize": "24px",
+            "lineHeight": "30px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.24px",
+            "color": "rgb(27, 26, 24)"
+          },
+          "meta": {
+            "left": 272,
+            "top": 138,
+            "right": 454.7,
+            "bottom": 156,
+            "width": 182.7,
+            "height": 18,
+            "text": "Bella \u00b7 8 doses \u00b7 1 overdue",
+            "textWidth": 182.7,
+            "fontSize": "13px",
+            "lineHeight": "18px",
+            "color": "rgb(107, 102, 96)",
+            "overdueColor": "rgb(179, 38, 30)"
+          },
+          "blockHeight": 56
+        },
+        "action": {
+          "left": 850.6,
+          "top": 112,
+          "right": 1000,
+          "bottom": 144,
+          "width": 149.4,
+          "height": 32,
+          "centerY": 128,
+          "text": "Add vaccination",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "backgroundColor": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)",
+          "borderRadius": "10px",
+          "icon": {
+            "left": 861.6,
+            "top": 120,
+            "right": 877.6,
+            "bottom": 136,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "headCenter": {
+          "headCenterY": 128,
+          "deltaActionVsHead": 0
+        },
+        "secondaryRow": {
+          "left": 272,
+          "top": 180,
+          "right": 1000,
+          "bottom": 230,
+          "width": 728,
+          "height": 50,
+          "controls": [
+            {
+              "left": 272,
+              "top": 198,
+              "right": 391,
+              "bottom": 230,
+              "width": 119,
+              "height": "32px",
+              "value": "All statuses",
+              "fontSize": "14px"
+            },
+            {
+              "left": 403,
+              "top": 198,
+              "right": 534,
+              "bottom": 230,
+              "width": 131,
+              "height": "32px",
+              "value": "All vaccines",
+              "fontSize": "14px"
+            }
+          ],
+          "groups": []
+        },
+        "table": {
+          "card": {
+            "left": 272,
+            "top": 254,
+            "right": 1000,
+            "bottom": 655.5,
+            "width": 728,
+            "height": 401.5,
+            "borderRadius": "16px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderColor": "rgb(236, 231, 225)"
+          },
+          "headerRow": {
+            "left": 273,
+            "top": 255,
+            "right": 999,
+            "bottom": 295,
+            "width": 726,
+            "height": 40
+          },
+          "firstRow": {
+            "left": 273,
+            "top": 295,
+            "right": 999,
+            "bottom": 340,
+            "width": 726,
+            "height": 45
+          },
+          "rowCount": 8,
+          "lastRowBottom": 654.5,
+          "headerLabels": [
+            "Pet",
+            "Vaccine",
+            "Given",
+            "Next due",
+            "Status",
+            "Vet",
+            "Actions"
+          ],
+          "firstRowText": [
+            "Bella",
+            "Deworming",
+            "19 Oct 2026",
+            "17 Jan 2027",
+            "Up to date",
+            "Dr. Ana Cruz",
+            "Manage"
+          ]
+        },
+        "alignments": {
+          "leftEdges": {
+            "title": 272,
+            "meta": 272,
+            "secondaryRow": 272,
+            "table": 272
+          },
+          "rightEdges": {
+            "action": 1000,
+            "table": 1000
+          },
+          "bandBottomY": 76,
+          "firstContentRowY": 100,
+          "secondaryRowY": 180,
+          "tableTopY": 254
+        }
+      }
+    },
+    "appointments": {
+      "1440-light": {
+        "page": "appointments",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 280,
+          "bottom": 900,
+          "width": 280,
+          "height": 900,
+          "borderRight": "1px"
+        },
+        "band": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76,
+          "borderBottomWidth": "1px",
+          "borderBottomColor": "rgb(236, 231, 225)",
+          "background": "rgb(250, 248, 245)",
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "bandContent": {
+          "toggle": {
+            "left": 304,
+            "top": 20.5,
+            "right": 338,
+            "bottom": 54.5,
+            "width": 34,
+            "height": 34
+          },
+          "rule": {
+            "left": 350,
+            "top": 25.5,
+            "right": 351,
+            "bottom": 49.5,
+            "width": 1,
+            "height": 24
+          },
+          "overline": {
+            "left": 363,
+            "top": 30.5,
+            "right": 507.7,
+            "bottom": 44.5,
+            "width": 144.7,
+            "height": 14,
+            "text": "Household \u203a Bella",
+            "fontSize": "11px",
+            "letterSpacing": "1.54px",
+            "displayed": true
+          },
+          "nav": {
+            "left": 519.7,
+            "top": 19.5,
+            "right": 1231.9,
+            "bottom": 55.5,
+            "width": 712.2,
+            "height": 36
+          },
+          "current": {
+            "left": 595.5,
+            "top": 19.5,
+            "right": 749.4,
+            "bottom": 55.5,
+            "width": 154,
+            "height": 36,
+            "label": "Appointments",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "color": "rgb(27, 26, 24)",
+            "dot": {
+              "left": 607.5,
+              "top": 34.5,
+              "right": 613.5,
+              "bottom": 40.5,
+              "width": 6,
+              "height": 6
+            },
+            "badge": null
+          },
+          "actions": {
+            "box": {
+              "left": 1243.9,
+              "top": 19.5,
+              "right": 1416,
+              "bottom": 55.5,
+              "width": 172.1,
+              "height": 36
+            },
+            "search": {
+              "left": 1243.9,
+              "top": 19.5,
+              "right": 1332,
+              "bottom": 55.5,
+              "width": 88.1,
+              "height": 36,
+              "labelDisplay": "block"
+            },
+            "theme": {
+              "left": 1338,
+              "top": 19.5,
+              "right": 1374,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            },
+            "owner": {
+              "left": 1380,
+              "top": 19.5,
+              "right": 1416,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            }
+          }
+        },
+        "content": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1160,
+          "height": 824,
+          "paddingTop": "24px",
+          "paddingLeft": "24px",
+          "paddingRight": "24px",
+          "scrollHeight": 824,
+          "clientHeight": 824
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "top": 100,
+            "right": 1416,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "title": {
+            "left": 304,
+            "top": 100,
+            "right": 455.8,
+            "bottom": 130,
+            "width": 151.8,
+            "height": 30,
+            "text": "Appointments",
+            "textWidth": 151.8,
+            "fontSize": "24px",
+            "lineHeight": "30px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.24px",
+            "color": "rgb(27, 26, 24)"
+          },
+          "meta": {
+            "left": 304,
+            "top": 138,
+            "right": 455.8,
+            "bottom": 156,
+            "width": 151.8,
+            "height": 18,
+            "text": "Bella \u00b7 1 visit",
+            "textWidth": 81.5,
+            "fontSize": "13px",
+            "lineHeight": "18px",
+            "color": "rgb(107, 102, 96)",
+            "overdueColor": null
+          },
+          "blockHeight": 56
+        },
+        "action": {
+          "left": 1307.7,
+          "top": 112,
+          "right": 1416,
+          "bottom": 144,
+          "width": 108.3,
+          "height": 32,
+          "centerY": 128,
+          "text": "Book visit",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "backgroundColor": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)",
+          "borderRadius": "10px",
+          "icon": {
+            "left": 1318.7,
+            "top": 120,
+            "right": 1334.7,
+            "bottom": 136,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "headCenter": {
+          "headCenterY": 128,
+          "deltaActionVsHead": 0
+        },
+        "secondaryRow": {
+          "left": 304,
+          "top": 180,
+          "right": 1416,
+          "bottom": 212,
+          "width": 1112,
+          "height": 32,
+          "controls": [
+            {
+              "left": 304,
+              "top": 180,
+              "right": 391.5,
+              "bottom": 212,
+              "width": 87.5,
+              "height": 32,
+              "label": "Upcoming",
+              "pressed": "true",
+              "background": "rgb(245, 241, 235)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            {
+              "left": 399.5,
+              "top": 180,
+              "right": 448.4,
+              "bottom": 212,
+              "width": 48.9,
+              "height": 32,
+              "label": "Past",
+              "pressed": "false",
+              "background": "rgba(0, 0, 0, 0)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            {
+              "left": 460.4,
+              "top": 180,
+              "right": 515.8,
+              "bottom": 212,
+              "width": 55.4,
+              "height": 32,
+              "label": "Table",
+              "pressed": "true",
+              "background": "rgb(245, 241, 235)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            {
+              "left": 523.8,
+              "top": 180,
+              "right": 603.2,
+              "bottom": 212,
+              "width": 79.3,
+              "height": 32,
+              "label": "Calendar",
+              "pressed": "false",
+              "background": "rgba(0, 0, 0, 0)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            }
+          ],
+          "groups": [
+            {
+              "left": 304,
+              "top": 180,
+              "right": 448.4,
+              "bottom": 212,
+              "width": 144.4,
+              "height": 32
+            },
+            {
+              "left": 460.4,
+              "top": 180,
+              "right": 603.2,
+              "bottom": 212,
+              "width": 142.8,
+              "height": 32
+            }
+          ]
+        },
+        "table": {
+          "card": {
+            "left": 304,
+            "top": 236,
+            "right": 1416,
+            "bottom": 322.5,
+            "width": 1112,
+            "height": 86.5,
+            "borderRadius": "16px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderColor": "rgb(236, 231, 225)"
+          },
+          "headerRow": {
+            "left": 305,
+            "top": 237,
+            "right": 1415,
+            "bottom": 277,
+            "width": 1110,
+            "height": 40
+          },
+          "firstRow": {
+            "left": 305,
+            "top": 277,
+            "right": 1415,
+            "bottom": 321.5,
+            "width": 1110,
+            "height": 44.5
+          },
+          "rowCount": 1,
+          "lastRowBottom": 321.5,
+          "headerLabels": [
+            "When",
+            "Pet",
+            "Clinic",
+            "Purpose",
+            "Status",
+            "Actions"
+          ],
+          "firstRowText": [
+            "Sat 05 Dec 09:30",
+            "Bella",
+            "Paws & Claws Veterinary Clinic",
+            "Annual wellness check",
+            "Scheduled",
+            "Manage"
+          ]
+        },
+        "alignments": {
+          "leftEdges": {
+            "title": 304,
+            "meta": 304,
+            "secondaryRow": 304,
+            "table": 304
+          },
+          "rightEdges": {
+            "action": 1416,
+            "table": 1416
+          },
+          "bandBottomY": 76,
+          "firstContentRowY": 100,
+          "secondaryRowY": 180,
+          "tableTopY": 236
+        }
+      },
+      "1440-dark": {
+        "page": "appointments",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 280,
+          "bottom": 900,
+          "width": 280,
+          "height": 900,
+          "borderRight": "1px"
+        },
+        "band": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76,
+          "borderBottomWidth": "1px",
+          "borderBottomColor": "rgb(46, 52, 58)",
+          "background": "rgb(20, 23, 26)",
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "bandContent": {
+          "toggle": {
+            "left": 304,
+            "top": 20.5,
+            "right": 338,
+            "bottom": 54.5,
+            "width": 34,
+            "height": 34
+          },
+          "rule": {
+            "left": 350,
+            "top": 25.5,
+            "right": 351,
+            "bottom": 49.5,
+            "width": 1,
+            "height": 24
+          },
+          "overline": {
+            "left": 363,
+            "top": 30.5,
+            "right": 507.7,
+            "bottom": 44.5,
+            "width": 144.7,
+            "height": 14,
+            "text": "Household \u203a Bella",
+            "fontSize": "11px",
+            "letterSpacing": "1.54px",
+            "displayed": true
+          },
+          "nav": {
+            "left": 519.7,
+            "top": 19.5,
+            "right": 1231.9,
+            "bottom": 55.5,
+            "width": 712.2,
+            "height": 36
+          },
+          "current": {
+            "left": 595.5,
+            "top": 19.5,
+            "right": 749.4,
+            "bottom": 55.5,
+            "width": 154,
+            "height": 36,
+            "label": "Appointments",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "color": "rgb(244, 241, 236)",
+            "dot": {
+              "left": 607.5,
+              "top": 34.5,
+              "right": 613.5,
+              "bottom": 40.5,
+              "width": 6,
+              "height": 6
+            },
+            "badge": null
+          },
+          "actions": {
+            "box": {
+              "left": 1243.9,
+              "top": 19.5,
+              "right": 1416,
+              "bottom": 55.5,
+              "width": 172.1,
+              "height": 36
+            },
+            "search": {
+              "left": 1243.9,
+              "top": 19.5,
+              "right": 1332,
+              "bottom": 55.5,
+              "width": 88.1,
+              "height": 36,
+              "labelDisplay": "block"
+            },
+            "theme": {
+              "left": 1338,
+              "top": 19.5,
+              "right": 1374,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            },
+            "owner": {
+              "left": 1380,
+              "top": 19.5,
+              "right": 1416,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            }
+          }
+        },
+        "content": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1160,
+          "height": 824,
+          "paddingTop": "24px",
+          "paddingLeft": "24px",
+          "paddingRight": "24px",
+          "scrollHeight": 824,
+          "clientHeight": 824
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "top": 100,
+            "right": 1416,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "title": {
+            "left": 304,
+            "top": 100,
+            "right": 455.8,
+            "bottom": 130,
+            "width": 151.8,
+            "height": 30,
+            "text": "Appointments",
+            "textWidth": 151.8,
+            "fontSize": "24px",
+            "lineHeight": "30px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.24px",
+            "color": "rgb(244, 241, 236)"
+          },
+          "meta": {
+            "left": 304,
+            "top": 138,
+            "right": 455.8,
+            "bottom": 156,
+            "width": 151.8,
+            "height": 18,
+            "text": "Bella \u00b7 1 visit",
+            "textWidth": 81.5,
+            "fontSize": "13px",
+            "lineHeight": "18px",
+            "color": "rgb(169, 163, 155)",
+            "overdueColor": null
+          },
+          "blockHeight": 56
+        },
+        "action": {
+          "left": 1307.7,
+          "top": 112,
+          "right": 1416,
+          "bottom": 144,
+          "width": 108.3,
+          "height": 32,
+          "centerY": 128,
+          "text": "Book visit",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "backgroundColor": "rgb(87, 199, 182)",
+          "color": "rgb(13, 17, 19)",
+          "borderRadius": "10px",
+          "icon": {
+            "left": 1318.7,
+            "top": 120,
+            "right": 1334.7,
+            "bottom": 136,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "headCenter": {
+          "headCenterY": 128,
+          "deltaActionVsHead": 0
+        },
+        "secondaryRow": {
+          "left": 304,
+          "top": 180,
+          "right": 1416,
+          "bottom": 212,
+          "width": 1112,
+          "height": 32,
+          "controls": [
+            {
+              "left": 304,
+              "top": 180,
+              "right": 391.5,
+              "bottom": 212,
+              "width": 87.5,
+              "height": 32,
+              "label": "Upcoming",
+              "pressed": "true",
+              "background": "rgb(38, 44, 50)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            {
+              "left": 399.5,
+              "top": 180,
+              "right": 448.4,
+              "bottom": 212,
+              "width": 48.9,
+              "height": 32,
+              "label": "Past",
+              "pressed": "false",
+              "background": "rgba(0, 0, 0, 0)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            {
+              "left": 460.4,
+              "top": 180,
+              "right": 515.8,
+              "bottom": 212,
+              "width": 55.4,
+              "height": 32,
+              "label": "Table",
+              "pressed": "true",
+              "background": "rgb(38, 44, 50)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            {
+              "left": 523.8,
+              "top": 180,
+              "right": 603.2,
+              "bottom": 212,
+              "width": 79.3,
+              "height": 32,
+              "label": "Calendar",
+              "pressed": "false",
+              "background": "rgba(0, 0, 0, 0)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            }
+          ],
+          "groups": [
+            {
+              "left": 304,
+              "top": 180,
+              "right": 448.4,
+              "bottom": 212,
+              "width": 144.4,
+              "height": 32
+            },
+            {
+              "left": 460.4,
+              "top": 180,
+              "right": 603.2,
+              "bottom": 212,
+              "width": 142.8,
+              "height": 32
+            }
+          ]
+        },
+        "table": {
+          "card": {
+            "left": 304,
+            "top": 236,
+            "right": 1416,
+            "bottom": 322.5,
+            "width": 1112,
+            "height": 86.5,
+            "borderRadius": "16px",
+            "backgroundColor": "rgb(29, 34, 39)",
+            "borderColor": "rgb(46, 52, 58)"
+          },
+          "headerRow": {
+            "left": 305,
+            "top": 237,
+            "right": 1415,
+            "bottom": 277,
+            "width": 1110,
+            "height": 40
+          },
+          "firstRow": {
+            "left": 305,
+            "top": 277,
+            "right": 1415,
+            "bottom": 321.5,
+            "width": 1110,
+            "height": 44.5
+          },
+          "rowCount": 1,
+          "lastRowBottom": 321.5,
+          "headerLabels": [
+            "When",
+            "Pet",
+            "Clinic",
+            "Purpose",
+            "Status",
+            "Actions"
+          ],
+          "firstRowText": [
+            "Sat 05 Dec 09:30",
+            "Bella",
+            "Paws & Claws Veterinary Clinic",
+            "Annual wellness check",
+            "Scheduled",
+            "Manage"
+          ]
+        },
+        "alignments": {
+          "leftEdges": {
+            "title": 304,
+            "meta": 304,
+            "secondaryRow": 304,
+            "table": 304
+          },
+          "rightEdges": {
+            "action": 1416,
+            "table": 1416
+          },
+          "bandBottomY": 76,
+          "firstContentRowY": 100,
+          "secondaryRowY": 180,
+          "tableTopY": 236
+        }
+      },
+      "1024-light": {
+        "page": "appointments",
+        "theme": "light",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "documentScrollWidth": 1024,
+        "documentScrollHeight": 768,
+        "sidebar": {
+          "left": 0,
+          "top": 0,
+          "right": 248,
+          "bottom": 768,
+          "width": 248,
+          "height": 768,
+          "borderRight": "1px"
+        },
+        "band": {
+          "left": 248,
+          "top": 0,
+          "right": 1024,
+          "bottom": 76,
+          "width": 776,
+          "height": 76,
+          "borderBottomWidth": "1px",
+          "borderBottomColor": "rgb(236, 231, 225)",
+          "background": "rgb(250, 248, 245)",
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "bandContent": {
+          "toggle": {
+            "left": 272,
+            "top": 20.5,
+            "right": 306,
+            "bottom": 54.5,
+            "width": 34,
+            "height": 34
+          },
+          "rule": {
+            "left": 310,
+            "top": 25.5,
+            "right": 311,
+            "bottom": 49.5,
+            "width": 1,
+            "height": 24
+          },
+          "overline": {
+            "left": 315,
+            "top": 30.5,
+            "right": 394.1,
+            "bottom": 44.5,
+            "width": 79.1,
+            "height": 14,
+            "text": "Household \u203a Bella",
+            "fontSize": "10px",
+            "letterSpacing": "1.4px",
+            "displayed": true
+          },
+          "nav": {
+            "left": 398.1,
+            "top": 19.5,
+            "right": 874,
+            "bottom": 55.5,
+            "width": 475.9,
+            "height": 36
+          },
+          "current": {
+            "left": 460,
+            "top": 19.5,
+            "right": 601.8,
+            "bottom": 55.5,
+            "width": 141.8,
+            "height": 36,
+            "label": "Appointments",
+            "fontSize": "15px",
+            "fontWeight": "700",
+            "color": "rgb(27, 26, 24)",
+            "dot": {
+              "left": 470,
+              "top": 34.5,
+              "right": 476,
+              "bottom": 40.5,
+              "width": 6,
+              "height": 6
+            },
+            "badge": null
+          },
+          "actions": {
+            "box": {
+              "left": 878,
+              "top": 19.5,
+              "right": 1000,
+              "bottom": 55.5,
+              "width": 122,
+              "height": 36
+            },
+            "search": {
+              "left": 878,
+              "top": 19.5,
+              "right": 916,
+              "bottom": 55.5,
+              "width": 38,
+              "height": 36,
+              "labelDisplay": "none"
+            },
+            "theme": {
+              "left": 922,
+              "top": 19.5,
+              "right": 958,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            },
+            "owner": {
+              "left": 964,
+              "top": 19.5,
+              "right": 1000,
+              "bottom": 55.5,
+              "width": 36,
+              "height": 36
+            }
+          }
+        },
+        "content": {
+          "left": 248,
+          "top": 76,
+          "right": 1024,
+          "bottom": 768,
+          "width": 776,
+          "height": 692,
+          "paddingTop": "24px",
+          "paddingLeft": "24px",
+          "paddingRight": "24px",
+          "scrollHeight": 692,
+          "clientHeight": 692
+        },
+        "head": {
+          "box": {
+            "left": 272,
+            "top": 100,
+            "right": 1000,
+            "bottom": 156,
+            "width": 728,
+            "height": 56
+          },
+          "title": {
+            "left": 272,
+            "top": 100,
+            "right": 423.8,
+            "bottom": 130,
+            "width": 151.8,
+            "height": 30,
+            "text": "Appointments",
+            "textWidth": 151.8,
+            "fontSize": "24px",
+            "lineHeight": "30px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.24px",
+            "color": "rgb(27, 26, 24)"
+          },
+          "meta": {
+            "left": 272,
+            "top": 138,
+            "right": 423.8,
+            "bottom": 156,
+            "width": 151.8,
+            "height": 18,
+            "text": "Bella \u00b7 1 visit",
+            "textWidth": 81.5,
+            "fontSize": "13px",
+            "lineHeight": "18px",
+            "color": "rgb(107, 102, 96)",
+            "overdueColor": null
+          },
+          "blockHeight": 56
+        },
+        "action": {
+          "left": 891.7,
+          "top": 112,
+          "right": 1000,
+          "bottom": 144,
+          "width": 108.3,
+          "height": 32,
+          "centerY": 128,
+          "text": "Book visit",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "backgroundColor": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)",
+          "borderRadius": "10px",
+          "icon": {
+            "left": 902.7,
+            "top": 120,
+            "right": 918.7,
+            "bottom": 136,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "headCenter": {
+          "headCenterY": 128,
+          "deltaActionVsHead": 0
+        },
+        "secondaryRow": {
+          "left": 272,
+          "top": 180,
+          "right": 1000,
+          "bottom": 212,
+          "width": 728,
+          "height": 32,
+          "controls": [
+            {
+              "left": 272,
+              "top": 180,
+              "right": 359.5,
+              "bottom": 212,
+              "width": 87.5,
+              "height": 32,
+              "label": "Upcoming",
+              "pressed": "true",
+              "background": "rgb(245, 241, 235)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            {
+              "left": 367.5,
+              "top": 180,
+              "right": 416.4,
+              "bottom": 212,
+              "width": 48.9,
+              "height": 32,
+              "label": "Past",
+              "pressed": "false",
+              "background": "rgba(0, 0, 0, 0)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            {
+              "left": 428.4,
+              "top": 180,
+              "right": 483.8,
+              "bottom": 212,
+              "width": 55.4,
+              "height": 32,
+              "label": "Table",
+              "pressed": "true",
+              "background": "rgb(245, 241, 235)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            },
+            {
+              "left": 491.8,
+              "top": 180,
+              "right": 571.2,
+              "bottom": 212,
+              "width": 79.3,
+              "height": 32,
+              "label": "Calendar",
+              "pressed": "false",
+              "background": "rgba(0, 0, 0, 0)",
+              "fontSize": "14px",
+              "fontWeight": "500"
+            }
+          ],
+          "groups": [
+            {
+              "left": 272,
+              "top": 180,
+              "right": 416.4,
+              "bottom": 212,
+              "width": 144.4,
+              "height": 32
+            },
+            {
+              "left": 428.4,
+              "top": 180,
+              "right": 571.2,
+              "bottom": 212,
+              "width": 142.8,
+              "height": 32
+            }
+          ]
+        },
+        "table": {
+          "card": {
+            "left": 272,
+            "top": 236,
+            "right": 1000,
+            "bottom": 322.5,
+            "width": 728,
+            "height": 86.5,
+            "borderRadius": "16px",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderColor": "rgb(236, 231, 225)"
+          },
+          "headerRow": {
+            "left": 273,
+            "top": 237,
+            "right": 1043.4,
+            "bottom": 277,
+            "width": 770.4,
+            "height": 40
+          },
+          "firstRow": {
+            "left": 273,
+            "top": 277,
+            "right": 1043.4,
+            "bottom": 321.5,
+            "width": 770.4,
+            "height": 44.5
+          },
+          "rowCount": 1,
+          "lastRowBottom": 321.5,
+          "headerLabels": [
+            "When",
+            "Pet",
+            "Clinic",
+            "Purpose",
+            "Status",
+            "Actions"
+          ],
+          "firstRowText": [
+            "Sat 05 Dec 09:30",
+            "Bella",
+            "Paws & Claws Veterinary Clinic",
+            "Annual wellness check",
+            "Scheduled",
+            "Manage"
+          ]
+        },
+        "alignments": {
+          "leftEdges": {
+            "title": 272,
+            "meta": 272,
+            "secondaryRow": 272,
+            "table": 272
+          },
+          "rightEdges": {
+            "action": 1000,
+            "table": 1000
+          },
+          "bandBottomY": 76,
+          "firstContentRowY": 100,
+          "secondaryRowY": 180,
+          "tableTopY": 236
+        }
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "name": "vaccinations-1440-light.png",
+      "path": "screenshots/vaccinations-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "expected": {
+        "width": 1440,
+        "height": 900
+      },
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    {
+      "name": "vaccinations-1440-dark.png",
+      "path": "screenshots/vaccinations-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "expected": {
+        "width": 1440,
+        "height": 900
+      },
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    {
+      "name": "vaccinations-1024-light.png",
+      "path": "screenshots/vaccinations-1024-light.png",
+      "width": 1024,
+      "height": 768,
+      "expected": {
+        "width": 1024,
+        "height": 768
+      },
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    {
+      "name": "appointments-1440-light.png",
+      "path": "screenshots/appointments-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "expected": {
+        "width": 1440,
+        "height": 900
+      },
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    {
+      "name": "appointments-1440-dark.png",
+      "path": "screenshots/appointments-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "expected": {
+        "width": 1440,
+        "height": 900
+      },
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    {
+      "name": "appointments-1024-light.png",
+      "path": "screenshots/appointments-1024-light.png",
+      "width": 1024,
+      "height": 768,
+      "expected": {
+        "width": 1024,
+        "height": 768
+      },
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "vaccinations-1440-light: png is exactly 1440x900",
+      "status": "passed",
+      "detail": "1440x900"
+    },
+    {
+      "id": "vaccinations-1440-light: no external request",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "vaccinations-1440-light: no page error",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "vaccinations-1440-light: no horizontal overflow",
+      "status": "passed",
+      "detail": "scrollWidth 1440 <= 1440"
+    },
+    {
+      "id": "vaccinations-1440-light: page fits without scrolling",
+      "status": "passed",
+      "detail": "scrollHeight 824 vs clientHeight 824"
+    },
+    {
+      "id": "vaccinations-1440-light: band is 76 px",
+      "status": "passed",
+      "detail": "76 px"
+    },
+    {
+      "id": "vaccinations-1440-light: band bottom y = 76",
+      "status": "passed",
+      "detail": "76"
+    },
+    {
+      "id": "vaccinations-1440-light: content top y = 100",
+      "status": "passed",
+      "detail": "100"
+    },
+    {
+      "id": "vaccinations-1440-light: title/meta/secondary/table share one left edge",
+      "status": "passed",
+      "detail": "{\"title\":304,\"meta\":304,\"secondaryRow\":304,\"table\":304}"
+    },
+    {
+      "id": "vaccinations-1440-light: action right edge = table right edge",
+      "status": "passed",
+      "detail": "{\"action\":1416,\"table\":1416}"
+    },
+    {
+      "id": "vaccinations-1440-light: action is centred against the title block",
+      "status": "passed",
+      "detail": "delta 0 px"
+    },
+    {
+      "id": "vaccinations-1440-light: table sits below the secondary row",
+      "status": "passed",
+      "detail": "gap 24 px"
+    },
+    {
+      "id": "vaccinations-1440-light: frame gutter is 24 px",
+      "status": "passed",
+      "detail": "left 304, right 1416"
+    },
+    {
+      "id": "vaccinations-1440-dark: png is exactly 1440x900",
+      "status": "passed",
+      "detail": "1440x900"
+    },
+    {
+      "id": "vaccinations-1440-dark: no external request",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "vaccinations-1440-dark: no page error",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "vaccinations-1440-dark: no horizontal overflow",
+      "status": "passed",
+      "detail": "scrollWidth 1440 <= 1440"
+    },
+    {
+      "id": "vaccinations-1440-dark: page fits without scrolling",
+      "status": "passed",
+      "detail": "scrollHeight 824 vs clientHeight 824"
+    },
+    {
+      "id": "vaccinations-1440-dark: band is 76 px",
+      "status": "passed",
+      "detail": "76 px"
+    },
+    {
+      "id": "vaccinations-1440-dark: band bottom y = 76",
+      "status": "passed",
+      "detail": "76"
+    },
+    {
+      "id": "vaccinations-1440-dark: content top y = 100",
+      "status": "passed",
+      "detail": "100"
+    },
+    {
+      "id": "vaccinations-1440-dark: title/meta/secondary/table share one left edge",
+      "status": "passed",
+      "detail": "{\"title\":304,\"meta\":304,\"secondaryRow\":304,\"table\":304}"
+    },
+    {
+      "id": "vaccinations-1440-dark: action right edge = table right edge",
+      "status": "passed",
+      "detail": "{\"action\":1416,\"table\":1416}"
+    },
+    {
+      "id": "vaccinations-1440-dark: action is centred against the title block",
+      "status": "passed",
+      "detail": "delta 0 px"
+    },
+    {
+      "id": "vaccinations-1440-dark: table sits below the secondary row",
+      "status": "passed",
+      "detail": "gap 24 px"
+    },
+    {
+      "id": "vaccinations-1440-dark: frame gutter is 24 px",
+      "status": "passed",
+      "detail": "left 304, right 1416"
+    },
+    {
+      "id": "vaccinations-1024-light: png is exactly 1024x768",
+      "status": "passed",
+      "detail": "1024x768"
+    },
+    {
+      "id": "vaccinations-1024-light: no external request",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "vaccinations-1024-light: no page error",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "vaccinations-1024-light: no horizontal overflow",
+      "status": "passed",
+      "detail": "scrollWidth 1024 <= 1024"
+    },
+    {
+      "id": "vaccinations-1024-light: page fits without scrolling",
+      "status": "passed",
+      "detail": "scrollHeight 692 vs clientHeight 692"
+    },
+    {
+      "id": "vaccinations-1024-light: band is 76 px",
+      "status": "passed",
+      "detail": "76 px"
+    },
+    {
+      "id": "vaccinations-1024-light: band bottom y = 76",
+      "status": "passed",
+      "detail": "76"
+    },
+    {
+      "id": "vaccinations-1024-light: content top y = 100",
+      "status": "passed",
+      "detail": "100"
+    },
+    {
+      "id": "vaccinations-1024-light: title/meta/secondary/table share one left edge",
+      "status": "passed",
+      "detail": "{\"title\":272,\"meta\":272,\"secondaryRow\":272,\"table\":272}"
+    },
+    {
+      "id": "vaccinations-1024-light: action right edge = table right edge",
+      "status": "passed",
+      "detail": "{\"action\":1000,\"table\":1000}"
+    },
+    {
+      "id": "vaccinations-1024-light: action is centred against the title block",
+      "status": "passed",
+      "detail": "delta 0 px"
+    },
+    {
+      "id": "vaccinations-1024-light: table sits below the secondary row",
+      "status": "passed",
+      "detail": "gap 24 px"
+    },
+    {
+      "id": "vaccinations-1024-light: frame gutter is 24 px",
+      "status": "passed",
+      "detail": "left 272, right 1000"
+    },
+    {
+      "id": "appointments-1440-light: png is exactly 1440x900",
+      "status": "passed",
+      "detail": "1440x900"
+    },
+    {
+      "id": "appointments-1440-light: no external request",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "appointments-1440-light: no page error",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "appointments-1440-light: no horizontal overflow",
+      "status": "passed",
+      "detail": "scrollWidth 1440 <= 1440"
+    },
+    {
+      "id": "appointments-1440-light: page fits without scrolling",
+      "status": "passed",
+      "detail": "scrollHeight 824 vs clientHeight 824"
+    },
+    {
+      "id": "appointments-1440-light: band is 76 px",
+      "status": "passed",
+      "detail": "76 px"
+    },
+    {
+      "id": "appointments-1440-light: band bottom y = 76",
+      "status": "passed",
+      "detail": "76"
+    },
+    {
+      "id": "appointments-1440-light: content top y = 100",
+      "status": "passed",
+      "detail": "100"
+    },
+    {
+      "id": "appointments-1440-light: title/meta/secondary/table share one left edge",
+      "status": "passed",
+      "detail": "{\"title\":304,\"meta\":304,\"secondaryRow\":304,\"table\":304}"
+    },
+    {
+      "id": "appointments-1440-light: action right edge = table right edge",
+      "status": "passed",
+      "detail": "{\"action\":1416,\"table\":1416}"
+    },
+    {
+      "id": "appointments-1440-light: action is centred against the title block",
+      "status": "passed",
+      "detail": "delta 0 px"
+    },
+    {
+      "id": "appointments-1440-light: table sits below the secondary row",
+      "status": "passed",
+      "detail": "gap 24 px"
+    },
+    {
+      "id": "appointments-1440-light: frame gutter is 24 px",
+      "status": "passed",
+      "detail": "left 304, right 1416"
+    },
+    {
+      "id": "appointments-1440-dark: png is exactly 1440x900",
+      "status": "passed",
+      "detail": "1440x900"
+    },
+    {
+      "id": "appointments-1440-dark: no external request",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "appointments-1440-dark: no page error",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "appointments-1440-dark: no horizontal overflow",
+      "status": "passed",
+      "detail": "scrollWidth 1440 <= 1440"
+    },
+    {
+      "id": "appointments-1440-dark: page fits without scrolling",
+      "status": "passed",
+      "detail": "scrollHeight 824 vs clientHeight 824"
+    },
+    {
+      "id": "appointments-1440-dark: band is 76 px",
+      "status": "passed",
+      "detail": "76 px"
+    },
+    {
+      "id": "appointments-1440-dark: band bottom y = 76",
+      "status": "passed",
+      "detail": "76"
+    },
+    {
+      "id": "appointments-1440-dark: content top y = 100",
+      "status": "passed",
+      "detail": "100"
+    },
+    {
+      "id": "appointments-1440-dark: title/meta/secondary/table share one left edge",
+      "status": "passed",
+      "detail": "{\"title\":304,\"meta\":304,\"secondaryRow\":304,\"table\":304}"
+    },
+    {
+      "id": "appointments-1440-dark: action right edge = table right edge",
+      "status": "passed",
+      "detail": "{\"action\":1416,\"table\":1416}"
+    },
+    {
+      "id": "appointments-1440-dark: action is centred against the title block",
+      "status": "passed",
+      "detail": "delta 0 px"
+    },
+    {
+      "id": "appointments-1440-dark: table sits below the secondary row",
+      "status": "passed",
+      "detail": "gap 24 px"
+    },
+    {
+      "id": "appointments-1440-dark: frame gutter is 24 px",
+      "status": "passed",
+      "detail": "left 304, right 1416"
+    },
+    {
+      "id": "appointments-1024-light: png is exactly 1024x768",
+      "status": "passed",
+      "detail": "1024x768"
+    },
+    {
+      "id": "appointments-1024-light: no external request",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "appointments-1024-light: no page error",
+      "status": "passed",
+      "detail": "none"
+    },
+    {
+      "id": "appointments-1024-light: no horizontal overflow",
+      "status": "passed",
+      "detail": "scrollWidth 1024 <= 1024"
+    },
+    {
+      "id": "appointments-1024-light: page fits without scrolling",
+      "status": "passed",
+      "detail": "scrollHeight 692 vs clientHeight 692"
+    },
+    {
+      "id": "appointments-1024-light: band is 76 px",
+      "status": "passed",
+      "detail": "76 px"
+    },
+    {
+      "id": "appointments-1024-light: band bottom y = 76",
+      "status": "passed",
+      "detail": "76"
+    },
+    {
+      "id": "appointments-1024-light: content top y = 100",
+      "status": "passed",
+      "detail": "100"
+    },
+    {
+      "id": "appointments-1024-light: title/meta/secondary/table share one left edge",
+      "status": "passed",
+      "detail": "{\"title\":272,\"meta\":272,\"secondaryRow\":272,\"table\":272}"
+    },
+    {
+      "id": "appointments-1024-light: action right edge = table right edge",
+      "status": "passed",
+      "detail": "{\"action\":1000,\"table\":1000}"
+    },
+    {
+      "id": "appointments-1024-light: action is centred against the title block",
+      "status": "passed",
+      "detail": "delta 0 px"
+    },
+    {
+      "id": "appointments-1024-light: table sits below the secondary row",
+      "status": "passed",
+      "detail": "gap 24 px"
+    },
+    {
+      "id": "appointments-1024-light: frame gutter is 24 px",
+      "status": "passed",
+      "detail": "left 272, right 1000"
+    },
+    {
+      "id": "light: paper background",
+      "status": "passed",
+      "detail": "rgb(250, 248, 245)"
+    },
+    {
+      "id": "light: card surface",
+      "status": "passed",
+      "detail": "rgb(255, 255, 255)"
+    },
+    {
+      "id": "light: title ink",
+      "status": "passed",
+      "detail": "rgb(27, 26, 24)"
+    },
+    {
+      "id": "dark: paper background",
+      "status": "passed",
+      "detail": "rgb(20, 23, 26)"
+    },
+    {
+      "id": "dark: card surface",
+      "status": "passed",
+      "detail": "rgb(29, 34, 39)"
+    },
+    {
+      "id": "dark: title ink",
+      "status": "passed",
+      "detail": "rgb(244, 241, 236)"
+    },
+    {
+      "id": "dark: primary action text flips",
+      "status": "passed",
+      "detail": "rgb(87, 199, 182) / rgb(13, 17, 19)"
+    }
+  ],
+  "summary": {
+    "shots": 6,
+    "checks": 85,
+    "passed": 85,
+    "failed": 0
+  },
+  "referenceFrameComparison": {
+    "description": "Mean per-pixel absolute difference (0-255) between the frozen parts of the mockup render (1440 light) and the shipped app, aligned by content. Regions are the band, the pets column, the page's own secondary row and the table card.",
+    "references": {
+      "vaccinations": "docs/build/shots/t24-pet-section-1440-light.png",
+      "appointments": "_build/diagnostics/real-app-appointments-1440-light.png (probe capture of the current build; no t24 still exists for Appointments)"
+    },
+    "regions": {
+      "vaccinations": {
+        "band": {
+          "pixels": 109440,
+          "meanAbsDiff": 0.03,
+          "maxDiff": 134,
+          "pctOver8": 0.05,
+          "pctOver24": 0.03
+        },
+        "pet column": {
+          "pixels": 230720,
+          "meanAbsDiff": 1.39,
+          "maxDiff": 222,
+          "pctOver8": 1.64,
+          "pctOver24": 1.4
+        },
+        "filter row": {
+          "pixels": 55600,
+          "meanAbsDiff": 0.89,
+          "maxDiff": 145,
+          "pctOver8": 1.09,
+          "pctOver24": 0.92
+        },
+        "table card": {
+          "pixels": 447024,
+          "meanAbsDiff": 0.5,
+          "maxDiff": 222,
+          "pctOver8": 0.52,
+          "pctOver24": 0.45
+        }
+      },
+      "appointments": {
+        "band": {
+          "pixels": 109440,
+          "meanAbsDiff": 0.03,
+          "maxDiff": 134,
+          "pctOver8": 0.05,
+          "pctOver24": 0.03
+        },
+        "pet column": {
+          "pixels": 230720,
+          "meanAbsDiff": 0.51,
+          "maxDiff": 159,
+          "pctOver8": 0.92,
+          "pctOver24": 0.68
+        },
+        "segmented row": {
+          "pixels": 35584,
+          "meanAbsDiff": 0.32,
+          "maxDiff": 145,
+          "pctOver8": 0.4,
+          "pctOver24": 0.37
+        },
+        "table card": {
+          "pixels": 95632,
+          "meanAbsDiff": 0.28,
+          "maxDiff": 222,
+          "pctOver8": 0.29,
+          "pctOver24": 0.25
+        }
+      }
+    }
+  }
+}

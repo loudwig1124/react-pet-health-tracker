@@ -1,0 +1,62 @@
+{
+  "vaccinations": {
+    "band": {
+      "pixels": 109440,
+      "meanAbsDiff": 0.03,
+      "maxDiff": 134,
+      "pctOver8": 0.05,
+      "pctOver24": 0.03
+    },
+    "pet column": {
+      "pixels": 230720,
+      "meanAbsDiff": 1.39,
+      "maxDiff": 222,
+      "pctOver8": 1.64,
+      "pctOver24": 1.4
+    },
+    "filter row": {
+      "pixels": 55600,
+      "meanAbsDiff": 0.89,
+      "maxDiff": 145,
+      "pctOver8": 1.09,
+      "pctOver24": 0.92
+    },
+    "table card": {
+      "pixels": 447024,
+      "meanAbsDiff": 0.5,
+      "maxDiff": 222,
+      "pctOver8": 0.52,
+      "pctOver24": 0.45
+    }
+  },
+  "appointments": {
+    "band": {
+      "pixels": 109440,
+      "meanAbsDiff": 0.03,
+      "maxDiff": 134,
+      "pctOver8": 0.05,
+      "pctOver24": 0.03
+    },
+    "pet column": {
+      "pixels": 230720,
+      "meanAbsDiff": 0.51,
+      "maxDiff": 159,
+      "pctOver8": 0.92,
+      "pctOver24": 0.68
+    },
+    "segmented row": {
+      "pixels": 35584,
+      "meanAbsDiff": 0.32,
+      "maxDiff": 145,
+      "pctOver8": 0.4,
+      "pctOver24": 0.37
+    },
+    "table card": {
+      "pixels": 95632,
+      "meanAbsDiff": 0.28,
+      "maxDiff": 222,
+      "pctOver8": 0.29,
+      "pctOver24": 0.25
+    }
+  }
+}

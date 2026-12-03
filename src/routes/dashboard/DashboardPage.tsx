@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 
+import { HiddenPageTitle } from '@/components/layout/PageToolbar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useOwnerIdentity } from '@/lib/hooks/useOwnerIdentity'
 import { usePetSummaries } from '@/lib/hooks/usePetSummaries'
@@ -9,10 +10,10 @@ import { formatWeekdayDate, greetingForDate, greetingName } from '@/lib/summary-
 import { QuickLogSlot } from './QuickLogSlot'
 
 /**
- * The F1 + H1 overview (flat KPI strip, due forecast + logging rhythm, needs
- * attention, next visit, recent journal, quick log) is an immediately-mounted
- * lazy island. The `/` route is part of the first-load budget (01 D8), and the
- * M5 desktop composition must not push the shell over 200 kB; the island's
+ * The F1 + H1 overview (flat KPI strip, plan 11/12's Next appointments +
+ * Calendar row, Needs attention + Recent journal row, quick log) is an
+ * immediately-mounted lazy island. The `/` route is part of the first-load budget (01 D8),
+ * and the composition must not push the shell over 200 kB; the island's
  * skeleton reserves the layout so there is no shift when it lands (06 M5
  * performance pass).
  */
@@ -21,10 +22,11 @@ const DashboardOverview = lazy(() =>
 )
 
 /**
- * `/` — the desktop dashboard (03 §3, 05 F1, plan 08 P3). The band owns the
- * single `h1` (`page-title`), so the content opens with the date + greeting, as
- * the adopted Home concept draws it; the first chunk keeps only this opener
- * (with the lazy quick-log slot on its right) and the overview boundary.
+ * `/` — the desktop dashboard (03 §3, 05 F1, plan 08 P3). The route owns the
+ * single `h1` now (plan 09): Home has no visible heading, so it is sr-only and
+ * the content opens with the date + greeting, as the adopted Home concept draws
+ * it; the first chunk keeps only this opener (with the lazy quick-log slot on
+ * its right) and the overview boundary.
  */
 export function DashboardPage() {
   const owner = useOwnerIdentity()
@@ -39,6 +41,7 @@ export function DashboardPage() {
   if (owner === undefined) {
     return (
       <div data-testid="dashboard-page" className="flex flex-col gap-6">
+        <HiddenPageTitle>Home</HiddenPageTitle>
         <div className="flex flex-col gap-1">
           <Skeleton className="h-4 w-40 rounded" />
           <Skeleton className="h-8 w-64 rounded" />
@@ -54,6 +57,7 @@ export function DashboardPage() {
 
   return (
     <div data-testid="dashboard-page" className="flex flex-col gap-6">
+      <HiddenPageTitle>Home</HiddenPageTitle>
       {/*
        * Approved KPI frame: the opener is one row — date + greeting on the
        * left, quick log right-aligned (not stacked above the strip). At 1024

@@ -1,0 +1,2660 @@
+{
+  "task": "t30-verify-calendar-nav",
+  "capturedAt": "2026-12-03T15:29:10.331Z",
+  "base": "http://127.0.0.1:4601",
+  "reference": {
+    "home": {
+      "next": {
+        "x": 1371,
+        "y": 367,
+        "width": 28,
+        "height": 28
+      },
+      "prev": {
+        "x": 1048.4,
+        "y": 367,
+        "width": 28,
+        "height": 28
+      },
+      "navHeight": 28
+    },
+    "appointments": {
+      "next": {
+        "x": 559,
+        "y": 251,
+        "width": 32,
+        "height": 32
+      },
+      "prev": {
+        "x": 317,
+        "y": 251,
+        "width": 32,
+        "height": 32
+      },
+      "navHeight": 36
+    }
+  },
+  "frames": {
+    "t29FixtureHome": {
+      "month": "2026-12-01",
+      "captionText": "December 2026",
+      "next": {
+        "rect": {
+          "x": 1371,
+          "y": 367,
+          "width": 28,
+          "height": 28
+        },
+        "hit": {
+          "tag": "BUTTON",
+          "closestButton": "Go to the Next Month",
+          "isButton": true
+        }
+      },
+      "prev": {
+        "rect": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 28,
+          "height": 28
+        },
+        "hit": {
+          "tag": "BUTTON",
+          "closestButton": "Go to the Previous Month",
+          "isButton": true
+        }
+      },
+      "nav": {
+        "x": 1048.4,
+        "y": 367,
+        "width": 350.6,
+        "height": 28
+      },
+      "caption": {
+        "x": 1048.4,
+        "y": 367,
+        "width": 350.6,
+        "height": 28
+      },
+      "captionCentreOffset": 0,
+      "calendarCard": {
+        "x": 1031.4,
+        "y": 324,
+        "width": 384.6,
+        "height": 280
+      },
+      "calendarBox": {
+        "x": 1048.4,
+        "y": 367,
+        "width": 350.6,
+        "height": 196
+      },
+      "grid": {
+        "x": 1048.4,
+        "y": 395,
+        "width": 350.6,
+        "height": 138
+      },
+      "weekdays": {
+        "x": 1048.4,
+        "y": 395,
+        "width": 350.6,
+        "height": 18
+      }
+    },
+    "t29FixtureAppointments": {
+      "month": "2026-12-01",
+      "captionText": "December 2026",
+      "next": {
+        "rect": {
+          "x": 559,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "hit": {
+          "tag": "BUTTON",
+          "closestButton": "Go to the Next Month",
+          "isButton": true
+        }
+      },
+      "prev": {
+        "rect": {
+          "x": 317,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "hit": {
+          "tag": "BUTTON",
+          "closestButton": "Go to the Previous Month",
+          "isButton": true
+        }
+      },
+      "nav": {
+        "x": 317,
+        "y": 249,
+        "width": 274,
+        "height": 36
+      },
+      "caption": {
+        "x": 317,
+        "y": 249,
+        "width": 274,
+        "height": 36
+      },
+      "captionCentreOffset": 0,
+      "calendarCard": {
+        "x": 304,
+        "y": 236,
+        "width": 300,
+        "height": 270
+      },
+      "calendarBox": {
+        "x": 304,
+        "y": 236,
+        "width": 300,
+        "height": 270
+      },
+      "grid": {
+        "x": 317,
+        "y": 285,
+        "width": 274,
+        "height": 180
+      },
+      "weekdays": {
+        "x": 317,
+        "y": 285,
+        "width": 274,
+        "height": 20
+      }
+    },
+    "homeFixture": {
+      "month": "2026-12-01",
+      "captionText": "December 2026",
+      "next": {
+        "rect": {
+          "x": 1371,
+          "y": 369,
+          "width": 28,
+          "height": 28
+        },
+        "hit": {
+          "tag": "BUTTON",
+          "closestButton": "Go to the Next Month",
+          "isButton": true
+        }
+      },
+      "prev": {
+        "rect": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 28,
+          "height": 28
+        },
+        "hit": {
+          "tag": "BUTTON",
+          "closestButton": "Go to the Previous Month",
+          "isButton": true
+        }
+      },
+      "nav": {
+        "x": 1048.4,
+        "y": 369,
+        "width": 350.6,
+        "height": 28
+      },
+      "caption": {
+        "x": 1048.4,
+        "y": 369,
+        "width": 350.6,
+        "height": 28
+      },
+      "captionCentreOffset": 0,
+      "calendarCard": {
+        "x": 1031.4,
+        "y": 324,
+        "width": 384.6,
+        "height": 280
+      },
+      "calendarBox": {
+        "x": 1048.4,
+        "y": 369,
+        "width": 350.6,
+        "height": 194
+      },
+      "grid": {
+        "x": 1048.4,
+        "y": 397,
+        "width": 350.6,
+        "height": 138
+      },
+      "weekdays": {
+        "x": 1048.4,
+        "y": 397,
+        "width": 350.6,
+        "height": 18
+      }
+    },
+    "homeLight": {
+      "start": {
+        "month": "2026-12-01",
+        "captionText": "December 2026",
+        "next": {
+          "rect": {
+            "x": 1371,
+            "y": 369,
+            "width": 28,
+            "height": 28
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Next Month",
+            "isButton": true
+          }
+        },
+        "prev": {
+          "rect": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 28,
+            "height": 28
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Previous Month",
+            "isButton": true
+          }
+        },
+        "nav": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 350.6,
+          "height": 28
+        },
+        "caption": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 350.6,
+          "height": 28
+        },
+        "captionCentreOffset": 0,
+        "calendarCard": {
+          "x": 1031.4,
+          "y": 324,
+          "width": 384.6,
+          "height": 280
+        },
+        "calendarBox": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 350.6,
+          "height": 194
+        },
+        "grid": {
+          "x": 1048.4,
+          "y": 397,
+          "width": 350.6,
+          "height": 138
+        },
+        "weekdays": {
+          "x": 1048.4,
+          "y": 397,
+          "width": 350.6,
+          "height": 18
+        }
+      },
+      "steps": [
+        {
+          "month": "2027-01-01",
+          "captionText": "January 2027",
+          "next": {
+            "rect": {
+              "x": 1371,
+              "y": 367,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 1048.4,
+              "y": 367,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 28
+          },
+          "caption": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 28
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 1031.4,
+            "y": 324,
+            "width": 384.6,
+            "height": 280
+          },
+          "calendarBox": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 196
+          },
+          "grid": {
+            "x": 1048.4,
+            "y": 395,
+            "width": 350.6,
+            "height": 138
+          },
+          "weekdays": {
+            "x": 1048.4,
+            "y": 395,
+            "width": 350.6,
+            "height": 18
+          }
+        },
+        {
+          "month": "2026-12-01",
+          "captionText": "December 2026",
+          "next": {
+            "rect": {
+              "x": 1371,
+              "y": 369,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 1048.4,
+              "y": 369,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 28
+          },
+          "caption": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 28
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 1031.4,
+            "y": 324,
+            "width": 384.6,
+            "height": 280
+          },
+          "calendarBox": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 194
+          },
+          "grid": {
+            "x": 1048.4,
+            "y": 397,
+            "width": 350.6,
+            "height": 138
+          },
+          "weekdays": {
+            "x": 1048.4,
+            "y": 397,
+            "width": 350.6,
+            "height": 18
+          }
+        },
+        {
+          "month": "2026-11-01",
+          "captionText": "November 2026",
+          "next": {
+            "rect": {
+              "x": 1371,
+              "y": 367,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 1048.4,
+              "y": 367,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 28
+          },
+          "caption": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 28
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 1031.4,
+            "y": 324,
+            "width": 384.6,
+            "height": 280
+          },
+          "calendarBox": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 196
+          },
+          "grid": {
+            "x": 1048.4,
+            "y": 395,
+            "width": 350.6,
+            "height": 162
+          },
+          "weekdays": {
+            "x": 1048.4,
+            "y": 395,
+            "width": 350.6,
+            "height": 18
+          }
+        },
+        {
+          "month": "2026-12-01",
+          "captionText": "December 2026",
+          "next": {
+            "rect": {
+              "x": 1371,
+              "y": 369,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 1048.4,
+              "y": 369,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 28
+          },
+          "caption": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 28
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 1031.4,
+            "y": 324,
+            "width": 384.6,
+            "height": 280
+          },
+          "calendarBox": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 194
+          },
+          "grid": {
+            "x": 1048.4,
+            "y": 397,
+            "width": 350.6,
+            "height": 138
+          },
+          "weekdays": {
+            "x": 1048.4,
+            "y": 397,
+            "width": 350.6,
+            "height": 18
+          }
+        }
+      ],
+      "afterKeyboard": {
+        "month": "2027-01-01",
+        "captionText": "January 2027",
+        "next": {
+          "rect": {
+            "x": 1371,
+            "y": 367,
+            "width": 28,
+            "height": 28
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Next Month",
+            "isButton": true
+          }
+        },
+        "prev": {
+          "rect": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 28,
+            "height": 28
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Previous Month",
+            "isButton": true
+          }
+        },
+        "nav": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 350.6,
+          "height": 28
+        },
+        "caption": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 350.6,
+          "height": 28
+        },
+        "captionCentreOffset": 0,
+        "calendarCard": {
+          "x": 1031.4,
+          "y": 324,
+          "width": 384.6,
+          "height": 280
+        },
+        "calendarBox": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 350.6,
+          "height": 196
+        },
+        "grid": {
+          "x": 1048.4,
+          "y": 395,
+          "width": 350.6,
+          "height": 138
+        },
+        "weekdays": {
+          "x": 1048.4,
+          "y": 395,
+          "width": 350.6,
+          "height": 18
+        }
+      }
+    },
+    "homeDark": {
+      "start": {
+        "month": "2026-12-01",
+        "captionText": "December 2026",
+        "next": {
+          "rect": {
+            "x": 1371,
+            "y": 369,
+            "width": 28,
+            "height": 28
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Next Month",
+            "isButton": true
+          }
+        },
+        "prev": {
+          "rect": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 28,
+            "height": 28
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Previous Month",
+            "isButton": true
+          }
+        },
+        "nav": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 350.6,
+          "height": 28
+        },
+        "caption": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 350.6,
+          "height": 28
+        },
+        "captionCentreOffset": 0,
+        "calendarCard": {
+          "x": 1031.4,
+          "y": 324,
+          "width": 384.6,
+          "height": 280
+        },
+        "calendarBox": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 350.6,
+          "height": 194
+        },
+        "grid": {
+          "x": 1048.4,
+          "y": 397,
+          "width": 350.6,
+          "height": 138
+        },
+        "weekdays": {
+          "x": 1048.4,
+          "y": 397,
+          "width": 350.6,
+          "height": 18
+        }
+      },
+      "steps": [
+        {
+          "month": "2027-01-01",
+          "captionText": "January 2027",
+          "next": {
+            "rect": {
+              "x": 1371,
+              "y": 367,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 1048.4,
+              "y": 367,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 28
+          },
+          "caption": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 28
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 1031.4,
+            "y": 324,
+            "width": 384.6,
+            "height": 280
+          },
+          "calendarBox": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 196
+          },
+          "grid": {
+            "x": 1048.4,
+            "y": 395,
+            "width": 350.6,
+            "height": 138
+          },
+          "weekdays": {
+            "x": 1048.4,
+            "y": 395,
+            "width": 350.6,
+            "height": 18
+          }
+        },
+        {
+          "month": "2026-12-01",
+          "captionText": "December 2026",
+          "next": {
+            "rect": {
+              "x": 1371,
+              "y": 369,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 1048.4,
+              "y": 369,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 28
+          },
+          "caption": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 28
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 1031.4,
+            "y": 324,
+            "width": 384.6,
+            "height": 280
+          },
+          "calendarBox": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 194
+          },
+          "grid": {
+            "x": 1048.4,
+            "y": 397,
+            "width": 350.6,
+            "height": 138
+          },
+          "weekdays": {
+            "x": 1048.4,
+            "y": 397,
+            "width": 350.6,
+            "height": 18
+          }
+        },
+        {
+          "month": "2026-11-01",
+          "captionText": "November 2026",
+          "next": {
+            "rect": {
+              "x": 1371,
+              "y": 367,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 1048.4,
+              "y": 367,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 28
+          },
+          "caption": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 28
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 1031.4,
+            "y": 324,
+            "width": 384.6,
+            "height": 280
+          },
+          "calendarBox": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 350.6,
+            "height": 196
+          },
+          "grid": {
+            "x": 1048.4,
+            "y": 395,
+            "width": 350.6,
+            "height": 162
+          },
+          "weekdays": {
+            "x": 1048.4,
+            "y": 395,
+            "width": 350.6,
+            "height": 18
+          }
+        },
+        {
+          "month": "2026-12-01",
+          "captionText": "December 2026",
+          "next": {
+            "rect": {
+              "x": 1371,
+              "y": 369,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 1048.4,
+              "y": 369,
+              "width": 28,
+              "height": 28
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 28
+          },
+          "caption": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 28
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 1031.4,
+            "y": 324,
+            "width": 384.6,
+            "height": 280
+          },
+          "calendarBox": {
+            "x": 1048.4,
+            "y": 369,
+            "width": 350.6,
+            "height": 194
+          },
+          "grid": {
+            "x": 1048.4,
+            "y": 397,
+            "width": 350.6,
+            "height": 138
+          },
+          "weekdays": {
+            "x": 1048.4,
+            "y": 397,
+            "width": 350.6,
+            "height": 18
+          }
+        }
+      ],
+      "afterKeyboard": {
+        "month": "2027-01-01",
+        "captionText": "January 2027",
+        "next": {
+          "rect": {
+            "x": 1371,
+            "y": 367,
+            "width": 28,
+            "height": 28
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Next Month",
+            "isButton": true
+          }
+        },
+        "prev": {
+          "rect": {
+            "x": 1048.4,
+            "y": 367,
+            "width": 28,
+            "height": 28
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Previous Month",
+            "isButton": true
+          }
+        },
+        "nav": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 350.6,
+          "height": 28
+        },
+        "caption": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 350.6,
+          "height": 28
+        },
+        "captionCentreOffset": 0,
+        "calendarCard": {
+          "x": 1031.4,
+          "y": 324,
+          "width": 384.6,
+          "height": 280
+        },
+        "calendarBox": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 350.6,
+          "height": 196
+        },
+        "grid": {
+          "x": 1048.4,
+          "y": 395,
+          "width": 350.6,
+          "height": 138
+        },
+        "weekdays": {
+          "x": 1048.4,
+          "y": 395,
+          "width": 350.6,
+          "height": 18
+        }
+      }
+    },
+    "appointmentsLight": {
+      "start": {
+        "month": "2026-12-01",
+        "captionText": "December 2026",
+        "next": {
+          "rect": {
+            "x": 559,
+            "y": 251,
+            "width": 32,
+            "height": 32
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Next Month",
+            "isButton": true
+          }
+        },
+        "prev": {
+          "rect": {
+            "x": 317,
+            "y": 251,
+            "width": 32,
+            "height": 32
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Previous Month",
+            "isButton": true
+          }
+        },
+        "nav": {
+          "x": 317,
+          "y": 249,
+          "width": 274,
+          "height": 36
+        },
+        "caption": {
+          "x": 317,
+          "y": 249,
+          "width": 274,
+          "height": 36
+        },
+        "captionCentreOffset": 0,
+        "calendarCard": {
+          "x": 304,
+          "y": 236,
+          "width": 300,
+          "height": 311.5
+        },
+        "calendarBox": {
+          "x": 304,
+          "y": 236,
+          "width": 300,
+          "height": 311.5
+        },
+        "grid": {
+          "x": 317,
+          "y": 285,
+          "width": 274,
+          "height": 180
+        },
+        "weekdays": {
+          "x": 317,
+          "y": 285,
+          "width": 274,
+          "height": 20
+        }
+      },
+      "steps": [
+        {
+          "month": "2027-01-01",
+          "captionText": "January 2027",
+          "next": {
+            "rect": {
+              "x": 559,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 317,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "caption": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "calendarBox": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "grid": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 180
+          },
+          "weekdays": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 20
+          }
+        },
+        {
+          "month": "2026-12-01",
+          "captionText": "December 2026",
+          "next": {
+            "rect": {
+              "x": 559,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 317,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "caption": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "calendarBox": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "grid": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 180
+          },
+          "weekdays": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 20
+          }
+        },
+        {
+          "month": "2026-11-01",
+          "captionText": "November 2026",
+          "next": {
+            "rect": {
+              "x": 559,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 317,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "caption": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "calendarBox": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "grid": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 212
+          },
+          "weekdays": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 20
+          }
+        },
+        {
+          "month": "2026-12-01",
+          "captionText": "December 2026",
+          "next": {
+            "rect": {
+              "x": 559,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 317,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "caption": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "calendarBox": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "grid": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 180
+          },
+          "weekdays": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 20
+          }
+        }
+      ],
+      "afterKeyboard": {
+        "month": "2027-01-01",
+        "captionText": "January 2027",
+        "next": {
+          "rect": {
+            "x": 559,
+            "y": 251,
+            "width": 32,
+            "height": 32
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Next Month",
+            "isButton": true
+          }
+        },
+        "prev": {
+          "rect": {
+            "x": 317,
+            "y": 251,
+            "width": 32,
+            "height": 32
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Previous Month",
+            "isButton": true
+          }
+        },
+        "nav": {
+          "x": 317,
+          "y": 249,
+          "width": 274,
+          "height": 36
+        },
+        "caption": {
+          "x": 317,
+          "y": 249,
+          "width": 274,
+          "height": 36
+        },
+        "captionCentreOffset": 0,
+        "calendarCard": {
+          "x": 304,
+          "y": 236,
+          "width": 300,
+          "height": 311.5
+        },
+        "calendarBox": {
+          "x": 304,
+          "y": 236,
+          "width": 300,
+          "height": 311.5
+        },
+        "grid": {
+          "x": 317,
+          "y": 285,
+          "width": 274,
+          "height": 180
+        },
+        "weekdays": {
+          "x": 317,
+          "y": 285,
+          "width": 274,
+          "height": 20
+        }
+      }
+    },
+    "appointmentsDark": {
+      "start": {
+        "month": "2026-12-01",
+        "captionText": "December 2026",
+        "next": {
+          "rect": {
+            "x": 559,
+            "y": 251,
+            "width": 32,
+            "height": 32
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Next Month",
+            "isButton": true
+          }
+        },
+        "prev": {
+          "rect": {
+            "x": 317,
+            "y": 251,
+            "width": 32,
+            "height": 32
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Previous Month",
+            "isButton": true
+          }
+        },
+        "nav": {
+          "x": 317,
+          "y": 249,
+          "width": 274,
+          "height": 36
+        },
+        "caption": {
+          "x": 317,
+          "y": 249,
+          "width": 274,
+          "height": 36
+        },
+        "captionCentreOffset": 0,
+        "calendarCard": {
+          "x": 304,
+          "y": 236,
+          "width": 300,
+          "height": 311.5
+        },
+        "calendarBox": {
+          "x": 304,
+          "y": 236,
+          "width": 300,
+          "height": 311.5
+        },
+        "grid": {
+          "x": 317,
+          "y": 285,
+          "width": 274,
+          "height": 180
+        },
+        "weekdays": {
+          "x": 317,
+          "y": 285,
+          "width": 274,
+          "height": 20
+        }
+      },
+      "steps": [
+        {
+          "month": "2027-01-01",
+          "captionText": "January 2027",
+          "next": {
+            "rect": {
+              "x": 559,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 317,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "caption": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "calendarBox": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "grid": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 180
+          },
+          "weekdays": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 20
+          }
+        },
+        {
+          "month": "2026-12-01",
+          "captionText": "December 2026",
+          "next": {
+            "rect": {
+              "x": 559,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 317,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "caption": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "calendarBox": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "grid": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 180
+          },
+          "weekdays": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 20
+          }
+        },
+        {
+          "month": "2026-11-01",
+          "captionText": "November 2026",
+          "next": {
+            "rect": {
+              "x": 559,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 317,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "caption": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "calendarBox": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "grid": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 212
+          },
+          "weekdays": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 20
+          }
+        },
+        {
+          "month": "2026-12-01",
+          "captionText": "December 2026",
+          "next": {
+            "rect": {
+              "x": 559,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Next Month",
+              "isButton": true
+            }
+          },
+          "prev": {
+            "rect": {
+              "x": 317,
+              "y": 251,
+              "width": 32,
+              "height": 32
+            },
+            "hit": {
+              "tag": "BUTTON",
+              "closestButton": "Go to the Previous Month",
+              "isButton": true
+            }
+          },
+          "nav": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "caption": {
+            "x": 317,
+            "y": 249,
+            "width": 274,
+            "height": 36
+          },
+          "captionCentreOffset": 0,
+          "calendarCard": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "calendarBox": {
+            "x": 304,
+            "y": 236,
+            "width": 300,
+            "height": 311.5
+          },
+          "grid": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 180
+          },
+          "weekdays": {
+            "x": 317,
+            "y": 285,
+            "width": 274,
+            "height": 20
+          }
+        }
+      ],
+      "afterKeyboard": {
+        "month": "2027-01-01",
+        "captionText": "January 2027",
+        "next": {
+          "rect": {
+            "x": 559,
+            "y": 251,
+            "width": 32,
+            "height": 32
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Next Month",
+            "isButton": true
+          }
+        },
+        "prev": {
+          "rect": {
+            "x": 317,
+            "y": 251,
+            "width": 32,
+            "height": 32
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closestButton": "Go to the Previous Month",
+            "isButton": true
+          }
+        },
+        "nav": {
+          "x": 317,
+          "y": 249,
+          "width": 274,
+          "height": 36
+        },
+        "caption": {
+          "x": 317,
+          "y": 249,
+          "width": 274,
+          "height": 36
+        },
+        "captionCentreOffset": 0,
+        "calendarCard": {
+          "x": 304,
+          "y": 236,
+          "width": 300,
+          "height": 311.5
+        },
+        "calendarBox": {
+          "x": 304,
+          "y": 236,
+          "width": 300,
+          "height": 311.5
+        },
+        "grid": {
+          "x": 317,
+          "y": 285,
+          "width": 274,
+          "height": 180
+        },
+        "weekdays": {
+          "x": 317,
+          "y": 285,
+          "width": 274,
+          "height": 20
+        }
+      }
+    },
+    "appointments1024": {
+      "month": "2026-12-01",
+      "captionText": "December 2026",
+      "next": {
+        "rect": {
+          "x": 955,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "hit": {
+          "tag": "BUTTON",
+          "closestButton": "Go to the Next Month",
+          "isButton": true
+        }
+      },
+      "prev": {
+        "rect": {
+          "x": 285,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "hit": {
+          "tag": "BUTTON",
+          "closestButton": "Go to the Previous Month",
+          "isButton": true
+        }
+      },
+      "nav": {
+        "x": 285,
+        "y": 249,
+        "width": 702,
+        "height": 36
+      },
+      "caption": {
+        "x": 285,
+        "y": 249,
+        "width": 702,
+        "height": 36
+      },
+      "captionCentreOffset": 0,
+      "calendarCard": {
+        "x": 272,
+        "y": 236,
+        "width": 728,
+        "height": 270
+      },
+      "calendarBox": {
+        "x": 272,
+        "y": 236,
+        "width": 728,
+        "height": 270
+      },
+      "grid": {
+        "x": 285,
+        "y": 285,
+        "width": 702,
+        "height": 180
+      },
+      "weekdays": {
+        "x": 285,
+        "y": 285,
+        "width": 702,
+        "height": 20
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "t29 fixture Home: next arrow at the pre-fix rect (367)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 1371,
+          "y": 367,
+          "width": 28,
+          "height": 28
+        },
+        "ref": {
+          "x": 1371,
+          "y": 367,
+          "width": 28,
+          "height": 28
+        }
+      }
+    },
+    {
+      "name": "t29 fixture Home: prev arrow at the pre-fix rect (367)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 28,
+          "height": 28
+        },
+        "ref": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 28,
+          "height": 28
+        }
+      }
+    },
+    {
+      "name": "t29 fixture Home: nav 28 px, caption centred",
+      "pass": true,
+      "detail": {
+        "nav": {
+          "x": 1048.4,
+          "y": 367,
+          "width": 350.6,
+          "height": 28
+        },
+        "offset": 0
+      }
+    },
+    {
+      "name": "t29 fixture Home: compact card 280 px",
+      "pass": true,
+      "detail": 280
+    },
+    {
+      "name": "t29 fixture Appointments: next arrow at the pre-fix rect (251)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 559,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "ref": {
+          "x": 559,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "t29 fixture Appointments: prev arrow at the pre-fix rect (251)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 317,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "ref": {
+          "x": 317,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "t29 fixture Appointments: nav 36 px, caption centred",
+      "pass": true,
+      "detail": {
+        "nav": {
+          "x": 317,
+          "y": 249,
+          "width": 274,
+          "height": 36
+        },
+        "offset": 0
+      }
+    },
+    {
+      "name": "fixture Home: compact arrow size 28",
+      "pass": true,
+      "detail": {
+        "next": {
+          "x": 1371,
+          "y": 369,
+          "width": 28,
+          "height": 28
+        },
+        "prev": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 28,
+          "height": 28
+        }
+      }
+    },
+    {
+      "name": "fixture Home: caption centred",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "home/light: elementFromPoint(next) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Next Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "home/light: elementFromPoint(prev) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Previous Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "home/light: caption starts at the current month",
+      "pass": true,
+      "detail": {
+        "caption": "December 2026",
+        "expected": "December 2026"
+      }
+    },
+    {
+      "name": "home/light: pointer next advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "home/light: pointer next changes the caption",
+      "pass": true,
+      "detail": {
+        "caption": "January 2027",
+        "expected": "January 2027"
+      }
+    },
+    {
+      "name": "home/light: pointer prev returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "home/light: pointer prev reaches the earlier month",
+      "pass": true,
+      "detail": {
+        "month": "2026-11-01",
+        "caption": "November 2026"
+      }
+    },
+    {
+      "name": "home/light: pointer next returns to the current month",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "home/light: keyboard Enter advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "home/light: keyboard Enter returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "home/light: next arrow rect unchanged (≤1 px)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 1371,
+          "y": 369,
+          "width": 28,
+          "height": 28
+        },
+        "before": {
+          "x": 1371,
+          "width": 28,
+          "height": 28
+        }
+      }
+    },
+    {
+      "name": "home/light: prev arrow rect unchanged (≤1 px)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 28,
+          "height": 28
+        },
+        "before": {
+          "x": 1048.4,
+          "width": 28,
+          "height": 28
+        }
+      }
+    },
+    {
+      "name": "home/light: nav height unchanged",
+      "pass": true,
+      "detail": {
+        "now": 28,
+        "before": 28
+      }
+    },
+    {
+      "name": "home/light: caption visually centred",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "home/light: grid rect recorded",
+      "pass": true,
+      "detail": {
+        "x": 1048.4,
+        "y": 397,
+        "width": 350.6,
+        "height": 138
+      }
+    },
+    {
+      "name": "home/light: compact calendar card keeps its 280 px height",
+      "pass": true,
+      "detail": 280
+    },
+    {
+      "name": "home/dark: elementFromPoint(next) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Next Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "home/dark: elementFromPoint(prev) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Previous Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "home/dark: caption starts at the current month",
+      "pass": true,
+      "detail": {
+        "caption": "December 2026",
+        "expected": "December 2026"
+      }
+    },
+    {
+      "name": "home/dark: pointer next advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "home/dark: pointer next changes the caption",
+      "pass": true,
+      "detail": {
+        "caption": "January 2027",
+        "expected": "January 2027"
+      }
+    },
+    {
+      "name": "home/dark: pointer prev returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "home/dark: pointer prev reaches the earlier month",
+      "pass": true,
+      "detail": {
+        "month": "2026-11-01",
+        "caption": "November 2026"
+      }
+    },
+    {
+      "name": "home/dark: pointer next returns to the current month",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "home/dark: keyboard Enter advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "home/dark: keyboard Enter returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "home/dark: next arrow rect unchanged (≤1 px)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 1371,
+          "y": 369,
+          "width": 28,
+          "height": 28
+        },
+        "before": {
+          "x": 1371,
+          "width": 28,
+          "height": 28
+        }
+      }
+    },
+    {
+      "name": "home/dark: prev arrow rect unchanged (≤1 px)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 1048.4,
+          "y": 369,
+          "width": 28,
+          "height": 28
+        },
+        "before": {
+          "x": 1048.4,
+          "width": 28,
+          "height": 28
+        }
+      }
+    },
+    {
+      "name": "home/dark: nav height unchanged",
+      "pass": true,
+      "detail": {
+        "now": 28,
+        "before": 28
+      }
+    },
+    {
+      "name": "home/dark: caption visually centred",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "home/dark: grid rect recorded",
+      "pass": true,
+      "detail": {
+        "x": 1048.4,
+        "y": 397,
+        "width": 350.6,
+        "height": 138
+      }
+    },
+    {
+      "name": "home/dark: compact calendar card keeps its 280 px height",
+      "pass": true,
+      "detail": 280
+    },
+    {
+      "name": "appointments/light: elementFromPoint(next) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Next Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "appointments/light: elementFromPoint(prev) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Previous Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "appointments/light: caption starts at the current month",
+      "pass": true,
+      "detail": {
+        "caption": "December 2026",
+        "expected": "December 2026"
+      }
+    },
+    {
+      "name": "appointments/light: pointer next advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "appointments/light: pointer next changes the caption",
+      "pass": true,
+      "detail": {
+        "caption": "January 2027",
+        "expected": "January 2027"
+      }
+    },
+    {
+      "name": "appointments/light: pointer prev returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "appointments/light: pointer prev reaches the earlier month",
+      "pass": true,
+      "detail": {
+        "month": "2026-11-01",
+        "caption": "November 2026"
+      }
+    },
+    {
+      "name": "appointments/light: pointer next returns to the current month",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "appointments/light: keyboard Enter advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "appointments/light: keyboard Enter returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "appointments/light: next arrow rect unchanged (≤1 px)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 559,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "before": {
+          "x": 559,
+          "width": 32,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "appointments/light: prev arrow rect unchanged (≤1 px)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 317,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "before": {
+          "x": 317,
+          "width": 32,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "appointments/light: nav height unchanged",
+      "pass": true,
+      "detail": {
+        "now": 36,
+        "before": 36
+      }
+    },
+    {
+      "name": "appointments/light: caption visually centred",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "appointments/light: grid rect recorded",
+      "pass": true,
+      "detail": {
+        "x": 317,
+        "y": 285,
+        "width": 274,
+        "height": 180
+      }
+    },
+    {
+      "name": "appointments/dark: elementFromPoint(next) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Next Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "appointments/dark: elementFromPoint(prev) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Previous Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "appointments/dark: caption starts at the current month",
+      "pass": true,
+      "detail": {
+        "caption": "December 2026",
+        "expected": "December 2026"
+      }
+    },
+    {
+      "name": "appointments/dark: pointer next advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "appointments/dark: pointer next changes the caption",
+      "pass": true,
+      "detail": {
+        "caption": "January 2027",
+        "expected": "January 2027"
+      }
+    },
+    {
+      "name": "appointments/dark: pointer prev returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "appointments/dark: pointer prev reaches the earlier month",
+      "pass": true,
+      "detail": {
+        "month": "2026-11-01",
+        "caption": "November 2026"
+      }
+    },
+    {
+      "name": "appointments/dark: pointer next returns to the current month",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "appointments/dark: keyboard Enter advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "appointments/dark: keyboard Enter returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "appointments/dark: next arrow rect unchanged (≤1 px)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 559,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "before": {
+          "x": 559,
+          "width": 32,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "appointments/dark: prev arrow rect unchanged (≤1 px)",
+      "pass": true,
+      "detail": {
+        "now": {
+          "x": 317,
+          "y": 251,
+          "width": 32,
+          "height": 32
+        },
+        "before": {
+          "x": 317,
+          "width": 32,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "appointments/dark: nav height unchanged",
+      "pass": true,
+      "detail": {
+        "now": 36,
+        "before": 36
+      }
+    },
+    {
+      "name": "appointments/dark: caption visually centred",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "appointments/dark: grid rect recorded",
+      "pass": true,
+      "detail": {
+        "x": 317,
+        "y": 285,
+        "width": 274,
+        "height": 180
+      }
+    },
+    {
+      "name": "appointments-1024/light: elementFromPoint(next) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Next Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "appointments-1024/light: elementFromPoint(prev) is the button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "closestButton": "Go to the Previous Month",
+        "isButton": true
+      }
+    },
+    {
+      "name": "appointments-1024/light: caption starts at the current month",
+      "pass": true,
+      "detail": {
+        "caption": "December 2026",
+        "expected": "December 2026"
+      }
+    },
+    {
+      "name": "appointments-1024/light: pointer next advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "appointments-1024/light: pointer next changes the caption",
+      "pass": true,
+      "detail": {
+        "caption": "January 2027",
+        "expected": "January 2027"
+      }
+    },
+    {
+      "name": "appointments-1024/light: pointer prev returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "appointments-1024/light: pointer prev reaches the earlier month",
+      "pass": true,
+      "detail": {
+        "month": "2026-11-01",
+        "caption": "November 2026"
+      }
+    },
+    {
+      "name": "appointments-1024/light: pointer next returns to the current month",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "appointments-1024/light: keyboard Enter advances the month",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "appointments-1024/light: keyboard Enter returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "appointments-1024/light: nav height unchanged",
+      "pass": true,
+      "detail": {
+        "now": 36,
+        "before": 36
+      }
+    },
+    {
+      "name": "appointments-1024/light: caption visually centred",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "appointments-1024/light: grid rect recorded",
+      "pass": true,
+      "detail": {
+        "x": 285,
+        "y": 285,
+        "width": 702,
+        "height": 180
+      }
+    }
+  ],
+  "summary": {
+    "total": 84,
+    "passed": 84,
+    "failed": []
+  }
+}

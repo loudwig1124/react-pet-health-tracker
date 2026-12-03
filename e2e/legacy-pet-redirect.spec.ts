@@ -54,10 +54,10 @@ async function seedDemo(page: Page): Promise<void> {
 
 /** The scoped section marker each page sets when the path fixes the pet. */
 const SECTIONS = [
-  ['appointments', 'pet-section-appointments'],
-  ['vaccinations', 'pet-section-vaccinations'],
-  ['records', 'pet-section-records'],
-  ['journal', 'pet-section-journal'],
+  ['appointments', 'pet-section-appointments', 'Appointments'],
+  ['vaccinations', 'pet-section-vaccinations', 'Vaccinations'],
+  ['records', 'pet-section-records', 'Health Records'],
+  ['journal', 'pet-section-journal', 'Journal'],
 ] as const
 
 test.describe('legacy ?pet= bookmarks (Q2)', () => {
@@ -66,10 +66,11 @@ test.describe('legacy ?pet= bookmarks (Q2)', () => {
     await openApp(page, '/')
     const historyBefore = await page.evaluate(() => window.history.length)
 
-    for (const [section, sectionTestId] of SECTIONS) {
+    for (const [section, sectionTestId, sectionTitle] of SECTIONS) {
       await page.goto(`/${section}?pet=${BELLA.id}`)
       await expect(page).toHaveURL(new RegExp(`/pets/${BELLA.id}/${section}$`))
-      await expect(page.getByTestId('page-title')).toHaveText('Bella')
+      // Plan 09: the scoped section's visible h1 is the section name.
+      await expect(page.getByTestId('page-title')).toHaveText(sectionTitle)
       await expect(page.getByTestId(sectionTestId)).toBeVisible()
       // The dead query scope is gone from the address bar.
       expect(new URL(page.url()).search).toBe('')
@@ -88,7 +89,7 @@ test.describe('legacy ?pet= bookmarks (Q2)', () => {
     await expect(page).toHaveURL(
       new RegExp(`/pets/${BELLA.id}/vaccinations\\?status=overdue&sort=pet&dir=desc$`),
     )
-    await expect(page.getByTestId('page-title')).toHaveText('Bella')
+    await expect(page.getByTestId('page-title')).toHaveText('Vaccinations')
     await expect(page.getByTestId('pet-section-vaccinations')).toBeVisible()
   })
 

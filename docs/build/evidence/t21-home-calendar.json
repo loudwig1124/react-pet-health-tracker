@@ -1,0 +1,1415 @@
+{
+  "task": "t21-verify-home-calendar",
+  "capturedAt": "2026-12-03T15:42:38.847Z",
+  "base": "http://127.0.0.1:4621",
+  "fixture": "t20 home fixture: 2 pets, 6 upcoming visits (+1…+6 days), 2 doses, 6 journal entries; frozen clock today 09:00 + demo household",
+  "frames": {
+    "fixture1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "row1": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 280
+      },
+      "row2": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 186
+      },
+      "appointments": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 280
+      },
+      "calendarCard": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 280
+      },
+      "attention": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 186
+      },
+      "journal": {
+        "top": 628,
+        "bottom": 814,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 186
+      },
+      "calendar": {
+        "present": true,
+        "count": 1,
+        "month": "2026-12-01",
+        "selectedDay": "",
+        "text": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      },
+      "dots": [
+        {
+          "day": "4",
+          "tag": "td"
+        },
+        {
+          "day": "5",
+          "tag": "td"
+        },
+        {
+          "day": "6",
+          "tag": "td"
+        },
+        {
+          "day": "7",
+          "tag": "td"
+        },
+        {
+          "day": "8",
+          "tag": "td"
+        },
+        {
+          "day": "9",
+          "tag": "td"
+        }
+      ],
+      "countChip": "6",
+      "caption": "6 entries · 6 this week",
+      "footerVisible": false,
+      "charts": 0,
+      "loggingCards": 0,
+      "forecast": 0,
+      "nextVisit": 0,
+      "greeting": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 74
+      },
+      "counters": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 102
+      },
+      "quickLog": {
+        "top": 120,
+        "bottom": 174,
+        "left": 846.8,
+        "right": 1416,
+        "width": 569.2,
+        "height": 54
+      },
+      "documentOverflow": 0
+    },
+    "fixtureData": {
+      "monthKey": "2026-12",
+      "expectedMarkedDays": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "dotDates": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "expectedRhythm": {
+        "total90": 6,
+        "thisWeek": 6
+      },
+      "caption": "6 entries · 6 this week"
+    },
+    "monthNavigation": {
+      "navHits": [
+        {
+          "label": "Go to the Previous Month",
+          "box": {
+            "left": 1048.4375,
+            "top": 369,
+            "right": 1076.4375,
+            "bottom": 397
+          },
+          "hitTag": "BUTTON",
+          "hitButton": "Go to the Previous Month"
+        },
+        {
+          "label": "Go to the Next Month",
+          "box": {
+            "left": 1371,
+            "top": 369,
+            "right": 1399,
+            "bottom": 397
+          },
+          "hitTag": "BUTTON",
+          "hitButton": "Go to the Next Month"
+        }
+      ],
+      "afterPointer": {
+        "steps": [
+          {
+            "month": "2027-01-01",
+            "caption": "January 2027MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+          },
+          {
+            "month": "2026-12-01",
+            "caption": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+          },
+          {
+            "month": "2026-11-01",
+            "caption": "November 2026MoTuWeThFrSaSu123456789101112131415161718192021222324252627282930Click a day to filter the table."
+          },
+          {
+            "month": "2026-12-01",
+            "caption": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+          }
+        ]
+      }
+    },
+    "monthKeyboard": {
+      "next": {
+        "present": true,
+        "count": 1,
+        "month": "2027-01-01",
+        "selectedDay": "",
+        "text": "January 2027MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      },
+      "back": {
+        "present": true,
+        "count": 1,
+        "month": "2026-12-01",
+        "selectedDay": "",
+        "text": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      }
+    },
+    "fixture1440Dark": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "row1": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 280
+      },
+      "row2": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 186
+      },
+      "appointments": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 280
+      },
+      "calendarCard": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 280
+      },
+      "attention": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 186
+      },
+      "journal": {
+        "top": 628,
+        "bottom": 814,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 186
+      },
+      "calendar": {
+        "present": true,
+        "count": 1,
+        "month": "2026-12-01",
+        "selectedDay": "",
+        "text": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      },
+      "dots": [
+        {
+          "day": "4",
+          "tag": "td"
+        },
+        {
+          "day": "5",
+          "tag": "td"
+        },
+        {
+          "day": "6",
+          "tag": "td"
+        },
+        {
+          "day": "7",
+          "tag": "td"
+        },
+        {
+          "day": "8",
+          "tag": "td"
+        },
+        {
+          "day": "9",
+          "tag": "td"
+        }
+      ],
+      "countChip": "6",
+      "caption": "6 entries · 6 this week",
+      "footerVisible": false,
+      "charts": 0,
+      "loggingCards": 0,
+      "forecast": 0,
+      "nextVisit": 0,
+      "greeting": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 74
+      },
+      "counters": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 102
+      },
+      "quickLog": {
+        "top": 120,
+        "bottom": 174,
+        "left": 846.8,
+        "right": 1416,
+        "width": 569.2,
+        "height": 54
+      },
+      "documentOverflow": 0
+    },
+    "deepLink": {
+      "markedDay": "2026-12-04",
+      "filtered": {
+        "day": "2026-12-04",
+        "title": "Appointments",
+        "chip": "04 Dec 2026Clear selected day",
+        "rows": 1,
+        "rowTexts": [
+          "Fri 04 Dec 09:00BellaPaws & ClawsHome visit 1ScheduledManage"
+        ],
+        "meta": "1 of 6 visits"
+      }
+    },
+    "backHome": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "row1": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 280
+      },
+      "row2": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 186
+      },
+      "appointments": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 280
+      },
+      "calendarCard": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 280
+      },
+      "attention": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 186
+      },
+      "journal": {
+        "top": 628,
+        "bottom": 814,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 186
+      },
+      "calendar": {
+        "present": true,
+        "count": 1,
+        "month": "2026-12-01",
+        "selectedDay": "",
+        "text": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      },
+      "dots": [
+        {
+          "day": "4",
+          "tag": "td"
+        },
+        {
+          "day": "5",
+          "tag": "td"
+        },
+        {
+          "day": "6",
+          "tag": "td"
+        },
+        {
+          "day": "7",
+          "tag": "td"
+        },
+        {
+          "day": "8",
+          "tag": "td"
+        },
+        {
+          "day": "9",
+          "tag": "td"
+        }
+      ],
+      "countChip": "6",
+      "caption": "6 entries · 6 this week",
+      "footerVisible": false,
+      "charts": 0,
+      "loggingCards": 0,
+      "forecast": 0,
+      "nextVisit": 0,
+      "greeting": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 74
+      },
+      "counters": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 102
+      },
+      "quickLog": {
+        "top": 120,
+        "bottom": 174,
+        "left": 846.8,
+        "right": 1416,
+        "width": 569.2,
+        "height": 54
+      },
+      "documentOverflow": 0
+    },
+    "fixture1280": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "theme": "light",
+      "row1": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1256,
+        "width": 952,
+        "height": 280
+      },
+      "row2": {
+        "top": 628,
+        "bottom": 795,
+        "left": 304,
+        "right": 1256,
+        "width": 952,
+        "height": 167
+      },
+      "appointments": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 911.6,
+        "width": 607.6,
+        "height": 280
+      },
+      "calendarCard": {
+        "top": 324,
+        "bottom": 604,
+        "left": 927.6,
+        "right": 1256,
+        "width": 328.4,
+        "height": 280
+      },
+      "attention": {
+        "top": 628,
+        "bottom": 795,
+        "left": 304,
+        "right": 911.6,
+        "width": 607.6,
+        "height": 167
+      },
+      "journal": {
+        "top": 628,
+        "bottom": 795,
+        "left": 927.6,
+        "right": 1256,
+        "width": 328.4,
+        "height": 167
+      },
+      "calendar": {
+        "present": true,
+        "count": 1,
+        "month": "2026-12-01",
+        "selectedDay": "",
+        "text": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      },
+      "dots": [
+        {
+          "day": "4",
+          "tag": "td"
+        },
+        {
+          "day": "5",
+          "tag": "td"
+        },
+        {
+          "day": "6",
+          "tag": "td"
+        },
+        {
+          "day": "7",
+          "tag": "td"
+        },
+        {
+          "day": "8",
+          "tag": "td"
+        },
+        {
+          "day": "9",
+          "tag": "td"
+        }
+      ],
+      "countChip": "6",
+      "caption": "6 entries · 6 this week",
+      "footerVisible": false,
+      "charts": 0,
+      "loggingCards": 0,
+      "forecast": 0,
+      "nextVisit": 0,
+      "greeting": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1256,
+        "width": 952,
+        "height": 74
+      },
+      "counters": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1256,
+        "width": 952,
+        "height": 102
+      },
+      "quickLog": {
+        "top": 120,
+        "bottom": 174,
+        "left": 686.8,
+        "right": 1256,
+        "width": 569.2,
+        "height": 54
+      },
+      "documentOverflow": 0
+    },
+    "fixture1024": {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "light",
+      "row1": {
+        "top": 491,
+        "bottom": 761,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 270
+      },
+      "row2": {
+        "top": 785,
+        "bottom": 952,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 167
+      },
+      "appointments": {
+        "top": 491,
+        "bottom": 761,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 270
+      },
+      "calendarCard": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "attention": {
+        "top": 785,
+        "bottom": 952,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 167
+      },
+      "journal": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "calendar": {
+        "present": true,
+        "count": 1,
+        "month": "2026-12-01",
+        "selectedDay": "",
+        "text": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      },
+      "dots": [
+        {
+          "day": "4",
+          "tag": "td"
+        },
+        {
+          "day": "5",
+          "tag": "td"
+        },
+        {
+          "day": "6",
+          "tag": "td"
+        },
+        {
+          "day": "7",
+          "tag": "td"
+        },
+        {
+          "day": "8",
+          "tag": "td"
+        },
+        {
+          "day": "9",
+          "tag": "td"
+        }
+      ],
+      "countChip": "6",
+      "caption": "6 entries · 6 this week",
+      "footerVisible": false,
+      "charts": 0,
+      "loggingCards": 0,
+      "forecast": 0,
+      "nextVisit": 0,
+      "greeting": {
+        "top": 100,
+        "bottom": 240,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 140
+      },
+      "counters": {
+        "top": 264,
+        "bottom": 467,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 203
+      },
+      "quickLog": {
+        "top": 186,
+        "bottom": 240,
+        "left": 430.8,
+        "right": 1000,
+        "width": 569.2,
+        "height": 54
+      },
+      "documentOverflow": 0
+    },
+    "demo": {
+      "measured": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "light",
+        "row1": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 280
+        },
+        "row2": {
+          "top": 628,
+          "bottom": 948,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 320
+        },
+        "appointments": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 280
+        },
+        "calendarCard": {
+          "top": 324,
+          "bottom": 604,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 280
+        },
+        "attention": {
+          "top": 628,
+          "bottom": 948,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 320
+        },
+        "journal": {
+          "top": 628,
+          "bottom": 948,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 320
+        },
+        "calendar": {
+          "present": true,
+          "count": 1,
+          "month": "2026-12-01",
+          "selectedDay": "",
+          "text": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+        },
+        "dots": [
+          {
+            "day": "5",
+            "tag": "td"
+          },
+          {
+            "day": "7",
+            "tag": "td"
+          },
+          {
+            "day": "10",
+            "tag": "td"
+          },
+          {
+            "day": "14",
+            "tag": "td"
+          },
+          {
+            "day": "19",
+            "tag": "td"
+          },
+          {
+            "day": "24",
+            "tag": "td"
+          }
+        ],
+        "countChip": "6",
+        "caption": "60 entries · 14 this week",
+        "footerVisible": false,
+        "charts": 0,
+        "loggingCards": 0,
+        "forecast": 0,
+        "nextVisit": 0,
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 846.8,
+          "right": 1416,
+          "width": 569.2,
+          "height": 54
+        },
+        "documentOverflow": 0
+      },
+      "expectedMarkedDays": [
+        "2026-12-05",
+        "2026-12-07",
+        "2026-12-10",
+        "2026-12-14",
+        "2026-12-19",
+        "2026-12-24"
+      ],
+      "dotDates": [
+        "2026-12-05",
+        "2026-12-07",
+        "2026-12-10",
+        "2026-12-14",
+        "2026-12-19",
+        "2026-12-24"
+      ],
+      "rhythm": {
+        "total90": 60,
+        "thisWeek": 14
+      }
+    },
+    "journalPage": {
+      "count": "60 entries",
+      "meta": "60 entries"
+    },
+    "demoDeepLink": {
+      "markedDay": "2026-12-05",
+      "chip": "05 Dec 2026Clear selected day",
+      "rows": 1
+    },
+    "demoBack": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "row1": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 280
+      },
+      "row2": {
+        "top": 628,
+        "bottom": 948,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 320
+      },
+      "appointments": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 280
+      },
+      "calendarCard": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 280
+      },
+      "attention": {
+        "top": 628,
+        "bottom": 948,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 320
+      },
+      "journal": {
+        "top": 628,
+        "bottom": 948,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 320
+      },
+      "calendar": {
+        "present": true,
+        "count": 1,
+        "month": "2026-12-01",
+        "selectedDay": "",
+        "text": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      },
+      "dots": [
+        {
+          "day": "5",
+          "tag": "td"
+        },
+        {
+          "day": "7",
+          "tag": "td"
+        },
+        {
+          "day": "10",
+          "tag": "td"
+        },
+        {
+          "day": "14",
+          "tag": "td"
+        },
+        {
+          "day": "19",
+          "tag": "td"
+        },
+        {
+          "day": "24",
+          "tag": "td"
+        }
+      ],
+      "countChip": "6",
+      "caption": "60 entries · 14 this week",
+      "footerVisible": false,
+      "charts": 0,
+      "loggingCards": 0,
+      "forecast": 0,
+      "nextVisit": 0,
+      "greeting": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 74
+      },
+      "counters": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 102
+      },
+      "quickLog": {
+        "top": 120,
+        "bottom": 174,
+        "left": 846.8,
+        "right": 1416,
+        "width": 569.2,
+        "height": 54
+      },
+      "documentOverflow": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "1440: Next appointments height 280",
+      "pass": true,
+      "detail": 280
+    },
+    {
+      "name": "1440: Calendar height 280",
+      "pass": true,
+      "detail": 280
+    },
+    {
+      "name": "1440: row 1 height 280",
+      "pass": true,
+      "detail": 280
+    },
+    {
+      "name": "1440: row 1 tops equal",
+      "pass": true,
+      "detail": {
+        "a": 324,
+        "c": 324
+      }
+    },
+    {
+      "name": "1440: row 1 bottoms equal (Δ≤1)",
+      "pass": true,
+      "detail": {
+        "a": 604,
+        "c": 604
+      }
+    },
+    {
+      "name": "1440: row 2 still attention + journal",
+      "pass": true,
+      "detail": {
+        "attention": 186,
+        "journal": 186,
+        "row2": 186
+      }
+    },
+    {
+      "name": "Home: no Logging chart anywhere",
+      "pass": true,
+      "detail": {
+        "charts": 0,
+        "logging": 0
+      }
+    },
+    {
+      "name": "Home: forecast and Next visit still gone",
+      "pass": true,
+      "detail": {
+        "forecast": 0,
+        "nextVisit": 0
+      }
+    },
+    {
+      "name": "Home: no document overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "Calendar: current month",
+      "pass": true,
+      "detail": {
+        "month": "2026-12-01",
+        "expected": "2026-12-01"
+      }
+    },
+    {
+      "name": "Calendar: shared component present exactly once (data-testid)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "Calendar: marked days = scheduled-visit days",
+      "pass": true,
+      "detail": {
+        "dots": [
+          "2026-12-04",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09"
+        ],
+        "expected": [
+          "2026-12-04",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09"
+        ]
+      }
+    },
+    {
+      "name": "Calendar: count chip = marked days",
+      "pass": true,
+      "detail": {
+        "chip": "6",
+        "expected": 6
+      }
+    },
+    {
+      "name": "Calendar: caption = journal 90-day total/this week",
+      "pass": true,
+      "detail": {
+        "caption": "6 entries · 6 this week",
+        "rhythm": {
+          "total90": 6,
+          "thisWeek": 6
+        }
+      }
+    },
+    {
+      "name": "Calendar: compact footer is hidden (not visible)",
+      "pass": true,
+      "detail": {
+        "footerVisible": false,
+        "text": "December 2026MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      }
+    },
+    {
+      "name": "Month navigation: elementFromPoint returns the arrow buttons",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Go to the Previous Month",
+          "box": {
+            "left": 1048.4375,
+            "top": 369,
+            "right": 1076.4375,
+            "bottom": 397
+          },
+          "hitTag": "BUTTON",
+          "hitButton": "Go to the Previous Month"
+        },
+        {
+          "label": "Go to the Next Month",
+          "box": {
+            "left": 1371,
+            "top": 369,
+            "right": 1399,
+            "bottom": 397
+          },
+          "hitTag": "BUTTON",
+          "hitButton": "Go to the Next Month"
+        }
+      ]
+    },
+    {
+      "name": "Month navigation: pointer next advances the month and caption",
+      "pass": true,
+      "detail": {
+        "month": "2027-01-01",
+        "text": "January 2027MoTuWeThFrSaSu12345678910111213141516171819202122232425262728293031Click a day to filter the table."
+      }
+    },
+    {
+      "name": "Month navigation: pointer prev returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "Month navigation: pointer prev reaches the earlier month",
+      "pass": true,
+      "detail": "2026-11-01"
+    },
+    {
+      "name": "Month navigation: pointer next returns to the current month",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "Month navigation: keyboard Enter still advances",
+      "pass": true,
+      "detail": "2027-01-01"
+    },
+    {
+      "name": "Month navigation: keyboard Enter returns",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "dark: row 1 pair still 280 with equal bottoms",
+      "pass": true,
+      "detail": {
+        "a": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 280
+        },
+        "c": {
+          "top": 324,
+          "bottom": 604,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 280
+        }
+      }
+    },
+    {
+      "name": "dark: no chart on Home",
+      "pass": true,
+      "detail": {
+        "charts": 0,
+        "logging": 0
+      }
+    },
+    {
+      "name": "Deep link: URL carries the clicked day",
+      "pass": true,
+      "detail": "http://127.0.0.1:4621/appointments?day=2026-12-04"
+    },
+    {
+      "name": "Deep link: Appointments title",
+      "pass": true,
+      "detail": "Appointments"
+    },
+    {
+      "name": "Deep link: day chip shows the day",
+      "pass": true,
+      "detail": "04 Dec 2026Clear selected day"
+    },
+    {
+      "name": "Deep link: list matches the clicked day",
+      "pass": true,
+      "detail": {
+        "rows": 1,
+        "expectedVisits": 1,
+        "texts": [
+          "Fri 04 Dec 09:00BellaPaws & ClawsHome visit 1ScheduledManage"
+        ]
+      }
+    },
+    {
+      "name": "Back: Home restored (month, marks, caption)",
+      "pass": true,
+      "detail": {
+        "month": "2026-12-01",
+        "dots": 6,
+        "caption": "6 entries · 6 this week"
+      }
+    },
+    {
+      "name": "Back: row 1 pair unchanged",
+      "pass": true,
+      "detail": {
+        "a": 280,
+        "c": 280
+      }
+    },
+    {
+      "name": "1280: pair 280 each with equal tops/bottoms",
+      "pass": true,
+      "detail": {
+        "a": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 911.6,
+          "width": 607.6,
+          "height": 280
+        },
+        "c": {
+          "top": 324,
+          "bottom": 604,
+          "left": 927.6,
+          "right": 1256,
+          "width": 328.4,
+          "height": 280
+        }
+      }
+    },
+    {
+      "name": "1024: calendar hidden (0×0)",
+      "pass": true,
+      "detail": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "name": "1024: Next appointments visible",
+      "pass": true,
+      "detail": {
+        "top": 491,
+        "bottom": 761,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 270
+      }
+    },
+    {
+      "name": "1024: Needs attention visible",
+      "pass": true,
+      "detail": {
+        "top": 785,
+        "bottom": 952,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 167
+      }
+    },
+    {
+      "name": "1024: Recent journal hidden (0×0)",
+      "pass": true,
+      "detail": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "name": "1024: no document overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "Demo: Calendar current month",
+      "pass": true,
+      "detail": "2026-12-01"
+    },
+    {
+      "name": "Demo: marked days = scheduled-visit days in the month",
+      "pass": true,
+      "detail": {
+        "dots": [
+          "2026-12-05",
+          "2026-12-07",
+          "2026-12-10",
+          "2026-12-14",
+          "2026-12-19",
+          "2026-12-24"
+        ],
+        "expected": [
+          "2026-12-05",
+          "2026-12-07",
+          "2026-12-10",
+          "2026-12-14",
+          "2026-12-19",
+          "2026-12-24"
+        ]
+      }
+    },
+    {
+      "name": "Demo: count chip = marked days",
+      "pass": true,
+      "detail": {
+        "chip": "6",
+        "expected": 6
+      }
+    },
+    {
+      "name": "Demo: caption matches the journal data",
+      "pass": true,
+      "detail": {
+        "caption": "60 entries · 14 this week",
+        "rhythm": {
+          "total90": 60,
+          "thisWeek": 14
+        }
+      }
+    },
+    {
+      "name": "Demo: row 1 pair 280 with equal bottoms",
+      "pass": true,
+      "detail": {
+        "a": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 280
+        },
+        "c": {
+          "top": 324,
+          "bottom": 604,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 280
+        }
+      }
+    },
+    {
+      "name": "Caption total agrees with the Journal page count",
+      "pass": true,
+      "detail": {
+        "caption": "60 entries · 14 this week",
+        "journal": {
+          "count": "60 entries",
+          "meta": "60 entries"
+        }
+      }
+    },
+    {
+      "name": "Demo deep link: URL + day chip + rows",
+      "pass": true,
+      "detail": {
+        "markedDay": "2026-12-05",
+        "filtered": {
+          "chip": "05 Dec 2026Clear selected day",
+          "rows": 1
+        }
+      }
+    },
+    {
+      "name": "Demo back: Home restored",
+      "pass": true,
+      "detail": {
+        "month": "2026-12-01",
+        "dots": 6
+      }
+    }
+  ],
+  "summary": {
+    "total": 44,
+    "passed": 44,
+    "failed": []
+  }
+}

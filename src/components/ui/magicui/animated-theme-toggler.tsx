@@ -39,11 +39,14 @@ export interface AnimatedThemeTogglerProps {
 }
 
 export function AnimatedThemeToggler({ className }: AnimatedThemeTogglerProps) {
-  const { preference, resolved } = useTheme()
+  const { resolved } = useTheme()
   const isDark = resolved === 'dark'
-  // The t2 tri-state contract: system → light → dark → system. The icon shows
-  // the resolved theme; the accessible name states what the click will select.
-  const next = nextThemePreference(preference)
+  // One click always changes what the user sees: write the explicit opposite of
+  // the resolved appearance. `system` stays the first-run default in the store,
+  // but it is not a stop on the click path (the old `dark → system` click
+  // repainted dark on a dark OS and needed a second click — t12).
+  const next = nextThemePreference(resolved)
+  const label = themeToggleLabel(resolved)
 
   const toggleTheme = useCallback(
     (event: MouseEvent<HTMLButtonElement>): void => {
@@ -78,9 +81,9 @@ export function AnimatedThemeToggler({ className }: AnimatedThemeTogglerProps) {
     <button
       type="button"
       data-testid="header-theme-toggle"
-      aria-label={`Theme: ${preference === 'system' ? `system (${resolved})` : preference}`}
-      aria-description={themeToggleLabel(preference)}
-      title={`Theme: ${preference === 'system' ? `system (${resolved})` : preference}. ${themeToggleLabel(preference)}.`}
+      aria-label={label}
+      aria-description={`${label}. Your choice is remembered in this browser.`}
+      title={label}
       onClick={toggleTheme}
       className={cn(
         'border-border bg-card hover:bg-muted focus-visible:ring-ring inline-flex size-9 shrink-0 items-center justify-center rounded-[var(--radius)] border transition-colors duration-[var(--dur-fast)] focus-visible:ring-2 focus-visible:outline-none',

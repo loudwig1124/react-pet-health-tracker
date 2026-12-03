@@ -1,0 +1,479 @@
+{
+  "task": "t16-forecast-option-a",
+  "rule": "Option A: the forecast SVG keeps the viewBox aspect (h-auto w-full) and fills the card content width at every desktop width; the chart drives the row height and the Logging card stretches to it (min-[1200px]:h-full). No preserveAspectRatio letterboxing; the only side space is the chart viewBox padding (34/704 left axis gutter, 8/704 right margin). Below 1200 the secondary card is hidden and the forecast keeps its intrinsic height.",
+  "renderedAt": "2026-12-03T12:32:22.426Z",
+  "rows": [
+    {
+      "width": 1920,
+      "theme": "light",
+      "card": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1327,
+        "width": 1023,
+        "height": 280
+      },
+      "logging": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1343,
+        "right": 1896,
+        "width": 553,
+        "height": 280
+      },
+      "row": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1896,
+        "width": 1592,
+        "height": 280
+      },
+      "contentWidth": 989.015625,
+      "svg": {
+        "top": 363,
+        "bottom": 567,
+        "left": 321,
+        "right": 1310,
+        "width": 989,
+        "height": 204
+      },
+      "svgAspect": 4.848,
+      "svgSideGap": {
+        "left": 0,
+        "right": 0
+      },
+      "plot": {
+        "left": 474.1,
+        "right": 1184.9,
+        "leftGap": 153.1,
+        "rightGap": 125.2
+      },
+      "bottomDelta": 0,
+      "bars": 7,
+      "valueLabels": [
+        "1",
+        "0",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "tickLabels": [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      "gridlines": 5,
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ]
+    },
+    {
+      "width": 1600,
+      "theme": "light",
+      "card": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1119.3,
+        "width": 815.3,
+        "height": 280
+      },
+      "logging": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1135.3,
+        "right": 1576,
+        "width": 440.7,
+        "height": 280
+      },
+      "row": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1576,
+        "width": 1272,
+        "height": 280
+      },
+      "contentWidth": 781.296875,
+      "svg": {
+        "top": 363,
+        "bottom": 567,
+        "left": 321,
+        "right": 1102.3,
+        "width": 781.3,
+        "height": 204
+      },
+      "svgAspect": 3.83,
+      "svgSideGap": {
+        "left": 0,
+        "right": 0
+      },
+      "plot": {
+        "left": 370.2,
+        "right": 1081,
+        "leftGap": 49.2,
+        "rightGap": 21.3
+      },
+      "bottomDelta": 0,
+      "bars": 7,
+      "valueLabels": [
+        "1",
+        "0",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "tickLabels": [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      "gridlines": 5,
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "card": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 280
+      },
+      "logging": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 280
+      },
+      "row": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 280
+      },
+      "contentWidth": 677.4375,
+      "svg": {
+        "top": 363,
+        "bottom": 567,
+        "left": 321,
+        "right": 998.4,
+        "width": 677.4,
+        "height": 204
+      },
+      "svgAspect": 3.321,
+      "svgSideGap": {
+        "left": 0,
+        "right": 0
+      },
+      "plot": {
+        "left": 353.7,
+        "right": 990.7,
+        "leftGap": 32.7,
+        "rightGap": 7.7
+      },
+      "bottomDelta": 0,
+      "bars": 7,
+      "valueLabels": [
+        "1",
+        "0",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "tickLabels": [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      "gridlines": 5,
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ]
+    },
+    {
+      "width": 1280,
+      "theme": "light",
+      "card": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 911.6,
+        "width": 607.6,
+        "height": 280
+      },
+      "logging": {
+        "top": 324,
+        "bottom": 604,
+        "left": 927.6,
+        "right": 1256,
+        "width": 328.4,
+        "height": 280
+      },
+      "row": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1256,
+        "width": 952,
+        "height": 280
+      },
+      "contentWidth": 573.578125,
+      "svg": {
+        "top": 363,
+        "bottom": 567,
+        "left": 321,
+        "right": 894.6,
+        "width": 573.6,
+        "height": 204
+      },
+      "svgAspect": 2.812,
+      "svgSideGap": {
+        "left": 0,
+        "right": 0
+      },
+      "plot": {
+        "left": 348.7,
+        "right": 888.1,
+        "leftGap": 27.7,
+        "rightGap": 6.5
+      },
+      "bottomDelta": 0,
+      "bars": 7,
+      "valueLabels": [
+        "1",
+        "0",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "tickLabels": [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      "gridlines": 5,
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ]
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "card": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1327,
+        "width": 1023,
+        "height": 280
+      },
+      "logging": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1343,
+        "right": 1896,
+        "width": 553,
+        "height": 280
+      },
+      "row": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1896,
+        "width": 1592,
+        "height": 280
+      },
+      "contentWidth": 989.015625,
+      "svg": {
+        "top": 363,
+        "bottom": 567,
+        "left": 321,
+        "right": 1310,
+        "width": 989,
+        "height": 204
+      },
+      "svgAspect": 4.848,
+      "svgSideGap": {
+        "left": 0,
+        "right": 0
+      },
+      "plot": {
+        "left": 474.1,
+        "right": 1184.9,
+        "leftGap": 153.1,
+        "rightGap": 125.2
+      },
+      "bottomDelta": 0,
+      "bars": 7,
+      "valueLabels": [
+        "1",
+        "0",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "tickLabels": [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      "gridlines": 5,
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "card": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 280
+      },
+      "logging": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 280
+      },
+      "row": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 280
+      },
+      "contentWidth": 677.4375,
+      "svg": {
+        "top": 363,
+        "bottom": 567,
+        "left": 321,
+        "right": 998.4,
+        "width": 677.4,
+        "height": 204
+      },
+      "svgAspect": 3.321,
+      "svgSideGap": {
+        "left": 0,
+        "right": 0
+      },
+      "plot": {
+        "left": 353.7,
+        "right": 990.7,
+        "leftGap": 32.7,
+        "rightGap": 7.7
+      },
+      "bottomDelta": 0,
+      "bars": 7,
+      "valueLabels": [
+        "1",
+        "0",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "tickLabels": [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      "gridlines": 5,
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ]
+    }
+  ],
+  "narrow": [
+    {
+      "width": 1024,
+      "forecast": {
+        "top": 491,
+        "bottom": 754.3,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 263.3
+      },
+      "logging": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "width": 900,
+      "forecast": {
+        "top": 491,
+        "bottom": 772.6,
+        "left": 88,
+        "right": 884,
+        "width": 796,
+        "height": 281.6
+      },
+      "logging": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      }
+    }
+  ]
+}

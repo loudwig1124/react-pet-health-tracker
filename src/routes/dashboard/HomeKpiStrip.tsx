@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { NumberTicker } from '@/components/ui/magicui/number-ticker'
-import type { DueForecast } from '@/lib/derivations/home-signals'
 import type { HouseholdAttention } from '@/lib/desktop/attention'
 import { cn } from '@/lib/utils'
 
@@ -45,11 +44,6 @@ interface KpiCellProps {
 
 export interface HomeKpiStripProps {
   attention: HouseholdAttention
-  /**
-   * Accepted for the page contract; the unified captions no longer print a
-   * dose count, so the forecast itself is not read here.
-   */
-  forecast: DueForecast
   windowDays: number
 }
 
@@ -101,7 +95,18 @@ function KpiCell({ testId, to, value, label, ariaLabel, detail, tone, divider }:
           className={VALUE_TONE[tone]}
         />
       </span>
-      <span className="text-caption text-muted-foreground mt-0.5 truncate">{detail}</span>
+      {/*
+       * Below 768 the cell is a quarter of a phone, so the caption is allowed
+       * to wrap instead of disappearing behind an ellipsis (plan 13 P1: the
+       * caption stays readable at 360). Desktop keeps the single truncated
+       * line it has always had.
+       */}
+      <span
+        data-testid={`${testId}-detail`}
+        className="text-caption text-muted-foreground mt-0.5 truncate max-[767px]:whitespace-normal"
+      >
+        {detail}
+      </span>
       <ArrowRight
         aria-hidden="true"
         className="text-muted-foreground group-hover:text-primary absolute top-3 right-3 size-3.5 opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -120,7 +125,8 @@ export function HomeKpiStrip({ attention, windowDays }: HomeKpiStripProps) {
       {/*
        * 2×2 at the 1024 layout and 4×1 once the content column is wide enough
        * (the design's 1200 breakpoint). Hairline rules are per-cell borders so
-       * the strip reads as one object, not four cards.
+       * the strip reads as one object, not four cards. The 2×2 is already the
+       * phone layout too (plan 13 P1); only the captions change there.
        */}
       <div className="grid grid-cols-2 min-[1200px]:grid-cols-4">
         <KpiCell

@@ -1,0 +1,480 @@
+{
+  "task": "t28-review-mobile-vs-plan-13",
+  "base": "http://127.0.0.1:4701",
+  "capturedAt": "2026-12-03T18:07:43.405Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "desktop1440": {
+    "header": {
+      "top": 0,
+      "bottom": 76,
+      "left": 280,
+      "right": 1440,
+      "width": 1160,
+      "height": 76
+    },
+    "sidebar": {
+      "top": 0,
+      "bottom": 900,
+      "left": 0,
+      "right": 280,
+      "width": 280,
+      "height": 900
+    },
+    "pageHead": {
+      "top": 100,
+      "bottom": 156,
+      "left": 304,
+      "right": 1416,
+      "width": 1112,
+      "height": 56
+    },
+    "title": {
+      "box": {
+        "top": 100,
+        "bottom": 130,
+        "left": 304,
+        "right": 441.125,
+        "width": 137.125,
+        "height": 30
+      },
+      "font": "24px",
+      "lineHeight": "30px",
+      "weight": "600"
+    },
+    "meta": {
+      "box": {
+        "x": 304,
+        "y": 138,
+        "width": 137.125,
+        "height": 18,
+        "top": 138,
+        "right": 441.125,
+        "bottom": 156,
+        "left": 304
+      },
+      "lines": 1
+    },
+    "action": {
+      "top": 112,
+      "bottom": 144,
+      "left": 1266.578125,
+      "right": 1416,
+      "width": 149.421875,
+      "height": 32
+    },
+    "tableCard": 254,
+    "navLastRight": null,
+    "docOverflow": 0
+  },
+  "home1440": {
+    "row1": {
+      "top": 324,
+      "bottom": 604,
+      "width": 1112,
+      "height": 280
+    },
+    "nextAppointments": {
+      "top": 324,
+      "bottom": 604,
+      "width": 711.4375,
+      "height": 280
+    },
+    "calendar": {
+      "top": 324,
+      "bottom": 604,
+      "width": 384.5625,
+      "height": 280
+    },
+    "attention": {
+      "top": 628,
+      "bottom": 948,
+      "width": 711.4375,
+      "height": 320
+    },
+    "journal": {
+      "top": 628,
+      "bottom": 948,
+      "width": 384.5625,
+      "height": 320
+    }
+  },
+  "desktop1024": {
+    "header": {
+      "top": 0,
+      "bottom": 76,
+      "left": 248,
+      "right": 1024,
+      "width": 776,
+      "height": 76
+    },
+    "sidebar": {
+      "top": 0,
+      "bottom": 768,
+      "left": 0,
+      "right": 248,
+      "width": 248,
+      "height": 768
+    },
+    "pageHead": {
+      "top": 100,
+      "bottom": 156,
+      "left": 272,
+      "right": 1000,
+      "width": 728,
+      "height": 56
+    },
+    "title": {
+      "box": {
+        "top": 100,
+        "bottom": 130,
+        "left": 272,
+        "right": 409.125,
+        "width": 137.125,
+        "height": 30
+      },
+      "font": "24px",
+      "lineHeight": "30px",
+      "weight": "600"
+    },
+    "meta": {
+      "box": {
+        "x": 272,
+        "y": 138,
+        "width": 137.125,
+        "height": 18,
+        "top": 138,
+        "right": 409.125,
+        "bottom": 156,
+        "left": 272
+      },
+      "lines": 1
+    },
+    "action": {
+      "top": 112,
+      "bottom": 144,
+      "left": 850.578125,
+      "right": 1000,
+      "width": 149.421875,
+      "height": 32
+    },
+    "tableCard": 254,
+    "navLastRight": null,
+    "docOverflow": 0
+  },
+  "mobile390": {
+    "shell": "mobile",
+    "headerCount": 0,
+    "sidebarCount": 0,
+    "topBar": {
+      "top": 0,
+      "bottom": 52,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 52
+    },
+    "tabBar": {
+      "top": 788,
+      "bottom": 844,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 56
+    },
+    "tabBarBottom": 844,
+    "tabs": [
+      {
+        "testid": "mobile-tab-home",
+        "current": "page",
+        "label": "Home"
+      },
+      {
+        "testid": "mobile-tab-appointments",
+        "current": null,
+        "label": "Appointments"
+      },
+      {
+        "testid": "mobile-tab-vaccinations",
+        "current": null,
+        "label": "Vaccinations"
+      },
+      {
+        "testid": "mobile-tab-records",
+        "current": null,
+        "label": "Health Records"
+      },
+      {
+        "testid": "mobile-tab-journal",
+        "current": null,
+        "label": "Journal"
+      }
+    ],
+    "order": [
+      {
+        "id": "next-appointments",
+        "top": 563
+      },
+      {
+        "id": "home-calendar",
+        "top": 912
+      },
+      {
+        "id": "attention-rail",
+        "top": 1328
+      },
+      {
+        "id": "recent-journal",
+        "top": 1688
+      }
+    ],
+    "cells": [
+      {
+        "id": "counter-pets",
+        "top": 305,
+        "left": 17,
+        "width": 178,
+        "height": 116
+      },
+      {
+        "id": "counter-overdue",
+        "top": 305,
+        "left": 195,
+        "width": 178,
+        "height": 116
+      },
+      {
+        "id": "counter-due-soon",
+        "top": 421,
+        "left": 17,
+        "width": 178,
+        "height": 117
+      },
+      {
+        "id": "counter-visits",
+        "top": 421,
+        "left": 195,
+        "width": 178,
+        "height": 117
+      }
+    ],
+    "dots": 6,
+    "title": {
+      "top": 67,
+      "bottom": 68,
+      "left": 15,
+      "right": 16,
+      "width": 1,
+      "height": 1
+    },
+    "titleFont": "16px",
+    "docOverflow": 0
+  },
+  "deepLink": {
+    "day": "6",
+    "path": "/appointments",
+    "search": "?day=2026-12-06",
+    "title": "Appointments",
+    "dayChip": "06 Dec 2026Clear selected day"
+  },
+  "sectionMobile": {
+    "shell": "mobile",
+    "headerCount": 0,
+    "sidebarCount": 0,
+    "topBar": {
+      "top": 0,
+      "bottom": 52,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 52
+    },
+    "tabBar": {
+      "top": 788,
+      "bottom": 844,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 56
+    },
+    "tabBarBottom": 844,
+    "tabs": [
+      {
+        "testid": "mobile-tab-home",
+        "current": null,
+        "label": "Home"
+      },
+      {
+        "testid": "mobile-tab-appointments",
+        "current": null,
+        "label": "Appointments"
+      },
+      {
+        "testid": "mobile-tab-vaccinations",
+        "current": "page",
+        "label": "Vaccinations"
+      },
+      {
+        "testid": "mobile-tab-records",
+        "current": null,
+        "label": "Health Records"
+      },
+      {
+        "testid": "mobile-tab-journal",
+        "current": null,
+        "label": "Journal"
+      }
+    ],
+    "order": [
+      {
+        "id": "next-appointments",
+        "top": null
+      },
+      {
+        "id": "home-calendar",
+        "top": null
+      },
+      {
+        "id": "attention-rail",
+        "top": null
+      },
+      {
+        "id": "recent-journal",
+        "top": null
+      }
+    ],
+    "cells": [],
+    "dots": 0,
+    "title": {
+      "top": 68,
+      "bottom": 92,
+      "left": 16,
+      "right": 133.5,
+      "width": 117.5,
+      "height": 24
+    },
+    "titleFont": "17px",
+    "docOverflow": 0
+  },
+  "mobile360": {
+    "shell": "mobile",
+    "headerCount": 0,
+    "sidebarCount": 0,
+    "topBar": {
+      "top": 0,
+      "bottom": 52,
+      "left": 0,
+      "right": 360,
+      "width": 360,
+      "height": 52
+    },
+    "tabBar": {
+      "top": 744,
+      "bottom": 800,
+      "left": 0,
+      "right": 360,
+      "width": 360,
+      "height": 56
+    },
+    "tabBarBottom": 800,
+    "tabs": [
+      {
+        "testid": "mobile-tab-home",
+        "current": "page",
+        "label": "Home"
+      },
+      {
+        "testid": "mobile-tab-appointments",
+        "current": null,
+        "label": "Appointments"
+      },
+      {
+        "testid": "mobile-tab-vaccinations",
+        "current": null,
+        "label": "Vaccinations"
+      },
+      {
+        "testid": "mobile-tab-records",
+        "current": null,
+        "label": "Health Records"
+      },
+      {
+        "testid": "mobile-tab-journal",
+        "current": null,
+        "label": "Journal"
+      }
+    ],
+    "order": [
+      {
+        "id": "next-appointments",
+        "top": 563
+      },
+      {
+        "id": "home-calendar",
+        "top": 912
+      },
+      {
+        "id": "attention-rail",
+        "top": 1328
+      },
+      {
+        "id": "recent-journal",
+        "top": 1688
+      }
+    ],
+    "cells": [
+      {
+        "id": "counter-pets",
+        "top": 305,
+        "left": 17,
+        "width": 163,
+        "height": 116
+      },
+      {
+        "id": "counter-overdue",
+        "top": 305,
+        "left": 180,
+        "width": 163,
+        "height": 116
+      },
+      {
+        "id": "counter-due-soon",
+        "top": 421,
+        "left": 17,
+        "width": 163,
+        "height": 117
+      },
+      {
+        "id": "counter-visits",
+        "top": 421,
+        "left": 180,
+        "width": 163,
+        "height": 117
+      }
+    ],
+    "dots": 6,
+    "title": {
+      "top": 67,
+      "bottom": 68,
+      "left": 15,
+      "right": 16,
+      "width": 1,
+      "height": 1
+    },
+    "titleFont": "16px",
+    "docOverflow": 0
+  },
+  "boundary767": {
+    "width": 767,
+    "headerCount": 0,
+    "mobileTopBar": 1,
+    "mobileTabBar": 1
+  },
+  "boundary768": {
+    "width": 768,
+    "headerCount": 1,
+    "mobileTopBar": 0,
+    "mobileTabBar": 0,
+    "headerHeight": 76
+  }
+}

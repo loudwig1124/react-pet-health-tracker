@@ -99,6 +99,19 @@ test('nothing is motion-only: reduced-motion text matches normal motion', async 
     for (const path of Object.values(ROUTES)) {
       await openApp(page, path)
       await page.getByTestId('page-title').waitFor()
+      // Home's cards are a lazy island: the parity snapshot must include them in
+      // both contexts, or the two runs can disagree while the island loads.
+      if (path === '/') {
+        await expect(page.getByTestId('dashboard-overview')).toBeVisible({ timeout: 10_000 })
+        await expect(
+          page.getByTestId('home-calendar').getByTestId('appointments-calendar'),
+        ).toBeVisible({ timeout: 10_000 })
+        // Quick log is an idle-callback island of its own; wait until its
+        // placeholder is replaced so both contexts capture the same text.
+        await expect(page.getByTestId('quick-log-placeholder')).toHaveCount(0, {
+          timeout: 10_000,
+        })
+      }
       await page.waitForTimeout(150)
       const visibleText = await page.evaluate(() => {
         const content = document.querySelector<HTMLElement>('[data-testid="app-content"]')

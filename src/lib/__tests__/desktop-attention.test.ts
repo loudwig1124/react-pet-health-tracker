@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  computeHouseholdAttention,
-  nextVisitDay,
-  weekBounds,
-  weekdayOfDateKey,
-} from '@/lib/desktop/attention'
+import { computeHouseholdAttention, weekBounds, weekdayOfDateKey } from '@/lib/desktop/attention'
 import { addDays, todayKey } from '@/lib/rules/calendar'
 import type { Appointment, Pet, Vaccination } from '@/lib/rules/types'
 
@@ -250,43 +245,3 @@ describe('F1/F2 household counters (R1/R4, 05 F1/F2)', () => {
 function endOfWeek(start: string): string {
   return addDays(start, 6)
 }
-
-describe('next visit (03 §3)', () => {
-  const pets = [pet('bella', 'Bella'), pet('miso', 'Miso')]
-
-  it('returns every visit on the earliest upcoming day, after the current instant', () => {
-    const appointments = [
-      appointment({ id: 'past-today', petId: 'bella', day: TODAY, time: '08:00' }),
-      appointment({ id: 'later-today-b', petId: 'miso', day: TODAY, time: '11:00' }),
-      appointment({ id: 'later-today-a', petId: 'bella', day: TODAY, time: '10:00' }),
-      appointment({ id: 'tomorrow', petId: 'bella', day: addDays(TODAY, 1) }),
-      appointment({ id: 'deleted-pet', petId: null, day: TODAY, time: '12:00' }),
-      appointment({
-        id: 'closed-today',
-        petId: 'bella',
-        day: TODAY,
-        time: '13:00',
-        status: 'completed',
-      }),
-    ]
-
-    const next = nextVisitDay(appointments, pets, NOW)
-    expect(next?.day).toBe(TODAY)
-    expect(next?.visits.map((visit) => visit.appointment.id)).toEqual([
-      'later-today-a',
-      'later-today-b',
-      'deleted-pet',
-    ])
-    expect(next?.visits.map((visit) => visit.petLabel)).toEqual(['Bella', 'Miso', 'Household'])
-  })
-
-  it('is null when nothing is scheduled ahead', () => {
-    expect(
-      nextVisitDay(
-        [appointment({ id: 'past', petId: 'bella', day: addDays(TODAY, -1) })],
-        pets,
-        NOW,
-      ),
-    ).toBeNull()
-  })
-})

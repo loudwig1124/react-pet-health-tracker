@@ -1,10 +1,10 @@
-import { ArrowRight, CalendarDays, PawPrint, Plus } from 'lucide-react'
+import { ArrowRight, PawPrint, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { Skeleton } from '@/components/ui/skeleton'
 import type { AttentionDose } from '@/lib/desktop/attention'
-import { formatDayMonth, formatInstantTime, formatWeekdayDayMonth } from '@/lib/format'
+import { formatDayMonth, formatInstantTime } from '@/lib/format'
 import { useDashboardData } from '@/lib/hooks/useDashboardData'
 import { useSettings } from '@/lib/hooks/useSettings'
 import { localDayOfInstant, relativeDayLabel } from '@/lib/rules/calendar'
@@ -12,41 +12,35 @@ import { JOURNAL_KIND_LABELS } from '@/lib/rules/constants'
 import type { JournalEntry } from '@/lib/rules/types'
 import { cn } from '@/lib/utils'
 
-import { DueForecastCard } from './DueForecastCard'
+import { CardHeader } from './card-header'
+import { HomeCalendarCard } from './HomeCalendarCard'
 import { HomeKpiStrip } from './HomeKpiStrip'
-import { LoggingRhythmCard } from './LoggingRhythmCard'
+import { NextAppointmentsCard } from './NextAppointmentsCard'
 
 /**
- * H1 KPI Trends (plan 08 P3, REVIEW §6, design `docs/design/home/kpi-trends`).
+ * Home composition (plan 11, content over charts).
  *
- * Home is a signal board: one flat counter strip, a six-month due forecast, a
- * ten-week logging rhythm, then the two decision-critical cards. At the 1024
- * layout it keeps the forecast and needs-attention and drops the secondary
- * logging / right-hand cards (CSS only, no resize listener). The empty
- * household keeps zero counters and designed chart panels with a next action —
- * no fake axes.
+ * Below the flat KPI strip Home is two content rows:
  *
- * The overview is a lazy island (see `DashboardPage`): the charts and the wider
+ *   row 1  Next appointments (wide)  ·  Calendar (narrow)      280 px, both
+ *   row 2  Needs attention (wide)    ·  Recent journal (narrow) natural
+ *
+ * The due forecast and the separate Next visit card are gone — the forecast
+ * re-projected the Vaccinations page, and the appointments card's first row is
+ * the next visit. Plan 12 replaces the logging chart with the shared month
+ * calendar; the habit survives as the calendar card's one caption line.
+ * Below 1200 CSS collapses the rows and hides the secondary cards, keeping the
+ * appointments card and the attention rail. Plan 13 P1 reverses that one rule
+ * on a phone: below 768 the same cards flex and stack, so everything is
+ * readable at 390/360 without changing the ≥768 desktop layout.
+ *
+ * The overview is a lazy island (see `DashboardPage`): the cards and the wider
  * journal read live inside this chunk, never the eager shell. The quick log is
  * not here — it rides the page's greeting row, so the write path stays its own
  * lazy island.
  */
 
-function attentionTo(dose: AttentionDose): string {
-  // The path is the pet scope; the status filter is the only query state.
-  const query = new URLSearchParams()
-  query.set('status', dose.status)
-  return `/pets/${encodeURIComponent(dose.petId)}/vaccinations?${query.toString()}`
-}
-
-/** Home's next-visit rows open the visit's pet scope when it has one. */
-function nextVisitTo(petId: string | null, day: string): string {
-  const query = new URLSearchParams({ status: 'upcoming', day })
-  return petId === null
-    ? `/appointments?${query.toString()}`
-    : `/pets/${encodeURIComponent(petId)}/appointments?${query.toString()}`
-}
-
+/** Journal rows read Today / Yesterday before the short date (03 §3). */
 function journalDayLabel(entry: JournalEntry, today: string): string {
   const day = localDayOfInstant(entry.occurredAt)
   const relative = relativeDayLabel(day, today)
@@ -63,8 +57,8 @@ function journalDayLabel(entry: JournalEntry, today: string): string {
  * The desktop's reveal classes implement 03 §3's recent-journal cap (3 / 4 / 5 /
  * 6 rows as the viewport grows) without a resize listener: the six newest are
  * fetched once and CSS hides the overflow. Never on scroll or filter (03 §4).
- * Below 1200 the whole right-hand stack is hidden by the KPI Trends layout, so
- * only the 1280 and 1440 steps are reachable.
+ * Below 1200 the whole right-hand stack is hidden by the plan-11 layout, so only
+ * the 1280 and 1440 steps are reachable.
  */
 const RECENT_VISIBILITY = [
   'flex',
@@ -74,46 +68,6 @@ const RECENT_VISIBILITY = [
   'hidden min-[1280px]:flex',
   'hidden min-[1440px]:flex',
 ] as const
-
-/**
- * One header for every list card: the title on the left, the card's shortcut on
- * the right. Counts sit next to the title or next to the shortcut depending on
- * `countPlacement`.
- */
-function CardHeader({
-  title,
-  count,
-  countPlacement = 'title',
-  action,
-}: {
-  title: string
-  count?: number
-  countPlacement?: 'title' | 'action'
-  action?: ReactNode
-}) {
-  const badge =
-    count !== undefined && count > 0 ? (
-      <span
-        data-testid={`dashboard-${title.toLowerCase().replace(/\s+/g, '-')}-count`}
-        className="bg-muted text-muted-foreground text-caption inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-semibold tabular-nums"
-      >
-        {count}
-      </span>
-    ) : null
-
-  return (
-    <div className="flex items-center justify-between gap-3">
-      <div className="flex min-w-0 items-center gap-2">
-        <h2 className="text-overline text-muted-foreground">{title}</h2>
-        {countPlacement === 'title' ? badge : null}
-      </div>
-      <div className="flex shrink-0 items-center gap-2">
-        {countPlacement === 'action' ? badge : null}
-        {action}
-      </div>
-    </div>
-  )
-}
 
 /**
  * The reachable empty Home (owner named, no pets): a single next-step card, as
@@ -134,7 +88,7 @@ function OnboardingCard() {
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <h2 className="text-heading">Start your household</h2>
         <p className="text-small text-muted-foreground">
-          Add a pet, then log a dose or a visit. Due dates, the forecast and the journal build from
+          Add a pet, then log a dose or a visit. Due dates, appointments and the journal build from
           there.
         </p>
       </div>
@@ -162,7 +116,10 @@ function AttentionRail({ attention }: { attention: readonly AttentionDose[] }) {
         count={attention.length}
         countPlacement="action"
         action={
-          <Link to="/vaccinations" className="text-small text-primary shrink-0 hover:underline">
+          <Link
+            to="/vaccinations"
+            className="text-small text-primary inline-flex shrink-0 items-center hover:underline max-[767px]:min-h-11"
+          >
             View all vaccinations
           </Link>
         }
@@ -177,7 +134,7 @@ function AttentionRail({ attention }: { attention: readonly AttentionDose[] }) {
           {attention.map((dose) => (
             <li key={dose.dose.id}>
               <Link
-                to={attentionTo(dose)}
+                to={`/pets/${encodeURIComponent(dose.petId)}/vaccinations?${new URLSearchParams({ status: dose.status }).toString()}`}
                 data-testid={`attention-row-${dose.dose.id}`}
                 data-status={dose.status}
                 className="focus-visible:ring-ring flex items-center gap-3 py-2 focus-visible:ring-2 focus-visible:outline-none"
@@ -215,15 +172,12 @@ function AttentionRail({ attention }: { attention: readonly AttentionDose[] }) {
 }
 
 /**
- * One row of a two-column list: date, time, description. Shared by the recent
- * journal and the next visit so a time-stamped event reads the same in both
- * cards — the visit used to stack a bold date line over an italicised block,
- * which made two cards on one screen disagree about how an event looks.
+ * One row of the recent-journal list: date, time, description; a duration sits
+ * on the right when the entry has one.
  */
 function EventRow({
   testId,
   className,
-  to,
   day,
   time,
   text,
@@ -231,14 +185,13 @@ function EventRow({
 }: {
   testId: string
   className?: string
-  to?: string
   day: string
   time: string
   text: string
   trailing?: string
 }) {
-  const content = (
-    <>
+  return (
+    <li data-testid={testId} className={cn('items-baseline gap-2', className ?? 'flex')}>
       <span className="text-caption text-muted-foreground w-20 shrink-0 whitespace-nowrap tabular-nums">
         {day}
       </span>
@@ -247,70 +200,7 @@ function EventRow({
       {trailing === undefined ? null : (
         <span className="text-caption text-muted-foreground shrink-0 tabular-nums">{trailing}</span>
       )}
-    </>
-  )
-
-  return (
-    <li data-testid={testId} className={cn('items-baseline gap-2', className ?? 'flex')}>
-      {to === undefined ? (
-        content
-      ) : (
-        <Link
-          to={to}
-          className="focus-visible:ring-ring flex w-full items-baseline gap-2 rounded-sm focus-visible:ring-2 focus-visible:outline-none"
-        >
-          {content}
-        </Link>
-      )}
     </li>
-  )
-}
-
-function NextVisit({ data }: { data: NonNullable<ReturnType<typeof useDashboardData>> }) {
-  const visit = data.nextVisit
-  return (
-    <section
-      data-testid="next-visit"
-      aria-label="Next visit"
-      className="border-border bg-card flex min-w-0 flex-col gap-2 rounded-xl border p-4"
-    >
-      <CardHeader
-        title="Next visit"
-        action={
-          <Link to="/appointments" className="text-small text-primary shrink-0 hover:underline">
-            All appointments
-          </Link>
-        }
-      />
-      {visit === null ? (
-        <div className="flex flex-col gap-3" data-testid="next-visit-empty">
-          <p className="text-small text-muted-foreground">
-            No visit booked. Schedule one from Appointments.
-          </p>
-          <Link
-            to="/appointments"
-            data-testid="next-visit-book"
-            className="border-border bg-background hover:bg-muted focus-visible:ring-ring text-small inline-flex h-10 w-fit items-center gap-2 rounded-md border px-3 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <CalendarDays aria-hidden="true" className="size-4" />
-            Book a visit
-          </Link>
-        </div>
-      ) : (
-        <ul className="flex flex-col gap-1" data-testid="next-visit-rows">
-          {visit.visits.map((entry) => (
-            <EventRow
-              key={entry.appointment.id}
-              testId={`next-visit-row-${entry.appointment.id}`}
-              to={nextVisitTo(entry.appointment.petId, visit.day)}
-              day={formatWeekdayDayMonth(visit.day)}
-              time={formatInstantTime(entry.appointment.scheduledAt)}
-              text={`${entry.petLabel} · ${entry.appointment.purpose}`}
-            />
-          ))}
-        </ul>
-      )}
-    </section>
   )
 }
 
@@ -319,11 +209,14 @@ function RecentJournal({ entries, today }: { entries: readonly JournalEntry[]; t
     <section
       data-testid="recent-journal"
       aria-label="Recent journal"
-      className="border-border bg-card flex min-w-0 flex-col gap-2 rounded-xl border p-4"
+      className="border-border bg-card flex h-full min-w-0 flex-col gap-2 rounded-xl border p-4"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-overline text-muted-foreground">Recent journal</h2>
-        <Link to="/journal" className="text-caption text-primary hover:underline">
+        <Link
+          to="/journal"
+          className="text-caption text-primary inline-flex items-center hover:underline max-[767px]:min-h-11 max-[767px]:min-w-11 max-[767px]:justify-center"
+        >
           View all
         </Link>
       </div>
@@ -357,7 +250,7 @@ export function DashboardOverviewSkeleton() {
     <div className="flex flex-col gap-6" data-testid="dashboard-overview-loading" aria-busy="true">
       <Skeleton className="h-[58px] rounded-xl" />
       <Skeleton className="h-[86px] rounded-xl" />
-      <div className="grid gap-4 min-[1200px]:grid-cols-[1.85fr_1fr]">
+      <div className="grid gap-4 min-[1200px]:h-[280px] min-[1200px]:grid-cols-[1.85fr_1fr]">
         <Skeleton className="h-[280px] rounded-xl" />
         <Skeleton className="h-[280px] rounded-xl" />
       </div>
@@ -370,14 +263,12 @@ export function DashboardOverviewSkeleton() {
 }
 
 /**
- * F1 + H1 — the dashboard overview island.
+ * F1 + H1 — the dashboard overview island (plan 11 composition).
  *
- * Loaded from `DashboardPage` as a lazy chunk so the new Home composition (KPI
- * strip, forecast + rhythm SVG, attention rail, next visit, recent journal,
- * Number Ticker) cannot push the eager shell over the 200 kB first-load gate.
- * It paints immediately after the shell (counters are the LCP candidate and
- * land well inside 1.5 s), and every counter is a drill-down link to the
- * filtered list.
+ * Loaded from `DashboardPage` as a lazy chunk so Home's cards and Number Ticker
+ * cannot push the eager shell over the 200 kB first-load gate. It paints
+ * immediately after the shell (counters are the LCP candidate and land well
+ * inside 1.5 s), and every counter is a drill-down link to the filtered list.
  */
 export function DashboardOverview() {
   const settings = useSettings()
@@ -387,48 +278,54 @@ export function DashboardOverview() {
     return <DashboardOverviewSkeleton />
   }
 
-  const { attention, pets, recentJournal, dueForecast, loggingRhythm } = data
+  const { attention, pets, upcoming, recentJournal, loggingRhythm } = data
 
   return (
     <div className="flex flex-col gap-6" data-testid="dashboard-overview">
       {pets.length === 0 ? <OnboardingCard /> : null}
 
-      <HomeKpiStrip
-        attention={attention}
-        forecast={dueForecast}
-        windowDays={settings.dueSoonWindowDays}
-      />
+      <HomeKpiStrip attention={attention} windowDays={settings.dueSoonWindowDays} />
 
       {/*
-       * Two unequal columns (1.85fr / 1fr) as the design draws them: the
-       * forecast and needs-attention carry the decision, the logging rhythm and
-       * the visit/journal stack sit beside them. Below 1200 CSS collapses the
-       * row and hides the secondary cards, keeping forecast + attention.
+       * Plan 11/12: content over charts. Row 1 is pinned to 280 px so the
+       * appointments card and the Calendar card share the row by construction;
+       * row 2 is natural height. Below 1200 CSS collapses the rows and hides
+       * the secondary cards, keeping Next appointments + Needs attention —
+       * except on a phone (<768), where P1 stacks all five cards.
        */}
       <div
-        className="grid gap-4 min-[1200px]:grid-cols-[1.85fr_1fr]"
-        data-testid="dashboard-charts"
+        className="grid gap-4 min-[1200px]:h-[280px] min-[1200px]:grid-cols-[1.85fr_1fr]"
+        data-testid="dashboard-appointments-row"
       >
-        <DueForecastCard forecast={dueForecast} />
+        <NextAppointmentsCard visits={upcoming} />
         <SecondarySlot>
-          <LoggingRhythmCard rhythm={loggingRhythm} />
+          <HomeCalendarCard rhythm={loggingRhythm} upcoming={upcoming} today={attention.today} />
         </SecondarySlot>
       </div>
 
       <div className="grid gap-4 min-[1200px]:grid-cols-[1.85fr_1fr]" data-testid="dashboard-cards">
         <AttentionRail attention={attention.attention} />
-        <SecondarySlot>
-          <NextVisit data={data} />
-          {recentJournal.length === 0 ? null : (
+        {recentJournal.length === 0 ? null : (
+          <SecondarySlot>
             <RecentJournal entries={recentJournal} today={attention.today} />
-          )}
-        </SecondarySlot>
+          </SecondarySlot>
+        )}
       </div>
     </div>
   )
 }
 
-/** Hidden below 1200 — the design's "drop the secondary cards at 1024" rule. */
+/**
+ * Hidden below 1200 on desktop — the plan-11 layout keeps the two decision
+ * cards only. Plan 13 P1 makes the same slot visible again below 768, so the
+ * Calendar and Recent journal join the phone's one column instead of being
+ * hidden by a desktop breakpoint; `max-[767px]` and `min-[1200px]` never
+ * overlap, so the desktop rules keep their exact output.
+ */
 function SecondarySlot({ children }: { children: ReactNode }) {
-  return <div className="hidden min-w-0 flex-col gap-4 min-[1200px]:flex">{children}</div>
+  return (
+    <div className="hidden min-w-0 flex-col gap-4 max-[767px]:flex min-[1200px]:flex">
+      {children}
+    </div>
+  )
 }

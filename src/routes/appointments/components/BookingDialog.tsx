@@ -12,12 +12,12 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { DialogSheetContent } from '@/components/ui/dialog-sheet'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
@@ -146,7 +146,7 @@ export function BookingDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogSheetContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Book a visit</DialogTitle>
           <DialogDescription>
@@ -263,7 +263,7 @@ export function BookingDialog({
             </DialogFooter>
           </div>
         )}
-      </DialogContent>
+      </DialogSheetContent>
     </Dialog>
   )
 }

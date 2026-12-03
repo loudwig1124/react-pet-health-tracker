@@ -1,0 +1,64 @@
+{
+  "task": "t29-calendar-arrow-hit-testing",
+  "rule": "The calendar month arrows must take pointer input on both surfaces; the nav gets its own stacking context (z-10) and the chevrons are pointer-transparent. Geometry unchanged.",
+  "renderedAt": "2026-12-03T18:37:20.016Z",
+  "viewport": 1440,
+  "before": {
+    "homeNextHit": "caption div (flex h-7 items-center justify-center font-semibold)",
+    "homePrevHit": "caption div (flex h-7 items-center justify-center font-semibold)",
+    "appointmentsNextHit": "month panel (div.relative w-full)",
+    "appointmentsPrevHit": "month panel (div.relative w-full)",
+    "monthAfterPointerClick": "2026-12-01",
+    "compactArrowSize": 28,
+    "defaultArrowSize": 32
+  },
+  "after": {
+    "month": "2026-12-01",
+    "nextMonth": "2027-01-01",
+    "previousMonth": "2026-11-01",
+    "home": {
+      "arrowSize": 28,
+      "navHeight": 28,
+      "nextRect": {
+        "x": 1371,
+        "y": 367,
+        "width": 28,
+        "height": 28
+      },
+      "prevRect": {
+        "x": 1048.4375,
+        "y": 367,
+        "width": 28,
+        "height": 28
+      },
+      "nextHit": "Go to the Next Month",
+      "prevHit": "Go to the Previous Month",
+      "captionOffsetPx": 0
+    },
+    "appointments": {
+      "arrowSize": 32,
+      "navHeight": 36,
+      "nextRect": {
+        "x": 559,
+        "y": 251,
+        "width": 32,
+        "height": 32
+      },
+      "prevRect": {
+        "x": 317,
+        "y": 251,
+        "width": 32,
+        "height": 32
+      },
+      "nextHit": "Go to the Next Month",
+      "prevHit": "Go to the Previous Month",
+      "captionOffsetPx": 0
+    },
+    "narrow1024": {
+      "navHeight": 36,
+      "nextHit": "Go to the Next Month",
+      "prevHit": "Go to the Previous Month",
+      "captionOffsetPx": 0
+    }
+  }
+}

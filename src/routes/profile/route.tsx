@@ -1,5 +1,6 @@
 import { useRouteError } from 'react-router'
 
+import { HiddenPageTitle } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 
 import { ProfilePage } from './ProfilePage'
@@ -19,6 +20,8 @@ export function ErrorBoundary() {
 
   return (
     <div data-testid="profile-error" role="alert" className="mx-auto max-w-lg py-16 text-center">
+      {/* The route owns the one h1, including this error state. */}
+      <HiddenPageTitle>Profile</HiddenPageTitle>
       <p className="text-overline text-status-overdue">Could not load your profile</p>
       <h2 className="text-title mt-2">The household details did not load</h2>
       <p className="text-small text-muted-foreground mt-3">

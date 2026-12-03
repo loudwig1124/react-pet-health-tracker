@@ -1,0 +1,78 @@
+{
+  "vaccinations": {
+    "current": {
+      "headHeight": 52,
+      "headBottom": 152,
+      "secondaryTop": 160,
+      "headToSecondary": 8,
+      "tableTop": 234,
+      "groupGap": "8px",
+      "identityGap": "4px"
+    },
+    "wrapperGap16": {
+      "headHeight": 52,
+      "headBottom": 152,
+      "secondaryTop": 168,
+      "headToSecondary": 16,
+      "tableTop": 242,
+      "groupGap": "16px",
+      "identityGap": "4px"
+    },
+    "wrapperGap24": {
+      "headHeight": 52,
+      "headBottom": 152,
+      "secondaryTop": 176,
+      "headToSecondary": 24,
+      "tableTop": 250,
+      "groupGap": "24px",
+      "identityGap": "4px"
+    },
+    "mockupExact": {
+      "headHeight": 56,
+      "headBottom": 156,
+      "secondaryTop": 180,
+      "headToSecondary": 24,
+      "tableTop": 254,
+      "groupGap": "24px",
+      "identityGap": "8px"
+    }
+  },
+  "appointments": {
+    "current": {
+      "headHeight": 52,
+      "headBottom": 152,
+      "secondaryTop": 160,
+      "headToSecondary": 8,
+      "tableTop": 216,
+      "groupGap": "8px",
+      "identityGap": "4px"
+    },
+    "wrapperGap16": {
+      "headHeight": 52,
+      "headBottom": 152,
+      "secondaryTop": 168,
+      "headToSecondary": 16,
+      "tableTop": 224,
+      "groupGap": "16px",
+      "identityGap": "4px"
+    },
+    "wrapperGap24": {
+      "headHeight": 52,
+      "headBottom": 152,
+      "secondaryTop": 176,
+      "headToSecondary": 24,
+      "tableTop": 232,
+      "groupGap": "24px",
+      "identityGap": "4px"
+    },
+    "mockupExact": {
+      "headHeight": 56,
+      "headBottom": 156,
+      "secondaryTop": 180,
+      "headToSecondary": 24,
+      "tableTop": 236,
+      "groupGap": "24px",
+      "identityGap": "8px"
+    }
+  }
+}

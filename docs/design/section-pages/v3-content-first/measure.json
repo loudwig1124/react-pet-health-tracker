@@ -1,0 +1,2964 @@
+{
+  "variant": "v3-content-first",
+  "title": "V3 · content-first — controls + action on one row; count on the table card header; table 56 px higher",
+  "generated": "2026-12-03T07:48:41.797Z",
+  "browser": "Playwright 1.65.1 · Chromium channel \"chrome\" (Chrome 158.0.8127.107)",
+  "deviceScaleFactor": 1,
+  "page": "file:///Users/daniel/Documents/Coding Projects/School/School Project (AppDev)/pet-health-react/docs/design/section-pages/v3-content-first/index.html",
+  "definitions": {
+    "band_bottom_y": "bottom edge of the 76 px band (header border-box bottom; the 1 px border sits at y 75)",
+    "first_content_y": "top edge of the page control row = content padding top 24 below the band",
+    "table_top_y": "top edge of the table card border box (the same quantity as the 230 px / 212 px baselines)",
+    "table_head_y": "top edge of the thead row inside the card border (40 px tall)",
+    "first_row_y": "top edge of the first tbody row; the app’s row pitch is 45 px (44 px content + hairline)",
+    "action_rect": "border box of the primary action button (unchanged 32 px height and 14/500 label)",
+    "left_edge_x": "x of the content gutter / first control / table card (304 at 1440, 272 at 1024)",
+    "count_chip_rect": "border box of the quiet count chip, absolutely placed in the table card header row (centred on the 40 px head)",
+    "delta_vs_today": "new value minus today; negative = higher on the page"
+  },
+  "today": {
+    "vaccinations": {
+      "1024": {
+        "tableTop": 230,
+        "firstRow": 271,
+        "head": 40,
+        "row": 45,
+        "action": {
+          "left": 850.6,
+          "top": 100,
+          "width": 149.4,
+          "height": 32
+        },
+        "count": {
+          "left": 838,
+          "top": 188,
+          "width": 162,
+          "height": 18
+        }
+      },
+      "1440": {
+        "tableTop": 230,
+        "firstRow": 271,
+        "head": 40,
+        "row": 45,
+        "action": {
+          "left": 1266.6,
+          "top": 100,
+          "width": 149.4,
+          "height": 32
+        },
+        "count": {
+          "left": 1254,
+          "top": 188,
+          "width": 162,
+          "height": 18
+        }
+      },
+      "source": "live production build (dist) measured with the demo household at the same clock as the t24 frame: table card top 230, thead 40, first tbody row 271 (45 px pitch), toolbar 100–132, filter row 156–206, count line 188–206. The t24 PNG confirms the same card top/border and row hairlines; its pre-fix sidebar status renders 16 px instead of the current 12/16."
+    },
+    "appointments": {
+      "1024": {
+        "tableTop": 212,
+        "firstRow": 253,
+        "head": 40,
+        "row": 44.5,
+        "action": {
+          "left": 891.7,
+          "top": 100,
+          "width": 108.3,
+          "height": 32
+        },
+        "count": {
+          "left": 963.7,
+          "top": 170,
+          "width": 36.3,
+          "height": 18
+        }
+      },
+      "1440": {
+        "tableTop": 212,
+        "firstRow": 253,
+        "head": 40,
+        "row": 44.5,
+        "action": {
+          "left": 1307.7,
+          "top": 100,
+          "width": 108.3,
+          "height": 32
+        },
+        "count": {
+          "left": 1379.7,
+          "top": 170,
+          "width": 36.3,
+          "height": 18
+        }
+      },
+      "source": "live production build (dist), demo household: table card top 212, thead 40, first row 253, toolbar 100–132, segmented row 156–188, count 170–188. No current-frame Appointments PNG exists; the live layout is the source."
+    }
+  },
+  "band_reference_source": "live production build measured with the same demo household (see _build/real-app.json); the band is frozen and is compared, not redesigned",
+  "states": [
+    {
+      "screen": "vaccinations",
+      "theme": "light",
+      "viewport": "1440×900",
+      "screenshot": "screenshots/vaccinations-1440-light.png",
+      "band_bottom_y": 76,
+      "first_content_y": 100,
+      "control_row": {
+        "rect": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 150,
+          "width": 1112,
+          "height": 50
+        },
+        "top": 100,
+        "height": 50,
+        "first_control": {
+          "left": 304,
+          "top": 100,
+          "right": 423,
+          "bottom": 150,
+          "width": 119,
+          "height": 50
+        },
+        "controls_cluster": {
+          "left": 304,
+          "top": 100,
+          "right": 566,
+          "bottom": 150,
+          "width": 262,
+          "height": 50
+        }
+      },
+      "action": {
+        "rect": {
+          "left": 1266.6,
+          "top": 118,
+          "right": 1416,
+          "bottom": 150,
+          "width": 149.4,
+          "height": 32
+        },
+        "label": "Add vaccination",
+        "style": {
+          "height": "32px",
+          "padding-left": "10px",
+          "padding-right": "10px",
+          "border-radius": "10px",
+          "font-size": "14px",
+          "font-weight": "500",
+          "background-color": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)"
+        }
+      },
+      "table": {
+        "card": {
+          "left": 304,
+          "top": 174,
+          "right": 1416,
+          "bottom": 576,
+          "width": 1112,
+          "height": 402
+        },
+        "top": 174,
+        "head": {
+          "left": 305,
+          "top": 175,
+          "right": 1415,
+          "bottom": 215,
+          "width": 1110,
+          "height": 40
+        },
+        "head_top": 175,
+        "first_row": {
+          "left": 305,
+          "top": 215,
+          "right": 1415,
+          "bottom": 260,
+          "width": 1110,
+          "height": 45
+        },
+        "first_row_top": 215,
+        "second_row_top": 260,
+        "row_pitch": 45,
+        "columns": [
+          {
+            "text": "Pet",
+            "rect": {
+              "left": 305,
+              "top": 175,
+              "right": 396,
+              "bottom": 215,
+              "width": 91,
+              "height": 40
+            }
+          },
+          {
+            "text": "Vaccine",
+            "rect": {
+              "left": 396,
+              "top": 175,
+              "right": 553.8,
+              "bottom": 215,
+              "width": 157.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Given",
+            "rect": {
+              "left": 553.8,
+              "top": 175,
+              "right": 720.5,
+              "bottom": 215,
+              "width": 166.7,
+              "height": 40
+            }
+          },
+          {
+            "text": "Next due",
+            "rect": {
+              "left": 720.5,
+              "top": 175,
+              "right": 892.3,
+              "bottom": 215,
+              "width": 171.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Status",
+            "rect": {
+              "left": 892.3,
+              "top": 175,
+              "right": 1090.1,
+              "bottom": 215,
+              "width": 197.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Vet",
+            "rect": {
+              "left": 1090.1,
+              "top": 175,
+              "right": 1274.2,
+              "bottom": 215,
+              "width": 184.1,
+              "height": 40
+            }
+          },
+          {
+            "text": "Actions",
+            "rect": {
+              "left": 1274.2,
+              "top": 175,
+              "right": 1415,
+              "bottom": 215,
+              "width": 140.8,
+              "height": 40
+            }
+          }
+        ],
+        "scroll_width": 1110,
+        "client_width": 1110,
+        "horizontal_overflow_px": 0
+      },
+      "count_chip": {
+        "rect": {
+          "left": 1222.2,
+          "top": 183,
+          "right": 1407,
+          "bottom": 207,
+          "width": 184.8,
+          "height": 24
+        },
+        "visible_text": "8 doses · 1 pet · 1 overdue",
+        "title": "8 doses · 1 pet · 1 overdue",
+        "center_y": 195,
+        "head_center_y": 195,
+        "gap_to_nearest_header_label": 102.1,
+        "style": {
+          "height": "24px",
+          "padding-left": "8px",
+          "border-radius": "10px",
+          "font-size": "12px",
+          "font-weight": "500",
+          "background-color": "rgb(245, 241, 235)",
+          "color": "rgb(107, 102, 96)",
+          "border-top-color": "rgb(236, 231, 225)"
+        }
+      },
+      "left_edge_x": {
+        "content": 280,
+        "first_control": 304,
+        "table_card": 304
+      },
+      "delta_vs_today": {
+        "table_top": -56,
+        "first_row": -56,
+        "table_card_top_px": "230 → 174 (-56 px)",
+        "first_data_row_px": "271 → 215 (-56 px)",
+        "action_top": 18,
+        "action_left": 0,
+        "action_size": "149.4×32 → 149.4×32",
+        "count_line_today": "today's right-aligned count sits at x 1254–1416, y 188–206"
+      },
+      "sidebar": {
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 280,
+          "bottom": 900,
+          "width": 280,
+          "height": 900
+        },
+        "width": 280,
+        "pet_row": {
+          "left": 12,
+          "top": 170,
+          "right": 267,
+          "bottom": 222,
+          "width": 255,
+          "height": 52
+        },
+        "status": {
+          "rect": {
+            "left": 185.3,
+            "top": 188,
+            "right": 255,
+            "bottom": 204,
+            "width": 69.7,
+            "height": 16
+          },
+          "text": "1 overdue",
+          "style": {
+            "font-size": "12px",
+            "line-height": "16px",
+            "font-weight": "500",
+            "color": "rgb(107, 102, 96)"
+          }
+        }
+      },
+      "content": {
+        "rect": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 616,
+          "width": 1160,
+          "height": 540
+        },
+        "left": 280,
+        "right": 1440,
+        "style": {
+          "padding-top": "24px",
+          "padding-left": "24px",
+          "padding-right": "24px"
+        }
+      },
+      "band": {
+        "rect": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76
+        },
+        "bottom_y": 76,
+        "overline": {
+          "left": 363,
+          "top": 30.5,
+          "right": 507.7,
+          "bottom": 44.5,
+          "width": 144.7,
+          "height": 14
+        },
+        "items": [
+          {
+            "label": "Overview",
+            "current": false,
+            "rect": {
+              "left": 519.7,
+              "top": 19.5,
+              "right": 593.5,
+              "bottom": 55.5,
+              "width": 73.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Appointments",
+            "current": false,
+            "rect": {
+              "left": 595.5,
+              "top": 19.5,
+              "right": 704.4,
+              "bottom": 55.5,
+              "width": 108.9,
+              "height": 36
+            }
+          },
+          {
+            "label": "Vaccinations5",
+            "current": true,
+            "rect": {
+              "left": 706.4,
+              "top": 19.5,
+              "right": 865.7,
+              "bottom": 55.5,
+              "width": 159.3,
+              "height": 36
+            }
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "rect": {
+              "left": 867.7,
+              "top": 19.5,
+              "right": 978.5,
+              "bottom": 55.5,
+              "width": 110.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "rect": {
+              "left": 980.5,
+              "top": 19.5,
+              "right": 1042.7,
+              "bottom": 55.5,
+              "width": 62.2,
+              "height": 36
+            }
+          }
+        ],
+        "nav": {
+          "left": 519.7,
+          "top": 19.5,
+          "right": 1231.9,
+          "bottom": 55.5,
+          "width": 712.2,
+          "height": 36
+        },
+        "actions": {
+          "left": 1243.9,
+          "top": 19.5,
+          "right": 1416,
+          "bottom": 55.5,
+          "width": 172.1,
+          "height": 36
+        },
+        "style": {
+          "height": "76px",
+          "border-bottom-color": "rgb(236, 231, 225)",
+          "background-color": "rgb(250, 248, 245)"
+        }
+      },
+      "band_match": {
+        "reference": "live production build, same state",
+        "overline": {
+          "mine_left": 363,
+          "mine_right": 507.7,
+          "app_left": 363,
+          "app_right": 507.7,
+          "left_delta": 0,
+          "right_delta": 0
+        },
+        "nav": [
+          {
+            "label": "Overview",
+            "current": false,
+            "mine_left": 519.7,
+            "app_left": 519.7,
+            "left_delta": 0,
+            "mine_width": 73.8,
+            "app_width": 73.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Appointments",
+            "current": false,
+            "mine_left": 595.5,
+            "app_left": 595.5,
+            "left_delta": 0,
+            "mine_width": 108.9,
+            "app_width": 108.9,
+            "width_delta": 0
+          },
+          {
+            "label": "Vaccinations5",
+            "current": true,
+            "mine_left": 706.4,
+            "app_left": 706.4,
+            "left_delta": 0,
+            "mine_width": 159.3,
+            "app_width": 159.3,
+            "width_delta": 0
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "mine_left": 867.7,
+            "app_left": 867.7,
+            "left_delta": 0,
+            "mine_width": 110.8,
+            "app_width": 110.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "mine_left": 980.5,
+            "app_left": 980.5,
+            "left_delta": 0,
+            "mine_width": 62.2,
+            "app_width": 62.2,
+            "width_delta": 0
+          }
+        ],
+        "actions": {
+          "mine_left": 1243.9,
+          "app_left": 1243.9,
+          "left_delta": 0,
+          "mine_right": 1416,
+          "app_right": 1416,
+          "right_delta": 0
+        },
+        "max_abs_nav_left_delta": 0,
+        "max_abs_nav_width_delta": 0
+      },
+      "select_or_segment_style": {
+        "height": "32px",
+        "border-radius": "10px",
+        "font-size": "14px",
+        "padding-left": "10px",
+        "padding-right": "32px",
+        "color": "rgb(27, 26, 24)"
+      },
+      "h1": {
+        "text": "Bella",
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "visible": false
+      },
+      "content_headings": [],
+      "document": {
+        "scroll_width": 1440,
+        "inner_width": 1440,
+        "scroll_height": 900,
+        "inner_height": 900
+      },
+      "scroll_pane": {
+        "rect": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1160,
+          "height": 824
+        },
+        "overflow_px": 0
+      },
+      "checks": {
+        "external_requests": [],
+        "page_errors": [],
+        "png_size": "1440×900",
+        "png_ok": true,
+        "sha256": "3a0a184adca62e9b45223ac3e85dadb2083b69d37c55a7ae9dab5380518160ea",
+        "visible_screens": 1,
+        "nav_current_count": 1,
+        "count_chip_clears_headers": 102.1,
+        "horizontal_overflow_px": 0,
+        "band_max_nav_delta_px": 0
+      }
+    },
+    {
+      "screen": "vaccinations",
+      "theme": "dark",
+      "viewport": "1440×900",
+      "screenshot": "screenshots/vaccinations-1440-dark.png",
+      "band_bottom_y": 76,
+      "first_content_y": 100,
+      "control_row": {
+        "rect": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 150,
+          "width": 1112,
+          "height": 50
+        },
+        "top": 100,
+        "height": 50,
+        "first_control": {
+          "left": 304,
+          "top": 100,
+          "right": 423,
+          "bottom": 150,
+          "width": 119,
+          "height": 50
+        },
+        "controls_cluster": {
+          "left": 304,
+          "top": 100,
+          "right": 566,
+          "bottom": 150,
+          "width": 262,
+          "height": 50
+        }
+      },
+      "action": {
+        "rect": {
+          "left": 1266.6,
+          "top": 118,
+          "right": 1416,
+          "bottom": 150,
+          "width": 149.4,
+          "height": 32
+        },
+        "label": "Add vaccination",
+        "style": {
+          "height": "32px",
+          "padding-left": "10px",
+          "padding-right": "10px",
+          "border-radius": "10px",
+          "font-size": "14px",
+          "font-weight": "500",
+          "background-color": "rgb(87, 199, 182)",
+          "color": "rgb(13, 17, 19)"
+        }
+      },
+      "table": {
+        "card": {
+          "left": 304,
+          "top": 174,
+          "right": 1416,
+          "bottom": 576,
+          "width": 1112,
+          "height": 402
+        },
+        "top": 174,
+        "head": {
+          "left": 305,
+          "top": 175,
+          "right": 1415,
+          "bottom": 215,
+          "width": 1110,
+          "height": 40
+        },
+        "head_top": 175,
+        "first_row": {
+          "left": 305,
+          "top": 215,
+          "right": 1415,
+          "bottom": 260,
+          "width": 1110,
+          "height": 45
+        },
+        "first_row_top": 215,
+        "second_row_top": 260,
+        "row_pitch": 45,
+        "columns": [
+          {
+            "text": "Pet",
+            "rect": {
+              "left": 305,
+              "top": 175,
+              "right": 396,
+              "bottom": 215,
+              "width": 91,
+              "height": 40
+            }
+          },
+          {
+            "text": "Vaccine",
+            "rect": {
+              "left": 396,
+              "top": 175,
+              "right": 553.8,
+              "bottom": 215,
+              "width": 157.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Given",
+            "rect": {
+              "left": 553.8,
+              "top": 175,
+              "right": 720.5,
+              "bottom": 215,
+              "width": 166.7,
+              "height": 40
+            }
+          },
+          {
+            "text": "Next due",
+            "rect": {
+              "left": 720.5,
+              "top": 175,
+              "right": 892.3,
+              "bottom": 215,
+              "width": 171.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Status",
+            "rect": {
+              "left": 892.3,
+              "top": 175,
+              "right": 1090.1,
+              "bottom": 215,
+              "width": 197.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Vet",
+            "rect": {
+              "left": 1090.1,
+              "top": 175,
+              "right": 1274.2,
+              "bottom": 215,
+              "width": 184.1,
+              "height": 40
+            }
+          },
+          {
+            "text": "Actions",
+            "rect": {
+              "left": 1274.2,
+              "top": 175,
+              "right": 1415,
+              "bottom": 215,
+              "width": 140.8,
+              "height": 40
+            }
+          }
+        ],
+        "scroll_width": 1110,
+        "client_width": 1110,
+        "horizontal_overflow_px": 0
+      },
+      "count_chip": {
+        "rect": {
+          "left": 1222.2,
+          "top": 183,
+          "right": 1407,
+          "bottom": 207,
+          "width": 184.8,
+          "height": 24
+        },
+        "visible_text": "8 doses · 1 pet · 1 overdue",
+        "title": "8 doses · 1 pet · 1 overdue",
+        "center_y": 195,
+        "head_center_y": 195,
+        "gap_to_nearest_header_label": 102.1,
+        "style": {
+          "height": "24px",
+          "padding-left": "8px",
+          "border-radius": "10px",
+          "font-size": "12px",
+          "font-weight": "500",
+          "background-color": "rgb(38, 44, 50)",
+          "color": "rgb(169, 163, 155)",
+          "border-top-color": "rgb(46, 52, 58)"
+        }
+      },
+      "left_edge_x": {
+        "content": 280,
+        "first_control": 304,
+        "table_card": 304
+      },
+      "delta_vs_today": {
+        "table_top": -56,
+        "first_row": -56,
+        "table_card_top_px": "230 → 174 (-56 px)",
+        "first_data_row_px": "271 → 215 (-56 px)",
+        "action_top": 18,
+        "action_left": 0,
+        "action_size": "149.4×32 → 149.4×32",
+        "count_line_today": "today's right-aligned count sits at x 1254–1416, y 188–206"
+      },
+      "sidebar": {
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 280,
+          "bottom": 900,
+          "width": 280,
+          "height": 900
+        },
+        "width": 280,
+        "pet_row": {
+          "left": 12,
+          "top": 170,
+          "right": 267,
+          "bottom": 222,
+          "width": 255,
+          "height": 52
+        },
+        "status": {
+          "rect": {
+            "left": 185.3,
+            "top": 188,
+            "right": 255,
+            "bottom": 204,
+            "width": 69.7,
+            "height": 16
+          },
+          "text": "1 overdue",
+          "style": {
+            "font-size": "12px",
+            "line-height": "16px",
+            "font-weight": "500",
+            "color": "rgb(169, 163, 155)"
+          }
+        }
+      },
+      "content": {
+        "rect": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 616,
+          "width": 1160,
+          "height": 540
+        },
+        "left": 280,
+        "right": 1440,
+        "style": {
+          "padding-top": "24px",
+          "padding-left": "24px",
+          "padding-right": "24px"
+        }
+      },
+      "band": {
+        "rect": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76
+        },
+        "bottom_y": 76,
+        "overline": {
+          "left": 363,
+          "top": 30.5,
+          "right": 507.7,
+          "bottom": 44.5,
+          "width": 144.7,
+          "height": 14
+        },
+        "items": [
+          {
+            "label": "Overview",
+            "current": false,
+            "rect": {
+              "left": 519.7,
+              "top": 19.5,
+              "right": 593.5,
+              "bottom": 55.5,
+              "width": 73.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Appointments",
+            "current": false,
+            "rect": {
+              "left": 595.5,
+              "top": 19.5,
+              "right": 704.4,
+              "bottom": 55.5,
+              "width": 108.9,
+              "height": 36
+            }
+          },
+          {
+            "label": "Vaccinations5",
+            "current": true,
+            "rect": {
+              "left": 706.4,
+              "top": 19.5,
+              "right": 865.7,
+              "bottom": 55.5,
+              "width": 159.3,
+              "height": 36
+            }
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "rect": {
+              "left": 867.7,
+              "top": 19.5,
+              "right": 978.5,
+              "bottom": 55.5,
+              "width": 110.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "rect": {
+              "left": 980.5,
+              "top": 19.5,
+              "right": 1042.7,
+              "bottom": 55.5,
+              "width": 62.2,
+              "height": 36
+            }
+          }
+        ],
+        "nav": {
+          "left": 519.7,
+          "top": 19.5,
+          "right": 1231.9,
+          "bottom": 55.5,
+          "width": 712.2,
+          "height": 36
+        },
+        "actions": {
+          "left": 1243.9,
+          "top": 19.5,
+          "right": 1416,
+          "bottom": 55.5,
+          "width": 172.1,
+          "height": 36
+        },
+        "style": {
+          "height": "76px",
+          "border-bottom-color": "rgb(46, 52, 58)",
+          "background-color": "rgb(20, 23, 26)"
+        }
+      },
+      "band_match": {
+        "reference": "live production build, same state",
+        "overline": {
+          "mine_left": 363,
+          "mine_right": 507.7,
+          "app_left": 363,
+          "app_right": 507.7,
+          "left_delta": 0,
+          "right_delta": 0
+        },
+        "nav": [
+          {
+            "label": "Overview",
+            "current": false,
+            "mine_left": 519.7,
+            "app_left": 519.7,
+            "left_delta": 0,
+            "mine_width": 73.8,
+            "app_width": 73.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Appointments",
+            "current": false,
+            "mine_left": 595.5,
+            "app_left": 595.5,
+            "left_delta": 0,
+            "mine_width": 108.9,
+            "app_width": 108.9,
+            "width_delta": 0
+          },
+          {
+            "label": "Vaccinations5",
+            "current": true,
+            "mine_left": 706.4,
+            "app_left": 706.4,
+            "left_delta": 0,
+            "mine_width": 159.3,
+            "app_width": 159.3,
+            "width_delta": 0
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "mine_left": 867.7,
+            "app_left": 867.7,
+            "left_delta": 0,
+            "mine_width": 110.8,
+            "app_width": 110.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "mine_left": 980.5,
+            "app_left": 980.5,
+            "left_delta": 0,
+            "mine_width": 62.2,
+            "app_width": 62.2,
+            "width_delta": 0
+          }
+        ],
+        "actions": {
+          "mine_left": 1243.9,
+          "app_left": 1243.9,
+          "left_delta": 0,
+          "mine_right": 1416,
+          "app_right": 1416,
+          "right_delta": 0
+        },
+        "max_abs_nav_left_delta": 0,
+        "max_abs_nav_width_delta": 0
+      },
+      "select_or_segment_style": {
+        "height": "32px",
+        "border-radius": "10px",
+        "font-size": "14px",
+        "padding-left": "10px",
+        "padding-right": "32px",
+        "color": "rgb(244, 241, 236)"
+      },
+      "h1": {
+        "text": "Bella",
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "visible": false
+      },
+      "content_headings": [],
+      "document": {
+        "scroll_width": 1440,
+        "inner_width": 1440,
+        "scroll_height": 900,
+        "inner_height": 900
+      },
+      "scroll_pane": {
+        "rect": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1160,
+          "height": 824
+        },
+        "overflow_px": 0
+      },
+      "checks": {
+        "external_requests": [],
+        "page_errors": [],
+        "png_size": "1440×900",
+        "png_ok": true,
+        "sha256": "c3dcd9c8e957bfc8260538a9f21046a7bb580ec1c0cb772265fba94c8a6cb126",
+        "visible_screens": 1,
+        "nav_current_count": 1,
+        "count_chip_clears_headers": 102.1,
+        "horizontal_overflow_px": 0,
+        "band_max_nav_delta_px": 0
+      }
+    },
+    {
+      "screen": "vaccinations",
+      "theme": "light",
+      "viewport": "1024×768",
+      "screenshot": "screenshots/vaccinations-1024-light.png",
+      "band_bottom_y": 76,
+      "first_content_y": 100,
+      "control_row": {
+        "rect": {
+          "left": 272,
+          "top": 100,
+          "right": 1000,
+          "bottom": 150,
+          "width": 728,
+          "height": 50
+        },
+        "top": 100,
+        "height": 50,
+        "first_control": {
+          "left": 272,
+          "top": 100,
+          "right": 391,
+          "bottom": 150,
+          "width": 119,
+          "height": 50
+        },
+        "controls_cluster": {
+          "left": 272,
+          "top": 100,
+          "right": 534,
+          "bottom": 150,
+          "width": 262,
+          "height": 50
+        }
+      },
+      "action": {
+        "rect": {
+          "left": 850.6,
+          "top": 118,
+          "right": 1000,
+          "bottom": 150,
+          "width": 149.4,
+          "height": 32
+        },
+        "label": "Add vaccination",
+        "style": {
+          "height": "32px",
+          "padding-left": "10px",
+          "padding-right": "10px",
+          "border-radius": "10px",
+          "font-size": "14px",
+          "font-weight": "500",
+          "background-color": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)"
+        }
+      },
+      "table": {
+        "card": {
+          "left": 272,
+          "top": 174,
+          "right": 1000,
+          "bottom": 576,
+          "width": 728,
+          "height": 402
+        },
+        "top": 174,
+        "head": {
+          "left": 273,
+          "top": 175,
+          "right": 999,
+          "bottom": 215,
+          "width": 726,
+          "height": 40
+        },
+        "head_top": 175,
+        "first_row": {
+          "left": 273,
+          "top": 215,
+          "right": 999,
+          "bottom": 260,
+          "width": 726,
+          "height": 45
+        },
+        "first_row_top": 215,
+        "second_row_top": 260,
+        "row_pitch": 45,
+        "columns": [
+          {
+            "text": "Pet",
+            "rect": {
+              "left": 273,
+              "top": 175,
+              "right": 332.5,
+              "bottom": 215,
+              "width": 59.5,
+              "height": 40
+            }
+          },
+          {
+            "text": "Vaccine",
+            "rect": {
+              "left": 332.5,
+              "top": 175,
+              "right": 435.7,
+              "bottom": 215,
+              "width": 103.2,
+              "height": 40
+            }
+          },
+          {
+            "text": "Given",
+            "rect": {
+              "left": 435.7,
+              "top": 175,
+              "right": 544.8,
+              "bottom": 215,
+              "width": 109,
+              "height": 40
+            }
+          },
+          {
+            "text": "Next due",
+            "rect": {
+              "left": 544.8,
+              "top": 175,
+              "right": 657.1,
+              "bottom": 215,
+              "width": 112.4,
+              "height": 40
+            }
+          },
+          {
+            "text": "Status",
+            "rect": {
+              "left": 657.1,
+              "top": 175,
+              "right": 786.5,
+              "bottom": 215,
+              "width": 129.4,
+              "height": 40
+            }
+          },
+          {
+            "text": "Vet",
+            "rect": {
+              "left": 786.5,
+              "top": 175,
+              "right": 906.9,
+              "bottom": 215,
+              "width": 120.4,
+              "height": 40
+            }
+          },
+          {
+            "text": "Actions",
+            "rect": {
+              "left": 906.9,
+              "top": 175,
+              "right": 999,
+              "bottom": 215,
+              "width": 92.1,
+              "height": 40
+            }
+          }
+        ],
+        "scroll_width": 726,
+        "client_width": 726,
+        "horizontal_overflow_px": 0
+      },
+      "count_chip": {
+        "rect": {
+          "left": 848,
+          "top": 183,
+          "right": 991,
+          "bottom": 207,
+          "width": 143,
+          "height": 24
+        },
+        "visible_text": "8 doses · 1 overdue",
+        "title": "8 doses · 1 pet · 1 overdue",
+        "center_y": 195,
+        "head_center_y": 195,
+        "gap_to_nearest_header_label": 31.5,
+        "style": {
+          "height": "24px",
+          "padding-left": "8px",
+          "border-radius": "10px",
+          "font-size": "12px",
+          "font-weight": "500",
+          "background-color": "rgb(245, 241, 235)",
+          "color": "rgb(107, 102, 96)",
+          "border-top-color": "rgb(236, 231, 225)"
+        }
+      },
+      "left_edge_x": {
+        "content": 248,
+        "first_control": 272,
+        "table_card": 272
+      },
+      "delta_vs_today": {
+        "table_top": -56,
+        "first_row": -56,
+        "table_card_top_px": "230 → 174 (-56 px)",
+        "first_data_row_px": "271 → 215 (-56 px)",
+        "action_top": 18,
+        "action_left": 0,
+        "action_size": "149.4×32 → 149.4×32",
+        "count_line_today": "today's right-aligned count sits at x 838–1000, y 188–206"
+      },
+      "sidebar": {
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 248,
+          "bottom": 768,
+          "width": 248,
+          "height": 768
+        },
+        "width": 248,
+        "pet_row": {
+          "left": 12,
+          "top": 170,
+          "right": 235,
+          "bottom": 222,
+          "width": 223,
+          "height": 52
+        },
+        "status": {
+          "rect": {
+            "left": 153.3,
+            "top": 188,
+            "right": 223,
+            "bottom": 204,
+            "width": 69.7,
+            "height": 16
+          },
+          "text": "1 overdue",
+          "style": {
+            "font-size": "12px",
+            "line-height": "16px",
+            "font-weight": "500",
+            "color": "rgb(107, 102, 96)"
+          }
+        }
+      },
+      "content": {
+        "rect": {
+          "left": 248,
+          "top": 76,
+          "right": 1024,
+          "bottom": 616,
+          "width": 776,
+          "height": 540
+        },
+        "left": 248,
+        "right": 1024,
+        "style": {
+          "padding-top": "24px",
+          "padding-left": "24px",
+          "padding-right": "24px"
+        }
+      },
+      "band": {
+        "rect": {
+          "left": 248,
+          "top": 0,
+          "right": 1024,
+          "bottom": 76,
+          "width": 776,
+          "height": 76
+        },
+        "bottom_y": 76,
+        "overline": {
+          "left": 315,
+          "top": 30.5,
+          "right": 394.1,
+          "bottom": 44.5,
+          "width": 79.1,
+          "height": 14
+        },
+        "items": [
+          {
+            "label": "Overview",
+            "current": false,
+            "rect": {
+              "left": 398.1,
+              "top": 19.5,
+              "right": 460,
+              "bottom": 55.5,
+              "width": 61.9,
+              "height": 36
+            }
+          },
+          {
+            "label": "Appointments",
+            "current": false,
+            "rect": {
+              "left": 460,
+              "top": 19.5,
+              "right": 553,
+              "bottom": 55.5,
+              "width": 93.1,
+              "height": 36
+            }
+          },
+          {
+            "label": "Vaccinations5",
+            "current": true,
+            "rect": {
+              "left": 553,
+              "top": 19.5,
+              "right": 700.9,
+              "bottom": 55.5,
+              "width": 147.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "rect": {
+              "left": 700.9,
+              "top": 19.5,
+              "right": 797.4,
+              "bottom": 55.5,
+              "width": 96.5,
+              "height": 36
+            }
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "rect": {
+              "left": 797.4,
+              "top": 19.5,
+              "right": 848.5,
+              "bottom": 55.5,
+              "width": 51.1,
+              "height": 36
+            }
+          }
+        ],
+        "nav": {
+          "left": 398.1,
+          "top": 19.5,
+          "right": 874,
+          "bottom": 55.5,
+          "width": 475.9,
+          "height": 36
+        },
+        "actions": {
+          "left": 878,
+          "top": 19.5,
+          "right": 1000,
+          "bottom": 55.5,
+          "width": 122,
+          "height": 36
+        },
+        "style": {
+          "height": "76px",
+          "border-bottom-color": "rgb(236, 231, 225)",
+          "background-color": "rgb(250, 248, 245)"
+        }
+      },
+      "band_match": {
+        "reference": "live production build, same state",
+        "overline": {
+          "mine_left": 315,
+          "mine_right": 394.1,
+          "app_left": 315,
+          "app_right": 395.3,
+          "left_delta": 0,
+          "right_delta": -1.2
+        },
+        "nav": [
+          {
+            "label": "Overview",
+            "current": false,
+            "mine_left": 398.1,
+            "app_left": 399.3,
+            "left_delta": -1.2,
+            "mine_width": 61.9,
+            "app_width": 61.9,
+            "width_delta": 0
+          },
+          {
+            "label": "Appointments",
+            "current": false,
+            "mine_left": 460,
+            "app_left": 461.2,
+            "left_delta": -1.2,
+            "mine_width": 93.1,
+            "app_width": 93.1,
+            "width_delta": 0
+          },
+          {
+            "label": "Vaccinations5",
+            "current": true,
+            "mine_left": 553,
+            "app_left": 554.3,
+            "left_delta": -1.3,
+            "mine_width": 147.8,
+            "app_width": 147.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "mine_left": 700.9,
+            "app_left": 702.1,
+            "left_delta": -1.2,
+            "mine_width": 96.5,
+            "app_width": 96.5,
+            "width_delta": 0
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "mine_left": 797.4,
+            "app_left": 798.6,
+            "left_delta": -1.2,
+            "mine_width": 51.1,
+            "app_width": 51.1,
+            "width_delta": 0
+          }
+        ],
+        "actions": {
+          "mine_left": 878,
+          "app_left": 878,
+          "left_delta": 0,
+          "mine_right": 1000,
+          "app_right": 1000,
+          "right_delta": 0
+        },
+        "max_abs_nav_left_delta": 1.3,
+        "max_abs_nav_width_delta": 0
+      },
+      "select_or_segment_style": {
+        "height": "32px",
+        "border-radius": "10px",
+        "font-size": "14px",
+        "padding-left": "10px",
+        "padding-right": "32px",
+        "color": "rgb(27, 26, 24)"
+      },
+      "h1": {
+        "text": "Bella",
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "visible": false
+      },
+      "content_headings": [],
+      "document": {
+        "scroll_width": 1024,
+        "inner_width": 1024,
+        "scroll_height": 768,
+        "inner_height": 768
+      },
+      "scroll_pane": {
+        "rect": {
+          "left": 248,
+          "top": 76,
+          "right": 1024,
+          "bottom": 768,
+          "width": 776,
+          "height": 692
+        },
+        "overflow_px": 0
+      },
+      "checks": {
+        "external_requests": [],
+        "page_errors": [],
+        "png_size": "1024×768",
+        "png_ok": true,
+        "sha256": "51ab406807925315c6d92920926b1937d9411367f6f9e07f3722d64dcf69bcc2",
+        "visible_screens": 1,
+        "nav_current_count": 1,
+        "count_chip_clears_headers": 31.5,
+        "horizontal_overflow_px": 0,
+        "band_max_nav_delta_px": 1.3
+      }
+    },
+    {
+      "screen": "appointments",
+      "theme": "light",
+      "viewport": "1440×900",
+      "screenshot": "screenshots/appointments-1440-light.png",
+      "band_bottom_y": 76,
+      "first_content_y": 100,
+      "control_row": {
+        "rect": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 1112,
+          "height": 32
+        },
+        "top": 100,
+        "height": 32,
+        "first_control": {
+          "left": 304,
+          "top": 100,
+          "right": 442.4,
+          "bottom": 132,
+          "width": 138.4,
+          "height": 32
+        },
+        "controls_cluster": {
+          "left": 304,
+          "top": 100,
+          "right": 591.2,
+          "bottom": 132,
+          "width": 287.2,
+          "height": 32
+        }
+      },
+      "action": {
+        "rect": {
+          "left": 1307.7,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 108.3,
+          "height": 32
+        },
+        "label": "Book visit",
+        "style": {
+          "height": "32px",
+          "padding-left": "10px",
+          "padding-right": "10px",
+          "border-radius": "10px",
+          "font-size": "14px",
+          "font-weight": "500",
+          "background-color": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)"
+        }
+      },
+      "table": {
+        "card": {
+          "left": 304,
+          "top": 156,
+          "right": 1416,
+          "bottom": 243,
+          "width": 1112,
+          "height": 87
+        },
+        "top": 156,
+        "head": {
+          "left": 305,
+          "top": 157,
+          "right": 1415,
+          "bottom": 197,
+          "width": 1110,
+          "height": 40
+        },
+        "head_top": 157,
+        "first_row": {
+          "left": 305,
+          "top": 197,
+          "right": 1415,
+          "bottom": 242,
+          "width": 1110,
+          "height": 45
+        },
+        "first_row_top": 197,
+        "second_row_top": null,
+        "row_pitch": null,
+        "columns": [
+          {
+            "text": "When",
+            "rect": {
+              "left": 305,
+              "top": 157,
+              "right": 494.8,
+              "bottom": 197,
+              "width": 189.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Pet",
+            "rect": {
+              "left": 494.8,
+              "top": 157,
+              "right": 576.2,
+              "bottom": 197,
+              "width": 81.4,
+              "height": 40
+            }
+          },
+          {
+            "text": "Clinic",
+            "rect": {
+              "left": 576.2,
+              "top": 157,
+              "right": 888.1,
+              "bottom": 197,
+              "width": 311.9,
+              "height": 40
+            }
+          },
+          {
+            "text": "Purpose",
+            "rect": {
+              "left": 888.1,
+              "top": 157,
+              "right": 1123.9,
+              "bottom": 197,
+              "width": 235.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Status",
+            "rect": {
+              "left": 1123.9,
+              "top": 157,
+              "right": 1288.9,
+              "bottom": 197,
+              "width": 165,
+              "height": 40
+            }
+          },
+          {
+            "text": "Actions",
+            "rect": {
+              "left": 1288.9,
+              "top": 157,
+              "right": 1415,
+              "bottom": 197,
+              "width": 126.1,
+              "height": 40
+            }
+          }
+        ],
+        "scroll_width": 1110,
+        "client_width": 1110,
+        "horizontal_overflow_px": 0
+      },
+      "count_chip": {
+        "rect": {
+          "left": 1354.1,
+          "top": 165,
+          "right": 1407,
+          "bottom": 189,
+          "width": 52.9,
+          "height": 24
+        },
+        "visible_text": "1 visit",
+        "title": "1 visit",
+        "center_y": 177,
+        "head_center_y": 177,
+        "gap_to_nearest_header_label": 179.5,
+        "style": {
+          "height": "24px",
+          "padding-left": "8px",
+          "border-radius": "10px",
+          "font-size": "12px",
+          "font-weight": "500",
+          "background-color": "rgb(245, 241, 235)",
+          "color": "rgb(107, 102, 96)",
+          "border-top-color": "rgb(236, 231, 225)"
+        }
+      },
+      "left_edge_x": {
+        "content": 280,
+        "first_control": 304,
+        "table_card": 304
+      },
+      "delta_vs_today": {
+        "table_top": -56,
+        "first_row": -56,
+        "table_card_top_px": "212 → 156 (-56 px)",
+        "first_data_row_px": "253 → 197 (-56 px)",
+        "action_top": 0,
+        "action_left": 0,
+        "action_size": "108.3×32 → 108.3×32",
+        "count_line_today": "today's right-aligned count sits at x 1379.7–1416, y 170–188"
+      },
+      "sidebar": {
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 280,
+          "bottom": 900,
+          "width": 280,
+          "height": 900
+        },
+        "width": 280,
+        "pet_row": {
+          "left": 12,
+          "top": 170,
+          "right": 267,
+          "bottom": 222,
+          "width": 255,
+          "height": 52
+        },
+        "status": {
+          "rect": {
+            "left": 185.3,
+            "top": 188,
+            "right": 255,
+            "bottom": 204,
+            "width": 69.7,
+            "height": 16
+          },
+          "text": "1 overdue",
+          "style": {
+            "font-size": "12px",
+            "line-height": "16px",
+            "font-weight": "500",
+            "color": "rgb(107, 102, 96)"
+          }
+        }
+      },
+      "content": {
+        "rect": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 283,
+          "width": 1160,
+          "height": 207
+        },
+        "left": 280,
+        "right": 1440,
+        "style": {
+          "padding-top": "24px",
+          "padding-left": "24px",
+          "padding-right": "24px"
+        }
+      },
+      "band": {
+        "rect": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76
+        },
+        "bottom_y": 76,
+        "overline": {
+          "left": 363,
+          "top": 30.5,
+          "right": 507.7,
+          "bottom": 44.5,
+          "width": 144.7,
+          "height": 14
+        },
+        "items": [
+          {
+            "label": "Overview",
+            "current": false,
+            "rect": {
+              "left": 519.7,
+              "top": 19.5,
+              "right": 593.5,
+              "bottom": 55.5,
+              "width": 73.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Appointments",
+            "current": true,
+            "rect": {
+              "left": 595.5,
+              "top": 19.5,
+              "right": 749.4,
+              "bottom": 55.5,
+              "width": 154,
+              "height": 36
+            }
+          },
+          {
+            "label": "Vaccinations5",
+            "current": false,
+            "rect": {
+              "left": 751.4,
+              "top": 19.5,
+              "right": 868.3,
+              "bottom": 55.5,
+              "width": 116.9,
+              "height": 36
+            }
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "rect": {
+              "left": 870.3,
+              "top": 19.5,
+              "right": 981.2,
+              "bottom": 55.5,
+              "width": 110.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "rect": {
+              "left": 983.2,
+              "top": 19.5,
+              "right": 1045.3,
+              "bottom": 55.5,
+              "width": 62.2,
+              "height": 36
+            }
+          }
+        ],
+        "nav": {
+          "left": 519.7,
+          "top": 19.5,
+          "right": 1231.9,
+          "bottom": 55.5,
+          "width": 712.2,
+          "height": 36
+        },
+        "actions": {
+          "left": 1243.9,
+          "top": 19.5,
+          "right": 1416,
+          "bottom": 55.5,
+          "width": 172.1,
+          "height": 36
+        },
+        "style": {
+          "height": "76px",
+          "border-bottom-color": "rgb(236, 231, 225)",
+          "background-color": "rgb(250, 248, 245)"
+        }
+      },
+      "band_match": {
+        "reference": "live production build, same state",
+        "overline": {
+          "mine_left": 363,
+          "mine_right": 507.7,
+          "app_left": 363,
+          "app_right": 507.7,
+          "left_delta": 0,
+          "right_delta": 0
+        },
+        "nav": [
+          {
+            "label": "Overview",
+            "current": false,
+            "mine_left": 519.7,
+            "app_left": 519.7,
+            "left_delta": 0,
+            "mine_width": 73.8,
+            "app_width": 73.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Appointments",
+            "current": true,
+            "mine_left": 595.5,
+            "app_left": 595.5,
+            "left_delta": 0,
+            "mine_width": 154,
+            "app_width": 154,
+            "width_delta": 0
+          },
+          {
+            "label": "Vaccinations5",
+            "current": false,
+            "mine_left": 751.4,
+            "app_left": 751.4,
+            "left_delta": 0,
+            "mine_width": 116.9,
+            "app_width": 116.9,
+            "width_delta": 0
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "mine_left": 870.3,
+            "app_left": 870.3,
+            "left_delta": 0,
+            "mine_width": 110.8,
+            "app_width": 110.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "mine_left": 983.2,
+            "app_left": 983.2,
+            "left_delta": 0,
+            "mine_width": 62.2,
+            "app_width": 62.2,
+            "width_delta": 0
+          }
+        ],
+        "actions": {
+          "mine_left": 1243.9,
+          "app_left": 1243.9,
+          "left_delta": 0,
+          "mine_right": 1416,
+          "app_right": 1416,
+          "right_delta": 0
+        },
+        "max_abs_nav_left_delta": 0,
+        "max_abs_nav_width_delta": 0
+      },
+      "select_or_segment_style": {
+        "height": "32px",
+        "border-radius": "10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "background-color": "rgb(245, 241, 235)"
+      },
+      "h1": {
+        "text": "Bella",
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "visible": false
+      },
+      "content_headings": [],
+      "document": {
+        "scroll_width": 1440,
+        "inner_width": 1440,
+        "scroll_height": 900,
+        "inner_height": 900
+      },
+      "scroll_pane": {
+        "rect": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1160,
+          "height": 824
+        },
+        "overflow_px": 0
+      },
+      "checks": {
+        "external_requests": [],
+        "page_errors": [],
+        "png_size": "1440×900",
+        "png_ok": true,
+        "sha256": "e5cbef3c962b11e1539951f7c12f1c651e91130ec28ac1de3a13da374cf1bb62",
+        "visible_screens": 1,
+        "nav_current_count": 1,
+        "count_chip_clears_headers": 179.5,
+        "horizontal_overflow_px": 0,
+        "band_max_nav_delta_px": 0
+      }
+    },
+    {
+      "screen": "appointments",
+      "theme": "dark",
+      "viewport": "1440×900",
+      "screenshot": "screenshots/appointments-1440-dark.png",
+      "band_bottom_y": 76,
+      "first_content_y": 100,
+      "control_row": {
+        "rect": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 1112,
+          "height": 32
+        },
+        "top": 100,
+        "height": 32,
+        "first_control": {
+          "left": 304,
+          "top": 100,
+          "right": 442.4,
+          "bottom": 132,
+          "width": 138.4,
+          "height": 32
+        },
+        "controls_cluster": {
+          "left": 304,
+          "top": 100,
+          "right": 591.2,
+          "bottom": 132,
+          "width": 287.2,
+          "height": 32
+        }
+      },
+      "action": {
+        "rect": {
+          "left": 1307.7,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 108.3,
+          "height": 32
+        },
+        "label": "Book visit",
+        "style": {
+          "height": "32px",
+          "padding-left": "10px",
+          "padding-right": "10px",
+          "border-radius": "10px",
+          "font-size": "14px",
+          "font-weight": "500",
+          "background-color": "rgb(87, 199, 182)",
+          "color": "rgb(13, 17, 19)"
+        }
+      },
+      "table": {
+        "card": {
+          "left": 304,
+          "top": 156,
+          "right": 1416,
+          "bottom": 243,
+          "width": 1112,
+          "height": 87
+        },
+        "top": 156,
+        "head": {
+          "left": 305,
+          "top": 157,
+          "right": 1415,
+          "bottom": 197,
+          "width": 1110,
+          "height": 40
+        },
+        "head_top": 157,
+        "first_row": {
+          "left": 305,
+          "top": 197,
+          "right": 1415,
+          "bottom": 242,
+          "width": 1110,
+          "height": 45
+        },
+        "first_row_top": 197,
+        "second_row_top": null,
+        "row_pitch": null,
+        "columns": [
+          {
+            "text": "When",
+            "rect": {
+              "left": 305,
+              "top": 157,
+              "right": 494.8,
+              "bottom": 197,
+              "width": 189.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Pet",
+            "rect": {
+              "left": 494.8,
+              "top": 157,
+              "right": 576.2,
+              "bottom": 197,
+              "width": 81.4,
+              "height": 40
+            }
+          },
+          {
+            "text": "Clinic",
+            "rect": {
+              "left": 576.2,
+              "top": 157,
+              "right": 888.1,
+              "bottom": 197,
+              "width": 311.9,
+              "height": 40
+            }
+          },
+          {
+            "text": "Purpose",
+            "rect": {
+              "left": 888.1,
+              "top": 157,
+              "right": 1123.9,
+              "bottom": 197,
+              "width": 235.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Status",
+            "rect": {
+              "left": 1123.9,
+              "top": 157,
+              "right": 1288.9,
+              "bottom": 197,
+              "width": 165,
+              "height": 40
+            }
+          },
+          {
+            "text": "Actions",
+            "rect": {
+              "left": 1288.9,
+              "top": 157,
+              "right": 1415,
+              "bottom": 197,
+              "width": 126.1,
+              "height": 40
+            }
+          }
+        ],
+        "scroll_width": 1110,
+        "client_width": 1110,
+        "horizontal_overflow_px": 0
+      },
+      "count_chip": {
+        "rect": {
+          "left": 1354.1,
+          "top": 165,
+          "right": 1407,
+          "bottom": 189,
+          "width": 52.9,
+          "height": 24
+        },
+        "visible_text": "1 visit",
+        "title": "1 visit",
+        "center_y": 177,
+        "head_center_y": 177,
+        "gap_to_nearest_header_label": 179.5,
+        "style": {
+          "height": "24px",
+          "padding-left": "8px",
+          "border-radius": "10px",
+          "font-size": "12px",
+          "font-weight": "500",
+          "background-color": "rgb(38, 44, 50)",
+          "color": "rgb(169, 163, 155)",
+          "border-top-color": "rgb(46, 52, 58)"
+        }
+      },
+      "left_edge_x": {
+        "content": 280,
+        "first_control": 304,
+        "table_card": 304
+      },
+      "delta_vs_today": {
+        "table_top": -56,
+        "first_row": -56,
+        "table_card_top_px": "212 → 156 (-56 px)",
+        "first_data_row_px": "253 → 197 (-56 px)",
+        "action_top": 0,
+        "action_left": 0,
+        "action_size": "108.3×32 → 108.3×32",
+        "count_line_today": "today's right-aligned count sits at x 1379.7–1416, y 170–188"
+      },
+      "sidebar": {
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 280,
+          "bottom": 900,
+          "width": 280,
+          "height": 900
+        },
+        "width": 280,
+        "pet_row": {
+          "left": 12,
+          "top": 170,
+          "right": 267,
+          "bottom": 222,
+          "width": 255,
+          "height": 52
+        },
+        "status": {
+          "rect": {
+            "left": 185.3,
+            "top": 188,
+            "right": 255,
+            "bottom": 204,
+            "width": 69.7,
+            "height": 16
+          },
+          "text": "1 overdue",
+          "style": {
+            "font-size": "12px",
+            "line-height": "16px",
+            "font-weight": "500",
+            "color": "rgb(169, 163, 155)"
+          }
+        }
+      },
+      "content": {
+        "rect": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 283,
+          "width": 1160,
+          "height": 207
+        },
+        "left": 280,
+        "right": 1440,
+        "style": {
+          "padding-top": "24px",
+          "padding-left": "24px",
+          "padding-right": "24px"
+        }
+      },
+      "band": {
+        "rect": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76
+        },
+        "bottom_y": 76,
+        "overline": {
+          "left": 363,
+          "top": 30.5,
+          "right": 507.7,
+          "bottom": 44.5,
+          "width": 144.7,
+          "height": 14
+        },
+        "items": [
+          {
+            "label": "Overview",
+            "current": false,
+            "rect": {
+              "left": 519.7,
+              "top": 19.5,
+              "right": 593.5,
+              "bottom": 55.5,
+              "width": 73.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Appointments",
+            "current": true,
+            "rect": {
+              "left": 595.5,
+              "top": 19.5,
+              "right": 749.4,
+              "bottom": 55.5,
+              "width": 154,
+              "height": 36
+            }
+          },
+          {
+            "label": "Vaccinations5",
+            "current": false,
+            "rect": {
+              "left": 751.4,
+              "top": 19.5,
+              "right": 868.3,
+              "bottom": 55.5,
+              "width": 116.9,
+              "height": 36
+            }
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "rect": {
+              "left": 870.3,
+              "top": 19.5,
+              "right": 981.2,
+              "bottom": 55.5,
+              "width": 110.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "rect": {
+              "left": 983.2,
+              "top": 19.5,
+              "right": 1045.3,
+              "bottom": 55.5,
+              "width": 62.2,
+              "height": 36
+            }
+          }
+        ],
+        "nav": {
+          "left": 519.7,
+          "top": 19.5,
+          "right": 1231.9,
+          "bottom": 55.5,
+          "width": 712.2,
+          "height": 36
+        },
+        "actions": {
+          "left": 1243.9,
+          "top": 19.5,
+          "right": 1416,
+          "bottom": 55.5,
+          "width": 172.1,
+          "height": 36
+        },
+        "style": {
+          "height": "76px",
+          "border-bottom-color": "rgb(46, 52, 58)",
+          "background-color": "rgb(20, 23, 26)"
+        }
+      },
+      "band_match": {
+        "reference": "live production build, same state",
+        "overline": {
+          "mine_left": 363,
+          "mine_right": 507.7,
+          "app_left": 363,
+          "app_right": 507.7,
+          "left_delta": 0,
+          "right_delta": 0
+        },
+        "nav": [
+          {
+            "label": "Overview",
+            "current": false,
+            "mine_left": 519.7,
+            "app_left": 519.7,
+            "left_delta": 0,
+            "mine_width": 73.8,
+            "app_width": 73.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Appointments",
+            "current": true,
+            "mine_left": 595.5,
+            "app_left": 595.5,
+            "left_delta": 0,
+            "mine_width": 154,
+            "app_width": 154,
+            "width_delta": 0
+          },
+          {
+            "label": "Vaccinations5",
+            "current": false,
+            "mine_left": 751.4,
+            "app_left": 751.4,
+            "left_delta": 0,
+            "mine_width": 116.9,
+            "app_width": 116.9,
+            "width_delta": 0
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "mine_left": 870.3,
+            "app_left": 870.3,
+            "left_delta": 0,
+            "mine_width": 110.8,
+            "app_width": 110.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "mine_left": 983.2,
+            "app_left": 983.2,
+            "left_delta": 0,
+            "mine_width": 62.2,
+            "app_width": 62.2,
+            "width_delta": 0
+          }
+        ],
+        "actions": {
+          "mine_left": 1243.9,
+          "app_left": 1243.9,
+          "left_delta": 0,
+          "mine_right": 1416,
+          "app_right": 1416,
+          "right_delta": 0
+        },
+        "max_abs_nav_left_delta": 0,
+        "max_abs_nav_width_delta": 0
+      },
+      "select_or_segment_style": {
+        "height": "32px",
+        "border-radius": "10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "background-color": "rgb(38, 44, 50)"
+      },
+      "h1": {
+        "text": "Bella",
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "visible": false
+      },
+      "content_headings": [],
+      "document": {
+        "scroll_width": 1440,
+        "inner_width": 1440,
+        "scroll_height": 900,
+        "inner_height": 900
+      },
+      "scroll_pane": {
+        "rect": {
+          "left": 280,
+          "top": 76,
+          "right": 1440,
+          "bottom": 900,
+          "width": 1160,
+          "height": 824
+        },
+        "overflow_px": 0
+      },
+      "checks": {
+        "external_requests": [],
+        "page_errors": [],
+        "png_size": "1440×900",
+        "png_ok": true,
+        "sha256": "e061953dab3759ec85c74d280be17e4d94405d84679e9dca7a9a070e9829bdde",
+        "visible_screens": 1,
+        "nav_current_count": 1,
+        "count_chip_clears_headers": 179.5,
+        "horizontal_overflow_px": 0,
+        "band_max_nav_delta_px": 0
+      }
+    },
+    {
+      "screen": "appointments",
+      "theme": "light",
+      "viewport": "1024×768",
+      "screenshot": "screenshots/appointments-1024-light.png",
+      "band_bottom_y": 76,
+      "first_content_y": 100,
+      "control_row": {
+        "rect": {
+          "left": 272,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 728,
+          "height": 32
+        },
+        "top": 100,
+        "height": 32,
+        "first_control": {
+          "left": 272,
+          "top": 100,
+          "right": 410.4,
+          "bottom": 132,
+          "width": 138.4,
+          "height": 32
+        },
+        "controls_cluster": {
+          "left": 272,
+          "top": 100,
+          "right": 559.2,
+          "bottom": 132,
+          "width": 287.2,
+          "height": 32
+        }
+      },
+      "action": {
+        "rect": {
+          "left": 891.7,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 108.3,
+          "height": 32
+        },
+        "label": "Book visit",
+        "style": {
+          "height": "32px",
+          "padding-left": "10px",
+          "padding-right": "10px",
+          "border-radius": "10px",
+          "font-size": "14px",
+          "font-weight": "500",
+          "background-color": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)"
+        }
+      },
+      "table": {
+        "card": {
+          "left": 272,
+          "top": 156,
+          "right": 1000,
+          "bottom": 243,
+          "width": 728,
+          "height": 87
+        },
+        "top": 156,
+        "head": {
+          "left": 273,
+          "top": 157,
+          "right": 999,
+          "bottom": 197,
+          "width": 726,
+          "height": 40
+        },
+        "head_top": 157,
+        "first_row": {
+          "left": 273,
+          "top": 197,
+          "right": 999,
+          "bottom": 242,
+          "width": 726,
+          "height": 45
+        },
+        "first_row_top": 197,
+        "second_row_top": null,
+        "row_pitch": null,
+        "columns": [
+          {
+            "text": "When",
+            "rect": {
+              "left": 273,
+              "top": 157,
+              "right": 403.2,
+              "bottom": 197,
+              "width": 130.2,
+              "height": 40
+            }
+          },
+          {
+            "text": "Pet",
+            "rect": {
+              "left": 403.2,
+              "top": 157,
+              "right": 459.1,
+              "bottom": 197,
+              "width": 55.9,
+              "height": 40
+            }
+          },
+          {
+            "text": "Clinic",
+            "rect": {
+              "left": 459.1,
+              "top": 157,
+              "right": 637.5,
+              "bottom": 197,
+              "width": 178.4,
+              "height": 40
+            }
+          },
+          {
+            "text": "Purpose",
+            "rect": {
+              "left": 637.5,
+              "top": 157,
+              "right": 799.3,
+              "bottom": 197,
+              "width": 161.8,
+              "height": 40
+            }
+          },
+          {
+            "text": "Status",
+            "rect": {
+              "left": 799.3,
+              "top": 157,
+              "right": 912.5,
+              "bottom": 197,
+              "width": 113.2,
+              "height": 40
+            }
+          },
+          {
+            "text": "Actions",
+            "rect": {
+              "left": 912.5,
+              "top": 157,
+              "right": 999,
+              "bottom": 197,
+              "width": 86.5,
+              "height": 40
+            }
+          }
+        ],
+        "scroll_width": 726,
+        "client_width": 726,
+        "horizontal_overflow_px": 0
+      },
+      "count_chip": {
+        "rect": {
+          "left": 938.1,
+          "top": 165,
+          "right": 991,
+          "bottom": 189,
+          "width": 52.9,
+          "height": 24
+        },
+        "visible_text": "1 visit",
+        "title": "1 visit",
+        "center_y": 177,
+        "head_center_y": 177,
+        "gap_to_nearest_header_label": 88.1,
+        "style": {
+          "height": "24px",
+          "padding-left": "8px",
+          "border-radius": "10px",
+          "font-size": "12px",
+          "font-weight": "500",
+          "background-color": "rgb(245, 241, 235)",
+          "color": "rgb(107, 102, 96)",
+          "border-top-color": "rgb(236, 231, 225)"
+        }
+      },
+      "left_edge_x": {
+        "content": 248,
+        "first_control": 272,
+        "table_card": 272
+      },
+      "delta_vs_today": {
+        "table_top": -56,
+        "first_row": -56,
+        "table_card_top_px": "212 → 156 (-56 px)",
+        "first_data_row_px": "253 → 197 (-56 px)",
+        "action_top": 0,
+        "action_left": 0,
+        "action_size": "108.3×32 → 108.3×32",
+        "count_line_today": "today's right-aligned count sits at x 963.7–1000, y 170–188"
+      },
+      "sidebar": {
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 248,
+          "bottom": 768,
+          "width": 248,
+          "height": 768
+        },
+        "width": 248,
+        "pet_row": {
+          "left": 12,
+          "top": 170,
+          "right": 235,
+          "bottom": 222,
+          "width": 223,
+          "height": 52
+        },
+        "status": {
+          "rect": {
+            "left": 153.3,
+            "top": 188,
+            "right": 223,
+            "bottom": 204,
+            "width": 69.7,
+            "height": 16
+          },
+          "text": "1 overdue",
+          "style": {
+            "font-size": "12px",
+            "line-height": "16px",
+            "font-weight": "500",
+            "color": "rgb(107, 102, 96)"
+          }
+        }
+      },
+      "content": {
+        "rect": {
+          "left": 248,
+          "top": 76,
+          "right": 1024,
+          "bottom": 283,
+          "width": 776,
+          "height": 207
+        },
+        "left": 248,
+        "right": 1024,
+        "style": {
+          "padding-top": "24px",
+          "padding-left": "24px",
+          "padding-right": "24px"
+        }
+      },
+      "band": {
+        "rect": {
+          "left": 248,
+          "top": 0,
+          "right": 1024,
+          "bottom": 76,
+          "width": 776,
+          "height": 76
+        },
+        "bottom_y": 76,
+        "overline": {
+          "left": 315,
+          "top": 30.5,
+          "right": 394.1,
+          "bottom": 44.5,
+          "width": 79.1,
+          "height": 14
+        },
+        "items": [
+          {
+            "label": "Overview",
+            "current": false,
+            "rect": {
+              "left": 398.1,
+              "top": 19.5,
+              "right": 460,
+              "bottom": 55.5,
+              "width": 61.9,
+              "height": 36
+            }
+          },
+          {
+            "label": "Appointments",
+            "current": true,
+            "rect": {
+              "left": 460,
+              "top": 19.5,
+              "right": 601.8,
+              "bottom": 55.5,
+              "width": 141.8,
+              "height": 36
+            }
+          },
+          {
+            "label": "Vaccinations5",
+            "current": false,
+            "rect": {
+              "left": 601.8,
+              "top": 19.5,
+              "right": 703.4,
+              "bottom": 55.5,
+              "width": 101.7,
+              "height": 36
+            }
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "rect": {
+              "left": 703.4,
+              "top": 19.5,
+              "right": 799.9,
+              "bottom": 55.5,
+              "width": 96.5,
+              "height": 36
+            }
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "rect": {
+              "left": 799.9,
+              "top": 19.5,
+              "right": 851,
+              "bottom": 55.5,
+              "width": 51.1,
+              "height": 36
+            }
+          }
+        ],
+        "nav": {
+          "left": 398.1,
+          "top": 19.5,
+          "right": 874,
+          "bottom": 55.5,
+          "width": 475.9,
+          "height": 36
+        },
+        "actions": {
+          "left": 878,
+          "top": 19.5,
+          "right": 1000,
+          "bottom": 55.5,
+          "width": 122,
+          "height": 36
+        },
+        "style": {
+          "height": "76px",
+          "border-bottom-color": "rgb(236, 231, 225)",
+          "background-color": "rgb(250, 248, 245)"
+        }
+      },
+      "band_match": {
+        "reference": "live production build, same state",
+        "overline": {
+          "mine_left": 315,
+          "mine_right": 394.1,
+          "app_left": 315,
+          "app_right": 395.3,
+          "left_delta": 0,
+          "right_delta": -1.2
+        },
+        "nav": [
+          {
+            "label": "Overview",
+            "current": false,
+            "mine_left": 398.1,
+            "app_left": 399.3,
+            "left_delta": -1.2,
+            "mine_width": 61.9,
+            "app_width": 61.9,
+            "width_delta": 0
+          },
+          {
+            "label": "Appointments",
+            "current": true,
+            "mine_left": 460,
+            "app_left": 461.2,
+            "left_delta": -1.2,
+            "mine_width": 141.8,
+            "app_width": 141.8,
+            "width_delta": 0
+          },
+          {
+            "label": "Vaccinations5",
+            "current": false,
+            "mine_left": 601.8,
+            "app_left": 603,
+            "left_delta": -1.2,
+            "mine_width": 101.7,
+            "app_width": 101.7,
+            "width_delta": 0
+          },
+          {
+            "label": "Health Records",
+            "current": false,
+            "mine_left": 703.4,
+            "app_left": 704.7,
+            "left_delta": -1.3,
+            "mine_width": 96.5,
+            "app_width": 96.5,
+            "width_delta": 0
+          },
+          {
+            "label": "Journal",
+            "current": false,
+            "mine_left": 799.9,
+            "app_left": 801.2,
+            "left_delta": -1.3,
+            "mine_width": 51.1,
+            "app_width": 51.1,
+            "width_delta": 0
+          }
+        ],
+        "actions": {
+          "mine_left": 878,
+          "app_left": 878,
+          "left_delta": 0,
+          "mine_right": 1000,
+          "app_right": 1000,
+          "right_delta": 0
+        },
+        "max_abs_nav_left_delta": 1.3,
+        "max_abs_nav_width_delta": 0
+      },
+      "select_or_segment_style": {
+        "height": "32px",
+        "border-radius": "10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "background-color": "rgb(245, 241, 235)"
+      },
+      "h1": {
+        "text": "Bella",
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "visible": false
+      },
+      "content_headings": [],
+      "document": {
+        "scroll_width": 1024,
+        "inner_width": 1024,
+        "scroll_height": 768,
+        "inner_height": 768
+      },
+      "scroll_pane": {
+        "rect": {
+          "left": 248,
+          "top": 76,
+          "right": 1024,
+          "bottom": 768,
+          "width": 776,
+          "height": 692
+        },
+        "overflow_px": 0
+      },
+      "checks": {
+        "external_requests": [],
+        "page_errors": [],
+        "png_size": "1024×768",
+        "png_ok": true,
+        "sha256": "1931a512adb909377759bb21906874abbb97ec4638c557e0d2a70a8b9fa62e88",
+        "visible_screens": 1,
+        "nav_current_count": 1,
+        "count_chip_clears_headers": 88.1,
+        "horizontal_overflow_px": 0,
+        "band_max_nav_delta_px": 1.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "task": "t8-home-chart-row",
+  "fixture": "first-run demo household (6 pets, 5 attention rows, 6 visible journal rows)",
+  "build": "fixed build (chart row bounded at 280 px >=1200)",
+  "finding": "Row 1 is fixed (Due forecast and Logging both end at y=604 at every tested width). Row 2 keeps the same pre-existing mismatch: the Needs attention card is taller than the Next visit + Recent journal stack, so the page-background gap under the right stack stays. It is data-dependent (the t8 deterministic fixture happens to produce equal stacks, gap 0); it was reported, not changed.",
+  "widths": [
+    {
+      "width": 1920,
+      "chartRow": {
+        "forecastBottom": 604,
+        "loggingBottom": 604,
+        "gap": 0
+      },
+      "secondRow": {
+        "attention": {
+          "top": 628,
+          "bottom": 948,
+          "left": 304,
+          "height": 320
+        },
+        "nextVisit": {
+          "top": 628,
+          "bottom": 706,
+          "left": 1343,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 722,
+          "bottom": 908,
+          "left": 1343,
+          "height": 186
+        },
+        "rightStackBottom": 908,
+        "gapUnderRightStack": 40
+      }
+    },
+    {
+      "width": 1600,
+      "chartRow": {
+        "forecastBottom": 604,
+        "loggingBottom": 604,
+        "gap": 0
+      },
+      "secondRow": {
+        "attention": {
+          "top": 628,
+          "bottom": 948,
+          "left": 304,
+          "height": 320
+        },
+        "nextVisit": {
+          "top": 628,
+          "bottom": 706,
+          "left": 1135.3,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 722,
+          "bottom": 908,
+          "left": 1135.3,
+          "height": 186
+        },
+        "rightStackBottom": 908,
+        "gapUnderRightStack": 40
+      }
+    },
+    {
+      "width": 1440,
+      "chartRow": {
+        "forecastBottom": 604,
+        "loggingBottom": 604,
+        "gap": 0
+      },
+      "secondRow": {
+        "attention": {
+          "top": 628,
+          "bottom": 948,
+          "left": 304,
+          "height": 320
+        },
+        "nextVisit": {
+          "top": 628,
+          "bottom": 706,
+          "left": 1031.4,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 722,
+          "bottom": 908,
+          "left": 1031.4,
+          "height": 186
+        },
+        "rightStackBottom": 908,
+        "gapUnderRightStack": 40
+      }
+    },
+    {
+      "width": 1280,
+      "chartRow": {
+        "forecastBottom": 604,
+        "loggingBottom": 604,
+        "gap": 0
+      },
+      "secondRow": {
+        "attention": {
+          "top": 628,
+          "bottom": 948,
+          "left": 304,
+          "height": 320
+        },
+        "nextVisit": {
+          "top": 628,
+          "bottom": 706,
+          "left": 927.6,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 722,
+          "bottom": 886,
+          "left": 927.6,
+          "height": 164
+        },
+        "rightStackBottom": 886,
+        "gapUnderRightStack": 62
+      }
+    }
+  ]
+}

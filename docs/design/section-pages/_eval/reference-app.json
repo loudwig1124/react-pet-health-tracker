@@ -1,0 +1,510 @@
+{
+  "base": "http://127.0.0.1:4818",
+  "capturedAt": "2026-12-03T10:38:41.286Z",
+  "pages": {
+    "vaccinations-1440": {
+      "page": "/pets/demo-pet-bella/vaccinations",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "band": {
+        "left": 280,
+        "top": 0,
+        "right": 1440,
+        "bottom": 76,
+        "width": 1160,
+        "height": 76,
+        "textWithoutH1": "Household›BellaOverviewAppointmentsVaccinations5Health RecordsJournalSearchD"
+      },
+      "bandBottomY": 76,
+      "sidebar": {
+        "left": 0,
+        "top": 0,
+        "right": 280,
+        "bottom": 900,
+        "width": 280,
+        "height": 900
+      },
+      "visibleTitle": {
+        "left": 303,
+        "top": 37,
+        "right": 304,
+        "bottom": 38,
+        "width": 1,
+        "height": 1,
+        "text": "Bella",
+        "srOnly": true,
+        "fontSize": "16px"
+      },
+      "toolbar": {
+        "box": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 1112,
+          "height": 32
+        },
+        "meta": null,
+        "actions": {
+          "left": 1266.6,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 149.4,
+          "height": 32
+        },
+        "primary": {
+          "left": 1266.6,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 149.4,
+          "height": 32
+        }
+      },
+      "secondary": {
+        "box": {
+          "left": 304,
+          "top": 156,
+          "right": 1416,
+          "bottom": 206,
+          "width": 1112,
+          "height": 50
+        },
+        "count": {
+          "left": 1254,
+          "top": 188,
+          "right": 1416,
+          "bottom": 206,
+          "width": 162,
+          "height": 18
+        },
+        "countText": "8 doses · 1 pet · 1 overdue"
+      },
+      "card": {
+        "left": 304,
+        "top": 230,
+        "right": 1416,
+        "bottom": 631.5,
+        "width": 1112,
+        "height": 401.5
+      },
+      "table": {
+        "left": 305,
+        "top": 231,
+        "right": 1415,
+        "bottom": 630.5,
+        "width": 1110,
+        "height": 399.5
+      },
+      "headerRow": {
+        "left": 305,
+        "top": 231,
+        "right": 1415,
+        "bottom": 271,
+        "width": 1110,
+        "height": 40
+      },
+      "firstRow": {
+        "left": 305,
+        "top": 271,
+        "right": 1415,
+        "bottom": 316,
+        "width": 1110,
+        "height": 45
+      },
+      "rowCount": 8,
+      "content": {
+        "left": 280,
+        "top": 76,
+        "right": 1440,
+        "bottom": 671.5,
+        "width": 1160,
+        "height": 595.5,
+        "padding": "24px 24px 40px"
+      },
+      "documentScrollWidth": 1440,
+      "screenshot": "reference/live-app-vaccinations-1440-light.png"
+    },
+    "vaccinations-1024": {
+      "page": "/pets/demo-pet-bella/vaccinations",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "band": {
+        "left": 248,
+        "top": 0,
+        "right": 1024,
+        "bottom": 76,
+        "width": 776,
+        "height": 76,
+        "textWithoutH1": "Household›BellaOverviewAppointmentsVaccinations5Health RecordsJournalSearchD"
+      },
+      "bandBottomY": 76,
+      "sidebar": {
+        "left": 0,
+        "top": 0,
+        "right": 248,
+        "bottom": 768,
+        "width": 248,
+        "height": 768
+      },
+      "visibleTitle": {
+        "left": 271,
+        "top": 37,
+        "right": 272,
+        "bottom": 38,
+        "width": 1,
+        "height": 1,
+        "text": "Bella",
+        "srOnly": true,
+        "fontSize": "16px"
+      },
+      "toolbar": {
+        "box": {
+          "left": 272,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 728,
+          "height": 32
+        },
+        "meta": null,
+        "actions": {
+          "left": 850.6,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 149.4,
+          "height": 32
+        },
+        "primary": {
+          "left": 850.6,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 149.4,
+          "height": 32
+        }
+      },
+      "secondary": {
+        "box": {
+          "left": 272,
+          "top": 156,
+          "right": 1000,
+          "bottom": 206,
+          "width": 728,
+          "height": 50
+        },
+        "count": {
+          "left": 838,
+          "top": 188,
+          "right": 1000,
+          "bottom": 206,
+          "width": 162,
+          "height": 18
+        },
+        "countText": "8 doses · 1 pet · 1 overdue"
+      },
+      "card": {
+        "left": 272,
+        "top": 230,
+        "right": 1000,
+        "bottom": 631.5,
+        "width": 728,
+        "height": 401.5
+      },
+      "table": {
+        "left": 273,
+        "top": 231,
+        "right": 999,
+        "bottom": 630.5,
+        "width": 726,
+        "height": 399.5
+      },
+      "headerRow": {
+        "left": 273,
+        "top": 231,
+        "right": 999,
+        "bottom": 271,
+        "width": 726,
+        "height": 40
+      },
+      "firstRow": {
+        "left": 273,
+        "top": 271,
+        "right": 999,
+        "bottom": 316,
+        "width": 726,
+        "height": 45
+      },
+      "rowCount": 8,
+      "content": {
+        "left": 248,
+        "top": 76,
+        "right": 1024,
+        "bottom": 671.5,
+        "width": 776,
+        "height": 595.5,
+        "padding": "24px 24px 40px"
+      },
+      "documentScrollWidth": 1024,
+      "screenshot": "reference/live-app-vaccinations-1024-light.png"
+    },
+    "appointments-1440": {
+      "page": "/pets/demo-pet-bella/appointments",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "band": {
+        "left": 280,
+        "top": 0,
+        "right": 1440,
+        "bottom": 76,
+        "width": 1160,
+        "height": 76,
+        "textWithoutH1": "Household›BellaOverviewAppointmentsVaccinations5Health RecordsJournalSearchD"
+      },
+      "bandBottomY": 76,
+      "sidebar": {
+        "left": 0,
+        "top": 0,
+        "right": 280,
+        "bottom": 900,
+        "width": 280,
+        "height": 900
+      },
+      "visibleTitle": {
+        "left": 303,
+        "top": 37,
+        "right": 304,
+        "bottom": 38,
+        "width": 1,
+        "height": 1,
+        "text": "Bella",
+        "srOnly": true,
+        "fontSize": "16px"
+      },
+      "toolbar": {
+        "box": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 1112,
+          "height": 32
+        },
+        "meta": null,
+        "actions": {
+          "left": 1307.7,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 108.3,
+          "height": 32
+        },
+        "primary": {
+          "left": 1307.7,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 108.3,
+          "height": 32
+        }
+      },
+      "secondary": {
+        "box": {
+          "left": 304,
+          "top": 156,
+          "right": 1416,
+          "bottom": 188,
+          "width": 1112,
+          "height": 32
+        },
+        "count": {
+          "left": 1379.7,
+          "top": 170,
+          "right": 1416,
+          "bottom": 188,
+          "width": 36.3,
+          "height": 18
+        },
+        "countText": "1 visit"
+      },
+      "card": {
+        "left": 304,
+        "top": 212,
+        "right": 1416,
+        "bottom": 298.5,
+        "width": 1112,
+        "height": 86.5
+      },
+      "table": {
+        "left": 305,
+        "top": 213,
+        "right": 1415,
+        "bottom": 297.5,
+        "width": 1110,
+        "height": 84.5
+      },
+      "headerRow": {
+        "left": 305,
+        "top": 213,
+        "right": 1415,
+        "bottom": 253,
+        "width": 1110,
+        "height": 40
+      },
+      "firstRow": {
+        "left": 305,
+        "top": 253,
+        "right": 1415,
+        "bottom": 297.5,
+        "width": 1110,
+        "height": 44.5
+      },
+      "rowCount": 1,
+      "content": {
+        "left": 280,
+        "top": 76,
+        "right": 1440,
+        "bottom": 338.5,
+        "width": 1160,
+        "height": 262.5,
+        "padding": "24px 24px 40px"
+      },
+      "documentScrollWidth": 1440,
+      "screenshot": "reference/live-app-appointments-1440-light.png"
+    },
+    "appointments-1024": {
+      "page": "/pets/demo-pet-bella/appointments",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "band": {
+        "left": 248,
+        "top": 0,
+        "right": 1024,
+        "bottom": 76,
+        "width": 776,
+        "height": 76,
+        "textWithoutH1": "Household›BellaOverviewAppointmentsVaccinations5Health RecordsJournalSearchD"
+      },
+      "bandBottomY": 76,
+      "sidebar": {
+        "left": 0,
+        "top": 0,
+        "right": 248,
+        "bottom": 768,
+        "width": 248,
+        "height": 768
+      },
+      "visibleTitle": {
+        "left": 271,
+        "top": 37,
+        "right": 272,
+        "bottom": 38,
+        "width": 1,
+        "height": 1,
+        "text": "Bella",
+        "srOnly": true,
+        "fontSize": "16px"
+      },
+      "toolbar": {
+        "box": {
+          "left": 272,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 728,
+          "height": 32
+        },
+        "meta": null,
+        "actions": {
+          "left": 891.7,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 108.3,
+          "height": 32
+        },
+        "primary": {
+          "left": 891.7,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 108.3,
+          "height": 32
+        }
+      },
+      "secondary": {
+        "box": {
+          "left": 272,
+          "top": 156,
+          "right": 1000,
+          "bottom": 188,
+          "width": 728,
+          "height": 32
+        },
+        "count": {
+          "left": 963.7,
+          "top": 170,
+          "right": 1000,
+          "bottom": 188,
+          "width": 36.3,
+          "height": 18
+        },
+        "countText": "1 visit"
+      },
+      "card": {
+        "left": 272,
+        "top": 212,
+        "right": 1000,
+        "bottom": 298.5,
+        "width": 728,
+        "height": 86.5
+      },
+      "table": {
+        "left": 273,
+        "top": 213,
+        "right": 1043.4,
+        "bottom": 297.5,
+        "width": 770.4,
+        "height": 84.5
+      },
+      "headerRow": {
+        "left": 273,
+        "top": 213,
+        "right": 1043.4,
+        "bottom": 253,
+        "width": 770.4,
+        "height": 40
+      },
+      "firstRow": {
+        "left": 273,
+        "top": 253,
+        "right": 1043.4,
+        "bottom": 297.5,
+        "width": 770.4,
+        "height": 44.5
+      },
+      "rowCount": 1,
+      "content": {
+        "left": 248,
+        "top": 76,
+        "right": 1024,
+        "bottom": 338.5,
+        "width": 776,
+        "height": 262.5,
+        "padding": "24px 24px 40px"
+      },
+      "documentScrollWidth": 1024,
+      "screenshot": "reference/live-app-appointments-1024-light.png"
+    }
+  }
+}

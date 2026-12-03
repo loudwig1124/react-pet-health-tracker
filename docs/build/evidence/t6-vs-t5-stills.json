@@ -1,0 +1,182 @@
+{
+  "1440-light-appointments": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "max": 231,
+    "mean": 0.0104,
+    "identical": false
+  },
+  "1440-light-vaccinations": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "max": 0,
+    "mean": 0.0,
+    "identical": true
+  },
+  "1440-light-records": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "max": 1,
+    "mean": 0.0,
+    "identical": false
+  },
+  "1440-light-journal": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "max": 230,
+    "mean": 0.0268,
+    "identical": false
+  },
+  "1440-dark-appointments": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "max": 215,
+    "mean": 0.0093,
+    "identical": false
+  },
+  "1440-dark-vaccinations": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "max": 0,
+    "mean": 0.0,
+    "identical": true
+  },
+  "1440-dark-records": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "max": 1,
+    "mean": 0.0,
+    "identical": false
+  },
+  "1440-dark-journal": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "max": 208,
+    "mean": 0.023,
+    "identical": false
+  },
+  "1024-light-appointments": {
+    "sizes": [
+      [
+        1024,
+        768
+      ],
+      [
+        1024,
+        768
+      ]
+    ],
+    "max": 231,
+    "mean": 0.0171,
+    "identical": false
+  },
+  "1024-light-vaccinations": {
+    "sizes": [
+      [
+        1024,
+        768
+      ],
+      [
+        1024,
+        768
+      ]
+    ],
+    "max": 0,
+    "mean": 0.0,
+    "identical": true
+  },
+  "1024-light-records": {
+    "sizes": [
+      [
+        1024,
+        768
+      ],
+      [
+        1024,
+        768
+      ]
+    ],
+    "max": 1,
+    "mean": 0.0,
+    "identical": false
+  },
+  "1024-light-journal": {
+    "sizes": [
+      [
+        1024,
+        768
+      ],
+      [
+        1024,
+        768
+      ]
+    ],
+    "max": 158,
+    "mean": 0.0131,
+    "identical": false
+  }
+}

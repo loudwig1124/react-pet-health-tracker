@@ -56,16 +56,19 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
     seeded = await seedPets()
   })
 
-  it('renders the sr-only Home h1 and all five sections in the band', async () => {
+  it('renders the sr-only Home h1 in the content and all five sections in the band', async () => {
     renderApp('/')
     await waitForShell()
 
     // nav 02: no visible title, so every section stays in the row and the
-    // current one carries the mark; the h1 is sr-only and keeps `page-title`.
+    // current one carries the mark. Plan 09: the route owns the h1 now, so the
+    // band is heading-free and Home keeps `page-title` as a sr-only h1.
     const title = screen.getByTestId('page-title')
     expect(title).toHaveTextContent('Home')
     expect(title.tagName).toBe('H1')
     expect(title.className).toContain('sr-only')
+    expect(screen.getByTestId('app-header').contains(title)).toBe(false)
+    expect(screen.getByTestId('app-scroll').contains(title)).toBe(true)
     expect(title).not.toHaveAttribute('aria-current')
     expect(screen.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
     for (const key of ['home', 'appointments', 'vaccinations', 'records', 'journal']) {
@@ -78,7 +81,7 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
 
     expect(await screen.findByTestId('header-profile')).toHaveAttribute('href', '/profile')
     expect(screen.getByTestId('sidebar-brand')).toHaveAttribute('aria-label', 'PetLog — Home')
-    expect(screen.getByTestId('header-theme-toggle')).toHaveAccessibleName('Theme: system (light)')
+    expect(screen.getByTestId('header-theme-toggle')).toHaveAccessibleName('Switch to dark theme')
     expect(screen.getByTestId('sidebar-all-pets')).toHaveAttribute('href', '/pets')
     expect(screen.getByTestId('sidebar-add-pet')).toBeInTheDocument()
 
@@ -87,15 +90,17 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
     expect(screen.queryByTestId('sidebar-pets-empty')).not.toBeInTheDocument()
   })
 
-  it('puts the single h1, the only toggle and a skip link outside <main>', async () => {
+  it('keeps the band heading-free while the route owns the single h1 inside <main>', async () => {
     renderApp('/')
     await waitForShell()
 
     const header = screen.getByTestId('app-header')
     const title = screen.getByTestId('page-title')
-    expect(header.contains(title)).toBe(true)
+    expect(header.contains(title)).toBe(false)
+    expect(screen.getByTestId('app-scroll').contains(title)).toBe(true)
     expect(title.tagName).toBe('H1')
-    // nav 02: the h1 is sr-only and the current marker is the nav link.
+    expect(document.querySelectorAll('h1')).toHaveLength(1)
+    // nav 02: the h1 is sr-only on Home and the current marker is the nav link.
     expect(title.className).toContain('sr-only')
     expect(title).not.toHaveAttribute('aria-current')
     expect(screen.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
@@ -151,8 +156,9 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
       expect(router.state.location.pathname).toBe(`/pets/${seeded.bella.id}/journal`),
     )
     // All five sections stay; the section carries the marker and Overview is at
-    // rest; the h1 is the pet and the breadcrumb does not repeat the section.
-    expect(screen.getByTestId('page-title')).toHaveTextContent('Bella')
+    // rest. Plan 09 moved the h1 to the route, so a section page is titled by
+    // its section; the breadcrumb still carries the pet without repeating it.
+    expect(screen.getByTestId('page-title')).toHaveTextContent('Journal')
     expect(screen.getByTestId('page-title')).not.toHaveAttribute('aria-current')
     expect(screen.getByTestId('topnav-journal')).toHaveAttribute('aria-current', 'page')
     expect(screen.getByTestId('topnav-journal')).toHaveAttribute('data-active', 'true')
@@ -201,7 +207,9 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
 
     fireEvent.click(screen.getByTestId(`sidebar-pet-${seeded.miso.id}`))
     await waitFor(() => expect(router.state.location.pathname).toBe(`/pets/${seeded.miso.id}`))
-    expect(await screen.findByTestId('page-title')).toHaveTextContent('Miso')
+    // The pet home owns the heading now: it starts as the loading title and
+    // settles on the live pet name.
+    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Miso'))
   })
 
   it('marks the active pet in the sidebar and exposes it to assistive tech', async () => {
@@ -355,27 +363,26 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
     ).toBeInTheDocument()
   })
 
-  it('cycles the tri-state theme from the top nav (system → light → dark)', async () => {
+  it('flips the theme from the top nav in one click per direction (t12)', async () => {
     renderApp('/')
     await waitForShell()
 
     const toggle = screen.getByTestId('header-theme-toggle')
-    expect(toggle).toHaveAccessibleName('Theme: system (light)')
-    expect(toggle).toHaveAttribute('aria-description', 'Switch to light theme')
+    expect(toggle).toHaveAccessibleName('Switch to dark theme')
+    expect(toggle).toHaveAttribute(
+      'aria-description',
+      'Switch to dark theme. Your choice is remembered in this browser.',
+    )
     expect(toggle).not.toHaveAttribute('aria-pressed')
 
     fireEvent.click(toggle)
-    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: light'))
-    expect(window.localStorage.getItem('pet-health.theme.v1')).toBe('light')
-    expect(document.documentElement.classList.contains('dark')).toBe(false)
-
-    fireEvent.click(toggle)
-    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: dark'))
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Switch to light theme'))
     expect(window.localStorage.getItem('pet-health.theme.v1')).toBe('dark')
     expect(document.documentElement.classList.contains('dark')).toBe(true)
 
     fireEvent.click(toggle)
-    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: system (light)'))
-    expect(window.localStorage.getItem('pet-health.theme.v1')).toBe('system')
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Switch to dark theme'))
+    expect(window.localStorage.getItem('pet-health.theme.v1')).toBe('light')
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 })

@@ -1,0 +1,266 @@
+[
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "home",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "pets",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "pet-overview",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "appointments-table-upcoming",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "appointments-table-past",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "appointments-calendar-upcoming",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "appointments-calendar-past",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "vaccinations",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "records",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "journal",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "profile",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "home",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "pets",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "pet-overview",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "appointments-table-upcoming",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "appointments-table-past",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "appointments-calendar-upcoming",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "appointments-calendar-past",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "vaccinations",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "records",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "journal",
+    "small": []
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "profile",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "home",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "pets",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "pet-overview",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "appointments-table-upcoming",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "appointments-table-past",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "appointments-calendar-upcoming",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "appointments-calendar-past",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "vaccinations",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "records",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "journal",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "profile",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "home",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "pets",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "pet-overview",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "appointments-table-upcoming",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "appointments-table-past",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "appointments-calendar-upcoming",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "appointments-calendar-past",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "vaccinations",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "records",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "journal",
+    "small": []
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "profile",
+    "small": []
+  }
+]

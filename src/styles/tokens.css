@@ -100,6 +100,18 @@
   --card-padding: 16px;
   --card-gap: 16px;
 
+  /* Mobile frame (plan 13 P0). These are read only by the <768 px shell, which
+     replaces the rail + band below the breakpoint, so the desktop metrics above
+     are untouched. The safe-area pair resolves to the device cutouts; without a
+     cutout (desktop, most Android) `env()` falls back to 0 and the bars keep
+     exactly their nominal height. */
+  --mobile-top-bar-height: 52px;
+  --mobile-tab-bar-height: 56px;
+  /* Every touch control's minimum box (plan 13 P3 audits real rects against it). */
+  --touch-target: 44px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
   /* D1 steps the column instead of collapsing at 1024 (owner revision):
      280 px ≥1280, 248 px on the 1024–1279 band (media query below). */
   --sidebar-width: 280px;

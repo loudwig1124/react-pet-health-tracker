@@ -10,6 +10,14 @@ function Switch({
   size?: "sm" | "default"
 }) {
   return (
+    /*
+     * TOUCH EXCEPTION ON RECORD (captain, 2026-12-04, t28 L-02): the track is
+     * 32×18.39 px, but `after:absolute after:-inset-x-3 after:-inset-y-2`
+     * extends the hit relief to 54×32.4 px, the row around it is 94 px tall,
+     * and the row's label toggles the same control — WCAG 2.5.8 AA is met. The
+     * mobile touch audit (`e2e/mobile-touch.spec.ts`) therefore excludes
+     * `[role="switch"]` by name; this comment is the reason, not an oversight.
+     */
     <SwitchPrimitive.Root
       data-slot="switch"
       data-size={size}

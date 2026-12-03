@@ -249,8 +249,9 @@ test.describe('vaccinations', () => {
       expect(Math.abs(metrics.manageRight - metrics.headerContentRight)).toBeLessThanOrEqual(1)
       expect(Math.abs(metrics.manageRight - metrics.cellContentRight)).toBeLessThanOrEqual(1)
       // One height (size sm = 28 px) and one baseline: the single control sits
-      // vertically centred in its cell.
-      expect(metrics.manageHeight).toBe(28)
+      // vertically centred in its cell. Compare the integer: a 28 px button can
+      // measure 28.00003 through subpixel layout (pre-existing flake).
+      expect(Math.round(metrics.manageHeight)).toBe(28)
       expect(Math.abs(metrics.manageCenterY - metrics.cellCenterY)).toBeLessThanOrEqual(1)
     }
   })
@@ -464,7 +465,8 @@ test.describe('appointments', () => {
     await expect(page.getByTestId('pet-section-appointments')).toBeVisible()
     await expect(page.getByTestId('appointments-filter-pet')).toHaveCount(0)
     await expect(page.getByTestId('appointments-status-upcoming')).toBeVisible()
-    await expect(page.getByTestId('page-title')).toHaveText('Miso')
+    // Plan 09: the scoped section's visible h1 is the section, not the pet.
+    await expect(page.getByTestId('page-title')).toHaveText('Appointments')
   })
 })
 
@@ -504,7 +506,8 @@ test.describe('scoped schedule sections', () => {
 
     await openApp(page, `/pets/${BELLA.id}/vaccinations`)
     await expect(page.getByTestId('pet-section-vaccinations')).toBeVisible()
-    await expect(page.getByTestId('page-title')).toHaveText(BELLA.name)
+    // Plan 09: the scoped section page is titled by its section, not the pet.
+    await expect(page.getByTestId('page-title')).toHaveText('Vaccinations')
     await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('topnav-vaccinations')).toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('page-section')).toContainText('Household')
@@ -558,7 +561,7 @@ test.describe('scoped schedule sections', () => {
 
     await openApp(page, `/pets/${BELLA.id}/appointments`)
     await expect(page.getByTestId('pet-section-appointments')).toBeVisible()
-    await expect(page.getByTestId('page-title')).toHaveText(BELLA.name)
+    await expect(page.getByTestId('page-title')).toHaveText('Appointments')
     await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('topnav-appointments')).toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('page-section')).toContainText('Household')

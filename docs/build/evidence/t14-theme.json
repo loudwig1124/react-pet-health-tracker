@@ -1,0 +1,727 @@
+{
+  "task": "t14-verify-theme",
+  "capturedAt": "2026-12-03T12:55:20.842Z",
+  "frames": {
+    "darkToLight": {
+      "before": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      },
+      "after": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 1,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    "reload": {
+      "darkClass": true,
+      "dataTheme": "dark",
+      "preference": "dark",
+      "colorScheme": "dark",
+      "bodyBackground": "rgb(20, 23, 26)",
+      "bodyColor": "rgb(244, 241, 236)",
+      "stored": "dark",
+      "toggle": {
+        "ariaLabel": "Switch to light theme",
+        "title": "Switch to light theme",
+        "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+      },
+      "vtCalls": 0,
+      "paintLog": [
+        {
+          "label": "first-rAF",
+          "className": "dark",
+          "dataTheme": "dark",
+          "preference": "dark",
+          "bodyBg": "rgb(20, 23, 26)"
+        },
+        {
+          "label": "DOMContentLoaded",
+          "className": "dark",
+          "dataTheme": "dark",
+          "preference": "dark",
+          "bodyBg": "rgb(20, 23, 26)"
+        }
+      ],
+      "inlinePrePaintScript": true
+    },
+    "lightToDark": {
+      "before": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      },
+      "after": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 1,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    "reducedMotion": {
+      "darkClass": false,
+      "dataTheme": "light",
+      "preference": "light",
+      "colorScheme": "light",
+      "bodyBackground": "rgb(250, 248, 245)",
+      "bodyColor": "rgb(27, 26, 24)",
+      "stored": "light",
+      "toggle": {
+        "ariaLabel": "Switch to dark theme",
+        "title": "Switch to dark theme",
+        "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+      },
+      "vtCalls": 0,
+      "paintLog": [
+        {
+          "label": "DOMContentLoaded",
+          "className": "dark",
+          "dataTheme": "dark",
+          "preference": "dark",
+          "bodyBg": "rgb(20, 23, 26)"
+        },
+        {
+          "label": "first-rAF",
+          "className": "dark",
+          "dataTheme": "dark",
+          "preference": "dark",
+          "bodyBg": "rgb(20, 23, 26)"
+        }
+      ],
+      "inlinePrePaintScript": true
+    },
+    "noViewTransition": {
+      "before": {
+        "startViewTransition": "undefined"
+      },
+      "after": {
+        "darkClass": false,
+        "bodyBg": "rgb(250, 248, 245)",
+        "preference": "light"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "dark start: dark class + dark canvas",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "dark start: explicit dark preference stored",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "dark start: accessible name states the next action",
+      "pass": true,
+      "detail": {
+        "ariaLabel": "Switch to light theme",
+        "title": "Switch to light theme",
+        "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+      }
+    },
+    {
+      "name": "pre-paint inline script present in the served HTML",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "dark → light in one click (class)",
+      "pass": true,
+      "detail": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 1,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "dark → light: canvas repainted light",
+      "pass": true,
+      "detail": "rgb(250, 248, 245)"
+    },
+    {
+      "name": "dark → light: exactly one view transition call",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "dark → light: explicit light preference stored",
+      "pass": true,
+      "detail": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 1,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "light state: accessible name states the next action",
+      "pass": true,
+      "detail": {
+        "ariaLabel": "Switch to dark theme",
+        "title": "Switch to dark theme",
+        "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+      }
+    },
+    {
+      "name": "light → dark in one click (class)",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 2,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "light → dark: canvas repainted dark",
+      "pass": true,
+      "detail": "rgb(20, 23, 26)"
+    },
+    {
+      "name": "light → dark: two total view transition calls",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "name": "light → dark: explicit dark preference stored",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 2,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "reload: theme correct after load",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "reload: first animation frame is already dark (no light flash)",
+      "pass": true,
+      "detail": {
+        "label": "first-rAF",
+        "className": "dark",
+        "dataTheme": "dark",
+        "preference": "dark",
+        "bodyBg": "rgb(20, 23, 26)"
+      }
+    },
+    {
+      "name": "reload: explicit preference persisted",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "light start: light canvas + next-action name",
+      "pass": true,
+      "detail": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "light → dark: canvas repainted dark",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 1,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "",
+            "dataTheme": "light",
+            "preference": "light",
+            "bodyBg": "rgb(250, 248, 245)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "stored explicit preference persists after reload",
+      "pass": true,
+      "detail": {
+        "darkClass": true,
+        "dataTheme": "dark",
+        "preference": "dark",
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(20, 23, 26)",
+        "bodyColor": "rgb(244, 241, 236)",
+        "stored": "dark",
+        "toggle": {
+          "ariaLabel": "Switch to light theme",
+          "title": "Switch to light theme",
+          "ariaDescription": "Switch to light theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "reduced motion: one click flips dark → light",
+      "pass": true,
+      "detail": {
+        "darkClass": false,
+        "dataTheme": "light",
+        "preference": "light",
+        "colorScheme": "light",
+        "bodyBackground": "rgb(250, 248, 245)",
+        "bodyColor": "rgb(27, 26, 24)",
+        "stored": "light",
+        "toggle": {
+          "ariaLabel": "Switch to dark theme",
+          "title": "Switch to dark theme",
+          "ariaDescription": "Switch to dark theme. Your choice is remembered in this browser."
+        },
+        "vtCalls": 0,
+        "paintLog": [
+          {
+            "label": "DOMContentLoaded",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          },
+          {
+            "label": "first-rAF",
+            "className": "dark",
+            "dataTheme": "dark",
+            "preference": "dark",
+            "bodyBg": "rgb(20, 23, 26)"
+          }
+        ],
+        "inlinePrePaintScript": true
+      }
+    },
+    {
+      "name": "reduced motion: no View Transition call",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "no startViewTransition: fallback flips dark → light",
+      "pass": true,
+      "detail": {
+        "noVtBefore": "undefined",
+        "noVtAfter": {
+          "darkClass": false,
+          "bodyBg": "rgb(250, 248, 245)",
+          "preference": "light"
+        }
+      }
+    },
+    {
+      "name": "no startViewTransition: no console/page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "theme flow: no console/page errors",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { expectNoHorizontalOverflow, localDateISO, openApp, todayMorning } from './support/app'
+import { expectNoHorizontalOverflow, localDateISO, minutesFromNow, openApp } from './support/app'
 /**
  * Full-width layout (t14): the header and content span the whole main column —
  * no centred max-width dead margins. Since the nav 02 pivot (t16) the band has no
@@ -243,9 +243,11 @@ test('the five-link pet band fits at 1024 with both badges (NAV-01)', async ({ p
     ],
     appointments: [
       {
-        id: 'e2e-layout-visit-today',
+        id: 'e2e-layout-visit-upcoming',
         petId: LAYOUT_PET.id,
-        scheduledAt: todayMorning().toISOString(),
+        // t13: the appointments badge counts scheduled visits strictly after
+        // now, so this fixture has to be genuinely in the future.
+        scheduledAt: minutesFromNow(120).toISOString(),
         purpose: 'Annual wellness',
       },
     ],
@@ -256,8 +258,8 @@ test('the five-link pet band fits at 1024 with both badges (NAV-01)', async ({ p
   // The pet path keeps all five sections in the row, the current one marked,
   // the first slot reads Overview (option C) and is at rest, the breadcrumb is
   // present in its degraded 1024 form, and both badges are present (2 attention
-  // doses + 1 visit today). The row metrics are compressed below 1280 so the
-  // five links still fit beside the breadcrumb.
+  // doses + 1 scheduled upcoming visit, t13). The row metrics are compressed
+  // below 1280 so the five links still fit beside the breadcrumb.
   await expect(page.locator('[data-testid^="topnav-"]')).toHaveCount(5)
   await expect(page.getByTestId('topnav-vaccinations')).toHaveAttribute('aria-current', 'page')
   await expect(page.getByTestId('topnav-home')).toBeVisible()

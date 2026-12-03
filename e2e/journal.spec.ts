@@ -123,8 +123,8 @@ test.describe('journal', () => {
 
     // Deep link + the pet's section marked active; the path is the filter.
     await page.goto('/pets/e2e-pet-biscuit/journal')
-    await expect(page.getByTestId('page-title')).toHaveText('Biscuit')
-    // Owner mock: the pet h1 is not the marker; the section stays in the nav.
+    // Plan 09: the visible h1 is the section; the breadcrumb carries the pet.
+    await expect(page.getByTestId('page-title')).toHaveText('Journal')
     await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('topnav-journal')).toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('page-section')).toContainText('Household')

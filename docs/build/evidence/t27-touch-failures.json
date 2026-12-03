@@ -1,0 +1,7366 @@
+[
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "home",
+    "small": [
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Pet for quick log",
+        "kind": "filter",
+        "box": {
+          "left": 107.2,
+          "top": 167,
+          "right": 259.2,
+          "bottom": 195,
+          "width": 152,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-walk",
+        "label": "Log walk",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 207,
+          "right": 80.5,
+          "bottom": 235,
+          "width": 51.5,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-fed",
+        "label": "Log fed",
+        "kind": "button",
+        "box": {
+          "left": 88.5,
+          "top": 207,
+          "right": 133.2,
+          "bottom": 235,
+          "width": 44.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-meds",
+        "label": "Log meds",
+        "kind": "button",
+        "box": {
+          "left": 141.2,
+          "top": 207,
+          "right": 196.7,
+          "bottom": 235,
+          "width": 55.4,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-note",
+        "label": "Log note",
+        "kind": "button",
+        "box": {
+          "left": 204.7,
+          "top": 207,
+          "right": 256,
+          "bottom": 235,
+          "width": 51.3,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Open the journal for a full entry",
+        "kind": "link",
+        "box": {
+          "left": 299,
+          "top": 207,
+          "right": 361,
+          "bottom": 235,
+          "width": 62,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "All appointments",
+        "kind": "link",
+        "box": {
+          "left": 255.3,
+          "top": 549,
+          "right": 357,
+          "bottom": 567,
+          "width": 101.8,
+          "height": 18
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "pets",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "pet-add",
+        "label": "Add pet",
+        "kind": "button",
+        "box": {
+          "left": 278.2,
+          "top": 68,
+          "right": 374,
+          "bottom": 100,
+          "width": 95.8,
+          "height": 32
+        }
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 157,
+          "right": 361,
+          "bottom": 189,
+          "width": 332,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "All speciesDogCat",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 221,
+          "right": 179,
+          "bottom": 253,
+          "width": 150,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Any statusOverdueDue soonUp to date",
+        "kind": "filter",
+        "box": {
+          "left": 191,
+          "top": 221,
+          "right": 341,
+          "bottom": 253,
+          "width": 150,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Name",
+        "kind": "button",
+        "box": {
+          "left": 24,
+          "top": 345.8,
+          "right": 79.8,
+          "bottom": 359.8,
+          "width": 55.8,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Species",
+        "kind": "button",
+        "box": {
+          "left": 112.2,
+          "top": 345.8,
+          "right": 187,
+          "bottom": 359.8,
+          "width": 74.8,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Age",
+        "kind": "button",
+        "box": {
+          "left": 203,
+          "top": 345.8,
+          "right": 246.8,
+          "bottom": 359.8,
+          "width": 43.7,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Weight",
+        "kind": "button",
+        "box": {
+          "left": 262.8,
+          "top": 345.8,
+          "right": 334.1,
+          "bottom": 359.8,
+          "width": 71.3,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Due",
+        "kind": "button",
+        "box": {
+          "left": 350.1,
+          "top": 345.8,
+          "right": 394.3,
+          "bottom": 359.8,
+          "width": 44.3,
+          "height": 14
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Bella",
+        "kind": "link",
+        "box": {
+          "left": 66,
+          "top": 389.5,
+          "right": 96.2,
+          "bottom": 407.5,
+          "width": 30.2,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-edit-audit-pet-bella",
+        "label": "Edit Bella",
+        "kind": "button",
+        "box": {
+          "left": 609.1,
+          "top": 384.5,
+          "right": 637.1,
+          "bottom": 412.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete-audit-pet-bella",
+        "label": "Delete Bella",
+        "kind": "button",
+        "box": {
+          "left": 641.1,
+          "top": 384.5,
+          "right": 669.1,
+          "bottom": 412.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Miso",
+        "kind": "link",
+        "box": {
+          "left": 66,
+          "top": 438.5,
+          "right": 95.4,
+          "bottom": 456.5,
+          "width": 29.4,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-edit-audit-pet-miso",
+        "label": "Edit Miso",
+        "kind": "button",
+        "box": {
+          "left": 609.1,
+          "top": 433.5,
+          "right": 637.1,
+          "bottom": 461.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete-audit-pet-miso",
+        "label": "Delete Miso",
+        "kind": "button",
+        "box": {
+          "left": 641.1,
+          "top": 433.5,
+          "right": 669.1,
+          "bottom": 461.5,
+          "width": 28,
+          "height": 28
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "pet-overview",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "pet-edit",
+        "label": "Edit pet",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 150,
+          "right": 111,
+          "bottom": 182,
+          "width": 95,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "record-add",
+        "label": "Add record",
+        "kind": "button",
+        "box": {
+          "left": 119,
+          "top": 150,
+          "right": 236.2,
+          "bottom": 182,
+          "width": 117.2,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete",
+        "label": "Delete Bella",
+        "kind": "button",
+        "box": {
+          "left": 244.2,
+          "top": 150,
+          "right": 276.2,
+          "bottom": 182,
+          "width": 32,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "appointments-table-upcoming",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "appointments-table-past",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Clear filters",
+        "kind": "button",
+        "box": {
+          "left": 145.8,
+          "top": 361.8,
+          "right": 244.2,
+          "bottom": 393.8,
+          "width": 98.4,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "appointments-calendar-upcoming",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Previous Month",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 213,
+          "right": 61,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Next Month",
+        "kind": "button",
+        "box": {
+          "left": 329,
+          "top": 213,
+          "right": 361,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 1st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 267,
+          "right": 116.1,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 2nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 267,
+          "right": 163.5,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 3rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 267,
+          "right": 211,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Today, Friday, December 4th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 267,
+          "right": 258.4,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 5th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 267,
+          "right": 305.8,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 6th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 267,
+          "right": 353.3,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 7th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 299,
+          "right": 68.7,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 8th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 299,
+          "right": 116.1,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 9th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 299,
+          "right": 163.5,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 10th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 299,
+          "right": 211,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 11th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 299,
+          "right": 258.4,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 12th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 299,
+          "right": 305.8,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 13th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 299,
+          "right": 353.3,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 14th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 331,
+          "right": 68.7,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 15th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 331,
+          "right": 116.1,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 16th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 331,
+          "right": 163.5,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 17th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 331,
+          "right": 211,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 18th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 331,
+          "right": 258.4,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 19th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 331,
+          "right": 305.8,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 20th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 331,
+          "right": 353.3,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 21st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 363,
+          "right": 68.7,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 22nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 363,
+          "right": 116.1,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 23rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 363,
+          "right": 163.5,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 24th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 363,
+          "right": 211,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 25th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 363,
+          "right": 258.4,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 26th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 363,
+          "right": 305.8,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 27th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 363,
+          "right": 353.3,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 28th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 395,
+          "right": 68.7,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 29th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 395,
+          "right": 116.1,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 30th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 395,
+          "right": 163.5,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 31st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 395,
+          "right": 211,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "appointments-calendar-past",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Previous Month",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 213,
+          "right": 61,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Next Month",
+        "kind": "button",
+        "box": {
+          "left": 329,
+          "top": 213,
+          "right": 361,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 1st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 267,
+          "right": 116.1,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 2nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 267,
+          "right": 163.5,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 3rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 267,
+          "right": 211,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Today, Friday, December 4th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 267,
+          "right": 258.4,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 5th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 267,
+          "right": 305.8,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 6th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 267,
+          "right": 353.3,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 7th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 299,
+          "right": 68.7,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 8th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 299,
+          "right": 116.1,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 9th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 299,
+          "right": 163.5,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 10th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 299,
+          "right": 211,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 11th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 299,
+          "right": 258.4,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 12th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 299,
+          "right": 305.8,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 13th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 299,
+          "right": 353.3,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 14th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 331,
+          "right": 68.7,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 15th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 331,
+          "right": 116.1,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 16th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 331,
+          "right": 163.5,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 17th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 331,
+          "right": 211,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 18th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 331,
+          "right": 258.4,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 19th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 331,
+          "right": 305.8,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 20th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 331,
+          "right": 353.3,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 21st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 363,
+          "right": 68.7,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 22nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 363,
+          "right": 116.1,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 23rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 363,
+          "right": 163.5,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 24th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 363,
+          "right": 211,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 25th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 363,
+          "right": 258.4,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 26th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 363,
+          "right": 305.8,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 27th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 363,
+          "right": 353.3,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 28th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 395,
+          "right": 68.7,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 29th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 395,
+          "right": 116.1,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 30th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 395,
+          "right": 163.5,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 31st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 395,
+          "right": 211,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Clear filters",
+        "kind": "button",
+        "box": {
+          "left": 145.8,
+          "top": 647.8,
+          "right": 244.2,
+          "bottom": 679.8,
+          "width": 98.4,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "vaccinations",
+    "small": [
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-status",
+        "label": "All statusesOverdueDue soonUp to date",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 160,
+          "right": 135,
+          "bottom": 192,
+          "width": 119,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-vaccine",
+        "label": "All vaccinesFeLVRabies",
+        "kind": "filter",
+        "box": {
+          "left": 147,
+          "top": 160,
+          "right": 268,
+          "bottom": 192,
+          "width": 121,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "records",
+    "small": [
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 175,
+          "right": 361,
+          "bottom": 207,
+          "width": 332,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "journal",
+    "small": [
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Pet for quick log",
+        "kind": "filter",
+        "box": {
+          "left": 107.2,
+          "top": 155,
+          "right": 259.2,
+          "bottom": 183,
+          "width": 152,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-walk",
+        "label": "Log walk",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 195,
+          "right": 80.5,
+          "bottom": 223,
+          "width": 51.5,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-fed",
+        "label": "Log fed",
+        "kind": "button",
+        "box": {
+          "left": 88.5,
+          "top": 195,
+          "right": 133.2,
+          "bottom": 223,
+          "width": 44.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-meds",
+        "label": "Log meds",
+        "kind": "button",
+        "box": {
+          "left": 141.2,
+          "top": 195,
+          "right": 196.7,
+          "bottom": 223,
+          "width": 55.4,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-note",
+        "label": "Log note",
+        "kind": "button",
+        "box": {
+          "left": 204.7,
+          "top": 195,
+          "right": 256,
+          "bottom": 223,
+          "width": 51.3,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Open the journal for a full entry",
+        "kind": "link",
+        "box": {
+          "left": 299,
+          "top": 195,
+          "right": 361,
+          "bottom": 223,
+          "width": 62,
+          "height": 28
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "journal-filter-kind",
+        "label": "Filter by kind",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 260,
+          "right": 160,
+          "bottom": 288,
+          "width": 144,
+          "height": 28
+        }
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "Search journal",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 298,
+          "right": 240,
+          "bottom": 330,
+          "width": 224,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "light",
+    "route": "profile",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "profile-owner-edit",
+        "label": "Edit",
+        "kind": "button",
+        "box": {
+          "left": 312.3,
+          "top": 144,
+          "right": 358,
+          "bottom": 172,
+          "width": 45.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add an email",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 286,
+          "right": 131.9,
+          "bottom": 304,
+          "width": 77.9,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add a phone number",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 312,
+          "right": 180.3,
+          "bottom": 330,
+          "width": 126.3,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add an address",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 338,
+          "right": 148.2,
+          "bottom": 356,
+          "width": 94.2,
+          "height": 18
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Manage pets",
+        "kind": "link",
+        "box": {
+          "left": 257.3,
+          "top": 412,
+          "right": 358,
+          "bottom": 440,
+          "width": 100.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "settings-window",
+        "label": "Due-soon window",
+        "kind": "filter",
+        "box": {
+          "left": 32,
+          "top": 777,
+          "right": 184,
+          "bottom": 809,
+          "width": 152,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "home",
+    "small": [
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Pet for quick log",
+        "kind": "filter",
+        "box": {
+          "left": 107.2,
+          "top": 167,
+          "right": 259.2,
+          "bottom": 195,
+          "width": 152,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-walk",
+        "label": "Log walk",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 207,
+          "right": 80.5,
+          "bottom": 235,
+          "width": 51.5,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-fed",
+        "label": "Log fed",
+        "kind": "button",
+        "box": {
+          "left": 88.5,
+          "top": 207,
+          "right": 133.2,
+          "bottom": 235,
+          "width": 44.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-meds",
+        "label": "Log meds",
+        "kind": "button",
+        "box": {
+          "left": 141.2,
+          "top": 207,
+          "right": 196.7,
+          "bottom": 235,
+          "width": 55.4,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-note",
+        "label": "Log note",
+        "kind": "button",
+        "box": {
+          "left": 204.7,
+          "top": 207,
+          "right": 256,
+          "bottom": 235,
+          "width": 51.3,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Open the journal for a full entry",
+        "kind": "link",
+        "box": {
+          "left": 299,
+          "top": 207,
+          "right": 361,
+          "bottom": 235,
+          "width": 62,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "All appointments",
+        "kind": "link",
+        "box": {
+          "left": 255.3,
+          "top": 549,
+          "right": 357,
+          "bottom": 567,
+          "width": 101.8,
+          "height": 18
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "pets",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "pet-add",
+        "label": "Add pet",
+        "kind": "button",
+        "box": {
+          "left": 278.2,
+          "top": 68,
+          "right": 374,
+          "bottom": 100,
+          "width": 95.8,
+          "height": 32
+        }
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 157,
+          "right": 361,
+          "bottom": 189,
+          "width": 332,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "All speciesDogCat",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 221,
+          "right": 179,
+          "bottom": 253,
+          "width": 150,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Any statusOverdueDue soonUp to date",
+        "kind": "filter",
+        "box": {
+          "left": 191,
+          "top": 221,
+          "right": 341,
+          "bottom": 253,
+          "width": 150,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Name",
+        "kind": "button",
+        "box": {
+          "left": 24,
+          "top": 345.8,
+          "right": 79.8,
+          "bottom": 359.8,
+          "width": 55.8,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Species",
+        "kind": "button",
+        "box": {
+          "left": 112.2,
+          "top": 345.8,
+          "right": 187,
+          "bottom": 359.8,
+          "width": 74.8,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Age",
+        "kind": "button",
+        "box": {
+          "left": 203,
+          "top": 345.8,
+          "right": 246.8,
+          "bottom": 359.8,
+          "width": 43.7,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Weight",
+        "kind": "button",
+        "box": {
+          "left": 262.8,
+          "top": 345.8,
+          "right": 334.1,
+          "bottom": 359.8,
+          "width": 71.3,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Due",
+        "kind": "button",
+        "box": {
+          "left": 350.1,
+          "top": 345.8,
+          "right": 394.3,
+          "bottom": 359.8,
+          "width": 44.3,
+          "height": 14
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Bella",
+        "kind": "link",
+        "box": {
+          "left": 66,
+          "top": 389.5,
+          "right": 96.2,
+          "bottom": 407.5,
+          "width": 30.2,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-edit-audit-pet-bella",
+        "label": "Edit Bella",
+        "kind": "button",
+        "box": {
+          "left": 609.1,
+          "top": 384.5,
+          "right": 637.1,
+          "bottom": 412.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete-audit-pet-bella",
+        "label": "Delete Bella",
+        "kind": "button",
+        "box": {
+          "left": 641.1,
+          "top": 384.5,
+          "right": 669.1,
+          "bottom": 412.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Miso",
+        "kind": "link",
+        "box": {
+          "left": 66,
+          "top": 438.5,
+          "right": 95.4,
+          "bottom": 456.5,
+          "width": 29.4,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-edit-audit-pet-miso",
+        "label": "Edit Miso",
+        "kind": "button",
+        "box": {
+          "left": 609.1,
+          "top": 433.5,
+          "right": 637.1,
+          "bottom": 461.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete-audit-pet-miso",
+        "label": "Delete Miso",
+        "kind": "button",
+        "box": {
+          "left": 641.1,
+          "top": 433.5,
+          "right": 669.1,
+          "bottom": 461.5,
+          "width": 28,
+          "height": 28
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "pet-overview",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "pet-edit",
+        "label": "Edit pet",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 150,
+          "right": 111,
+          "bottom": 182,
+          "width": 95,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "record-add",
+        "label": "Add record",
+        "kind": "button",
+        "box": {
+          "left": 119,
+          "top": 150,
+          "right": 236.2,
+          "bottom": 182,
+          "width": 117.2,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete",
+        "label": "Delete Bella",
+        "kind": "button",
+        "box": {
+          "left": 244.2,
+          "top": 150,
+          "right": 276.2,
+          "bottom": 182,
+          "width": 32,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "appointments-table-upcoming",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "appointments-table-past",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Clear filters",
+        "kind": "button",
+        "box": {
+          "left": 145.8,
+          "top": 361.8,
+          "right": 244.2,
+          "bottom": 393.8,
+          "width": 98.4,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "appointments-calendar-upcoming",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Previous Month",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 213,
+          "right": 61,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Next Month",
+        "kind": "button",
+        "box": {
+          "left": 329,
+          "top": 213,
+          "right": 361,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 1st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 267,
+          "right": 116.1,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 2nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 267,
+          "right": 163.5,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 3rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 267,
+          "right": 211,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Today, Friday, December 4th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 267,
+          "right": 258.4,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 5th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 267,
+          "right": 305.8,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 6th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 267,
+          "right": 353.3,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 7th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 299,
+          "right": 68.7,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 8th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 299,
+          "right": 116.1,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 9th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 299,
+          "right": 163.5,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 10th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 299,
+          "right": 211,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 11th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 299,
+          "right": 258.4,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 12th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 299,
+          "right": 305.8,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 13th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 299,
+          "right": 353.3,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 14th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 331,
+          "right": 68.7,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 15th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 331,
+          "right": 116.1,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 16th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 331,
+          "right": 163.5,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 17th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 331,
+          "right": 211,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 18th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 331,
+          "right": 258.4,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 19th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 331,
+          "right": 305.8,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 20th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 331,
+          "right": 353.3,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 21st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 363,
+          "right": 68.7,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 22nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 363,
+          "right": 116.1,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 23rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 363,
+          "right": 163.5,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 24th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 363,
+          "right": 211,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 25th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 363,
+          "right": 258.4,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 26th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 363,
+          "right": 305.8,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 27th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 363,
+          "right": 353.3,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 28th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 395,
+          "right": 68.7,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 29th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 395,
+          "right": 116.1,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 30th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 395,
+          "right": 163.5,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 31st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 395,
+          "right": 211,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "appointments-calendar-past",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Previous Month",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 213,
+          "right": 61,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Next Month",
+        "kind": "button",
+        "box": {
+          "left": 329,
+          "top": 213,
+          "right": 361,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 1st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 267,
+          "right": 116.1,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 2nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 267,
+          "right": 163.5,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 3rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 267,
+          "right": 211,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Today, Friday, December 4th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 267,
+          "right": 258.4,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 5th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 267,
+          "right": 305.8,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 6th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 267,
+          "right": 353.3,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 7th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 299,
+          "right": 68.7,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 8th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 299,
+          "right": 116.1,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 9th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 299,
+          "right": 163.5,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 10th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 299,
+          "right": 211,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 11th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 299,
+          "right": 258.4,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 12th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 299,
+          "right": 305.8,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 13th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 299,
+          "right": 353.3,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 14th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 331,
+          "right": 68.7,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 15th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 331,
+          "right": 116.1,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 16th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 331,
+          "right": 163.5,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 17th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 331,
+          "right": 211,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 18th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 331,
+          "right": 258.4,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 19th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 331,
+          "right": 305.8,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 20th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 331,
+          "right": 353.3,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 21st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 363,
+          "right": 68.7,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 22nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 363,
+          "right": 116.1,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 23rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 363,
+          "right": 163.5,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 24th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 363,
+          "right": 211,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 25th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 226.4,
+          "top": 363,
+          "right": 258.4,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 26th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 273.8,
+          "top": 363,
+          "right": 305.8,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 27th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 321.3,
+          "top": 363,
+          "right": 353.3,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 28th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 36.7,
+          "top": 395,
+          "right": 68.7,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 29th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 84.1,
+          "top": 395,
+          "right": 116.1,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 30th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 131.5,
+          "top": 395,
+          "right": 163.5,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 31st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 179,
+          "top": 395,
+          "right": 211,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Clear filters",
+        "kind": "button",
+        "box": {
+          "left": 145.8,
+          "top": 647.8,
+          "right": 244.2,
+          "bottom": 679.8,
+          "width": 98.4,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "vaccinations",
+    "small": [
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-status",
+        "label": "All statusesOverdueDue soonUp to date",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 160,
+          "right": 135,
+          "bottom": 192,
+          "width": 119,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-vaccine",
+        "label": "All vaccinesFeLVRabies",
+        "kind": "filter",
+        "box": {
+          "left": 147,
+          "top": 160,
+          "right": 268,
+          "bottom": 192,
+          "width": 121,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "records",
+    "small": [
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 175,
+          "right": 361,
+          "bottom": 207,
+          "width": 332,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "journal",
+    "small": [
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Pet for quick log",
+        "kind": "filter",
+        "box": {
+          "left": 107.2,
+          "top": 155,
+          "right": 259.2,
+          "bottom": 183,
+          "width": 152,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-walk",
+        "label": "Log walk",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 195,
+          "right": 80.5,
+          "bottom": 223,
+          "width": 51.5,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-fed",
+        "label": "Log fed",
+        "kind": "button",
+        "box": {
+          "left": 88.5,
+          "top": 195,
+          "right": 133.2,
+          "bottom": 223,
+          "width": 44.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-meds",
+        "label": "Log meds",
+        "kind": "button",
+        "box": {
+          "left": 141.2,
+          "top": 195,
+          "right": 196.7,
+          "bottom": 223,
+          "width": 55.4,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-note",
+        "label": "Log note",
+        "kind": "button",
+        "box": {
+          "left": 204.7,
+          "top": 195,
+          "right": 256,
+          "bottom": 223,
+          "width": 51.3,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Open the journal for a full entry",
+        "kind": "link",
+        "box": {
+          "left": 299,
+          "top": 195,
+          "right": 361,
+          "bottom": 223,
+          "width": 62,
+          "height": 28
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "journal-filter-kind",
+        "label": "Filter by kind",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 260,
+          "right": 160,
+          "bottom": 288,
+          "width": 144,
+          "height": 28
+        }
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "Search journal",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 298,
+          "right": 240,
+          "bottom": 330,
+          "width": 224,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "390",
+    "theme": "dark",
+    "route": "profile",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "profile-owner-edit",
+        "label": "Edit",
+        "kind": "button",
+        "box": {
+          "left": 312.3,
+          "top": 144,
+          "right": 358,
+          "bottom": 172,
+          "width": 45.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add an email",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 286,
+          "right": 131.9,
+          "bottom": 304,
+          "width": 77.9,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add a phone number",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 312,
+          "right": 180.3,
+          "bottom": 330,
+          "width": 126.3,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add an address",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 338,
+          "right": 148.2,
+          "bottom": 356,
+          "width": 94.2,
+          "height": 18
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Manage pets",
+        "kind": "link",
+        "box": {
+          "left": 257.3,
+          "top": 412,
+          "right": 358,
+          "bottom": 440,
+          "width": 100.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "settings-window",
+        "label": "Due-soon window",
+        "kind": "filter",
+        "box": {
+          "left": 32,
+          "top": 777,
+          "right": 184,
+          "bottom": 809,
+          "width": 152,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "home",
+    "small": [
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Pet for quick log",
+        "kind": "filter",
+        "box": {
+          "left": 107.2,
+          "top": 167,
+          "right": 259.2,
+          "bottom": 195,
+          "width": 152,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-walk",
+        "label": "Log walk",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 207,
+          "right": 80.5,
+          "bottom": 235,
+          "width": 51.5,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-fed",
+        "label": "Log fed",
+        "kind": "button",
+        "box": {
+          "left": 88.5,
+          "top": 207,
+          "right": 133.2,
+          "bottom": 235,
+          "width": 44.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-meds",
+        "label": "Log meds",
+        "kind": "button",
+        "box": {
+          "left": 141.2,
+          "top": 207,
+          "right": 196.7,
+          "bottom": 235,
+          "width": 55.4,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-note",
+        "label": "Log note",
+        "kind": "button",
+        "box": {
+          "left": 204.7,
+          "top": 207,
+          "right": 256,
+          "bottom": 235,
+          "width": 51.3,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Open the journal for a full entry",
+        "kind": "link",
+        "box": {
+          "left": 269,
+          "top": 207,
+          "right": 331,
+          "bottom": 235,
+          "width": 62,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "All appointments",
+        "kind": "link",
+        "box": {
+          "left": 225.3,
+          "top": 549,
+          "right": 327,
+          "bottom": 567,
+          "width": 101.8,
+          "height": 18
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "pets",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "pet-add",
+        "label": "Add pet",
+        "kind": "button",
+        "box": {
+          "left": 248.2,
+          "top": 68,
+          "right": 344,
+          "bottom": 100,
+          "width": 95.8,
+          "height": 32
+        }
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 157,
+          "right": 331,
+          "bottom": 189,
+          "width": 302,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "All speciesDogCat",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 221,
+          "right": 179,
+          "bottom": 253,
+          "width": 150,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Any statusOverdueDue soonUp to date",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 285,
+          "right": 179,
+          "bottom": 317,
+          "width": 150,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Name",
+        "kind": "button",
+        "box": {
+          "left": 24,
+          "top": 409.8,
+          "right": 79.8,
+          "bottom": 423.8,
+          "width": 55.8,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Species",
+        "kind": "button",
+        "box": {
+          "left": 112.2,
+          "top": 409.8,
+          "right": 187,
+          "bottom": 423.8,
+          "width": 74.8,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Age",
+        "kind": "button",
+        "box": {
+          "left": 203,
+          "top": 409.8,
+          "right": 246.8,
+          "bottom": 423.8,
+          "width": 43.7,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Weight",
+        "kind": "button",
+        "box": {
+          "left": 262.8,
+          "top": 409.8,
+          "right": 334.1,
+          "bottom": 423.8,
+          "width": 71.3,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Due",
+        "kind": "button",
+        "box": {
+          "left": 350.1,
+          "top": 409.8,
+          "right": 394.3,
+          "bottom": 423.8,
+          "width": 44.3,
+          "height": 14
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Bella",
+        "kind": "link",
+        "box": {
+          "left": 66,
+          "top": 453.5,
+          "right": 96.2,
+          "bottom": 471.5,
+          "width": 30.2,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-edit-audit-pet-bella",
+        "label": "Edit Bella",
+        "kind": "button",
+        "box": {
+          "left": 609.1,
+          "top": 448.5,
+          "right": 637.1,
+          "bottom": 476.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete-audit-pet-bella",
+        "label": "Delete Bella",
+        "kind": "button",
+        "box": {
+          "left": 641.1,
+          "top": 448.5,
+          "right": 669.1,
+          "bottom": 476.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Miso",
+        "kind": "link",
+        "box": {
+          "left": 66,
+          "top": 502.5,
+          "right": 95.4,
+          "bottom": 520.5,
+          "width": 29.4,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-edit-audit-pet-miso",
+        "label": "Edit Miso",
+        "kind": "button",
+        "box": {
+          "left": 609.1,
+          "top": 497.5,
+          "right": 637.1,
+          "bottom": 525.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete-audit-pet-miso",
+        "label": "Delete Miso",
+        "kind": "button",
+        "box": {
+          "left": 641.1,
+          "top": 497.5,
+          "right": 669.1,
+          "bottom": 525.5,
+          "width": 28,
+          "height": 28
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "pet-overview",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "pet-edit",
+        "label": "Edit pet",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 150,
+          "right": 111,
+          "bottom": 182,
+          "width": 95,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "record-add",
+        "label": "Add record",
+        "kind": "button",
+        "box": {
+          "left": 119,
+          "top": 150,
+          "right": 236.2,
+          "bottom": 182,
+          "width": 117.2,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete",
+        "label": "Delete Bella",
+        "kind": "button",
+        "box": {
+          "left": 244.2,
+          "top": 150,
+          "right": 276.2,
+          "bottom": 182,
+          "width": 32,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "appointments-table-upcoming",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "appointments-table-past",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Clear filters",
+        "kind": "button",
+        "box": {
+          "left": 130.8,
+          "top": 361.8,
+          "right": 229.2,
+          "bottom": 393.8,
+          "width": 98.4,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "appointments-calendar-upcoming",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Previous Month",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 213,
+          "right": 61,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Next Month",
+        "kind": "button",
+        "box": {
+          "left": 299,
+          "top": 213,
+          "right": 331,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 1st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 267,
+          "right": 109.7,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 2nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 267,
+          "right": 152.8,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 3rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 267,
+          "right": 196,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Today, Friday, December 4th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 267,
+          "right": 239.1,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 5th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 267,
+          "right": 282.3,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 6th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 267,
+          "right": 325.4,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 7th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 299,
+          "right": 66.6,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 8th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 299,
+          "right": 109.7,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 9th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 299,
+          "right": 152.8,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 10th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 299,
+          "right": 196,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 11th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 299,
+          "right": 239.1,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 12th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 299,
+          "right": 282.3,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 13th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 299,
+          "right": 325.4,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 14th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 331,
+          "right": 66.6,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 15th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 331,
+          "right": 109.7,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 16th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 331,
+          "right": 152.8,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 17th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 331,
+          "right": 196,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 18th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 331,
+          "right": 239.1,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 19th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 331,
+          "right": 282.3,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 20th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 331,
+          "right": 325.4,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 21st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 363,
+          "right": 66.6,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 22nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 363,
+          "right": 109.7,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 23rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 363,
+          "right": 152.8,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 24th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 363,
+          "right": 196,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 25th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 363,
+          "right": 239.1,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 26th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 363,
+          "right": 282.3,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 27th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 363,
+          "right": 325.4,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 28th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 395,
+          "right": 66.6,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 29th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 395,
+          "right": 109.7,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 30th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 395,
+          "right": 152.8,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 31st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 395,
+          "right": 196,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "appointments-calendar-past",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Previous Month",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 213,
+          "right": 61,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Next Month",
+        "kind": "button",
+        "box": {
+          "left": 299,
+          "top": 213,
+          "right": 331,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 1st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 267,
+          "right": 109.7,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 2nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 267,
+          "right": 152.8,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 3rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 267,
+          "right": 196,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Today, Friday, December 4th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 267,
+          "right": 239.1,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 5th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 267,
+          "right": 282.3,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 6th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 267,
+          "right": 325.4,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 7th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 299,
+          "right": 66.6,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 8th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 299,
+          "right": 109.7,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 9th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 299,
+          "right": 152.8,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 10th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 299,
+          "right": 196,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 11th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 299,
+          "right": 239.1,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 12th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 299,
+          "right": 282.3,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 13th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 299,
+          "right": 325.4,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 14th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 331,
+          "right": 66.6,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 15th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 331,
+          "right": 109.7,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 16th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 331,
+          "right": 152.8,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 17th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 331,
+          "right": 196,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 18th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 331,
+          "right": 239.1,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 19th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 331,
+          "right": 282.3,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 20th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 331,
+          "right": 325.4,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 21st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 363,
+          "right": 66.6,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 22nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 363,
+          "right": 109.7,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 23rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 363,
+          "right": 152.8,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 24th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 363,
+          "right": 196,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 25th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 363,
+          "right": 239.1,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 26th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 363,
+          "right": 282.3,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 27th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 363,
+          "right": 325.4,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 28th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 395,
+          "right": 66.6,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 29th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 395,
+          "right": 109.7,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 30th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 395,
+          "right": 152.8,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 31st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 395,
+          "right": 196,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Clear filters",
+        "kind": "button",
+        "box": {
+          "left": 130.8,
+          "top": 647.8,
+          "right": 229.2,
+          "bottom": 679.8,
+          "width": 98.4,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "vaccinations",
+    "small": [
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-status",
+        "label": "All statusesOverdueDue soonUp to date",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 160,
+          "right": 135,
+          "bottom": 192,
+          "width": 119,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-vaccine",
+        "label": "All vaccinesFeLVRabies",
+        "kind": "filter",
+        "box": {
+          "left": 147,
+          "top": 160,
+          "right": 268,
+          "bottom": 192,
+          "width": 121,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "records",
+    "small": [
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 175,
+          "right": 331,
+          "bottom": 207,
+          "width": 302,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "journal",
+    "small": [
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Pet for quick log",
+        "kind": "filter",
+        "box": {
+          "left": 107.2,
+          "top": 155,
+          "right": 259.2,
+          "bottom": 183,
+          "width": 152,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-walk",
+        "label": "Log walk",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 195,
+          "right": 80.5,
+          "bottom": 223,
+          "width": 51.5,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-fed",
+        "label": "Log fed",
+        "kind": "button",
+        "box": {
+          "left": 88.5,
+          "top": 195,
+          "right": 133.2,
+          "bottom": 223,
+          "width": 44.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-meds",
+        "label": "Log meds",
+        "kind": "button",
+        "box": {
+          "left": 141.2,
+          "top": 195,
+          "right": 196.7,
+          "bottom": 223,
+          "width": 55.4,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-note",
+        "label": "Log note",
+        "kind": "button",
+        "box": {
+          "left": 204.7,
+          "top": 195,
+          "right": 256,
+          "bottom": 223,
+          "width": 51.3,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Open the journal for a full entry",
+        "kind": "link",
+        "box": {
+          "left": 269,
+          "top": 195,
+          "right": 331,
+          "bottom": 223,
+          "width": 62,
+          "height": 28
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "journal-filter-kind",
+        "label": "Filter by kind",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 260,
+          "right": 160,
+          "bottom": 288,
+          "width": 144,
+          "height": 28
+        }
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "Search journal",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 298,
+          "right": 240,
+          "bottom": 330,
+          "width": 224,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "light",
+    "route": "profile",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "profile-owner-edit",
+        "label": "Edit",
+        "kind": "button",
+        "box": {
+          "left": 282.3,
+          "top": 144,
+          "right": 328,
+          "bottom": 172,
+          "width": 45.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add an email",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 286,
+          "right": 131.9,
+          "bottom": 304,
+          "width": 77.9,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add a phone number",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 312,
+          "right": 180.3,
+          "bottom": 330,
+          "width": 126.3,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add an address",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 338,
+          "right": 148.2,
+          "bottom": 356,
+          "width": 94.2,
+          "height": 18
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Manage pets",
+        "kind": "link",
+        "box": {
+          "left": 227.3,
+          "top": 412,
+          "right": 328,
+          "bottom": 440,
+          "width": 100.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "settings-window",
+        "label": "Due-soon window",
+        "kind": "filter",
+        "box": {
+          "left": 32,
+          "top": 777,
+          "right": 184,
+          "bottom": 809,
+          "width": 152,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "home",
+    "small": [
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Pet for quick log",
+        "kind": "filter",
+        "box": {
+          "left": 107.2,
+          "top": 167,
+          "right": 259.2,
+          "bottom": 195,
+          "width": 152,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-walk",
+        "label": "Log walk",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 207,
+          "right": 80.5,
+          "bottom": 235,
+          "width": 51.5,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-fed",
+        "label": "Log fed",
+        "kind": "button",
+        "box": {
+          "left": 88.5,
+          "top": 207,
+          "right": 133.2,
+          "bottom": 235,
+          "width": 44.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-meds",
+        "label": "Log meds",
+        "kind": "button",
+        "box": {
+          "left": 141.2,
+          "top": 207,
+          "right": 196.7,
+          "bottom": 235,
+          "width": 55.4,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-note",
+        "label": "Log note",
+        "kind": "button",
+        "box": {
+          "left": 204.7,
+          "top": 207,
+          "right": 256,
+          "bottom": 235,
+          "width": 51.3,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Open the journal for a full entry",
+        "kind": "link",
+        "box": {
+          "left": 269,
+          "top": 207,
+          "right": 331,
+          "bottom": 235,
+          "width": 62,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "All appointments",
+        "kind": "link",
+        "box": {
+          "left": 225.3,
+          "top": 549,
+          "right": 327,
+          "bottom": 567,
+          "width": 101.8,
+          "height": 18
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "pets",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "pet-add",
+        "label": "Add pet",
+        "kind": "button",
+        "box": {
+          "left": 248.2,
+          "top": 68,
+          "right": 344,
+          "bottom": 100,
+          "width": 95.8,
+          "height": 32
+        }
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 157,
+          "right": 331,
+          "bottom": 189,
+          "width": 302,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "All speciesDogCat",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 221,
+          "right": 179,
+          "bottom": 253,
+          "width": 150,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Any statusOverdueDue soonUp to date",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 285,
+          "right": 179,
+          "bottom": 317,
+          "width": 150,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Name",
+        "kind": "button",
+        "box": {
+          "left": 24,
+          "top": 409.8,
+          "right": 79.8,
+          "bottom": 423.8,
+          "width": 55.8,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Species",
+        "kind": "button",
+        "box": {
+          "left": 112.2,
+          "top": 409.8,
+          "right": 187,
+          "bottom": 423.8,
+          "width": 74.8,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Age",
+        "kind": "button",
+        "box": {
+          "left": 203,
+          "top": 409.8,
+          "right": 246.8,
+          "bottom": 423.8,
+          "width": 43.7,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Weight",
+        "kind": "button",
+        "box": {
+          "left": 262.8,
+          "top": 409.8,
+          "right": 334.1,
+          "bottom": 423.8,
+          "width": 71.3,
+          "height": 14
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Due",
+        "kind": "button",
+        "box": {
+          "left": 350.1,
+          "top": 409.8,
+          "right": 394.3,
+          "bottom": 423.8,
+          "width": 44.3,
+          "height": 14
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Bella",
+        "kind": "link",
+        "box": {
+          "left": 66,
+          "top": 453.5,
+          "right": 96.2,
+          "bottom": 471.5,
+          "width": 30.2,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-edit-audit-pet-bella",
+        "label": "Edit Bella",
+        "kind": "button",
+        "box": {
+          "left": 609.1,
+          "top": 448.5,
+          "right": 637.1,
+          "bottom": 476.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete-audit-pet-bella",
+        "label": "Delete Bella",
+        "kind": "button",
+        "box": {
+          "left": 641.1,
+          "top": 448.5,
+          "right": 669.1,
+          "bottom": 476.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Miso",
+        "kind": "link",
+        "box": {
+          "left": 66,
+          "top": 502.5,
+          "right": 95.4,
+          "bottom": 520.5,
+          "width": 29.4,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-edit-audit-pet-miso",
+        "label": "Edit Miso",
+        "kind": "button",
+        "box": {
+          "left": 609.1,
+          "top": 497.5,
+          "right": 637.1,
+          "bottom": 525.5,
+          "width": 28,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete-audit-pet-miso",
+        "label": "Delete Miso",
+        "kind": "button",
+        "box": {
+          "left": 641.1,
+          "top": 497.5,
+          "right": 669.1,
+          "bottom": 525.5,
+          "width": 28,
+          "height": 28
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "pet-overview",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "pet-edit",
+        "label": "Edit pet",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 150,
+          "right": 111,
+          "bottom": 182,
+          "width": 95,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "record-add",
+        "label": "Add record",
+        "kind": "button",
+        "box": {
+          "left": 119,
+          "top": 150,
+          "right": 236.2,
+          "bottom": 182,
+          "width": 117.2,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "pet-delete",
+        "label": "Delete Bella",
+        "kind": "button",
+        "box": {
+          "left": 244.2,
+          "top": 150,
+          "right": 276.2,
+          "bottom": 182,
+          "width": 32,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "appointments-table-upcoming",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "appointments-table-past",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Clear filters",
+        "kind": "button",
+        "box": {
+          "left": 130.8,
+          "top": 361.8,
+          "right": 229.2,
+          "bottom": 393.8,
+          "width": 98.4,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "appointments-calendar-upcoming",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Previous Month",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 213,
+          "right": 61,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Next Month",
+        "kind": "button",
+        "box": {
+          "left": 299,
+          "top": 213,
+          "right": 331,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 1st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 267,
+          "right": 109.7,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 2nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 267,
+          "right": 152.8,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 3rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 267,
+          "right": 196,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Today, Friday, December 4th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 267,
+          "right": 239.1,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 5th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 267,
+          "right": 282.3,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 6th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 267,
+          "right": 325.4,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 7th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 299,
+          "right": 66.6,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 8th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 299,
+          "right": 109.7,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 9th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 299,
+          "right": 152.8,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 10th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 299,
+          "right": 196,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 11th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 299,
+          "right": 239.1,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 12th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 299,
+          "right": 282.3,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 13th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 299,
+          "right": 325.4,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 14th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 331,
+          "right": 66.6,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 15th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 331,
+          "right": 109.7,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 16th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 331,
+          "right": 152.8,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 17th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 331,
+          "right": 196,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 18th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 331,
+          "right": 239.1,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 19th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 331,
+          "right": 282.3,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 20th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 331,
+          "right": 325.4,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 21st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 363,
+          "right": 66.6,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 22nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 363,
+          "right": 109.7,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 23rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 363,
+          "right": 152.8,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 24th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 363,
+          "right": 196,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 25th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 363,
+          "right": 239.1,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 26th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 363,
+          "right": 282.3,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 27th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 363,
+          "right": 325.4,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 28th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 395,
+          "right": 66.6,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 29th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 395,
+          "right": 109.7,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 30th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 395,
+          "right": 152.8,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 31st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 395,
+          "right": 196,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "appointments-calendar-past",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "appointments-status-upcoming",
+        "label": "Upcoming",
+        "kind": "button",
+        "box": {
+          "left": 16,
+          "top": 142,
+          "right": 103.5,
+          "bottom": 174,
+          "width": 87.5,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-status-past",
+        "label": "Past",
+        "kind": "button",
+        "box": {
+          "left": 111.5,
+          "top": 142,
+          "right": 160.4,
+          "bottom": 174,
+          "width": 48.9,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-table",
+        "label": "Table",
+        "kind": "button",
+        "box": {
+          "left": 172.4,
+          "top": 142,
+          "right": 227.8,
+          "bottom": 174,
+          "width": 55.4,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "appointments-view-calendar",
+        "label": "Calendar",
+        "kind": "button",
+        "box": {
+          "left": 235.8,
+          "top": 142,
+          "right": 315.2,
+          "bottom": 174,
+          "width": 79.3,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Previous Month",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 213,
+          "right": 61,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Go to the Next Month",
+        "kind": "button",
+        "box": {
+          "left": 299,
+          "top": 213,
+          "right": 331,
+          "bottom": 245,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 1st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 267,
+          "right": 109.7,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 2nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 267,
+          "right": 152.8,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 3rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 267,
+          "right": 196,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Today, Friday, December 4th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 267,
+          "right": 239.1,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 5th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 267,
+          "right": 282.3,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 6th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 267,
+          "right": 325.4,
+          "bottom": 299,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 7th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 299,
+          "right": 66.6,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 8th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 299,
+          "right": 109.7,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 9th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 299,
+          "right": 152.8,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 10th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 299,
+          "right": 196,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 11th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 299,
+          "right": 239.1,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 12th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 299,
+          "right": 282.3,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 13th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 299,
+          "right": 325.4,
+          "bottom": 331,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 14th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 331,
+          "right": 66.6,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 15th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 331,
+          "right": 109.7,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 16th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 331,
+          "right": 152.8,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 17th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 331,
+          "right": 196,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 18th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 331,
+          "right": 239.1,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 19th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 331,
+          "right": 282.3,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 20th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 331,
+          "right": 325.4,
+          "bottom": 363,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 21st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 363,
+          "right": 66.6,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 22nd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 363,
+          "right": 109.7,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 23rd, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 363,
+          "right": 152.8,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 24th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 363,
+          "right": 196,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Friday, December 25th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 207.1,
+          "top": 363,
+          "right": 239.1,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Saturday, December 26th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 250.3,
+          "top": 363,
+          "right": 282.3,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Sunday, December 27th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 293.4,
+          "top": 363,
+          "right": 325.4,
+          "bottom": 395,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Monday, December 28th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 34.6,
+          "top": 395,
+          "right": 66.6,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Tuesday, December 29th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 77.7,
+          "top": 395,
+          "right": 109.7,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Wednesday, December 30th, 2026",
+        "kind": "button",
+        "box": {
+          "left": 120.8,
+          "top": 395,
+          "right": 152.8,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Thursday, December 31st, 2026",
+        "kind": "button",
+        "box": {
+          "left": 164,
+          "top": 395,
+          "right": 196,
+          "bottom": 427,
+          "width": 32,
+          "height": 32
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Clear filters",
+        "kind": "button",
+        "box": {
+          "left": 130.8,
+          "top": 647.8,
+          "right": 229.2,
+          "bottom": 679.8,
+          "width": 98.4,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "vaccinations",
+    "small": [
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-status",
+        "label": "All statusesOverdueDue soonUp to date",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 160,
+          "right": 135,
+          "bottom": 192,
+          "width": 119,
+          "height": 32
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "vaccinations-filter-vaccine",
+        "label": "All vaccinesFeLVRabies",
+        "kind": "filter",
+        "box": {
+          "left": 147,
+          "top": 160,
+          "right": 268,
+          "bottom": 192,
+          "width": 121,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "records",
+    "small": [
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "",
+        "kind": "filter",
+        "box": {
+          "left": 29,
+          "top": 175,
+          "right": 331,
+          "bottom": 207,
+          "width": 302,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "journal",
+    "small": [
+      {
+        "tag": "select",
+        "testid": null,
+        "label": "Pet for quick log",
+        "kind": "filter",
+        "box": {
+          "left": 107.2,
+          "top": 155,
+          "right": 259.2,
+          "bottom": 183,
+          "width": 152,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-walk",
+        "label": "Log walk",
+        "kind": "button",
+        "box": {
+          "left": 29,
+          "top": 195,
+          "right": 80.5,
+          "bottom": 223,
+          "width": 51.5,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-fed",
+        "label": "Log fed",
+        "kind": "button",
+        "box": {
+          "left": 88.5,
+          "top": 195,
+          "right": 133.2,
+          "bottom": 223,
+          "width": 44.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-meds",
+        "label": "Log meds",
+        "kind": "button",
+        "box": {
+          "left": 141.2,
+          "top": 195,
+          "right": 196.7,
+          "bottom": 223,
+          "width": 55.4,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": "quick-log-note",
+        "label": "Log note",
+        "kind": "button",
+        "box": {
+          "left": 204.7,
+          "top": 195,
+          "right": 256,
+          "bottom": 223,
+          "width": 51.3,
+          "height": 28
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Open the journal for a full entry",
+        "kind": "link",
+        "box": {
+          "left": 269,
+          "top": 195,
+          "right": 331,
+          "bottom": 223,
+          "width": 62,
+          "height": 28
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "journal-filter-kind",
+        "label": "Filter by kind",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 260,
+          "right": 160,
+          "bottom": 288,
+          "width": 144,
+          "height": 28
+        }
+      },
+      {
+        "tag": "input",
+        "testid": null,
+        "label": "Search journal",
+        "kind": "filter",
+        "box": {
+          "left": 16,
+          "top": 298,
+          "right": 240,
+          "bottom": 330,
+          "width": 224,
+          "height": 32
+        }
+      }
+    ]
+  },
+  {
+    "size": "360",
+    "theme": "dark",
+    "route": "profile",
+    "small": [
+      {
+        "tag": "button",
+        "testid": "profile-owner-edit",
+        "label": "Edit",
+        "kind": "button",
+        "box": {
+          "left": 282.3,
+          "top": 144,
+          "right": 328,
+          "bottom": 172,
+          "width": 45.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add an email",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 286,
+          "right": 131.9,
+          "bottom": 304,
+          "width": 77.9,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add a phone number",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 312,
+          "right": 180.3,
+          "bottom": 330,
+          "width": 126.3,
+          "height": 18
+        }
+      },
+      {
+        "tag": "button",
+        "testid": null,
+        "label": "Add an address",
+        "kind": "button",
+        "box": {
+          "left": 54,
+          "top": 338,
+          "right": 148.2,
+          "bottom": 356,
+          "width": 94.2,
+          "height": 18
+        }
+      },
+      {
+        "tag": "a",
+        "testid": null,
+        "label": "Manage pets",
+        "kind": "link",
+        "box": {
+          "left": 227.3,
+          "top": 412,
+          "right": 328,
+          "bottom": 440,
+          "width": 100.7,
+          "height": 28
+        }
+      },
+      {
+        "tag": "select",
+        "testid": "settings-window",
+        "label": "Due-soon window",
+        "kind": "filter",
+        "box": {
+          "left": 32,
+          "top": 777,
+          "right": 184,
+          "bottom": 809,
+          "width": 152,
+          "height": 32
+        }
+      }
+    ]
+  }
+]

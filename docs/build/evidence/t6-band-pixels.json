@@ -1,0 +1,71 @@
+{
+  "1440-light": {
+    "fresh": "docs/build/shots/t6-band-1440-light.png",
+    "reference": "docs/build/shots/t24-pet-section-1440-light.png",
+    "freshSize": [
+      1440,
+      900
+    ],
+    "referenceSize": [
+      1440,
+      900
+    ],
+    "crop": {
+      "left": 280,
+      "top": 0,
+      "right": 1440,
+      "bottom": 76
+    },
+    "meanAbsDiffPerChannel": 0.0,
+    "pixelsOver8": 0,
+    "pixelsOver8Pct": 0.0,
+    "maxChannelDiff": 0,
+    "diffBBox": null
+  },
+  "1440-dark": {
+    "fresh": "docs/build/shots/t6-band-1440-dark.png",
+    "reference": "docs/build/shots/t24-pet-section-1440-dark.png",
+    "freshSize": [
+      1440,
+      900
+    ],
+    "referenceSize": [
+      1440,
+      900
+    ],
+    "crop": {
+      "left": 280,
+      "top": 0,
+      "right": 1440,
+      "bottom": 76
+    },
+    "meanAbsDiffPerChannel": 0.0,
+    "pixelsOver8": 0,
+    "pixelsOver8Pct": 0.0,
+    "maxChannelDiff": 0,
+    "diffBBox": null
+  },
+  "1024-light": {
+    "fresh": "docs/build/shots/t6-band-1024-light.png",
+    "reference": "docs/build/shots/t24-band-1024-both-badges-light.png",
+    "freshSize": [
+      1024,
+      768
+    ],
+    "referenceSize": [
+      1024,
+      768
+    ],
+    "crop": {
+      "left": 248,
+      "top": 0,
+      "right": 1024,
+      "bottom": 76
+    },
+    "meanAbsDiffPerChannel": 0.0,
+    "pixelsOver8": 0,
+    "pixelsOver8Pct": 0.0,
+    "maxChannelDiff": 0,
+    "diffBBox": null
+  }
+}

@@ -4,13 +4,14 @@ import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/app/EmptyState'
 import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
-import { PageToolbar } from '@/components/layout/PageToolbar'
+import { PageHead } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAnnouncement } from '@/lib/hooks/useAnnouncement'
 import { useCreateIntent } from '@/lib/hooks/useCreateIntent'
+import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { VACCINATION_DUE_STATUS_LABELS } from '@/lib/rules/constants'
 import type { Vaccination, VaccinationDueStatus } from '@/lib/rules/types'
 import {
@@ -29,6 +30,7 @@ import {
   vaccinationSortChange,
   type VaccinationView,
 } from '@/lib/schedule/vaccinations'
+import { sectionLabel } from '@/lib/shell'
 import {
   showVaccinationCreatedToast,
   showVaccinationDeletedToast,
@@ -36,6 +38,7 @@ import {
 } from '@/lib/vaccination-actions'
 
 import { VaccinationActionsDialog } from './components/VaccinationActionsDialog'
+import { VaccinationCards } from './components/VaccinationCards'
 import { VaccinationDialog } from './components/VaccinationDialog'
 import { VaccinationsTable } from './components/VaccinationsTable'
 import { useVaccinationsData } from './useVaccinationsData'
@@ -71,6 +74,7 @@ export interface VaccinationsPageProps {
 
 export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
   const fixedPetId = petId ?? null
+  const isMobile = useIsMobile()
   const { state, settings, today, retry } = useVaccinationsData()
   const [searchParams, setSearchParams] = useSearchParams()
   const search = useMemo(() => parseVaccinationSearch(searchParams), [searchParams])
@@ -206,38 +210,59 @@ export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
 
   const defaultDialogPet = dialog.petId ?? fixedPetId ?? pets[0]?.id ?? null
 
+  // Plan 09 §Meta: scope + amount only — the h1 names the section and the band
+  // breadcrumb names the pet, so neither is repeated here. The count that used
+  // to float at the far right of the filter row lives in this line now.
+  const meta =
+    data === null ? null : (
+      <span data-testid="vaccinations-count">
+        {filtersActive
+          ? `${filteredViews.length} of ${summary.doses} ${summary.doses === 1 ? 'dose' : 'doses'}`
+          : `${summary.doses} ${summary.doses === 1 ? 'dose' : 'doses'}`}
+        {summary.overdue > 0 ? ` · ${summary.overdue} overdue` : ''}
+      </span>
+    )
+
   return (
     <div
       className="flex flex-col gap-[var(--section-gap)]"
       data-testid={fixedPetId === null ? undefined : 'pet-section-vaccinations'}
       data-pet-section={fixedPetId === null ? undefined : 'vaccinations'}
     >
-      <PageToolbar
-        actions={
-          <Button
-            type="button"
-            data-testid="vaccination-add"
-            onClick={() => openDialog(fixedPetId)}
-          >
-            <Plus aria-hidden="true" />
-            Add vaccination
-          </Button>
-        }
-      />
+      {/*
+       * Head + secondary row carry the approved V1 mockup spacing (plan 09
+       * revised): the head starts on the 24 px gutter 24 px below the band, the
+       * filter row follows it 24 px later, re-anchored to the same gutter with
+       * no count fragment on the right.
+       */}
+      <div className="flex flex-col gap-6">
+        <PageHead
+          title={sectionLabel('vaccinations')}
+          meta={meta}
+          actions={
+            <Button
+              type="button"
+              data-testid="vaccination-add"
+              onClick={() => openDialog(fixedPetId)}
+            >
+              <Plus aria-hidden="true" />
+              Add vaccination
+            </Button>
+          }
+        />
 
-      <LegacyPetNotice />
+        <LegacyPetNotice />
 
-      <p
-        role="status"
-        aria-live="polite"
-        data-testid="vaccinations-announcement"
-        className={message === null ? 'sr-only' : 'text-small text-status-up-to-date'}
-      >
-        {message}
-      </p>
+        <p
+          role="status"
+          aria-live="polite"
+          data-testid="vaccinations-announcement"
+          className={message === null ? 'sr-only' : 'text-small text-status-up-to-date'}
+        >
+          {message}
+        </p>
 
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex flex-wrap items-end gap-3">
+        <div data-testid="page-secondary" className="flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1">
             <Label
               htmlFor="vaccinations-filter-status"
@@ -310,18 +335,6 @@ export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
             </Button>
           ) : null}
         </div>
-
-        <p
-          className="text-small text-muted-foreground tabular-nums"
-          data-testid="vaccinations-count"
-        >
-          {filtersActive
-            ? `${filteredViews.length} of ${views.length} doses`
-            : `${summary.doses} ${summary.doses === 1 ? 'dose' : 'doses'} · ${summary.pets} ${
-                summary.pets === 1 ? 'pet' : 'pets'
-              }`}
-          {summary.overdue > 0 ? ` · ${summary.overdue} overdue` : ''}
-        </p>
       </div>
 
       {state.kind === 'loading' ? <TableSkeleton /> : null}
@@ -387,12 +400,21 @@ export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
       ) : null}
 
       {state.kind === 'ready' && filteredViews.length > 0 ? (
-        <VaccinationsTable
-          views={filteredViews}
-          search={search}
-          onSort={handleSort}
-          onManage={openManage}
-        />
+        isMobile ? (
+          <VaccinationCards
+            views={filteredViews}
+            search={search}
+            onSort={handleSort}
+            onManage={openManage}
+          />
+        ) : (
+          <VaccinationsTable
+            views={filteredViews}
+            search={search}
+            onSort={handleSort}
+            onManage={openManage}
+          />
+        )
       ) : null}
 
       {managedView === null ? null : (

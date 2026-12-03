@@ -15,12 +15,12 @@ import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { DialogSheetContent } from '@/components/ui/dialog-sheet'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
@@ -120,7 +120,7 @@ export function HealthRecordDialog({
         }
       }}
     >
-      <DialogContent data-testid="record-form" className="sm:max-w-lg">
+      <DialogSheetContent data-testid="record-form" className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{editing ? 'Edit clinical note' : 'Add a clinical note'}</DialogTitle>
           <DialogDescription>
@@ -270,7 +270,7 @@ export function HealthRecordDialog({
             </Button>
           </DialogFooter>
         </form>
-      </DialogContent>
+      </DialogSheetContent>
     </Dialog>
   )
 }

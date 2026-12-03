@@ -1,0 +1,126 @@
+{
+  "vaccinations-1440-light": {
+    "page": "vaccinations",
+    "width": 1440,
+    "shipped": {
+      "title": {
+        "left": 305,
+        "top": 107,
+        "right": 440,
+        "bottom": 124
+      },
+      "tableCardTop": 254,
+      "firstControlTop": 198
+    },
+    "mockup": {
+      "title": {
+        "left": 305,
+        "top": 107,
+        "right": 440,
+        "bottom": 124
+      },
+      "tableCardTop": 254,
+      "firstControlTop": 198
+    },
+    "deltas": {
+      "titleTop": 0,
+      "titleBottom": 0,
+      "titleLeft": 0,
+      "tableCardTop": 0,
+      "firstControlTop": 0
+    }
+  },
+  "vaccinations-1024-light": {
+    "page": "vaccinations",
+    "width": 1024,
+    "shipped": {
+      "title": {
+        "left": 273,
+        "top": 107,
+        "right": 408,
+        "bottom": 124
+      },
+      "tableCardTop": 254,
+      "firstControlTop": 198
+    },
+    "mockup": {
+      "title": {
+        "left": 273,
+        "top": 107,
+        "right": 408,
+        "bottom": 124
+      },
+      "tableCardTop": 254,
+      "firstControlTop": 198
+    },
+    "deltas": {
+      "titleTop": 0,
+      "titleBottom": 0,
+      "titleLeft": 0,
+      "tableCardTop": 0,
+      "firstControlTop": 0
+    }
+  },
+  "appointments-1440-light": {
+    "page": "appointments",
+    "width": 1440,
+    "shipped": {
+      "title": {
+        "left": 305,
+        "top": 107,
+        "right": 455,
+        "bottom": 128
+      },
+      "tableCardTop": 236,
+      "firstControlTop": 193
+    },
+    "mockup": {
+      "title": {
+        "left": 305,
+        "top": 107,
+        "right": 455,
+        "bottom": 128
+      },
+      "tableCardTop": 236,
+      "firstControlTop": 193
+    },
+    "deltas": {
+      "titleTop": 0,
+      "titleBottom": 0,
+      "titleLeft": 0,
+      "tableCardTop": 0,
+      "firstControlTop": 0
+    }
+  },
+  "appointments-1024-light": {
+    "page": "appointments",
+    "width": 1024,
+    "shipped": {
+      "title": {
+        "left": 273,
+        "top": 107,
+        "right": 423,
+        "bottom": 128
+      },
+      "tableCardTop": 236,
+      "firstControlTop": 193
+    },
+    "mockup": {
+      "title": {
+        "left": 273,
+        "top": 107,
+        "right": 423,
+        "bottom": 128
+      },
+      "tableCardTop": 236,
+      "firstControlTop": 193
+    },
+    "deltas": {
+      "titleTop": 0,
+      "titleBottom": 0,
+      "titleLeft": 0,
+      "tableCardTop": 0,
+      "firstControlTop": 0
+    }
+  }
+}

@@ -1,0 +1,656 @@
+{
+  "generatedAt": "2026-12-03T10:39:06.179241Z",
+  "checks": {},
+  "reference": {
+    "liveApp": {
+      "vaccinations-1440": {
+        "path": "docs/design/section-pages/_eval/reference/live-app-vaccinations-1440-light.png",
+        "sha256": "5c840c88bb5218d4"
+      },
+      "vaccinations-1024": {
+        "path": "docs/design/section-pages/_eval/reference/live-app-vaccinations-1024-light.png",
+        "sha256": "6fed21ad1320d8f6"
+      },
+      "appointments-1440": {
+        "path": "docs/design/section-pages/_eval/reference/live-app-appointments-1440-light.png",
+        "sha256": "b0621afd3763a1c6"
+      },
+      "appointments-1024": {
+        "path": "docs/design/section-pages/_eval/reference/live-app-appointments-1024-light.png",
+        "sha256": "b92d7a23f1078ad6"
+      }
+    },
+    "t24Light": {
+      "path": "docs/build/shots/t24-pet-section-1440-light.png",
+      "sha256": "12738645d489ae51"
+    },
+    "t24Dark": {
+      "path": "docs/build/shots/t24-pet-section-1440-dark.png",
+      "sha256": "4d85c8f19185664d"
+    }
+  },
+  "reference_check": {
+    "t24_vs_liveBuild_1440_light": {
+      "band": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          280,
+          0,
+          1440,
+          76
+        ]
+      },
+      "sidebar": {
+        "meanAbs": 1.236,
+        "max": 245,
+        "pctPixelsOver8": 1.483,
+        "box": [
+          0,
+          0,
+          280,
+          900
+        ]
+      },
+      "tableCard": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          280,
+          230,
+          1440,
+          660
+        ]
+      },
+      "filterRow": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          280,
+          156,
+          1440,
+          230
+        ]
+      }
+    }
+  },
+  "frozenBand_vs_liveApp": {
+    "v1": {
+      "vaccinations-1440-light": {
+        "band": {
+          "meanAbs": 0.045,
+          "max": 182,
+          "pctPixelsOver8": 0.158,
+          "box": [
+            280,
+            0,
+            1440,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.472,
+          "max": 230,
+          "pctPixelsOver8": 0.854,
+          "box": [
+            0,
+            0,
+            280,
+            900
+          ]
+        }
+      },
+      "vaccinations-1024-light": {
+        "band": {
+          "meanAbs": 3.837,
+          "max": 223,
+          "pctPixelsOver8": 4.983,
+          "box": [
+            248,
+            0,
+            1024,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.624,
+          "max": 230,
+          "pctPixelsOver8": 1.13,
+          "box": [
+            0,
+            0,
+            248,
+            768
+          ]
+        }
+      },
+      "appointments-1440-light": {
+        "band": {
+          "meanAbs": 0.045,
+          "max": 182,
+          "pctPixelsOver8": 0.158,
+          "box": [
+            280,
+            0,
+            1440,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.472,
+          "max": 230,
+          "pctPixelsOver8": 0.854,
+          "box": [
+            0,
+            0,
+            280,
+            900
+          ]
+        }
+      },
+      "appointments-1024-light": {
+        "band": {
+          "meanAbs": 3.835,
+          "max": 223,
+          "pctPixelsOver8": 4.866,
+          "box": [
+            248,
+            0,
+            1024,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.624,
+          "max": 230,
+          "pctPixelsOver8": 1.13,
+          "box": [
+            0,
+            0,
+            248,
+            768
+          ]
+        }
+      }
+    },
+    "v2": {
+      "vaccinations-1440-light": {
+        "band": {
+          "meanAbs": 3.443,
+          "max": 236,
+          "pctPixelsOver8": 3.682,
+          "box": [
+            280,
+            0,
+            1440,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.093,
+          "max": 135,
+          "pctPixelsOver8": 0.265,
+          "box": [
+            0,
+            0,
+            280,
+            900
+          ]
+        }
+      },
+      "vaccinations-1024-light": {
+        "band": {
+          "meanAbs": 4.952,
+          "max": 236,
+          "pctPixelsOver8": 5.602,
+          "box": [
+            248,
+            0,
+            1024,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.123,
+          "max": 135,
+          "pctPixelsOver8": 0.351,
+          "box": [
+            0,
+            0,
+            248,
+            768
+          ]
+        }
+      },
+      "appointments-1440-light": {
+        "band": {
+          "meanAbs": 3.384,
+          "max": 236,
+          "pctPixelsOver8": 3.69,
+          "box": [
+            280,
+            0,
+            1440,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.093,
+          "max": 135,
+          "pctPixelsOver8": 0.265,
+          "box": [
+            0,
+            0,
+            280,
+            900
+          ]
+        }
+      },
+      "appointments-1024-light": {
+        "band": {
+          "meanAbs": 4.457,
+          "max": 223,
+          "pctPixelsOver8": 5.407,
+          "box": [
+            248,
+            0,
+            1024,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.123,
+          "max": 135,
+          "pctPixelsOver8": 0.351,
+          "box": [
+            0,
+            0,
+            248,
+            768
+          ]
+        }
+      }
+    },
+    "v3": {
+      "vaccinations-1440-light": {
+        "band": {
+          "meanAbs": 0.303,
+          "max": 182,
+          "pctPixelsOver8": 1.436,
+          "box": [
+            280,
+            0,
+            1440,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.082,
+          "max": 149,
+          "pctPixelsOver8": 0.16,
+          "box": [
+            0,
+            0,
+            280,
+            900
+          ]
+        }
+      },
+      "vaccinations-1024-light": {
+        "band": {
+          "meanAbs": 4.452,
+          "max": 223,
+          "pctPixelsOver8": 5.26,
+          "box": [
+            248,
+            0,
+            1024,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.109,
+          "max": 149,
+          "pctPixelsOver8": 0.212,
+          "box": [
+            0,
+            0,
+            248,
+            768
+          ]
+        }
+      },
+      "appointments-1440-light": {
+        "band": {
+          "meanAbs": 0.293,
+          "max": 182,
+          "pctPixelsOver8": 1.316,
+          "box": [
+            280,
+            0,
+            1440,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.082,
+          "max": 149,
+          "pctPixelsOver8": 0.16,
+          "box": [
+            0,
+            0,
+            280,
+            900
+          ]
+        }
+      },
+      "appointments-1024-light": {
+        "band": {
+          "meanAbs": 4.624,
+          "max": 225,
+          "pctPixelsOver8": 5.328,
+          "box": [
+            248,
+            0,
+            1024,
+            76
+          ]
+        },
+        "sidebar": {
+          "meanAbs": 0.109,
+          "max": 149,
+          "pctPixelsOver8": 0.212,
+          "box": [
+            0,
+            0,
+            248,
+            768
+          ]
+        }
+      }
+    }
+  },
+  "frozenBand_dark_vs_t24": {
+    "v1": {
+      "band_vs_t24dark": {
+        "meanAbs": 0.031,
+        "max": 106,
+        "pctPixelsOver8": 0.176,
+        "box": [
+          280,
+          0,
+          1440,
+          76
+        ]
+      },
+      "sidebar_vs_t24dark": {
+        "meanAbs": 1.199,
+        "max": 235,
+        "pctPixelsOver8": 1.496,
+        "box": [
+          0,
+          0,
+          280,
+          900
+        ]
+      }
+    },
+    "v2": {
+      "band_vs_t24dark": {
+        "meanAbs": 3.226,
+        "max": 244,
+        "pctPixelsOver8": 3.676,
+        "box": [
+          280,
+          0,
+          1440,
+          76
+        ]
+      },
+      "sidebar_vs_t24dark": {
+        "meanAbs": 1.192,
+        "max": 235,
+        "pctPixelsOver8": 1.629,
+        "box": [
+          0,
+          0,
+          280,
+          900
+        ]
+      }
+    },
+    "v3": {
+      "band_vs_t24dark": {
+        "meanAbs": 0.293,
+        "max": 106,
+        "pctPixelsOver8": 1.454,
+        "box": [
+          280,
+          0,
+          1440,
+          76
+        ]
+      },
+      "sidebar_vs_t24dark": {
+        "meanAbs": 1.194,
+        "max": 235,
+        "pctPixelsOver8": 1.552,
+        "box": [
+          0,
+          0,
+          280,
+          900
+        ]
+      }
+    }
+  },
+  "designerStill_vs_evalRender": {
+    "v1": {
+      "vaccinations-1440-light": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "vaccinations-1440-dark": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "vaccinations-1024-light": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1024,
+          768
+        ]
+      },
+      "appointments-1440-light": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "appointments-1440-dark": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "appointments-1024-light": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1024,
+          768
+        ]
+      }
+    },
+    "v2": {
+      "vaccinations-1440-light": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "vaccinations-1440-dark": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "vaccinations-1024-light": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1024,
+          768
+        ]
+      },
+      "appointments-1440-light": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "appointments-1440-dark": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "appointments-1024-light": {
+        "meanAbs": 0.0,
+        "max": 0,
+        "pctPixelsOver8": 0.0,
+        "box": [
+          0,
+          0,
+          1024,
+          768
+        ]
+      }
+    },
+    "v3": {
+      "vaccinations-1440-light": {
+        "meanAbs": 0.036,
+        "max": 77,
+        "pctPixelsOver8": 0.125,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "vaccinations-1440-dark": {
+        "meanAbs": 0.038,
+        "max": 63,
+        "pctPixelsOver8": 0.113,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "vaccinations-1024-light": {
+        "meanAbs": 0.059,
+        "max": 77,
+        "pctPixelsOver8": 0.202,
+        "box": [
+          0,
+          0,
+          1024,
+          768
+        ]
+      },
+      "appointments-1440-light": {
+        "meanAbs": 0.021,
+        "max": 116,
+        "pctPixelsOver8": 0.079,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "appointments-1440-dark": {
+        "meanAbs": 0.02,
+        "max": 107,
+        "pctPixelsOver8": 0.068,
+        "box": [
+          0,
+          0,
+          1440,
+          900
+        ]
+      },
+      "appointments-1024-light": {
+        "meanAbs": 0.034,
+        "max": 116,
+        "pctPixelsOver8": 0.131,
+        "box": [
+          0,
+          0,
+          1024,
+          768
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,5445 @@
+{
+  "task": "t32-mobile-audit",
+  "capturedAt": "2026-12-03T17:55:40.178Z",
+  "base": "http://127.0.0.1:4661",
+  "routes": [
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "home",
+      "path": "/",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-home",
+        "currentTabs": 1,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 57,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "pets",
+      "path": "/pets",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": null,
+        "currentTabs": 0,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "pet-overview",
+      "path": "/pets/audit-pet-bella",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-home",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 12,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "appointments-table-upcoming",
+      "path": "/pets/audit-pet-bella/appointments",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 18,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "appointments-table-past",
+      "path": "/pets/audit-pet-bella/appointments?status=past",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 16,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "appointments-calendar-upcoming",
+      "path": "/pets/audit-pet-bella/appointments?view=calendar",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 51,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "appointments-calendar-past",
+      "path": "/pets/audit-pet-bella/appointments?status=past&view=calendar",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 49,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "vaccinations",
+      "path": "/pets/audit-pet-bella/vaccinations",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-vaccinations",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 14,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "records",
+      "path": "/pets/audit-pet-bella/records",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-records",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 16,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "journal",
+      "path": "/pets/audit-pet-bella/journal",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-journal",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "profile",
+      "path": "/profile",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": null,
+        "currentTabs": 0,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [
+          {
+            "testid": "settings-sample-toggle",
+            "label": "Sample data",
+            "box": {
+              "left": 32,
+              "top": 1317,
+              "right": 64,
+              "bottom": 1335.4,
+              "width": 32,
+              "height": 18.4
+            },
+            "rowHeight": 94.4
+          }
+        ],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "home",
+      "path": "/",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-home",
+        "currentTabs": 1,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 57,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "pets",
+      "path": "/pets",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": null,
+        "currentTabs": 0,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "pet-overview",
+      "path": "/pets/audit-pet-bella",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-home",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 12,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "appointments-table-upcoming",
+      "path": "/pets/audit-pet-bella/appointments",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 18,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "appointments-table-past",
+      "path": "/pets/audit-pet-bella/appointments?status=past",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 16,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "appointments-calendar-upcoming",
+      "path": "/pets/audit-pet-bella/appointments?view=calendar",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 51,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "appointments-calendar-past",
+      "path": "/pets/audit-pet-bella/appointments?status=past&view=calendar",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 49,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "vaccinations",
+      "path": "/pets/audit-pet-bella/vaccinations",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-vaccinations",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 14,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "records",
+      "path": "/pets/audit-pet-bella/records",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-records",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 16,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "journal",
+      "path": "/pets/audit-pet-bella/journal",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-journal",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "profile",
+      "path": "/profile",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": null,
+        "currentTabs": 0,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [
+          {
+            "testid": "settings-sample-toggle",
+            "label": "Sample data",
+            "box": {
+              "left": 32,
+              "top": 1317,
+              "right": 64,
+              "bottom": 1335.4,
+              "width": 32,
+              "height": 18.4
+            },
+            "rowHeight": 94.4
+          }
+        ],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "home",
+      "path": "/",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-home",
+        "currentTabs": 1,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 57,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "pets",
+      "path": "/pets",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": null,
+        "currentTabs": 0,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "pet-overview",
+      "path": "/pets/audit-pet-bella",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-home",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 12,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "appointments-table-upcoming",
+      "path": "/pets/audit-pet-bella/appointments",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 18,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "appointments-table-past",
+      "path": "/pets/audit-pet-bella/appointments?status=past",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 16,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "appointments-calendar-upcoming",
+      "path": "/pets/audit-pet-bella/appointments?view=calendar",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 51,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "appointments-calendar-past",
+      "path": "/pets/audit-pet-bella/appointments?status=past&view=calendar",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 49,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "vaccinations",
+      "path": "/pets/audit-pet-bella/vaccinations",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-vaccinations",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 14,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "records",
+      "path": "/pets/audit-pet-bella/records",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-records",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 16,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "journal",
+      "path": "/pets/audit-pet-bella/journal",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-journal",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "profile",
+      "path": "/profile",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": null,
+        "currentTabs": 0,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [
+          {
+            "testid": "settings-sample-toggle",
+            "label": "Sample data",
+            "box": {
+              "left": 32,
+              "top": 1317,
+              "right": 64,
+              "bottom": 1335.4,
+              "width": 32,
+              "height": 18.4
+            },
+            "rowHeight": 94.4
+          }
+        ],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "home",
+      "path": "/",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-home",
+        "currentTabs": 1,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 57,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "pets",
+      "path": "/pets",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": null,
+        "currentTabs": 0,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "pet-overview",
+      "path": "/pets/audit-pet-bella",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-home",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 12,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "appointments-table-upcoming",
+      "path": "/pets/audit-pet-bella/appointments",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 18,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "appointments-table-past",
+      "path": "/pets/audit-pet-bella/appointments?status=past",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 16,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "appointments-calendar-upcoming",
+      "path": "/pets/audit-pet-bella/appointments?view=calendar",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 51,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "appointments-calendar-past",
+      "path": "/pets/audit-pet-bella/appointments?status=past&view=calendar",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-appointments",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 49,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "vaccinations",
+      "path": "/pets/audit-pet-bella/vaccinations",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-vaccinations",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 14,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "records",
+      "path": "/pets/audit-pet-bella/records",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-records",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 16,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "journal",
+      "path": "/pets/audit-pet-bella/journal",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": "mobile-tab-journal",
+        "currentTabs": 1,
+        "scopeLabel": "Bella",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [],
+        "tabLabelsClipped": 0
+      }
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "profile",
+      "path": "/profile",
+      "shell": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "band": 1,
+        "rail": 0,
+        "appHeader": 0,
+        "currentTab": null,
+        "currentTabs": 0,
+        "scopeLabel": "Household",
+        "docOverflow": 0,
+        "paneOverflow": 0
+      },
+      "controls": {
+        "total": 20,
+        "clipped": [],
+        "small": [],
+        "switches": [
+          {
+            "testid": "settings-sample-toggle",
+            "label": "Sample data",
+            "box": {
+              "left": 32,
+              "top": 1317,
+              "right": 64,
+              "bottom": 1335.4,
+              "width": 32,
+              "height": 18.4
+            },
+            "rowHeight": 94.4
+          }
+        ],
+        "tabLabelsClipped": 0
+      }
+    }
+  ],
+  "touch": [
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "home",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "pets",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "pet-overview",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "appointments-table-upcoming",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "appointments-table-past",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "appointments-calendar-upcoming",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "appointments-calendar-past",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "vaccinations",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "records",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "journal",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "light",
+      "route": "profile",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "home",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "pets",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "pet-overview",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "appointments-table-upcoming",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "appointments-table-past",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "appointments-calendar-upcoming",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "appointments-calendar-past",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "vaccinations",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "records",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "journal",
+      "small": []
+    },
+    {
+      "size": "390",
+      "theme": "dark",
+      "route": "profile",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "home",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "pets",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "pet-overview",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "appointments-table-upcoming",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "appointments-table-past",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "appointments-calendar-upcoming",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "appointments-calendar-past",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "vaccinations",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "records",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "journal",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "light",
+      "route": "profile",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "home",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "pets",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "pet-overview",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "appointments-table-upcoming",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "appointments-table-past",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "appointments-calendar-upcoming",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "appointments-calendar-past",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "vaccinations",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "records",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "journal",
+      "small": []
+    },
+    {
+      "size": "360",
+      "theme": "dark",
+      "route": "profile",
+      "small": []
+    }
+  ],
+  "shell": {
+    "home": {
+      "topBar": {
+        "top": 0,
+        "bottom": 52,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 52
+      },
+      "tabBar": {
+        "top": 788,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 56
+      },
+      "band": 1,
+      "rail": 0,
+      "appHeader": 0,
+      "currentTab": "mobile-tab-home",
+      "currentTabs": 1,
+      "scopeLabel": "Household",
+      "docOverflow": 0,
+      "paneOverflow": 0
+    },
+    "tabs": [
+      {
+        "testid": "mobile-tab-appointments",
+        "url": "/appointments",
+        "currentTabs": 1,
+        "currentTab": "mobile-tab-appointments"
+      },
+      {
+        "testid": "mobile-tab-vaccinations",
+        "url": "/vaccinations",
+        "currentTabs": 1,
+        "currentTab": "mobile-tab-vaccinations"
+      },
+      {
+        "testid": "mobile-tab-records",
+        "url": "/records",
+        "currentTabs": 1,
+        "currentTab": "mobile-tab-records"
+      },
+      {
+        "testid": "mobile-tab-journal",
+        "url": "/journal",
+        "currentTabs": 1,
+        "currentTab": "mobile-tab-journal"
+      },
+      {
+        "testid": "mobile-tab-home",
+        "url": "/",
+        "currentTabs": 1,
+        "currentTab": "mobile-tab-home"
+      }
+    ],
+    "badges": {
+      "mobileHomeBadges": {
+        "all": {
+          "nav-badge-appointments": "6",
+          "nav-badge-vaccinations": "2"
+        },
+        "tab": {
+          "nav-badge-appointments": "6",
+          "nav-badge-vaccinations": "2"
+        }
+      },
+      "desktopHomeBadges": {
+        "nav-badge-appointments": "6",
+        "nav-badge-vaccinations": "2"
+      },
+      "mobilePetBadges": {
+        "all": {
+          "nav-badge-appointments": "3",
+          "nav-badge-vaccinations": "1"
+        },
+        "tab": {
+          "nav-badge-appointments": "3",
+          "nav-badge-vaccinations": "1"
+        }
+      },
+      "desktopPetBadges": {
+        "nav-badge-appointments": "3",
+        "nav-badge-vaccinations": "1"
+      }
+    },
+    "scope": {
+      "householdUrl": "/vaccinations",
+      "petUrl": "/pets/audit-pet-bella/vaccinations",
+      "backUrl": "/vaccinations"
+    },
+    "theme": {
+      "themeBefore": false,
+      "themeAfter": true
+    }
+  },
+  "home": {
+    "360": {
+      "details": [
+        {
+          "testid": "counter-pets-detail",
+          "text": "Pets in the household",
+          "scrollWidth": 131,
+          "clientWidth": 131,
+          "height": 16
+        },
+        {
+          "testid": "counter-overdue-detail",
+          "text": "Pets with a past-due dose",
+          "scrollWidth": 130,
+          "clientWidth": 130,
+          "height": 32
+        },
+        {
+          "testid": "counter-due-soon-detail",
+          "text": "Pets due within the 30-day window",
+          "scrollWidth": 131,
+          "clientWidth": 131,
+          "height": 32
+        },
+        {
+          "testid": "counter-visits-detail",
+          "text": "Visits booked Mon–Sun",
+          "scrollWidth": 130,
+          "clientWidth": 130,
+          "height": 32
+        }
+      ],
+      "dots": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "cards": [
+        {
+          "id": "next-appointments",
+          "box": {
+            "top": 563,
+            "bottom": 896,
+            "left": 16,
+            "width": 328
+          }
+        },
+        {
+          "id": "home-calendar",
+          "box": {
+            "top": 912,
+            "bottom": 1304,
+            "left": 16,
+            "width": 328
+          }
+        },
+        {
+          "id": "attention-rail",
+          "box": {
+            "top": 1328,
+            "bottom": 1519,
+            "left": 16,
+            "width": 328
+          }
+        },
+        {
+          "id": "recent-journal",
+          "box": {
+            "top": 1535,
+            "bottom": 1683,
+            "left": 16,
+            "width": 328
+          }
+        }
+      ],
+      "countChip": "6",
+      "docOverflow": 0
+    },
+    "390": {
+      "details": [
+        {
+          "testid": "counter-pets-detail",
+          "text": "Pets in the household",
+          "scrollWidth": 146,
+          "clientWidth": 146,
+          "height": 16
+        },
+        {
+          "testid": "counter-overdue-detail",
+          "text": "Pets with a past-due dose",
+          "scrollWidth": 145,
+          "clientWidth": 145,
+          "height": 32
+        },
+        {
+          "testid": "counter-due-soon-detail",
+          "text": "Pets due within the 30-day window",
+          "scrollWidth": 146,
+          "clientWidth": 146,
+          "height": 32
+        },
+        {
+          "testid": "counter-visits-detail",
+          "text": "Visits booked Mon–Sun",
+          "scrollWidth": 145,
+          "clientWidth": 145,
+          "height": 16
+        }
+      ],
+      "dots": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "cards": [
+        {
+          "id": "next-appointments",
+          "box": {
+            "top": 563,
+            "bottom": 896,
+            "left": 16,
+            "width": 358
+          }
+        },
+        {
+          "id": "home-calendar",
+          "box": {
+            "top": 912,
+            "bottom": 1304,
+            "left": 16,
+            "width": 358
+          }
+        },
+        {
+          "id": "attention-rail",
+          "box": {
+            "top": 1328,
+            "bottom": 1519,
+            "left": 16,
+            "width": 358
+          }
+        },
+        {
+          "id": "recent-journal",
+          "box": {
+            "top": 1535,
+            "bottom": 1683,
+            "left": 16,
+            "width": 358
+          }
+        }
+      ],
+      "countChip": "6",
+      "docOverflow": 0
+    },
+    "390-deep-link": {
+      "day": "2026-12-05",
+      "filtered": {
+        "cards": 1,
+        "chip": "05 Dec 2026Clear selected day"
+      }
+    },
+    "360-deep-link": {
+      "day": "2026-12-05",
+      "filtered": {
+        "cards": 1,
+        "chip": "05 Dec 2026Clear selected day"
+      }
+    }
+  },
+  "lists": {
+    "desktopRows": {
+      "vaccinations": 2,
+      "appointments": 6,
+      "records": 4
+    },
+    "mobileCards": {
+      "vaccinations": 2,
+      "appointments": 6,
+      "records": 4
+    },
+    "vaccinationFlow": {
+      "sheet": {
+        "width": 390,
+        "height": 370,
+        "viewport": 390
+      },
+      "cardText": "BellaRabiesUp to dateGiven30 Oct 2025→Next due08 Jan 2028Manage"
+    },
+    "bookingFlow": {
+      "beforeBook": 6,
+      "afterBook": 7
+    },
+    "recordFlow": {
+      "beforeRecord": 4,
+      "afterRecord": 5
+    }
+  },
+  "desktop": {
+    "home": {
+      "header": {
+        "top": 0,
+        "bottom": 76,
+        "left": 280,
+        "right": 1440,
+        "width": 1160,
+        "height": 76
+      },
+      "sidebar": {
+        "top": 0,
+        "bottom": 900,
+        "left": 0,
+        "right": 280,
+        "width": 280,
+        "height": 900
+      },
+      "next": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 280
+      },
+      "calendar": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 280
+      },
+      "row1": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 280
+      },
+      "greeting": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 74
+      },
+      "counters": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 102
+      },
+      "quickLog": {
+        "top": 120,
+        "bottom": 174,
+        "left": 846.8,
+        "right": 1416,
+        "width": 569.2,
+        "height": 54
+      },
+      "charts": 0
+    },
+    "vaccinations": {
+      "header": {
+        "top": 0,
+        "bottom": 76,
+        "left": 280,
+        "right": 1440,
+        "width": 1160,
+        "height": 76
+      },
+      "sidebar": {
+        "top": 0,
+        "bottom": 900,
+        "left": 0,
+        "right": 280,
+        "width": 280,
+        "height": 900
+      },
+      "head": {
+        "top": 100,
+        "bottom": 156,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 56
+      },
+      "title": {
+        "top": 100,
+        "bottom": 130,
+        "left": 304,
+        "right": 441.1,
+        "width": 137.1,
+        "height": 30
+      },
+      "meta": {
+        "top": 138,
+        "bottom": 156,
+        "left": 304,
+        "right": 441.1,
+        "width": 137.1,
+        "height": 18
+      },
+      "action": {
+        "top": 112,
+        "bottom": 144,
+        "left": 1266.6,
+        "right": 1416,
+        "width": 149.4,
+        "height": 32
+      },
+      "table": {
+        "top": 255,
+        "bottom": 339.5,
+        "left": 305,
+        "right": 1415,
+        "width": 1110,
+        "height": 84.5
+      },
+      "navLastLink": {
+        "right": 1058.7
+      }
+    },
+    "appointments": {
+      "tableTop": 237,
+      "tableLeft": 305
+    }
+  },
+  "checks": [
+    {
+      "name": "390/light/home: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/home: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/home: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/home: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/home: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/home: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/home: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/pets: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/pets: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/pets: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/pets: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/pets: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/pets: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/pets: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/pet-overview: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/pet-overview: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/pet-overview: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/pet-overview: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/pet-overview: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/pet-overview: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/pet-overview: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-table-upcoming: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/appointments-table-upcoming: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-table-upcoming: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-table-upcoming: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-table-upcoming: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-table-upcoming: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-table-upcoming: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-table-past: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/appointments-table-past: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-table-past: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-table-past: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-table-past: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-table-past: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-table-past: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-calendar-upcoming: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/appointments-calendar-upcoming: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-calendar-upcoming: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-calendar-upcoming: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-calendar-upcoming: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-calendar-upcoming: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-calendar-upcoming: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-calendar-past: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/appointments-calendar-past: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-calendar-past: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-calendar-past: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-calendar-past: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/appointments-calendar-past: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/appointments-calendar-past: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/vaccinations: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/vaccinations: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/vaccinations: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/vaccinations: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/vaccinations: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/vaccinations: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/vaccinations: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/records: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/records: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/records: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/records: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/records: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/records: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/records: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/journal: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/journal: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/journal: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/journal: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/journal: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/journal: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/journal: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/profile: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/light/profile: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/profile: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/profile: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/light/profile: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/light/profile: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": [
+        {
+          "testid": "settings-sample-toggle",
+          "label": "Sample data",
+          "box": {
+            "left": 32,
+            "top": 1317,
+            "right": 64,
+            "bottom": 1335.4,
+            "width": 32,
+            "height": 18.4
+          },
+          "rowHeight": 94.4
+        }
+      ]
+    },
+    {
+      "name": "390/light/profile: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/home: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/home: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/home: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/home: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/home: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/home: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/home: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/pets: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/pets: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/pets: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/pets: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/pets: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/pets: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/pets: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/pet-overview: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/pet-overview: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/pet-overview: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/pet-overview: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/pet-overview: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/pet-overview: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/pet-overview: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-table-upcoming: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/appointments-table-upcoming: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-table-upcoming: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-table-upcoming: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-table-upcoming: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-table-upcoming: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-table-upcoming: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-table-past: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/appointments-table-past: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-table-past: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-table-past: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-table-past: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-table-past: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-table-past: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-calendar-upcoming: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/appointments-calendar-upcoming: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-calendar-upcoming: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-calendar-upcoming: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-calendar-upcoming: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-calendar-upcoming: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-calendar-upcoming: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-calendar-past: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/appointments-calendar-past: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-calendar-past: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-calendar-past: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-calendar-past: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/appointments-calendar-past: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/appointments-calendar-past: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/vaccinations: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/vaccinations: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/vaccinations: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/vaccinations: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/vaccinations: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/vaccinations: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/vaccinations: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/records: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/records: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/records: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/records: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/records: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/records: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/records: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/journal: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/journal: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/journal: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/journal: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/journal: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/journal: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/journal: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/profile: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "390/dark/profile: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/profile: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/profile: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "390/dark/profile: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "390/dark/profile: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": [
+        {
+          "testid": "settings-sample-toggle",
+          "label": "Sample data",
+          "box": {
+            "left": 32,
+            "top": 1317,
+            "right": 64,
+            "bottom": 1335.4,
+            "width": 32,
+            "height": 18.4
+          },
+          "rowHeight": 94.4
+        }
+      ]
+    },
+    {
+      "name": "390/dark/profile: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/home: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/home: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/home: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/home: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/home: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/home: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/home: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/pets: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/pets: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/pets: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/pets: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/pets: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/pets: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/pets: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/pet-overview: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/pet-overview: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/pet-overview: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/pet-overview: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/pet-overview: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/pet-overview: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/pet-overview: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-table-upcoming: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/appointments-table-upcoming: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-table-upcoming: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-table-upcoming: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-table-upcoming: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-table-upcoming: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-table-upcoming: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-table-past: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/appointments-table-past: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-table-past: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-table-past: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-table-past: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-table-past: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-table-past: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-calendar-upcoming: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/appointments-calendar-upcoming: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-calendar-upcoming: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-calendar-upcoming: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-calendar-upcoming: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-calendar-upcoming: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-calendar-upcoming: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-calendar-past: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/appointments-calendar-past: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-calendar-past: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-calendar-past: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-calendar-past: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/appointments-calendar-past: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/appointments-calendar-past: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/vaccinations: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/vaccinations: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/vaccinations: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/vaccinations: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/vaccinations: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/vaccinations: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/vaccinations: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/records: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/records: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/records: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/records: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/records: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/records: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/records: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/journal: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/journal: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/journal: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/journal: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/journal: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/journal: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/journal: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/profile: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/light/profile: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/profile: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/profile: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/light/profile: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/light/profile: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": [
+        {
+          "testid": "settings-sample-toggle",
+          "label": "Sample data",
+          "box": {
+            "left": 32,
+            "top": 1317,
+            "right": 64,
+            "bottom": 1335.4,
+            "width": 32,
+            "height": 18.4
+          },
+          "rowHeight": 94.4
+        }
+      ]
+    },
+    {
+      "name": "360/light/profile: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/home: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/home: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/home: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/home: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/home: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/home: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/home: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/pets: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/pets: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/pets: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/pets: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/pets: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/pets: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/pets: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/pet-overview: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/pet-overview: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/pet-overview: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/pet-overview: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/pet-overview: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/pet-overview: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/pet-overview: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-table-upcoming: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/appointments-table-upcoming: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-table-upcoming: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-table-upcoming: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-table-upcoming: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-table-upcoming: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-table-upcoming: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-table-past: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/appointments-table-past: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-table-past: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-table-past: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-table-past: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-table-past: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-table-past: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-calendar-upcoming: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/appointments-calendar-upcoming: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-calendar-upcoming: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-calendar-upcoming: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-calendar-upcoming: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-calendar-upcoming: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-calendar-upcoming: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-calendar-past: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/appointments-calendar-past: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-calendar-past: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-calendar-past: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-calendar-past: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/appointments-calendar-past: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/appointments-calendar-past: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/vaccinations: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/vaccinations: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/vaccinations: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/vaccinations: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/vaccinations: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/vaccinations: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/vaccinations: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/records: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/records: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/records: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/records: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/records: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/records: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/records: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/journal: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/journal: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/journal: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/journal: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/journal: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/journal: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/journal: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/profile: mobile shell, no band/rail",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 744,
+          "bottom": 800,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 56
+        },
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "360/dark/profile: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/profile: zero pane overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/profile: no clipped control",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "360/dark/profile: tab labels unclipped",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "360/dark/profile: only the documented switch is a sub-44 control",
+      "pass": true,
+      "detail": [
+        {
+          "testid": "settings-sample-toggle",
+          "label": "Sample data",
+          "box": {
+            "left": 32,
+            "top": 1317,
+            "right": 64,
+            "bottom": 1335.4,
+            "width": 32,
+            "height": 18.4
+          },
+          "rowHeight": 94.4
+        }
+      ]
+    },
+    {
+      "name": "360/dark/profile: every visible control ≥44×44",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "shell: top bar 52 / tab bar 56",
+      "pass": true,
+      "detail": {
+        "topBar": {
+          "top": 0,
+          "bottom": 52,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 52
+        },
+        "tabBar": {
+          "top": 788,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 56
+        }
+      }
+    },
+    {
+      "name": "shell: no band or rail on phone",
+      "pass": true,
+      "detail": {
+        "appHeader": 0,
+        "rail": 0
+      }
+    },
+    {
+      "name": "tabs: mobile-tab-appointments → /appointments + exactly one aria-current",
+      "pass": true,
+      "detail": {
+        "url": "/appointments",
+        "state": {
+          "topBar": {
+            "top": 0,
+            "bottom": 52,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 52
+          },
+          "tabBar": {
+            "top": 788,
+            "bottom": 844,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 56
+          },
+          "band": 1,
+          "rail": 0,
+          "appHeader": 0,
+          "currentTab": "mobile-tab-appointments",
+          "currentTabs": 1,
+          "scopeLabel": "Household",
+          "docOverflow": 0,
+          "paneOverflow": 0
+        }
+      }
+    },
+    {
+      "name": "tabs: mobile-tab-vaccinations → /vaccinations + exactly one aria-current",
+      "pass": true,
+      "detail": {
+        "url": "/vaccinations",
+        "state": {
+          "topBar": {
+            "top": 0,
+            "bottom": 52,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 52
+          },
+          "tabBar": {
+            "top": 788,
+            "bottom": 844,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 56
+          },
+          "band": 1,
+          "rail": 0,
+          "appHeader": 0,
+          "currentTab": "mobile-tab-vaccinations",
+          "currentTabs": 1,
+          "scopeLabel": "Household",
+          "docOverflow": 0,
+          "paneOverflow": 0
+        }
+      }
+    },
+    {
+      "name": "tabs: mobile-tab-records → /records + exactly one aria-current",
+      "pass": true,
+      "detail": {
+        "url": "/records",
+        "state": {
+          "topBar": {
+            "top": 0,
+            "bottom": 52,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 52
+          },
+          "tabBar": {
+            "top": 788,
+            "bottom": 844,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 56
+          },
+          "band": 1,
+          "rail": 0,
+          "appHeader": 0,
+          "currentTab": "mobile-tab-records",
+          "currentTabs": 1,
+          "scopeLabel": "Household",
+          "docOverflow": 0,
+          "paneOverflow": 0
+        }
+      }
+    },
+    {
+      "name": "tabs: mobile-tab-journal → /journal + exactly one aria-current",
+      "pass": true,
+      "detail": {
+        "url": "/journal",
+        "state": {
+          "topBar": {
+            "top": 0,
+            "bottom": 52,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 52
+          },
+          "tabBar": {
+            "top": 788,
+            "bottom": 844,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 56
+          },
+          "band": 1,
+          "rail": 0,
+          "appHeader": 0,
+          "currentTab": "mobile-tab-journal",
+          "currentTabs": 1,
+          "scopeLabel": "Household",
+          "docOverflow": 0,
+          "paneOverflow": 0
+        }
+      }
+    },
+    {
+      "name": "tabs: mobile-tab-home → / + exactly one aria-current",
+      "pass": true,
+      "detail": {
+        "url": "/",
+        "state": {
+          "topBar": {
+            "top": 0,
+            "bottom": 52,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 52
+          },
+          "tabBar": {
+            "top": 788,
+            "bottom": 844,
+            "left": 0,
+            "right": 390,
+            "width": 390,
+            "height": 56
+          },
+          "band": 1,
+          "rail": 0,
+          "appHeader": 0,
+          "currentTab": "mobile-tab-home",
+          "currentTabs": 1,
+          "scopeLabel": "Household",
+          "docOverflow": 0,
+          "paneOverflow": 0
+        }
+      }
+    },
+    {
+      "name": "shell: household tab badges match the desktop band",
+      "pass": true,
+      "detail": {
+        "mobile": {
+          "nav-badge-appointments": "6",
+          "nav-badge-vaccinations": "2"
+        },
+        "desktop": {
+          "nav-badge-appointments": "6",
+          "nav-badge-vaccinations": "2"
+        }
+      }
+    },
+    {
+      "name": "shell: pet tab badges match the desktop band",
+      "pass": true,
+      "detail": {
+        "mobile": {
+          "nav-badge-appointments": "3",
+          "nav-badge-vaccinations": "1"
+        },
+        "desktop": {
+          "nav-badge-appointments": "3",
+          "nav-badge-vaccinations": "1"
+        }
+      }
+    },
+    {
+      "name": "scope: pet → Household keeps the section",
+      "pass": true,
+      "detail": "/vaccinations"
+    },
+    {
+      "name": "scope: Household → pet keeps the section",
+      "pass": true,
+      "detail": "/pets/audit-pet-bella/vaccinations"
+    },
+    {
+      "name": "scope: Back returns to the previous scope",
+      "pass": true,
+      "detail": "/vaccinations"
+    },
+    {
+      "name": "shell: top-bar theme toggle flips in one click",
+      "pass": true,
+      "detail": {
+        "themeBefore": false,
+        "themeAfter": true
+      }
+    },
+    {
+      "name": "home 390: four cards in plan order (tops strictly increasing)",
+      "pass": true,
+      "detail": [
+        {
+          "id": "next-appointments",
+          "box": {
+            "top": 563,
+            "bottom": 896,
+            "left": 16,
+            "width": 358
+          }
+        },
+        {
+          "id": "home-calendar",
+          "box": {
+            "top": 912,
+            "bottom": 1304,
+            "left": 16,
+            "width": 358
+          }
+        },
+        {
+          "id": "attention-rail",
+          "box": {
+            "top": 1328,
+            "bottom": 1519,
+            "left": 16,
+            "width": 358
+          }
+        },
+        {
+          "id": "recent-journal",
+          "box": {
+            "top": 1535,
+            "bottom": 1683,
+            "left": 16,
+            "width": 358
+          }
+        }
+      ]
+    },
+    {
+      "name": "home 390: all four strip captions present and unclipped",
+      "pass": true,
+      "detail": [
+        {
+          "testid": "counter-pets-detail",
+          "text": "Pets in the household",
+          "scrollWidth": 146,
+          "clientWidth": 146,
+          "height": 16
+        },
+        {
+          "testid": "counter-overdue-detail",
+          "text": "Pets with a past-due dose",
+          "scrollWidth": 145,
+          "clientWidth": 145,
+          "height": 32
+        },
+        {
+          "testid": "counter-due-soon-detail",
+          "text": "Pets due within the 30-day window",
+          "scrollWidth": 146,
+          "clientWidth": 146,
+          "height": 32
+        },
+        {
+          "testid": "counter-visits-detail",
+          "text": "Visits booked Mon–Sun",
+          "scrollWidth": 145,
+          "clientWidth": 145,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "name": "home 390: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "home 390: calendar marks 6 days and the chip says 6",
+      "pass": true,
+      "detail": {
+        "dots": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "chip": "6"
+      }
+    },
+    {
+      "name": "home 390: marked day → filtered Appointments",
+      "pass": true,
+      "detail": {
+        "day": "2026-12-05",
+        "filtered": {
+          "cards": 1,
+          "chip": "05 Dec 2026Clear selected day"
+        }
+      }
+    },
+    {
+      "name": "home 390: Back returns Home",
+      "pass": true,
+      "detail": "http://127.0.0.1:4661/"
+    },
+    {
+      "name": "home 360: four cards in plan order (tops strictly increasing)",
+      "pass": true,
+      "detail": [
+        {
+          "id": "next-appointments",
+          "box": {
+            "top": 563,
+            "bottom": 896,
+            "left": 16,
+            "width": 328
+          }
+        },
+        {
+          "id": "home-calendar",
+          "box": {
+            "top": 912,
+            "bottom": 1304,
+            "left": 16,
+            "width": 328
+          }
+        },
+        {
+          "id": "attention-rail",
+          "box": {
+            "top": 1328,
+            "bottom": 1519,
+            "left": 16,
+            "width": 328
+          }
+        },
+        {
+          "id": "recent-journal",
+          "box": {
+            "top": 1535,
+            "bottom": 1683,
+            "left": 16,
+            "width": 328
+          }
+        }
+      ]
+    },
+    {
+      "name": "home 360: all four strip captions present and unclipped",
+      "pass": true,
+      "detail": [
+        {
+          "testid": "counter-pets-detail",
+          "text": "Pets in the household",
+          "scrollWidth": 131,
+          "clientWidth": 131,
+          "height": 16
+        },
+        {
+          "testid": "counter-overdue-detail",
+          "text": "Pets with a past-due dose",
+          "scrollWidth": 130,
+          "clientWidth": 130,
+          "height": 32
+        },
+        {
+          "testid": "counter-due-soon-detail",
+          "text": "Pets due within the 30-day window",
+          "scrollWidth": 131,
+          "clientWidth": 131,
+          "height": 32
+        },
+        {
+          "testid": "counter-visits-detail",
+          "text": "Visits booked Mon–Sun",
+          "scrollWidth": 130,
+          "clientWidth": 130,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "home 360: zero horizontal document scroll",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "home 360: calendar marks 6 days and the chip says 6",
+      "pass": true,
+      "detail": {
+        "dots": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "chip": "6"
+      }
+    },
+    {
+      "name": "home 360: marked day → filtered Appointments",
+      "pass": true,
+      "detail": {
+        "day": "2026-12-05",
+        "filtered": {
+          "cards": 1,
+          "chip": "05 Dec 2026Clear selected day"
+        }
+      }
+    },
+    {
+      "name": "home 360: Back returns Home",
+      "pass": true,
+      "detail": "http://127.0.0.1:4661/"
+    },
+    {
+      "name": "lists: vaccination card count = desktop rows",
+      "pass": true,
+      "detail": {
+        "mobile": 2,
+        "desktop": 2
+      }
+    },
+    {
+      "name": "lists: appointment card count = desktop rows",
+      "pass": true,
+      "detail": {
+        "mobile": 6,
+        "desktop": 6
+      }
+    },
+    {
+      "name": "lists: record card count = desktop rows",
+      "pass": true,
+      "detail": {
+        "mobile": 4,
+        "desktop": 4
+      }
+    },
+    {
+      "name": "flow: vaccination card opens a full-width sheet",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "height": 370,
+        "viewport": 390
+      }
+    },
+    {
+      "name": "flow: edit dose saves and the card reads Up to date",
+      "pass": true,
+      "detail": "BellaRabiesUp to dateGiven30 Oct 2025→Next due08 Jan 2028Manage"
+    },
+    {
+      "name": "flow: booking a visit adds a card",
+      "pass": true,
+      "detail": {
+        "beforeBook": 6,
+        "afterBook": 7
+      }
+    },
+    {
+      "name": "flow: adding a record adds a card",
+      "pass": true,
+      "detail": {
+        "beforeRecord": 4,
+        "afterRecord": 5
+      }
+    }
+  ],
+  "summary": {
+    "total": 340,
+    "passed": 340,
+    "failed": []
+  }
+}

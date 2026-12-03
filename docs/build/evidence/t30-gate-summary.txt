@@ -1,0 +1,7 @@
+typecheck exit=0 seconds=2
+lint exit=0 seconds=0
+format exit=0 seconds=1
+vitest exit=0 seconds=40
+build exit=0 seconds=3
+playwright exit=0 seconds=299
+done

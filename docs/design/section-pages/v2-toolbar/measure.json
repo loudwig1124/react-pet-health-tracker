@@ -1,0 +1,2091 @@
+{
+  "variant": "v2-unified-toolbar",
+  "generatedAt": "2026-12-03T07:41:33.521Z",
+  "source": "docs/design/section-pages/v2-toolbar/index.html (rendered from file://)",
+  "deviceScaleFactor": 1,
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "floor": {
+      "width": 1024,
+      "height": 768
+    }
+  },
+  "reference": {
+    "frames": [
+      "docs/build/shots/t24-pet-section-1440-light.png",
+      "docs/build/shots/t24-pet-section-1440-dark.png",
+      "docs/build/shots/t24-band-1024-both-badges-light.png"
+    ],
+    "note": "Numbers read off the shipped PNGs above; they are the \"before\" side of the deltas.",
+    "current": {
+      "bandBottomY": 76,
+      "contentTopY": 100,
+      "contentLeftX": {
+        "1024": 272,
+        "1440": 304
+      },
+      "contentRightX": {
+        "1024": 1000,
+        "1440": 1416
+      },
+      "primaryActionRect": {
+        "left": 1267,
+        "top": 100,
+        "right": 1416,
+        "bottom": 132
+      },
+      "filterLabelTopY": 157,
+      "filterSelectRect": {
+        "left": 304,
+        "top": 174,
+        "right": 429,
+        "bottom": 205
+      },
+      "countInkRect": {
+        "left": 1254,
+        "top": 192,
+        "right": 1415,
+        "bottom": 204
+      },
+      "tableTopY": {
+        "1024": 230,
+        "1440": 230
+      },
+      "headerStackPx": {
+        "1024": 130,
+        "1440": 130
+      }
+    }
+  },
+  "summary": {
+    "bandBottomY": 76,
+    "toolbarHeightPx": {
+      "1024": 72,
+      "1440": 48
+    },
+    "toolbarHeightAppointmentsPx": {
+      "1024": 48,
+      "1440": 48
+    },
+    "tableTopY": {
+      "1024": {
+        "vaccinations": 196,
+        "appointments": 172
+      },
+      "1440": {
+        "vaccinations": 172,
+        "appointments": 172
+      }
+    },
+    "singleRowAt1440": true,
+    "wrappedAt1024": true,
+    "wrappedAppointmentsAt1024": false,
+    "tableTopGainPx": {
+      "vaccinations": {
+        "1024": 34,
+        "1440": 58
+      },
+      "appointments": {
+        "1024": 58,
+        "1440": 58
+      }
+    },
+    "headerStackAfterPx": {
+      "vaccinations": {
+        "1024": 96,
+        "1440": 72
+      },
+      "appointments": {
+        "1024": 72,
+        "1440": 72
+      }
+    },
+    "countRightShiftPx": {
+      "oldRightX": 1415,
+      "newRightX": 978.45,
+      "shift": 436.55
+    },
+    "wrapPolicy": {
+      "vaccinationsOptIn": true,
+      "appointmentsOptIn": false,
+      "vaccinationsOneRowDemandPx": 847.88,
+      "vaccinationsColumnPx": 728,
+      "appointmentsOneRowDemandPx": 629.45,
+      "appointmentsColumnPx": 728,
+      "tableOverflowPx": {
+        "vaccinations-1440-light": 0,
+        "vaccinations-1440-dark": 0,
+        "vaccinations-1024-light": 0,
+        "appointments-1440-light": 0,
+        "appointments-1440-dark": 0,
+        "appointments-1024-light": 0
+      },
+      "breakpointPx": 1180,
+      "why": "Vaccinations row needs 847.88px > 728px column, so it takes the two-line masthead; Appointments needs 629.45px < 728px, so the tabs and the count stay on one line."
+    },
+    "actionRightAlignsWithTable": {
+      "vaccinations-1440-light": true,
+      "vaccinations-1440-dark": true,
+      "vaccinations-1024-light": true,
+      "appointments-1440-light": true,
+      "appointments-1440-dark": true,
+      "appointments-1024-light": true
+    },
+    "countRightAlignsWithTable": {
+      "vaccinations-1440-light": false,
+      "vaccinations-1440-dark": false,
+      "vaccinations-1024-light": true,
+      "appointments-1440-light": false,
+      "appointments-1440-dark": false,
+      "appointments-1024-light": false
+    },
+    "overlaps": {
+      "vaccinations-1440-light": 0,
+      "vaccinations-1440-dark": 0,
+      "vaccinations-1024-light": 0,
+      "appointments-1440-light": 0,
+      "appointments-1440-dark": 0,
+      "appointments-1024-light": 0
+    },
+    "horizontalOverflow": {
+      "vaccinations-1440-light": 0,
+      "vaccinations-1440-dark": 0,
+      "vaccinations-1024-light": 0,
+      "appointments-1440-light": 0,
+      "appointments-1440-dark": 0,
+      "appointments-1024-light": 0
+    }
+  },
+  "states": {
+    "vaccinations-1440-light": {
+      "page": "vaccinations",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "devicePixelRatio": 1,
+      "band": {
+        "rect": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76
+        },
+        "bottom": 76,
+        "borderBottomPx": 1
+      },
+      "content": {
+        "left": 280,
+        "top": 76,
+        "right": 1440,
+        "bottom": 613.5,
+        "width": 1160,
+        "height": 537.5
+      },
+      "contentColumn": {
+        "left": 304,
+        "right": 1416,
+        "width": 1112
+      },
+      "toolbar": {
+        "rect": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 148,
+          "width": 1112,
+          "height": 48
+        },
+        "height": 48,
+        "display": "grid",
+        "gridTemplateAreas": "\"title controls count action\"",
+        "columnGap": 24,
+        "rowGap": 8,
+        "rowCount": 1,
+        "rowCenters": [
+          124
+        ],
+        "rows": [
+          {
+            "row": 1,
+            "centerY": 124,
+            "items": [
+              "title",
+              "controls",
+              "count",
+              "action"
+            ],
+            "itemRects": {
+              "title": {
+                "left": 304,
+                "top": 112,
+                "right": 405.77,
+                "bottom": 136,
+                "width": 101.77,
+                "height": 24
+              },
+              "controls": {
+                "left": 429.77,
+                "top": 108,
+                "right": 792.42,
+                "bottom": 140,
+                "width": 362.66,
+                "height": 32
+              },
+              "count": {
+                "left": 816.42,
+                "top": 115,
+                "right": 978.45,
+                "bottom": 133,
+                "width": 162.03,
+                "height": 18
+              },
+              "action": {
+                "left": 1266.58,
+                "top": 108,
+                "right": 1416,
+                "bottom": 140,
+                "width": 149.42,
+                "height": 32
+              }
+            },
+            "horizontalGapsPx": [
+              {
+                "between": [
+                  "title",
+                  "controls"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "controls",
+                  "count"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "count",
+                  "action"
+                ],
+                "px": 288.13
+              }
+            ]
+          }
+        ],
+        "oneRowDemandPx": 847.88,
+        "columnWidthPx": 1112,
+        "shortfallPx": -264.12
+      },
+      "title": {
+        "text": "Vaccinations",
+        "rect": {
+          "left": 304,
+          "top": 112,
+          "right": 405.77,
+          "bottom": 136,
+          "width": 101.77,
+          "height": 24
+        },
+        "font-size": "17px",
+        "line-height": "24px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "color": "rgb(27, 26, 24)"
+      },
+      "controls": {
+        "rect": {
+          "left": 429.77,
+          "top": 108,
+          "right": 792.42,
+          "bottom": 140,
+          "width": 362.66,
+          "height": 32
+        },
+        "gapPx": 16,
+        "items": [
+          {
+            "kind": "filter",
+            "name": "Status",
+            "labelRect": {
+              "left": 429.77,
+              "top": 116,
+              "right": 466.05,
+              "bottom": 132,
+              "width": 36.28,
+              "height": 16
+            },
+            "rect": {
+              "left": 474.05,
+              "top": 108,
+              "right": 593.05,
+              "bottom": 140,
+              "width": 119,
+              "height": 32
+            },
+            "value": "All statuses",
+            "font-size": "14px",
+            "line-height": "20px",
+            "border-color": "rgb(236, 231, 225)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "color": "rgb(27, 26, 24)"
+          },
+          {
+            "kind": "filter",
+            "name": "Vaccine",
+            "labelRect": {
+              "left": 609.05,
+              "top": 116,
+              "right": 653.42,
+              "bottom": 132,
+              "width": 44.38,
+              "height": 16
+            },
+            "rect": {
+              "left": 661.42,
+              "top": 108,
+              "right": 792.42,
+              "bottom": 140,
+              "width": 131,
+              "height": 32
+            },
+            "value": "All vaccines",
+            "font-size": "14px",
+            "line-height": "20px",
+            "border-color": "rgb(236, 231, 225)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "color": "rgb(27, 26, 24)"
+          }
+        ]
+      },
+      "count": {
+        "text": "8 doses · 1 pet · 1 overdue",
+        "rect": {
+          "left": 816.42,
+          "top": 115,
+          "right": 978.45,
+          "bottom": 133,
+          "width": 162.03,
+          "height": 18
+        },
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgb(107, 102, 96)",
+        "font-variant-numeric": "tabular-nums"
+      },
+      "action": {
+        "label": "Add vaccination",
+        "rect": {
+          "left": 1266.58,
+          "top": 108,
+          "right": 1416,
+          "bottom": 140,
+          "width": 149.42,
+          "height": 32
+        },
+        "button": {
+          "rect": {
+            "left": 1266.58,
+            "top": 108,
+            "right": 1416,
+            "bottom": 140,
+            "width": 149.42,
+            "height": 32
+          },
+          "font-size": "14px",
+          "line-height": "20px",
+          "background-color": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)",
+          "border-radius": "10px"
+        }
+      },
+      "table": {
+        "rect": {
+          "left": 304,
+          "top": 172,
+          "right": 1416,
+          "bottom": 573.5,
+          "width": 1112,
+          "height": 401.5
+        },
+        "top": 172,
+        "right": 1416,
+        "tableWidth": 1110,
+        "header": {
+          "left": 305,
+          "top": 173,
+          "right": 1415,
+          "bottom": 213,
+          "width": 1110,
+          "height": 40
+        },
+        "firstRow": {
+          "left": 305,
+          "top": 213,
+          "right": 1415,
+          "bottom": 258,
+          "width": 1110,
+          "height": 45
+        },
+        "rowCount": 8,
+        "scroll": {
+          "scrollWidth": 1110,
+          "clientWidth": 1110,
+          "overflowPx": 0
+        },
+        "border-radius": "16px",
+        "border-color": "rgb(236, 231, 225)",
+        "background-color": "rgb(255, 255, 255)"
+      },
+      "gaps": {
+        "bandToToolbarPx": 24,
+        "toolbarToTablePx": 24,
+        "rowGapPx": 0,
+        "titleToActionPx": 860.81,
+        "actionToColumnRightPx": 0,
+        "countToColumnRightPx": 437.55,
+        "tableToColumnRightPx": 0,
+        "titleToColumnLeftPx": 0,
+        "tableToColumnLeftPx": 0
+      },
+      "countPetFragmentPx": 38.92,
+      "captionCutPx": 96.66,
+      "oneRowDemandAfterPetCutPx": 808.96,
+      "oneRowDemandAfterPetAndCaptionCutPx": 712.3,
+      "overlaps": [],
+      "horizontalOverflowPx": 0,
+      "externalRequests": []
+    },
+    "vaccinations-1440-dark": {
+      "page": "vaccinations",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "devicePixelRatio": 1,
+      "band": {
+        "rect": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76
+        },
+        "bottom": 76,
+        "borderBottomPx": 1
+      },
+      "content": {
+        "left": 280,
+        "top": 76,
+        "right": 1440,
+        "bottom": 613.5,
+        "width": 1160,
+        "height": 537.5
+      },
+      "contentColumn": {
+        "left": 304,
+        "right": 1416,
+        "width": 1112
+      },
+      "toolbar": {
+        "rect": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 148,
+          "width": 1112,
+          "height": 48
+        },
+        "height": 48,
+        "display": "grid",
+        "gridTemplateAreas": "\"title controls count action\"",
+        "columnGap": 24,
+        "rowGap": 8,
+        "rowCount": 1,
+        "rowCenters": [
+          124
+        ],
+        "rows": [
+          {
+            "row": 1,
+            "centerY": 124,
+            "items": [
+              "title",
+              "controls",
+              "count",
+              "action"
+            ],
+            "itemRects": {
+              "title": {
+                "left": 304,
+                "top": 112,
+                "right": 405.77,
+                "bottom": 136,
+                "width": 101.77,
+                "height": 24
+              },
+              "controls": {
+                "left": 429.77,
+                "top": 108,
+                "right": 792.42,
+                "bottom": 140,
+                "width": 362.66,
+                "height": 32
+              },
+              "count": {
+                "left": 816.42,
+                "top": 115,
+                "right": 978.45,
+                "bottom": 133,
+                "width": 162.03,
+                "height": 18
+              },
+              "action": {
+                "left": 1266.58,
+                "top": 108,
+                "right": 1416,
+                "bottom": 140,
+                "width": 149.42,
+                "height": 32
+              }
+            },
+            "horizontalGapsPx": [
+              {
+                "between": [
+                  "title",
+                  "controls"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "controls",
+                  "count"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "count",
+                  "action"
+                ],
+                "px": 288.13
+              }
+            ]
+          }
+        ],
+        "oneRowDemandPx": 847.88,
+        "columnWidthPx": 1112,
+        "shortfallPx": -264.12
+      },
+      "title": {
+        "text": "Vaccinations",
+        "rect": {
+          "left": 304,
+          "top": 112,
+          "right": 405.77,
+          "bottom": 136,
+          "width": 101.77,
+          "height": 24
+        },
+        "font-size": "17px",
+        "line-height": "24px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "color": "rgb(244, 241, 236)"
+      },
+      "controls": {
+        "rect": {
+          "left": 429.77,
+          "top": 108,
+          "right": 792.42,
+          "bottom": 140,
+          "width": 362.66,
+          "height": 32
+        },
+        "gapPx": 16,
+        "items": [
+          {
+            "kind": "filter",
+            "name": "Status",
+            "labelRect": {
+              "left": 429.77,
+              "top": 116,
+              "right": 466.05,
+              "bottom": 132,
+              "width": 36.28,
+              "height": 16
+            },
+            "rect": {
+              "left": 474.05,
+              "top": 108,
+              "right": 593.05,
+              "bottom": 140,
+              "width": 119,
+              "height": 32
+            },
+            "value": "All statuses",
+            "font-size": "14px",
+            "line-height": "20px",
+            "border-color": "rgb(46, 52, 58)",
+            "background-color": "color(srgb 0.180392 0.203922 0.227451 / 0.3)",
+            "color": "rgb(244, 241, 236)"
+          },
+          {
+            "kind": "filter",
+            "name": "Vaccine",
+            "labelRect": {
+              "left": 609.05,
+              "top": 116,
+              "right": 653.42,
+              "bottom": 132,
+              "width": 44.38,
+              "height": 16
+            },
+            "rect": {
+              "left": 661.42,
+              "top": 108,
+              "right": 792.42,
+              "bottom": 140,
+              "width": 131,
+              "height": 32
+            },
+            "value": "All vaccines",
+            "font-size": "14px",
+            "line-height": "20px",
+            "border-color": "rgb(46, 52, 58)",
+            "background-color": "color(srgb 0.180392 0.203922 0.227451 / 0.3)",
+            "color": "rgb(244, 241, 236)"
+          }
+        ]
+      },
+      "count": {
+        "text": "8 doses · 1 pet · 1 overdue",
+        "rect": {
+          "left": 816.42,
+          "top": 115,
+          "right": 978.45,
+          "bottom": 133,
+          "width": 162.03,
+          "height": 18
+        },
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgb(169, 163, 155)",
+        "font-variant-numeric": "tabular-nums"
+      },
+      "action": {
+        "label": "Add vaccination",
+        "rect": {
+          "left": 1266.58,
+          "top": 108,
+          "right": 1416,
+          "bottom": 140,
+          "width": 149.42,
+          "height": 32
+        },
+        "button": {
+          "rect": {
+            "left": 1266.58,
+            "top": 108,
+            "right": 1416,
+            "bottom": 140,
+            "width": 149.42,
+            "height": 32
+          },
+          "font-size": "14px",
+          "line-height": "20px",
+          "background-color": "rgb(87, 199, 182)",
+          "color": "rgb(13, 17, 19)",
+          "border-radius": "10px"
+        }
+      },
+      "table": {
+        "rect": {
+          "left": 304,
+          "top": 172,
+          "right": 1416,
+          "bottom": 573.5,
+          "width": 1112,
+          "height": 401.5
+        },
+        "top": 172,
+        "right": 1416,
+        "tableWidth": 1110,
+        "header": {
+          "left": 305,
+          "top": 173,
+          "right": 1415,
+          "bottom": 213,
+          "width": 1110,
+          "height": 40
+        },
+        "firstRow": {
+          "left": 305,
+          "top": 213,
+          "right": 1415,
+          "bottom": 258,
+          "width": 1110,
+          "height": 45
+        },
+        "rowCount": 8,
+        "scroll": {
+          "scrollWidth": 1110,
+          "clientWidth": 1110,
+          "overflowPx": 0
+        },
+        "border-radius": "16px",
+        "border-color": "rgb(46, 52, 58)",
+        "background-color": "rgb(29, 34, 39)"
+      },
+      "gaps": {
+        "bandToToolbarPx": 24,
+        "toolbarToTablePx": 24,
+        "rowGapPx": 0,
+        "titleToActionPx": 860.81,
+        "actionToColumnRightPx": 0,
+        "countToColumnRightPx": 437.55,
+        "tableToColumnRightPx": 0,
+        "titleToColumnLeftPx": 0,
+        "tableToColumnLeftPx": 0
+      },
+      "countPetFragmentPx": 38.92,
+      "captionCutPx": 96.66,
+      "oneRowDemandAfterPetCutPx": 808.96,
+      "oneRowDemandAfterPetAndCaptionCutPx": 712.3,
+      "overlaps": [],
+      "horizontalOverflowPx": 0,
+      "externalRequests": []
+    },
+    "vaccinations-1024-light": {
+      "page": "vaccinations",
+      "theme": "light",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "devicePixelRatio": 1,
+      "band": {
+        "rect": {
+          "left": 248,
+          "top": 0,
+          "right": 1024,
+          "bottom": 76,
+          "width": 776,
+          "height": 76
+        },
+        "bottom": 76,
+        "borderBottomPx": 1
+      },
+      "content": {
+        "left": 248,
+        "top": 76,
+        "right": 1024,
+        "bottom": 637.5,
+        "width": 776,
+        "height": 561.5
+      },
+      "contentColumn": {
+        "left": 272,
+        "right": 1000,
+        "width": 728
+      },
+      "toolbar": {
+        "rect": {
+          "left": 272,
+          "top": 100,
+          "right": 1000,
+          "bottom": 172,
+          "width": 728,
+          "height": 72
+        },
+        "height": 72,
+        "display": "grid",
+        "gridTemplateAreas": "\"title action\" \"controls count\"",
+        "columnGap": 24,
+        "rowGap": 8,
+        "rowCount": 2,
+        "rowCenters": [
+          116,
+          156
+        ],
+        "rows": [
+          {
+            "row": 1,
+            "centerY": 116,
+            "items": [
+              "title",
+              "action"
+            ],
+            "itemRects": {
+              "title": {
+                "left": 272,
+                "top": 104,
+                "right": 373.77,
+                "bottom": 128,
+                "width": 101.77,
+                "height": 24
+              },
+              "action": {
+                "left": 850.58,
+                "top": 100,
+                "right": 1000,
+                "bottom": 132,
+                "width": 149.42,
+                "height": 32
+              }
+            },
+            "horizontalGapsPx": [
+              {
+                "between": [
+                  "title",
+                  "action"
+                ],
+                "px": 476.81
+              }
+            ]
+          },
+          {
+            "row": 2,
+            "centerY": 156,
+            "items": [
+              "controls",
+              "count"
+            ],
+            "itemRects": {
+              "controls": {
+                "left": 272,
+                "top": 140,
+                "right": 634.66,
+                "bottom": 172,
+                "width": 362.66,
+                "height": 32
+              },
+              "count": {
+                "left": 837.97,
+                "top": 147,
+                "right": 1000,
+                "bottom": 165,
+                "width": 162.03,
+                "height": 18
+              }
+            },
+            "horizontalGapsPx": [
+              {
+                "between": [
+                  "controls",
+                  "count"
+                ],
+                "px": 203.31
+              }
+            ]
+          }
+        ],
+        "oneRowDemandPx": 847.88,
+        "columnWidthPx": 728,
+        "shortfallPx": 119.88
+      },
+      "title": {
+        "text": "Vaccinations",
+        "rect": {
+          "left": 272,
+          "top": 104,
+          "right": 373.77,
+          "bottom": 128,
+          "width": 101.77,
+          "height": 24
+        },
+        "font-size": "17px",
+        "line-height": "24px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "color": "rgb(27, 26, 24)"
+      },
+      "controls": {
+        "rect": {
+          "left": 272,
+          "top": 140,
+          "right": 634.66,
+          "bottom": 172,
+          "width": 362.66,
+          "height": 32
+        },
+        "gapPx": 16,
+        "items": [
+          {
+            "kind": "filter",
+            "name": "Status",
+            "labelRect": {
+              "left": 272,
+              "top": 148,
+              "right": 308.28,
+              "bottom": 164,
+              "width": 36.28,
+              "height": 16
+            },
+            "rect": {
+              "left": 316.28,
+              "top": 140,
+              "right": 435.28,
+              "bottom": 172,
+              "width": 119,
+              "height": 32
+            },
+            "value": "All statuses",
+            "font-size": "14px",
+            "line-height": "20px",
+            "border-color": "rgb(236, 231, 225)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "color": "rgb(27, 26, 24)"
+          },
+          {
+            "kind": "filter",
+            "name": "Vaccine",
+            "labelRect": {
+              "left": 451.28,
+              "top": 148,
+              "right": 495.66,
+              "bottom": 164,
+              "width": 44.38,
+              "height": 16
+            },
+            "rect": {
+              "left": 503.66,
+              "top": 140,
+              "right": 634.66,
+              "bottom": 172,
+              "width": 131,
+              "height": 32
+            },
+            "value": "All vaccines",
+            "font-size": "14px",
+            "line-height": "20px",
+            "border-color": "rgb(236, 231, 225)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "color": "rgb(27, 26, 24)"
+          }
+        ]
+      },
+      "count": {
+        "text": "8 doses · 1 pet · 1 overdue",
+        "rect": {
+          "left": 837.97,
+          "top": 147,
+          "right": 1000,
+          "bottom": 165,
+          "width": 162.03,
+          "height": 18
+        },
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgb(107, 102, 96)",
+        "font-variant-numeric": "tabular-nums"
+      },
+      "action": {
+        "label": "Add vaccination",
+        "rect": {
+          "left": 850.58,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 149.42,
+          "height": 32
+        },
+        "button": {
+          "rect": {
+            "left": 850.58,
+            "top": 100,
+            "right": 1000,
+            "bottom": 132,
+            "width": 149.42,
+            "height": 32
+          },
+          "font-size": "14px",
+          "line-height": "20px",
+          "background-color": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)",
+          "border-radius": "10px"
+        }
+      },
+      "table": {
+        "rect": {
+          "left": 272,
+          "top": 196,
+          "right": 1000,
+          "bottom": 597.5,
+          "width": 728,
+          "height": 401.5
+        },
+        "top": 196,
+        "right": 1000,
+        "tableWidth": 726,
+        "header": {
+          "left": 273,
+          "top": 197,
+          "right": 999,
+          "bottom": 237,
+          "width": 726,
+          "height": 40
+        },
+        "firstRow": {
+          "left": 273,
+          "top": 237,
+          "right": 999,
+          "bottom": 282,
+          "width": 726,
+          "height": 45
+        },
+        "rowCount": 8,
+        "scroll": {
+          "scrollWidth": 726,
+          "clientWidth": 726,
+          "overflowPx": 0
+        },
+        "border-radius": "16px",
+        "border-color": "rgb(236, 231, 225)",
+        "background-color": "rgb(255, 255, 255)"
+      },
+      "gaps": {
+        "bandToToolbarPx": 24,
+        "toolbarToTablePx": 24,
+        "rowGapPx": 8,
+        "titleToActionPx": 476.81,
+        "actionToColumnRightPx": 0,
+        "countToColumnRightPx": 0,
+        "tableToColumnRightPx": 0,
+        "titleToColumnLeftPx": 0,
+        "tableToColumnLeftPx": 0
+      },
+      "countPetFragmentPx": 38.92,
+      "captionCutPx": 96.66,
+      "oneRowDemandAfterPetCutPx": 808.96,
+      "oneRowDemandAfterPetAndCaptionCutPx": 712.3,
+      "overlaps": [],
+      "horizontalOverflowPx": 0,
+      "externalRequests": []
+    },
+    "appointments-1440-light": {
+      "page": "appointments",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "devicePixelRatio": 1,
+      "band": {
+        "rect": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76
+        },
+        "bottom": 76,
+        "borderBottomPx": 1
+      },
+      "content": {
+        "left": 280,
+        "top": 76,
+        "right": 1440,
+        "bottom": 298.5,
+        "width": 1160,
+        "height": 222.5
+      },
+      "contentColumn": {
+        "left": 304,
+        "right": 1416,
+        "width": 1112
+      },
+      "toolbar": {
+        "rect": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 148,
+          "width": 1112,
+          "height": 48
+        },
+        "height": 48,
+        "display": "grid",
+        "gridTemplateAreas": "\"title controls count action\"",
+        "columnGap": 24,
+        "rowGap": 8,
+        "rowCount": 1,
+        "rowCenters": [
+          124
+        ],
+        "rows": [
+          {
+            "row": 1,
+            "centerY": 124,
+            "items": [
+              "title",
+              "controls",
+              "count",
+              "action"
+            ],
+            "itemRects": {
+              "title": {
+                "left": 304,
+                "top": 112,
+                "right": 416.67,
+                "bottom": 136,
+                "width": 112.67,
+                "height": 24
+              },
+              "controls": {
+                "left": 440.67,
+                "top": 108,
+                "right": 740.83,
+                "bottom": 140,
+                "width": 300.16,
+                "height": 32
+              },
+              "count": {
+                "left": 764.83,
+                "top": 115,
+                "right": 801.14,
+                "bottom": 133,
+                "width": 36.31,
+                "height": 18
+              },
+              "action": {
+                "left": 1307.69,
+                "top": 108,
+                "right": 1416,
+                "bottom": 140,
+                "width": 108.31,
+                "height": 32
+              }
+            },
+            "horizontalGapsPx": [
+              {
+                "between": [
+                  "title",
+                  "controls"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "controls",
+                  "count"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "count",
+                  "action"
+                ],
+                "px": 506.55
+              }
+            ]
+          }
+        ],
+        "oneRowDemandPx": 629.45,
+        "columnWidthPx": 1112,
+        "shortfallPx": -482.55
+      },
+      "title": {
+        "text": "Appointments",
+        "rect": {
+          "left": 304,
+          "top": 112,
+          "right": 416.67,
+          "bottom": 136,
+          "width": 112.67,
+          "height": 24
+        },
+        "font-size": "17px",
+        "line-height": "24px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "color": "rgb(27, 26, 24)"
+      },
+      "controls": {
+        "rect": {
+          "left": 440.67,
+          "top": 108,
+          "right": 740.83,
+          "bottom": 140,
+          "width": 300.16,
+          "height": 32
+        },
+        "gapPx": 16,
+        "items": [
+          {
+            "kind": "segmented",
+            "name": "Visit status",
+            "rect": {
+              "left": 440.67,
+              "top": 108,
+              "right": 579.08,
+              "bottom": 140,
+              "width": 138.41,
+              "height": 32
+            },
+            "items": [
+              {
+                "label": "Upcoming",
+                "pressed": "true",
+                "rect": {
+                  "left": 440.67,
+                  "top": 108,
+                  "right": 528.19,
+                  "bottom": 140,
+                  "width": 87.52,
+                  "height": 32
+                }
+              },
+              {
+                "label": "Past",
+                "pressed": "false",
+                "rect": {
+                  "left": 530.19,
+                  "top": 108,
+                  "right": 579.08,
+                  "bottom": 140,
+                  "width": 48.89,
+                  "height": 32
+                }
+              }
+            ]
+          },
+          {
+            "kind": "segmented",
+            "name": "View",
+            "rect": {
+              "left": 604.08,
+              "top": 108,
+              "right": 740.83,
+              "bottom": 140,
+              "width": 136.75,
+              "height": 32
+            },
+            "items": [
+              {
+                "label": "Table",
+                "pressed": "true",
+                "rect": {
+                  "left": 604.08,
+                  "top": 108,
+                  "right": 659.48,
+                  "bottom": 140,
+                  "width": 55.41,
+                  "height": 32
+                }
+              },
+              {
+                "label": "Calendar",
+                "pressed": "false",
+                "rect": {
+                  "left": 661.48,
+                  "top": 108,
+                  "right": 740.83,
+                  "bottom": 140,
+                  "width": 79.34,
+                  "height": 32
+                }
+              }
+            ]
+          },
+          {
+            "kind": "divider",
+            "rect": {
+              "left": 591.08,
+              "top": 116,
+              "right": 592.08,
+              "bottom": 132,
+              "width": 1,
+              "height": 16
+            }
+          }
+        ]
+      },
+      "count": {
+        "text": "1 visit",
+        "rect": {
+          "left": 764.83,
+          "top": 115,
+          "right": 801.14,
+          "bottom": 133,
+          "width": 36.31,
+          "height": 18
+        },
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgb(107, 102, 96)",
+        "font-variant-numeric": "tabular-nums"
+      },
+      "action": {
+        "label": "Book visit",
+        "rect": {
+          "left": 1307.69,
+          "top": 108,
+          "right": 1416,
+          "bottom": 140,
+          "width": 108.31,
+          "height": 32
+        },
+        "button": {
+          "rect": {
+            "left": 1307.69,
+            "top": 108,
+            "right": 1416,
+            "bottom": 140,
+            "width": 108.31,
+            "height": 32
+          },
+          "font-size": "14px",
+          "line-height": "20px",
+          "background-color": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)",
+          "border-radius": "10px"
+        }
+      },
+      "table": {
+        "rect": {
+          "left": 304,
+          "top": 172,
+          "right": 1416,
+          "bottom": 258.5,
+          "width": 1112,
+          "height": 86.5
+        },
+        "top": 172,
+        "right": 1416,
+        "tableWidth": 1110,
+        "header": {
+          "left": 305,
+          "top": 173,
+          "right": 1415,
+          "bottom": 213,
+          "width": 1110,
+          "height": 40
+        },
+        "firstRow": {
+          "left": 305,
+          "top": 213,
+          "right": 1415,
+          "bottom": 257.5,
+          "width": 1110,
+          "height": 44.5
+        },
+        "rowCount": 1,
+        "scroll": {
+          "scrollWidth": 1110,
+          "clientWidth": 1110,
+          "overflowPx": 0
+        },
+        "border-radius": "16px",
+        "border-color": "rgb(236, 231, 225)",
+        "background-color": "rgb(255, 255, 255)"
+      },
+      "gaps": {
+        "bandToToolbarPx": 24,
+        "toolbarToTablePx": 24,
+        "rowGapPx": 0,
+        "titleToActionPx": 891.02,
+        "actionToColumnRightPx": 0,
+        "countToColumnRightPx": 614.86,
+        "tableToColumnRightPx": 0,
+        "titleToColumnLeftPx": 0,
+        "tableToColumnLeftPx": 0
+      },
+      "countPetFragmentPx": 38.92,
+      "captionCutPx": 0,
+      "oneRowDemandAfterPetCutPx": 590.53,
+      "oneRowDemandAfterPetAndCaptionCutPx": 590.53,
+      "overlaps": [],
+      "horizontalOverflowPx": 0,
+      "externalRequests": []
+    },
+    "appointments-1440-dark": {
+      "page": "appointments",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "devicePixelRatio": 1,
+      "band": {
+        "rect": {
+          "left": 280,
+          "top": 0,
+          "right": 1440,
+          "bottom": 76,
+          "width": 1160,
+          "height": 76
+        },
+        "bottom": 76,
+        "borderBottomPx": 1
+      },
+      "content": {
+        "left": 280,
+        "top": 76,
+        "right": 1440,
+        "bottom": 298.5,
+        "width": 1160,
+        "height": 222.5
+      },
+      "contentColumn": {
+        "left": 304,
+        "right": 1416,
+        "width": 1112
+      },
+      "toolbar": {
+        "rect": {
+          "left": 304,
+          "top": 100,
+          "right": 1416,
+          "bottom": 148,
+          "width": 1112,
+          "height": 48
+        },
+        "height": 48,
+        "display": "grid",
+        "gridTemplateAreas": "\"title controls count action\"",
+        "columnGap": 24,
+        "rowGap": 8,
+        "rowCount": 1,
+        "rowCenters": [
+          124
+        ],
+        "rows": [
+          {
+            "row": 1,
+            "centerY": 124,
+            "items": [
+              "title",
+              "controls",
+              "count",
+              "action"
+            ],
+            "itemRects": {
+              "title": {
+                "left": 304,
+                "top": 112,
+                "right": 416.67,
+                "bottom": 136,
+                "width": 112.67,
+                "height": 24
+              },
+              "controls": {
+                "left": 440.67,
+                "top": 108,
+                "right": 740.83,
+                "bottom": 140,
+                "width": 300.16,
+                "height": 32
+              },
+              "count": {
+                "left": 764.83,
+                "top": 115,
+                "right": 801.14,
+                "bottom": 133,
+                "width": 36.31,
+                "height": 18
+              },
+              "action": {
+                "left": 1307.69,
+                "top": 108,
+                "right": 1416,
+                "bottom": 140,
+                "width": 108.31,
+                "height": 32
+              }
+            },
+            "horizontalGapsPx": [
+              {
+                "between": [
+                  "title",
+                  "controls"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "controls",
+                  "count"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "count",
+                  "action"
+                ],
+                "px": 506.55
+              }
+            ]
+          }
+        ],
+        "oneRowDemandPx": 629.45,
+        "columnWidthPx": 1112,
+        "shortfallPx": -482.55
+      },
+      "title": {
+        "text": "Appointments",
+        "rect": {
+          "left": 304,
+          "top": 112,
+          "right": 416.67,
+          "bottom": 136,
+          "width": 112.67,
+          "height": 24
+        },
+        "font-size": "17px",
+        "line-height": "24px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "color": "rgb(244, 241, 236)"
+      },
+      "controls": {
+        "rect": {
+          "left": 440.67,
+          "top": 108,
+          "right": 740.83,
+          "bottom": 140,
+          "width": 300.16,
+          "height": 32
+        },
+        "gapPx": 16,
+        "items": [
+          {
+            "kind": "segmented",
+            "name": "Visit status",
+            "rect": {
+              "left": 440.67,
+              "top": 108,
+              "right": 579.08,
+              "bottom": 140,
+              "width": 138.41,
+              "height": 32
+            },
+            "items": [
+              {
+                "label": "Upcoming",
+                "pressed": "true",
+                "rect": {
+                  "left": 440.67,
+                  "top": 108,
+                  "right": 528.19,
+                  "bottom": 140,
+                  "width": 87.52,
+                  "height": 32
+                }
+              },
+              {
+                "label": "Past",
+                "pressed": "false",
+                "rect": {
+                  "left": 530.19,
+                  "top": 108,
+                  "right": 579.08,
+                  "bottom": 140,
+                  "width": 48.89,
+                  "height": 32
+                }
+              }
+            ]
+          },
+          {
+            "kind": "segmented",
+            "name": "View",
+            "rect": {
+              "left": 604.08,
+              "top": 108,
+              "right": 740.83,
+              "bottom": 140,
+              "width": 136.75,
+              "height": 32
+            },
+            "items": [
+              {
+                "label": "Table",
+                "pressed": "true",
+                "rect": {
+                  "left": 604.08,
+                  "top": 108,
+                  "right": 659.48,
+                  "bottom": 140,
+                  "width": 55.41,
+                  "height": 32
+                }
+              },
+              {
+                "label": "Calendar",
+                "pressed": "false",
+                "rect": {
+                  "left": 661.48,
+                  "top": 108,
+                  "right": 740.83,
+                  "bottom": 140,
+                  "width": 79.34,
+                  "height": 32
+                }
+              }
+            ]
+          },
+          {
+            "kind": "divider",
+            "rect": {
+              "left": 591.08,
+              "top": 116,
+              "right": 592.08,
+              "bottom": 132,
+              "width": 1,
+              "height": 16
+            }
+          }
+        ]
+      },
+      "count": {
+        "text": "1 visit",
+        "rect": {
+          "left": 764.83,
+          "top": 115,
+          "right": 801.14,
+          "bottom": 133,
+          "width": 36.31,
+          "height": 18
+        },
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgb(169, 163, 155)",
+        "font-variant-numeric": "tabular-nums"
+      },
+      "action": {
+        "label": "Book visit",
+        "rect": {
+          "left": 1307.69,
+          "top": 108,
+          "right": 1416,
+          "bottom": 140,
+          "width": 108.31,
+          "height": 32
+        },
+        "button": {
+          "rect": {
+            "left": 1307.69,
+            "top": 108,
+            "right": 1416,
+            "bottom": 140,
+            "width": 108.31,
+            "height": 32
+          },
+          "font-size": "14px",
+          "line-height": "20px",
+          "background-color": "rgb(87, 199, 182)",
+          "color": "rgb(13, 17, 19)",
+          "border-radius": "10px"
+        }
+      },
+      "table": {
+        "rect": {
+          "left": 304,
+          "top": 172,
+          "right": 1416,
+          "bottom": 258.5,
+          "width": 1112,
+          "height": 86.5
+        },
+        "top": 172,
+        "right": 1416,
+        "tableWidth": 1110,
+        "header": {
+          "left": 305,
+          "top": 173,
+          "right": 1415,
+          "bottom": 213,
+          "width": 1110,
+          "height": 40
+        },
+        "firstRow": {
+          "left": 305,
+          "top": 213,
+          "right": 1415,
+          "bottom": 257.5,
+          "width": 1110,
+          "height": 44.5
+        },
+        "rowCount": 1,
+        "scroll": {
+          "scrollWidth": 1110,
+          "clientWidth": 1110,
+          "overflowPx": 0
+        },
+        "border-radius": "16px",
+        "border-color": "rgb(46, 52, 58)",
+        "background-color": "rgb(29, 34, 39)"
+      },
+      "gaps": {
+        "bandToToolbarPx": 24,
+        "toolbarToTablePx": 24,
+        "rowGapPx": 0,
+        "titleToActionPx": 891.02,
+        "actionToColumnRightPx": 0,
+        "countToColumnRightPx": 614.86,
+        "tableToColumnRightPx": 0,
+        "titleToColumnLeftPx": 0,
+        "tableToColumnLeftPx": 0
+      },
+      "countPetFragmentPx": 38.92,
+      "captionCutPx": 0,
+      "oneRowDemandAfterPetCutPx": 590.53,
+      "oneRowDemandAfterPetAndCaptionCutPx": 590.53,
+      "overlaps": [],
+      "horizontalOverflowPx": 0,
+      "externalRequests": []
+    },
+    "appointments-1024-light": {
+      "page": "appointments",
+      "theme": "light",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "devicePixelRatio": 1,
+      "band": {
+        "rect": {
+          "left": 248,
+          "top": 0,
+          "right": 1024,
+          "bottom": 76,
+          "width": 776,
+          "height": 76
+        },
+        "bottom": 76,
+        "borderBottomPx": 1
+      },
+      "content": {
+        "left": 248,
+        "top": 76,
+        "right": 1024,
+        "bottom": 298.5,
+        "width": 776,
+        "height": 222.5
+      },
+      "contentColumn": {
+        "left": 272,
+        "right": 1000,
+        "width": 728
+      },
+      "toolbar": {
+        "rect": {
+          "left": 272,
+          "top": 100,
+          "right": 1000,
+          "bottom": 148,
+          "width": 728,
+          "height": 48
+        },
+        "height": 48,
+        "display": "grid",
+        "gridTemplateAreas": "\"title controls count action\"",
+        "columnGap": 24,
+        "rowGap": 8,
+        "rowCount": 1,
+        "rowCenters": [
+          124
+        ],
+        "rows": [
+          {
+            "row": 1,
+            "centerY": 124,
+            "items": [
+              "title",
+              "controls",
+              "count",
+              "action"
+            ],
+            "itemRects": {
+              "title": {
+                "left": 272,
+                "top": 112,
+                "right": 384.67,
+                "bottom": 136,
+                "width": 112.67,
+                "height": 24
+              },
+              "controls": {
+                "left": 408.67,
+                "top": 108,
+                "right": 708.83,
+                "bottom": 140,
+                "width": 300.16,
+                "height": 32
+              },
+              "count": {
+                "left": 732.83,
+                "top": 115,
+                "right": 769.14,
+                "bottom": 133,
+                "width": 36.31,
+                "height": 18
+              },
+              "action": {
+                "left": 891.69,
+                "top": 108,
+                "right": 1000,
+                "bottom": 140,
+                "width": 108.31,
+                "height": 32
+              }
+            },
+            "horizontalGapsPx": [
+              {
+                "between": [
+                  "title",
+                  "controls"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "controls",
+                  "count"
+                ],
+                "px": 24
+              },
+              {
+                "between": [
+                  "count",
+                  "action"
+                ],
+                "px": 122.55
+              }
+            ]
+          }
+        ],
+        "oneRowDemandPx": 629.45,
+        "columnWidthPx": 728,
+        "shortfallPx": -98.55
+      },
+      "title": {
+        "text": "Appointments",
+        "rect": {
+          "left": 272,
+          "top": 112,
+          "right": 384.67,
+          "bottom": 136,
+          "width": 112.67,
+          "height": 24
+        },
+        "font-size": "17px",
+        "line-height": "24px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "color": "rgb(27, 26, 24)"
+      },
+      "controls": {
+        "rect": {
+          "left": 408.67,
+          "top": 108,
+          "right": 708.83,
+          "bottom": 140,
+          "width": 300.16,
+          "height": 32
+        },
+        "gapPx": 16,
+        "items": [
+          {
+            "kind": "segmented",
+            "name": "Visit status",
+            "rect": {
+              "left": 408.67,
+              "top": 108,
+              "right": 547.08,
+              "bottom": 140,
+              "width": 138.41,
+              "height": 32
+            },
+            "items": [
+              {
+                "label": "Upcoming",
+                "pressed": "true",
+                "rect": {
+                  "left": 408.67,
+                  "top": 108,
+                  "right": 496.19,
+                  "bottom": 140,
+                  "width": 87.52,
+                  "height": 32
+                }
+              },
+              {
+                "label": "Past",
+                "pressed": "false",
+                "rect": {
+                  "left": 498.19,
+                  "top": 108,
+                  "right": 547.08,
+                  "bottom": 140,
+                  "width": 48.89,
+                  "height": 32
+                }
+              }
+            ]
+          },
+          {
+            "kind": "segmented",
+            "name": "View",
+            "rect": {
+              "left": 572.08,
+              "top": 108,
+              "right": 708.83,
+              "bottom": 140,
+              "width": 136.75,
+              "height": 32
+            },
+            "items": [
+              {
+                "label": "Table",
+                "pressed": "true",
+                "rect": {
+                  "left": 572.08,
+                  "top": 108,
+                  "right": 627.48,
+                  "bottom": 140,
+                  "width": 55.41,
+                  "height": 32
+                }
+              },
+              {
+                "label": "Calendar",
+                "pressed": "false",
+                "rect": {
+                  "left": 629.48,
+                  "top": 108,
+                  "right": 708.83,
+                  "bottom": 140,
+                  "width": 79.34,
+                  "height": 32
+                }
+              }
+            ]
+          },
+          {
+            "kind": "divider",
+            "rect": {
+              "left": 559.08,
+              "top": 116,
+              "right": 560.08,
+              "bottom": 132,
+              "width": 1,
+              "height": 16
+            }
+          }
+        ]
+      },
+      "count": {
+        "text": "1 visit",
+        "rect": {
+          "left": 732.83,
+          "top": 115,
+          "right": 769.14,
+          "bottom": 133,
+          "width": 36.31,
+          "height": 18
+        },
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgb(107, 102, 96)",
+        "font-variant-numeric": "tabular-nums"
+      },
+      "action": {
+        "label": "Book visit",
+        "rect": {
+          "left": 891.69,
+          "top": 108,
+          "right": 1000,
+          "bottom": 140,
+          "width": 108.31,
+          "height": 32
+        },
+        "button": {
+          "rect": {
+            "left": 891.69,
+            "top": 108,
+            "right": 1000,
+            "bottom": 140,
+            "width": 108.31,
+            "height": 32
+          },
+          "font-size": "14px",
+          "line-height": "20px",
+          "background-color": "rgb(14, 107, 95)",
+          "color": "rgb(255, 255, 255)",
+          "border-radius": "10px"
+        }
+      },
+      "table": {
+        "rect": {
+          "left": 272,
+          "top": 172,
+          "right": 1000,
+          "bottom": 258.5,
+          "width": 728,
+          "height": 86.5
+        },
+        "top": 172,
+        "right": 1000,
+        "tableWidth": 726,
+        "header": {
+          "left": 273,
+          "top": 173,
+          "right": 999,
+          "bottom": 213,
+          "width": 726,
+          "height": 40
+        },
+        "firstRow": {
+          "left": 273,
+          "top": 213,
+          "right": 999,
+          "bottom": 257.5,
+          "width": 726,
+          "height": 44.5
+        },
+        "rowCount": 1,
+        "scroll": {
+          "scrollWidth": 726,
+          "clientWidth": 726,
+          "overflowPx": 0
+        },
+        "border-radius": "16px",
+        "border-color": "rgb(236, 231, 225)",
+        "background-color": "rgb(255, 255, 255)"
+      },
+      "gaps": {
+        "bandToToolbarPx": 24,
+        "toolbarToTablePx": 24,
+        "rowGapPx": 0,
+        "titleToActionPx": 507.02,
+        "actionToColumnRightPx": 0,
+        "countToColumnRightPx": 230.86,
+        "tableToColumnRightPx": 0,
+        "titleToColumnLeftPx": 0,
+        "tableToColumnLeftPx": 0
+      },
+      "countPetFragmentPx": 38.92,
+      "captionCutPx": 0,
+      "oneRowDemandAfterPetCutPx": 590.53,
+      "oneRowDemandAfterPetAndCaptionCutPx": 590.53,
+      "overlaps": [],
+      "horizontalOverflowPx": 0,
+      "externalRequests": []
+    }
+  }
+}

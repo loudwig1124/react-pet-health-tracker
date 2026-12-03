@@ -1,0 +1,228 @@
+{
+  "task": "t7-review-v1-page-head-bytes",
+  "reviewedAt": "2026-12-04T00:15:12+08:00",
+  "reviewedTask": "t5",
+  "verifierBuilds": [
+    {
+      "task": "t6",
+      "buildTimestamp": "2026-12-03 19:36:53 (local)",
+      "frozenDist": "(no frozen copy recorded in the t6 report)",
+      "frozenManifestSha256": null,
+      "gate": "typecheck/lint/format PASS; Vitest 67 files / 536 tests; build 185.1/200 kB, CSS 16.7/35, largest lazy 24.3/90, all JS 345.6 kB/84; Playwright 100/100 serial",
+      "evidence": "docs/build/evidence/t6-report.md"
+    },
+    {
+      "task": "t11",
+      "buildTimestamp": "2026-12-03 20:16:51 (local)",
+      "frozenDist": "/tmp/t11-dist-qjZIMj",
+      "frozenManifestSha256": "4309a43aed031f7b0fcb24ffb16b2efe6c68d5ac237cfb49430b16d5233026d7",
+      "gate": "typecheck/lint/format PASS; Vitest 68 files / 546 tests; build 185.1/200 kB, CSS 16.7/35, largest lazy 24.3/90, all JS 345.7 kB/84; Playwright 109/109 serial (7 page-head tests included)",
+      "evidence": "docs/build/evidence/t11-report.md"
+    },
+    {
+      "task": "t14",
+      "buildTimestamp": "2026-12-03 20:50:56 (local)",
+      "frozenDist": "/tmp/t14-final-dist-4Q7S8t",
+      "frozenManifestSha256": "f35baf59bf0fddf233218091d09302fa7b5e0d8c591c6f508c598cfafe0c4586",
+      "gate": "typecheck/lint/format PASS; Vitest 68 files / 546 tests; build 185.1/200 kB; Playwright 111/111 serial",
+      "evidence": "docs/build/evidence/t14-report.md"
+    },
+    {
+      "task": "t21",
+      "buildTimestamp": "2026-12-03 23:32:18 (local)",
+      "frozenDist": "/tmp/t21b-dist-18G8CN",
+      "frozenManifestSha256": "6f7072291edd87f378d2b464bbea5a39ff180dc102f1635de81cd78cd11a89e3",
+      "gate": "latest full gate: typecheck 0; lint 0 errors/8 pre-existing warnings; format 282 files; Vitest 71 files / 552 tests (--maxWorkers=2); build 187.4/200 kB, CSS 17.1/35, all JS 344.9 kB/85, largest lazy 24.3/90; Playwright 125/125 serial including all 7 e2e/page-head.spec.ts tests",
+      "evidence": "docs/build/evidence/t21-report.md; docs/build/evidence/t21-playwright.log:68-74"
+    }
+  ],
+  "gateRunSpec": {
+    "path": "e2e/page-head.spec.ts",
+    "sha256": "b866f1a6e440bfa61ea81d624b374a49a38d971b98d39c6208b180662c577537",
+    "mtime": "2026-12-03T21:28:08+08:00",
+    "note": "unchanged since t22 (21:28); this is the exact spec the t21 gate ran 7/7"
+  },
+  "reviewedSource": [
+    {
+      "path": "src/components/layout/PageToolbar.tsx",
+      "sha256": "29eda232f19d6494c069a979b1cd6dae629a9d34af843a2dfa3f28cfd078a2f9",
+      "mtime": "2026-12-03T23:48:20+08:00",
+      "changedAfterLastGate": true,
+      "note": "post-gate plan-13 P1 mobile compact arm (max-[767px] rules at 81/95/107); desktop declarations unchanged"
+    },
+    {
+      "path": "src/components/layout/AppTopNav.tsx",
+      "sha256": "52275233279e4e20df6f092b60f4261aa5e17ee8f35625cc328b819f8440989d",
+      "mtime": "2026-12-03T20:03:25+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/components/layout/AppShell.tsx",
+      "sha256": "a8a80a9054d1d571defe855f2c79c318aa484dd3ba88cec082422400e345d207",
+      "mtime": "2026-12-03T23:28:10+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/vaccinations/VaccinationsPage.tsx",
+      "sha256": "7085e1e2bf3617b0707e90c0292d59b4e517acfd11030676a443c5e2869e81ff",
+      "mtime": "2026-12-03T23:56:43+08:00",
+      "changedAfterLastGate": true,
+      "note": "post-gate plan-13 P2 mobile card branch (isMobile ? VaccinationCards : table); V1 head/meta/secondary block unchanged (216-265)"
+    },
+    {
+      "path": "src/routes/appointments/AppointmentsPage.tsx",
+      "sha256": "738b2e87704d49c1caaf2562f93d170cfae781ea4bf264edc3d862a0afc875da",
+      "mtime": "2026-12-03T23:57:01+08:00",
+      "changedAfterLastGate": true,
+      "note": "post-gate plan-13 P2 mobile card branch; V1 head/meta/secondary block unchanged (217-311)"
+    },
+    {
+      "path": "src/routes/records/page.tsx",
+      "sha256": "414ca83c7160fc2c73fb2e906a85469d9b89981b1e54941ca086e420658b0b5d",
+      "mtime": "2026-12-03T23:57:18+08:00",
+      "changedAfterLastGate": true,
+      "note": "post-gate plan-13 P2 mobile card branch; V1 head/meta/secondary block unchanged (94-142)"
+    },
+    {
+      "path": "src/routes/journal/JournalPage.tsx",
+      "sha256": "b30444b04a436eef8018ebbb01b6a01c83175f79f39407b2e2a15d266e1ce3b2",
+      "mtime": "2026-12-03T19:47:17+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/dashboard/DashboardPage.tsx",
+      "sha256": "a0c0e5148ab76ce2cca383a8c9cdb6d3e5b1150b5444115f31aee08f3b94c706",
+      "mtime": "2026-12-03T21:45:54+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/pets/page.tsx",
+      "sha256": "47eb1522374885d8a3d3430db33ca81ab13e29b4bd91718df1663d7a7337dd72",
+      "mtime": "2026-12-03T19:14:10+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/pets.$petId/page.tsx",
+      "sha256": "8622e18464896459a7384a7114a7d06c48c74bc325e7d444e217af7ab410a949",
+      "mtime": "2026-12-03T19:00:04+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/pets.$petId/ScopedPetGuard.tsx",
+      "sha256": "a1c7779e7330088282b1b557fec2c7709e86a14226969597ca190500636d82fb",
+      "mtime": "2026-12-03T19:00:04+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/profile/ProfilePage.tsx",
+      "sha256": "ffbc556d146b9b68b72b6965eb6643be397d1091ffdd06e41b0694b1b694544d",
+      "mtime": "2026-12-03T19:14:10+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/not-found.tsx",
+      "sha256": "dfbb5f3b3528a8ae58cb38cbd501565599a556d40d87c26c15e729c074d3791c",
+      "mtime": "2026-12-03T19:14:10+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/dashboard/route.tsx",
+      "sha256": "e71355177d9731f799023db02df1f0a4c93431221dff0df45b86faab3ec47114",
+      "mtime": "2026-12-03T19:14:10+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/journal/route.tsx",
+      "sha256": "9a1652efb10f494e88e307cb1d301d10ba923841d0e2918e07fa9836d8efa79e",
+      "mtime": "2026-12-03T19:14:10+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/routes/profile/route.tsx",
+      "sha256": "2df8ae909294f965088cd192e525fbff3d119ab5a56ad8b4de13facc55105f92",
+      "mtime": "2026-12-03T19:14:10+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "e2e/page-head.spec.ts",
+      "sha256": "b866f1a6e440bfa61ea81d624b374a49a38d971b98d39c6208b180662c577537",
+      "mtime": "2026-12-03T21:28:08+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/app/__tests__/page-head.test.tsx",
+      "sha256": "da93738e15c55ee3b1c33750e84dda8a4675e39f5c8dc95cd33e00d74c560bda",
+      "mtime": "2026-12-03T19:01:16+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/app/__tests__/shell.test.tsx",
+      "sha256": "0ad5dfa1c977ff3dd919db16369067158cb8ab4833d7009f7d7f6e23718cfd40",
+      "mtime": "2026-12-03T20:07:08+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "src/app/__tests__/desktop-shell.test.tsx",
+      "sha256": "b74d8bfff834f579014ec7a276cceb7abc64347578252ae52bbec561d85c3f90",
+      "mtime": "2026-12-03T20:07:19+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "e2e/shell.spec.ts",
+      "sha256": "62558457c33c7f287ca1e1eff6e73e497e340681b24cc5cff0e3927d2c5d99ef",
+      "mtime": "2026-12-03T23:04:19+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "e2e/schedule.spec.ts",
+      "sha256": "d618cf50d971cab2a755d40c00c7edfeb46fa0c4971d3ffd6475c341e3b2d2a9",
+      "mtime": "2026-12-03T21:11:58+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "e2e/journal.spec.ts",
+      "sha256": "c1422cc4463857ed3d014eb5ef2e237d2ff20cf65347a5cd22efd402952c4ad2",
+      "mtime": "2026-12-03T18:56:13+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "e2e/dashboard.spec.ts",
+      "sha256": "886789ee37b1ef37c3396c112d4b60ebbe917fa0f2a9d81fc706d56ebb88ca0c",
+      "mtime": "2026-12-03T22:17:16+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    },
+    {
+      "path": "e2e/legacy-pet-redirect.spec.ts",
+      "sha256": "8d41548bf9df6e8d48d88bd815ea8718e75a132946da3b152e562d7577e49cc5",
+      "mtime": "2026-12-03T18:56:13+08:00",
+      "changedAfterLastGate": false,
+      "note": ""
+    }
+  ],
+  "workingTree": {
+    "distManifestSha256": "645bfbce3fb0d8efdfa16507fd7587ce8de4e89cfad054b3e8841628781a99e2",
+    "distMtime": "2026-12-04T00:07:33+08:00",
+    "note": "the working dist was rebuilt after the t21 gate (00:07) by in-flight plan-13 work; it is NOT the verifier-proofed build \u2014 the frozen copies above are"
+  },
+  "bindingStatement": "The V1 verdict binds (a) the verifier builds by build timestamp + frozen-dist manifest sha256 above, and (b) the reviewed source files by sha256 above. Four V1 files carry post-gate plan-13 mobile-only edits; their desktop V1 declarations are unchanged, and they are outside the V1 change. A final full gate after the mobile phases land remains required before delivery."
+}

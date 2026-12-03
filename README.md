@@ -8,8 +8,16 @@ lives in this browser's own storage.
 
 The approved plan is in [`docs/plan/`](./docs/plan/); `00-PLAN.md` is the approval record,
 `06-build-plan.md` is the milestone contract and `07-petlog-redesign.md` is the PetLog identity +
-scoped-shell contract, with [`08-shell-implementation.md`](./docs/plan/08-shell-implementation.md) for the delivered shell. **The current acceptance record is [`docs/build/ACCEPTANCE.md`](./docs/build/ACCEPTANCE.md) v2 (§9); release one is kept there as history.** The milestone gate reports are
-`docs/build/GATE-{1,3,5,6}.md` plus `GATE-t5`, `GATE-t10` and `GATE-t12`. This README is the working entry point for the build.
+scoped-shell contract, with [`08-shell-implementation.md`](./docs/plan/08-shell-implementation.md) for the
+delivered shell, [`09-section-page-head.md`](./docs/plan/09-section-page-head.md) for the section page heads
+and [`11-home-composition.md`](./docs/plan/11-home-composition.md) for the Home composition — **implemented**
+(the two Home rows described below). [`12-flutter-parity.md`](./docs/plan/12-flutter-parity.md) is the
+documentation reference for the Flutter comparison, and
+[`13-mobile-layout.md`](./docs/plan/13-mobile-layout.md) holds the mobile plan. **The current acceptance
+record is [`docs/build/ACCEPTANCE.md`](./docs/build/ACCEPTANCE.md) v2 (§9); release one is kept there as
+history.** The gate reports are `docs/build/GATE-{1,3,5,6}.md`, `GATE-t5`, `GATE-t10`, `GATE-t12` plus the
+Home rounds [`t18`](./docs/build/evidence/t18-report.md) and
+[`t21`](./docs/build/evidence/t21-report.md). This README is the working entry point for the build.
 
 ## Identity
 
@@ -85,7 +93,7 @@ pnpm test           # vitest run (node rules/db + jsdom shell)
 pnpm build          # tsc -b && vite build && node scripts/check-size.mjs
 pnpm size           # re-run the gzip gate against dist/
 pnpm preview         # static preview on http://127.0.0.1:4173
-pnpm test:e2e       # pnpm build && the full Chromium Playwright suite (92 tests at the final gate)
+pnpm test:e2e       # pnpm build && the full Chromium Playwright suite (125 tests at the t21 gate)
 ```
 
 **Playwright browsers live inside the repo** (the sandbox cannot write the macOS cache):
@@ -120,17 +128,21 @@ src/
 │   ├── hydrate-fallback.tsx     # first-paint skeleton matching the shell
 │   └── error-boundary.tsx       # blocking storage-failure screen
 ├── components/
+│   ├── app/                     # shared surfaces: AppointmentCalendar (Home + /appointments), tables, dialogs, chips
 │   ├── layout/                  # AppShell, AppSidebar, AppTopNav, PageToolbar, AddPetDialog
 │   └── ui/                      # owned shadcn source (button, avatar, tooltip, …)
 │       └── magicui/             # Progressive Blur, Number Ticker, Animated List, Dot Pattern
 ├── lib/
 │   ├── shell.ts                 # sections, pet scope, collapse rule + band model (pure)
 │   ├── hooks/                   # useDashboardData, useSidebar, useOwner, …
-│   ├── derivations/             # Home due forecast + logging rhythm (pure)
+│   ├── derivations/             # upcoming appointments + logging rhythm (pure)
 │   ├── db/                      # db.ts (Dexie v2), repositories/, seed/, settings.ts,
 │   ├── rules/                   #   pure R1–R10 rules
 │   └── ...
-├── routes/                      # lazy route chunks (household + /pets/:id scoped sections)
+├── routes/
+│   ├── dashboard/               # DashboardPage, DashboardOverview (lazy island), HomeKpiStrip,
+│   │                            #   NextAppointmentsCard, HomeCalendarCard, card header, Quick log
+│   └── ...                      # lazy route chunks (household + /pets/:id scoped sections)
 └── styles/tokens.css            # the only file with hex values (light + dark palettes)
 ```
 
@@ -141,8 +153,9 @@ Household half is a link home; full ≥1280, the plain `Household` link at 1024,
 **five text links on every route**; the **first slot is scope-relative** (`Home` at household level,
 `Overview` inside a pet) and the current item is **16/700 ink + a 6 px accent dot** (15/700 at 1024),
 siblings 13/500 muted (12/500 at 1024); hover is ink only, and no state paints a fill, underline, 2 px
-rule or caret. The right cluster is **Search / theme / avatar only**; the page's one `h1` is visually
-hidden (`page-title`, old route strings). Then a **pets sidebar** (one 52 px row per pet with its
+rule or caret. The right cluster is **Search / theme / avatar only**; the route's one `h1` is
+`page-title` — the visible V1 page head on the four section pages, visually hidden on heading-free routes.
+Then a **pets sidebar** (one 52 px row per pet with its
 worst-status line right-aligned in tabular figures, a filter past 8 pets, and an **Add pet** button
 directly under the last row that scrolls with the list; an empty household shows the same action), a
 72 px rail below 1024 or when the user collapses it (brand mark alone, an All-pets tile, pet tiles and
@@ -152,14 +165,34 @@ logo). The path is the only pet scope (no `?pet=` query filter — legacy links 
 `/pets/:id/<section>`); the breadcrumb's Household link and the logo clear it, and the first slot's
 `Overview` returns to the pet home. **Pet pages** put the descriptor in the About card (Owner, Born,
 Species, Breed, Age, Sex, Microchip; breed falls back to “Not recorded”); the **vaccinations table** has
-one Manage action per row; **Home** is the KPI strip with overline labels, a 7-bucket solid due forecast
-(every positive bar solid; the zero month keeps the dashed placeholder; heavy-month annotation) and the
-10-week logging rhythm. The strip leads with **40 px/700/tabular** numbers on one caption grammar
-(_Pets in the household / Pets with a past-due dose / Pets due within the N-day window / Visits booked
-Mon–Sun_) and keeps its hover/focus arrow; the seven MERGE-01 size/colour merges found in the final
+one Manage action per row. **Home** is the flat KPI strip with **40 px/700/tabular** numbers on one caption
+grammar (_Pets in the household / Pets with a past-due dose / Pets due within the N-day window / Visits booked
+Mon–Sun_), which keeps its hover/focus arrow; the seven MERGE-01 size/colour merges found in the final
 review are repaired and guarded by `src/lib/__tests__/class-merge-guard.test.ts` + `e2e/typography.spec.ts`.
 Profile is the avatar top-right, with the theme
 toggle beside it; `/settings` is not a route. Route chunks are lazy; the size gate enforces the split.
+
+### Home (plan 11 + 12)
+
+Below the KPI strip Home is two content rows, with Quick log on the greeting row above them:
+
+| Row | Wide column                                                                                                                                | Narrow column                                                                                                                                                                                    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | **Next appointments** — 4 rows max, `When · Pet · Status`, count chip, `All appointments`, empty state `No upcoming visits` + `Book visit` | **Calendar** — the shared `AppointmentCalendar`, the month's visit days marked, count chip, a day click deep-links to `/appointments?day=YYYY-MM-DD`; one caption line carries the logging habit |
+| 2   | **Needs attention** — overdue/due-soon doses, `View all vaccinations`                                                                      | **Recent journal** — 3–6 rows by breakpoint, `View all`                                                                                                                                          |
+
+Row 1 is pinned to **280 px** on both cards (equal tops/bottoms at 1440 light/dark and 1280); row 2 is natural
+(**186 px** at 1440 in the test fixture, the Recent journal card stretching to the row; the demo
+household's longer lists make it 320 px). Below 1200 the calendar and Recent journal
+hide and Next appointments + Needs attention stay; there is **no chart on Home**. Component inventory:
+`NextAppointmentsCard` and `HomeCalendarCard` exist; `DueForecastCard`, `NextVisit` and `LoggingRhythmCard` are
+**gone** (deleted, not hidden), as are `buildDueForecast` and `nextVisitDay`. `buildUpcomingAppointments` feeds
+the appointments rows and the calendar's marked days from the dashboard's already-loaded rows (no second
+query); `buildLoggingRhythm` survives only for the caption. Evidence: the
+[`t18`](./docs/build/evidence/t18-report.md) and [`t21`](./docs/build/evidence/t21-report.md) reports,
+`docs/build/shots/t21-home-{1440-light,1440-dark,1280-light,1024-light}.png` and
+`docs/build/evidence/t21-home-calendar.json`. The Flutter comparison reference is
+[plan 12](./docs/plan/12-flutter-parity.md).
 
 ## Size gate
 
@@ -170,6 +203,7 @@ toggle beside it; `/settings` is not a route. Route chunks are lazy; the size ga
 - initial CSS > **35 kB**
 - the eager shell contains table/calendar/palette/chart/motion code markers
 
-Current numbers are printed by `pnpm build`. After the identity/theme + shell + nav 02 + typography phases (the t31
-final gate): **184.7 kB** first load / 200, **16.6 kB** initial CSS / 35, largest lazy chunk 24.3/90,
-every lazy route chunk far below 90 kB, **0 font bytes** (system stack). The verifier refreshes this line per gate.
+Current numbers are printed by `pnpm build`. At the current full gate (Home round, build 23:32:18, the Home
+calendar in the tree): **187.4 kB** first load / 200, **17.1 kB** initial CSS / 35, largest lazy chunk 24.3/90, every lazy
+route chunk far below 90 kB, all JS **344.9 kB gzip across 85 files**, **0 font bytes** (system stack). The
+verifier refreshes this line per gate.

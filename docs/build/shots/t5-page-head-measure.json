@@ -1,0 +1,1323 @@
+{
+  "task": "t5-section-page-head",
+  "plan": "docs/plan/09-section-page-head.md",
+  "renderedAt": "2026-12-03T18:37:46.086Z",
+  "baseURL": "vite preview of the production build (pnpm build)",
+  "chosenType": {
+    "fontSize": "24px",
+    "lineHeight": "30px",
+    "fontWeight": "600"
+  },
+  "spacing": [
+    {
+      "state": "1440-light",
+      "section": "appointments",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 180,
+      "quickLogTop": null,
+      "tableTop": 236,
+      "metaLines": 1
+    },
+    {
+      "state": "1440-light",
+      "section": "vaccinations",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 180,
+      "quickLogTop": null,
+      "tableTop": 254,
+      "metaLines": 1
+    },
+    {
+      "state": "1440-light",
+      "section": "records",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 180,
+      "quickLogTop": null,
+      "tableTop": 282,
+      "metaLines": 1
+    },
+    {
+      "state": "1440-light",
+      "section": "journal",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 258,
+      "quickLogTop": 180,
+      "tableTop": 306,
+      "metaLines": 1
+    },
+    {
+      "state": "1440-dark",
+      "section": "appointments",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 180,
+      "quickLogTop": null,
+      "tableTop": 236,
+      "metaLines": 1
+    },
+    {
+      "state": "1440-dark",
+      "section": "vaccinations",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 180,
+      "quickLogTop": null,
+      "tableTop": 254,
+      "metaLines": 1
+    },
+    {
+      "state": "1440-dark",
+      "section": "records",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 180,
+      "quickLogTop": null,
+      "tableTop": 282,
+      "metaLines": 1
+    },
+    {
+      "state": "1440-dark",
+      "section": "journal",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 258,
+      "quickLogTop": 180,
+      "tableTop": 306,
+      "metaLines": 1
+    },
+    {
+      "state": "1024-light",
+      "section": "appointments",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 180,
+      "quickLogTop": null,
+      "tableTop": 236,
+      "metaLines": 1
+    },
+    {
+      "state": "1024-light",
+      "section": "vaccinations",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 180,
+      "quickLogTop": null,
+      "tableTop": 254,
+      "metaLines": 1
+    },
+    {
+      "state": "1024-light",
+      "section": "records",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 180,
+      "quickLogTop": null,
+      "tableTop": 282,
+      "metaLines": 1
+    },
+    {
+      "state": "1024-light",
+      "section": "journal",
+      "headTop": 100,
+      "headBottom": 156,
+      "titleBottom": 130,
+      "metaTop": 138,
+      "titleToMeta": 8,
+      "headToSecondary": 24,
+      "secondaryTop": 258,
+      "quickLogTop": 180,
+      "tableTop": 306,
+      "metaLines": 1
+    }
+  ],
+  "frames": [
+    {
+      "file": "t5-page-head-1440-light-appointments.png",
+      "state": "1440-light",
+      "section": "appointments",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "measurement": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "light",
+        "bandBottom": 76,
+        "contentLeft": 304,
+        "contentRight": 1416,
+        "title": {
+          "text": "Appointments",
+          "box": {
+            "left": 304,
+            "right": 455.8125,
+            "top": 100,
+            "bottom": 130,
+            "width": 151.8125,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "3 visits",
+          "box": {
+            "left": 304,
+            "right": 455.8125,
+            "top": 138,
+            "bottom": 156,
+            "width": 151.8125,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "right": 1416,
+            "top": 100,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 1307.6875,
+            "right": 1416,
+            "top": 112,
+            "bottom": 144,
+            "width": 108.3125,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 304,
+          "right": 1416,
+          "top": 180,
+          "bottom": 212,
+          "width": 1112,
+          "height": 32
+        },
+        "quickLogTop": null,
+        "table": {
+          "top": 236,
+          "right": 1416,
+          "bottom": 367.5,
+          "scrollWidth": 1110,
+          "clientWidth": 1110,
+          "overflowX": "auto"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1440-light-vaccinations.png",
+      "state": "1440-light",
+      "section": "vaccinations",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "measurement": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "light",
+        "bandBottom": 76,
+        "contentLeft": 304,
+        "contentRight": 1416,
+        "title": {
+          "text": "Vaccinations",
+          "box": {
+            "left": 304,
+            "right": 441.125,
+            "top": 100,
+            "bottom": 130,
+            "width": 137.125,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "8 doses · 1 overdue",
+          "box": {
+            "left": 304,
+            "right": 441.125,
+            "top": 138,
+            "bottom": 156,
+            "width": 137.125,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "right": 1416,
+            "top": 100,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 1266.578125,
+            "right": 1416,
+            "top": 112,
+            "bottom": 144,
+            "width": 149.421875,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 304,
+          "right": 1416,
+          "top": 180,
+          "bottom": 230,
+          "width": 1112,
+          "height": 50
+        },
+        "quickLogTop": null,
+        "table": {
+          "top": 254,
+          "right": 1416,
+          "bottom": 655.5,
+          "scrollWidth": 1110,
+          "clientWidth": 1110,
+          "overflowX": "auto"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1440-light-records.png",
+      "state": "1440-light",
+      "section": "records",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "measurement": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "light",
+        "bandBottom": 76,
+        "contentLeft": 304,
+        "contentRight": 1416,
+        "title": {
+          "text": "Health Records",
+          "box": {
+            "left": 304,
+            "right": 467.765625,
+            "top": 100,
+            "bottom": 130,
+            "width": 163.765625,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "4 notes",
+          "box": {
+            "left": 304,
+            "right": 467.765625,
+            "top": 138,
+            "bottom": 156,
+            "width": 163.765625,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "right": 1416,
+            "top": 100,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 1298.765625,
+            "right": 1416,
+            "top": 112,
+            "bottom": 144,
+            "width": 117.234375,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 304,
+          "right": 1416,
+          "top": 180,
+          "bottom": 258,
+          "width": 1112,
+          "height": 78
+        },
+        "quickLogTop": null,
+        "table": {
+          "top": 282,
+          "right": 1416,
+          "bottom": 521.5,
+          "scrollWidth": 1112,
+          "clientWidth": 1112,
+          "overflowX": "auto"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1440-light-journal.png",
+      "state": "1440-light",
+      "section": "journal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "measurement": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "light",
+        "bandBottom": 76,
+        "contentLeft": 304,
+        "contentRight": 1416,
+        "title": {
+          "text": "Journal",
+          "box": {
+            "left": 304,
+            "right": 384.140625,
+            "top": 100,
+            "bottom": 130,
+            "width": 80.140625,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "3 entries",
+          "box": {
+            "left": 304,
+            "right": 384.140625,
+            "top": 138,
+            "bottom": 156,
+            "width": 80.140625,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "right": 1416,
+            "top": 100,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 1309.3125,
+            "right": 1416,
+            "top": 112,
+            "bottom": 144,
+            "width": 106.6875,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 304,
+          "right": 1416,
+          "top": 258,
+          "bottom": 290,
+          "width": 1112,
+          "height": 32
+        },
+        "quickLogTop": 180,
+        "table": {
+          "top": 306,
+          "right": 1080,
+          "bottom": 564,
+          "scrollWidth": 560,
+          "clientWidth": 560,
+          "overflowX": "visible"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1440-dark-appointments.png",
+      "state": "1440-dark",
+      "section": "appointments",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "measurement": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "dark",
+        "bandBottom": 76,
+        "contentLeft": 304,
+        "contentRight": 1416,
+        "title": {
+          "text": "Appointments",
+          "box": {
+            "left": 304,
+            "right": 455.8125,
+            "top": 100,
+            "bottom": 130,
+            "width": 151.8125,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(244, 241, 236)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "3 visits",
+          "box": {
+            "left": 304,
+            "right": 455.8125,
+            "top": 138,
+            "bottom": 156,
+            "width": 151.8125,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "right": 1416,
+            "top": 100,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 1307.6875,
+            "right": 1416,
+            "top": 112,
+            "bottom": 144,
+            "width": 108.3125,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 304,
+          "right": 1416,
+          "top": 180,
+          "bottom": 212,
+          "width": 1112,
+          "height": 32
+        },
+        "quickLogTop": null,
+        "table": {
+          "top": 236,
+          "right": 1416,
+          "bottom": 367.5,
+          "scrollWidth": 1110,
+          "clientWidth": 1110,
+          "overflowX": "auto"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1440-dark-vaccinations.png",
+      "state": "1440-dark",
+      "section": "vaccinations",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "measurement": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "dark",
+        "bandBottom": 76,
+        "contentLeft": 304,
+        "contentRight": 1416,
+        "title": {
+          "text": "Vaccinations",
+          "box": {
+            "left": 304,
+            "right": 441.125,
+            "top": 100,
+            "bottom": 130,
+            "width": 137.125,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(244, 241, 236)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "8 doses · 1 overdue",
+          "box": {
+            "left": 304,
+            "right": 441.125,
+            "top": 138,
+            "bottom": 156,
+            "width": 137.125,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "right": 1416,
+            "top": 100,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 1266.578125,
+            "right": 1416,
+            "top": 112,
+            "bottom": 144,
+            "width": 149.421875,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 304,
+          "right": 1416,
+          "top": 180,
+          "bottom": 230,
+          "width": 1112,
+          "height": 50
+        },
+        "quickLogTop": null,
+        "table": {
+          "top": 254,
+          "right": 1416,
+          "bottom": 655.5,
+          "scrollWidth": 1110,
+          "clientWidth": 1110,
+          "overflowX": "auto"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1440-dark-records.png",
+      "state": "1440-dark",
+      "section": "records",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "measurement": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "dark",
+        "bandBottom": 76,
+        "contentLeft": 304,
+        "contentRight": 1416,
+        "title": {
+          "text": "Health Records",
+          "box": {
+            "left": 304,
+            "right": 467.765625,
+            "top": 100,
+            "bottom": 130,
+            "width": 163.765625,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(244, 241, 236)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "4 notes",
+          "box": {
+            "left": 304,
+            "right": 467.765625,
+            "top": 138,
+            "bottom": 156,
+            "width": 163.765625,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "right": 1416,
+            "top": 100,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 1298.765625,
+            "right": 1416,
+            "top": 112,
+            "bottom": 144,
+            "width": 117.234375,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 304,
+          "right": 1416,
+          "top": 180,
+          "bottom": 258,
+          "width": 1112,
+          "height": 78
+        },
+        "quickLogTop": null,
+        "table": {
+          "top": 282,
+          "right": 1416,
+          "bottom": 521.5,
+          "scrollWidth": 1112,
+          "clientWidth": 1112,
+          "overflowX": "auto"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1440-dark-journal.png",
+      "state": "1440-dark",
+      "section": "journal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "measurement": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "theme": "dark",
+        "bandBottom": 76,
+        "contentLeft": 304,
+        "contentRight": 1416,
+        "title": {
+          "text": "Journal",
+          "box": {
+            "left": 304,
+            "right": 384.140625,
+            "top": 100,
+            "bottom": 130,
+            "width": 80.140625,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(244, 241, 236)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "3 entries",
+          "box": {
+            "left": 304,
+            "right": 384.140625,
+            "top": 138,
+            "bottom": 156,
+            "width": 80.140625,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 304,
+            "right": 1416,
+            "top": 100,
+            "bottom": 156,
+            "width": 1112,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 1309.3125,
+            "right": 1416,
+            "top": 112,
+            "bottom": 144,
+            "width": 106.6875,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 304,
+          "right": 1416,
+          "top": 258,
+          "bottom": 290,
+          "width": 1112,
+          "height": 32
+        },
+        "quickLogTop": 180,
+        "table": {
+          "top": 306,
+          "right": 1080,
+          "bottom": 564,
+          "scrollWidth": 560,
+          "clientWidth": 560,
+          "overflowX": "visible"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1024-light-appointments.png",
+      "state": "1024-light",
+      "section": "appointments",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "light",
+      "measurement": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "theme": "light",
+        "bandBottom": 76,
+        "contentLeft": 272,
+        "contentRight": 1000,
+        "title": {
+          "text": "Appointments",
+          "box": {
+            "left": 272,
+            "right": 423.8125,
+            "top": 100,
+            "bottom": 130,
+            "width": 151.8125,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "3 visits",
+          "box": {
+            "left": 272,
+            "right": 423.8125,
+            "top": 138,
+            "bottom": 156,
+            "width": 151.8125,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 272,
+            "right": 1000,
+            "top": 100,
+            "bottom": 156,
+            "width": 728,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 891.6875,
+            "right": 1000,
+            "top": 112,
+            "bottom": 144,
+            "width": 108.3125,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 272,
+          "right": 1000,
+          "top": 180,
+          "bottom": 212,
+          "width": 728,
+          "height": 32
+        },
+        "quickLogTop": null,
+        "table": {
+          "top": 236,
+          "right": 1000,
+          "bottom": 367.5,
+          "scrollWidth": 774,
+          "clientWidth": 726,
+          "overflowX": "auto"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1024-light-vaccinations.png",
+      "state": "1024-light",
+      "section": "vaccinations",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "light",
+      "measurement": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "theme": "light",
+        "bandBottom": 76,
+        "contentLeft": 272,
+        "contentRight": 1000,
+        "title": {
+          "text": "Vaccinations",
+          "box": {
+            "left": 272,
+            "right": 409.125,
+            "top": 100,
+            "bottom": 130,
+            "width": 137.125,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "8 doses · 1 overdue",
+          "box": {
+            "left": 272,
+            "right": 409.125,
+            "top": 138,
+            "bottom": 156,
+            "width": 137.125,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 272,
+            "right": 1000,
+            "top": 100,
+            "bottom": 156,
+            "width": 728,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 850.578125,
+            "right": 1000,
+            "top": 112,
+            "bottom": 144,
+            "width": 149.421875,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 272,
+          "right": 1000,
+          "top": 180,
+          "bottom": 230,
+          "width": 728,
+          "height": 50
+        },
+        "quickLogTop": null,
+        "table": {
+          "top": 254,
+          "right": 1000,
+          "bottom": 655.5,
+          "scrollWidth": 726,
+          "clientWidth": 726,
+          "overflowX": "auto"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1024-light-records.png",
+      "state": "1024-light",
+      "section": "records",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "light",
+      "measurement": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "theme": "light",
+        "bandBottom": 76,
+        "contentLeft": 272,
+        "contentRight": 1000,
+        "title": {
+          "text": "Health Records",
+          "box": {
+            "left": 272,
+            "right": 435.765625,
+            "top": 100,
+            "bottom": 130,
+            "width": 163.765625,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "4 notes",
+          "box": {
+            "left": 272,
+            "right": 435.765625,
+            "top": 138,
+            "bottom": 156,
+            "width": 163.765625,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 272,
+            "right": 1000,
+            "top": 100,
+            "bottom": 156,
+            "width": 728,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 882.765625,
+            "right": 1000,
+            "top": 112,
+            "bottom": 144,
+            "width": 117.234375,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 272,
+          "right": 1000,
+          "top": 180,
+          "bottom": 258,
+          "width": 728,
+          "height": 78
+        },
+        "quickLogTop": null,
+        "table": {
+          "top": 282,
+          "right": 1000,
+          "bottom": 521.5,
+          "scrollWidth": 728,
+          "clientWidth": 728,
+          "overflowX": "auto"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    },
+    {
+      "file": "t5-page-head-1024-light-journal.png",
+      "state": "1024-light",
+      "section": "journal",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "light",
+      "measurement": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "theme": "light",
+        "bandBottom": 76,
+        "contentLeft": 272,
+        "contentRight": 1000,
+        "title": {
+          "text": "Journal",
+          "box": {
+            "left": 272,
+            "right": 352.140625,
+            "top": 100,
+            "bottom": 130,
+            "width": 80.140625,
+            "height": 30
+          },
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "srOnly": false,
+          "inBand": false,
+          "h1Count": 1
+        },
+        "meta": {
+          "text": "3 entries",
+          "box": {
+            "left": 272,
+            "right": 352.140625,
+            "top": 138,
+            "bottom": 156,
+            "width": 80.140625,
+            "height": 18
+          },
+          "fontSize": "13px",
+          "lineHeight": "18px",
+          "lines": 1,
+          "inPageMeta": true
+        },
+        "head": {
+          "box": {
+            "left": 272,
+            "right": 1000,
+            "top": 100,
+            "bottom": 156,
+            "width": 728,
+            "height": 56
+          },
+          "height": 56
+        },
+        "action": {
+          "box": {
+            "left": 893.3125,
+            "right": 1000,
+            "top": 112,
+            "bottom": 144,
+            "width": 106.6875,
+            "height": 32
+          },
+          "centerY": 128
+        },
+        "headCenterY": 128,
+        "secondary": {
+          "left": 272,
+          "right": 1000,
+          "top": 258,
+          "bottom": 290,
+          "width": 728,
+          "height": 32
+        },
+        "quickLogTop": 180,
+        "table": {
+          "top": 306,
+          "right": 1000,
+          "bottom": 564,
+          "scrollWidth": 728,
+          "clientWidth": 728,
+          "overflowX": "visible"
+        },
+        "documentOverflow": 0,
+        "countInMeta": true
+      }
+    }
+  ]
+}

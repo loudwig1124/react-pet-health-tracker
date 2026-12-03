@@ -1,0 +1,1241 @@
+{
+  "task": "t16-forecast-option-a",
+  "rule": "Option A: the forecast SVG keeps the viewBox aspect (h-auto w-full) and fills the card content width at every desktop width; the chart drives the row height and the Logging card stretches to it (min-[1200px]:h-full). No preserveAspectRatio letterboxing; the only side space is the chart viewBox padding (34/704 left axis gutter, 8/704 right margin). Below 1200 the secondary card is hidden and the forecast keeps its intrinsic height.",
+  "renderedAt": "2026-12-03T12:51:41.147Z",
+  "frames": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "facts": {
+        "theme": "light",
+        "content": {
+          "left": 321,
+          "right": 1310.015625,
+          "width": 989.015625
+        },
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1896,
+          "width": 1592,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1896,
+          "width": 1592,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 1326.8,
+          "right": 1896,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 666.9,
+          "left": 304,
+          "right": 1896,
+          "width": 1592,
+          "height": 342.9
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 666.9,
+          "left": 304,
+          "right": 1327,
+          "width": 1023,
+          "height": 342.9
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 666.9,
+          "left": 1343,
+          "right": 1896,
+          "width": 553,
+          "height": 342.9
+        },
+        "chartSvg": {
+          "top": 363,
+          "bottom": 629.9,
+          "left": 321,
+          "right": 1310,
+          "width": 989,
+          "height": 266.9
+        },
+        "loggingSvg": {
+          "top": 455.1,
+          "bottom": 581.8,
+          "left": 1360,
+          "right": 1879,
+          "width": 519,
+          "height": 126.7
+        },
+        "svgSideGap": {
+          "left": 0,
+          "right": 0
+        },
+        "svgAspect": 3.705,
+        "plot": {
+          "left": 368.8,
+          "right": 1298.7,
+          "leftGap": 47.8,
+          "rightGap": 11.3
+        },
+        "bars": 7,
+        "valueLabels": [
+          "1",
+          "0",
+          "6",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "axisLabels": [
+          "Overdue",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May"
+        ],
+        "tickLabels": [
+          "0",
+          "2",
+          "4",
+          "6"
+        ],
+        "gridlines": 5,
+        "loggingPoints": 10,
+        "loggingAxisLabels": [
+          "28 Sept",
+          "02 Nov",
+          "This week"
+        ],
+        "legend": "Due forecastnext 6 monthsVaccinationsDoses due, next six months1 dose overdue. None in December 2026, 6 in January 2027, none in February 2027, none in March 2027, none in April 2027 and none in May 2027.02461Overdue0Dec6Jan0Feb0Mar0Apr0May1 overdue dose2 due soonmonths aheadJanuary is the heavy month — 6 doses.",
+        "preserveAspectRatio": null,
+        "chartContentInside": true,
+        "loggingContentInside": true,
+        "forecastOverflow": 0,
+        "loggingOverflow": 0,
+        "attention": {
+          "top": 690.9,
+          "bottom": 970.9,
+          "left": 304,
+          "right": 1327,
+          "width": 1023,
+          "height": 280
+        },
+        "nextVisit": {
+          "top": 690.9,
+          "bottom": 768.9,
+          "left": 1343,
+          "right": 1896,
+          "width": 553,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 784.9,
+          "bottom": 970.9,
+          "left": 1343,
+          "right": 1896,
+          "width": 553,
+          "height": 186
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "width": 1600,
+      "height": 1000,
+      "facts": {
+        "theme": "light",
+        "content": {
+          "left": 321,
+          "right": 1102.296875,
+          "width": 781.296875
+        },
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1576,
+          "width": 1272,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1576,
+          "width": 1272,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 1006.8,
+          "right": 1576,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 610.9,
+          "left": 304,
+          "right": 1576,
+          "width": 1272,
+          "height": 286.9
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 610.9,
+          "left": 304,
+          "right": 1119.3,
+          "width": 815.3,
+          "height": 286.9
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 610.9,
+          "left": 1135.3,
+          "right": 1576,
+          "width": 440.7,
+          "height": 286.9
+        },
+        "chartSvg": {
+          "top": 363,
+          "bottom": 573.9,
+          "left": 321,
+          "right": 1102.3,
+          "width": 781.3,
+          "height": 210.9
+        },
+        "loggingSvg": {
+          "top": 440.8,
+          "bottom": 540.1,
+          "left": 1152.3,
+          "right": 1559,
+          "width": 406.7,
+          "height": 99.3
+        },
+        "svgSideGap": {
+          "left": 0,
+          "right": 0
+        },
+        "svgAspect": 3.705,
+        "plot": {
+          "left": 358.7,
+          "right": 1093.4,
+          "leftGap": 37.7,
+          "rightGap": 8.9
+        },
+        "bars": 7,
+        "valueLabels": [
+          "1",
+          "0",
+          "6",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "axisLabels": [
+          "Overdue",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May"
+        ],
+        "tickLabels": [
+          "0",
+          "2",
+          "4",
+          "6"
+        ],
+        "gridlines": 5,
+        "loggingPoints": 10,
+        "loggingAxisLabels": [
+          "28 Sept",
+          "02 Nov",
+          "This week"
+        ],
+        "legend": "Due forecastnext 6 monthsVaccinationsDoses due, next six months1 dose overdue. None in December 2026, 6 in January 2027, none in February 2027, none in March 2027, none in April 2027 and none in May 2027.02461Overdue0Dec6Jan0Feb0Mar0Apr0May1 overdue dose2 due soonmonths aheadJanuary is the heavy month — 6 doses.",
+        "preserveAspectRatio": null,
+        "chartContentInside": true,
+        "loggingContentInside": true,
+        "forecastOverflow": 0,
+        "loggingOverflow": 0,
+        "attention": {
+          "top": 634.9,
+          "bottom": 914.9,
+          "left": 304,
+          "right": 1119.3,
+          "width": 815.3,
+          "height": 280
+        },
+        "nextVisit": {
+          "top": 634.9,
+          "bottom": 712.9,
+          "left": 1135.3,
+          "right": 1576,
+          "width": 440.7,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 728.9,
+          "bottom": 914.9,
+          "left": 1135.3,
+          "right": 1576,
+          "width": 440.7,
+          "height": 186
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "facts": {
+        "theme": "light",
+        "content": {
+          "left": 321,
+          "right": 998.4375,
+          "width": 677.4375
+        },
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 846.8,
+          "right": 1416,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 280
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 280
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 604,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 280
+        },
+        "chartSvg": {
+          "top": 373.6,
+          "bottom": 556.4,
+          "left": 321,
+          "right": 998.4,
+          "width": 677.4,
+          "height": 182.8
+        },
+        "loggingSvg": {
+          "top": 444.2,
+          "bottom": 529.8,
+          "left": 1048.4,
+          "right": 1399,
+          "width": 350.6,
+          "height": 85.5
+        },
+        "svgSideGap": {
+          "left": 0,
+          "right": 0
+        },
+        "svgAspect": 3.705,
+        "plot": {
+          "left": 353.7,
+          "right": 990.7,
+          "leftGap": 32.7,
+          "rightGap": 7.7
+        },
+        "bars": 7,
+        "valueLabels": [
+          "1",
+          "0",
+          "6",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "axisLabels": [
+          "Overdue",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May"
+        ],
+        "tickLabels": [
+          "0",
+          "2",
+          "4",
+          "6"
+        ],
+        "gridlines": 5,
+        "loggingPoints": 10,
+        "loggingAxisLabels": [
+          "28 Sept",
+          "02 Nov",
+          "This week"
+        ],
+        "legend": "Due forecastnext 6 monthsVaccinationsDoses due, next six months1 dose overdue. None in December 2026, 6 in January 2027, none in February 2027, none in March 2027, none in April 2027 and none in May 2027.02461Overdue0Dec6Jan0Feb0Mar0Apr0May1 overdue dose2 due soonmonths aheadJanuary is the heavy month — 6 doses.",
+        "preserveAspectRatio": null,
+        "chartContentInside": true,
+        "loggingContentInside": true,
+        "forecastOverflow": 0,
+        "loggingOverflow": 0,
+        "attention": {
+          "top": 628,
+          "bottom": 908,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 280
+        },
+        "nextVisit": {
+          "top": 628,
+          "bottom": 706,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 722,
+          "bottom": 908,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 186
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "facts": {
+        "theme": "light",
+        "content": {
+          "left": 321,
+          "right": 894.578125,
+          "width": 573.578125
+        },
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1256,
+          "width": 952,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1256,
+          "width": 952,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 686.8,
+          "right": 1256,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1256,
+          "width": 952,
+          "height": 280
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 911.6,
+          "width": 607.6,
+          "height": 280
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 604,
+          "left": 927.6,
+          "right": 1256,
+          "width": 328.4,
+          "height": 280
+        },
+        "chartSvg": {
+          "top": 387.6,
+          "bottom": 542.4,
+          "left": 321,
+          "right": 894.6,
+          "width": 573.6,
+          "height": 154.8
+        },
+        "loggingSvg": {
+          "top": 451.1,
+          "bottom": 522.9,
+          "left": 944.6,
+          "right": 1239,
+          "width": 294.4,
+          "height": 71.8
+        },
+        "svgSideGap": {
+          "left": 0,
+          "right": 0
+        },
+        "svgAspect": 3.705,
+        "plot": {
+          "left": 348.7,
+          "right": 888.1,
+          "leftGap": 27.7,
+          "rightGap": 6.5
+        },
+        "bars": 7,
+        "valueLabels": [
+          "1",
+          "0",
+          "6",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "axisLabels": [
+          "Overdue",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May"
+        ],
+        "tickLabels": [
+          "0",
+          "2",
+          "4",
+          "6"
+        ],
+        "gridlines": 5,
+        "loggingPoints": 10,
+        "loggingAxisLabels": [
+          "28 Sept",
+          "02 Nov",
+          "This week"
+        ],
+        "legend": "Due forecastnext 6 monthsVaccinationsDoses due, next six months1 dose overdue. None in December 2026, 6 in January 2027, none in February 2027, none in March 2027, none in April 2027 and none in May 2027.02461Overdue0Dec6Jan0Feb0Mar0Apr0May1 overdue dose2 due soonmonths aheadJanuary is the heavy month — 6 doses.",
+        "preserveAspectRatio": null,
+        "chartContentInside": true,
+        "loggingContentInside": true,
+        "forecastOverflow": 0,
+        "loggingOverflow": 0,
+        "attention": {
+          "top": 628,
+          "bottom": 886,
+          "left": 304,
+          "right": 911.6,
+          "width": 607.6,
+          "height": 258
+        },
+        "nextVisit": {
+          "top": 628,
+          "bottom": 706,
+          "left": 927.6,
+          "right": 1256,
+          "width": 328.4,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 722,
+          "bottom": 886,
+          "left": 927.6,
+          "right": 1256,
+          "width": 328.4,
+          "height": 164
+        },
+        "documentOverflow": 0
+      }
+    }
+  ],
+  "dark": [
+    {
+      "width": 1920,
+      "facts": {
+        "theme": "dark",
+        "content": {
+          "left": 321,
+          "right": 1310.015625,
+          "width": 989.015625
+        },
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1896,
+          "width": 1592,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1896,
+          "width": 1592,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 1326.8,
+          "right": 1896,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 666.9,
+          "left": 304,
+          "right": 1896,
+          "width": 1592,
+          "height": 342.9
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 666.9,
+          "left": 304,
+          "right": 1327,
+          "width": 1023,
+          "height": 342.9
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 666.9,
+          "left": 1343,
+          "right": 1896,
+          "width": 553,
+          "height": 342.9
+        },
+        "chartSvg": {
+          "top": 363,
+          "bottom": 629.9,
+          "left": 321,
+          "right": 1310,
+          "width": 989,
+          "height": 266.9
+        },
+        "loggingSvg": {
+          "top": 455.1,
+          "bottom": 581.8,
+          "left": 1360,
+          "right": 1879,
+          "width": 519,
+          "height": 126.7
+        },
+        "svgSideGap": {
+          "left": 0,
+          "right": 0
+        },
+        "svgAspect": 3.705,
+        "plot": {
+          "left": 368.8,
+          "right": 1298.7,
+          "leftGap": 47.8,
+          "rightGap": 11.3
+        },
+        "bars": 7,
+        "valueLabels": [
+          "1",
+          "0",
+          "6",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "axisLabels": [
+          "Overdue",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May"
+        ],
+        "tickLabels": [
+          "0",
+          "2",
+          "4",
+          "6"
+        ],
+        "gridlines": 5,
+        "loggingPoints": 10,
+        "loggingAxisLabels": [
+          "28 Sept",
+          "02 Nov",
+          "This week"
+        ],
+        "legend": "Due forecastnext 6 monthsVaccinationsDoses due, next six months1 dose overdue. None in December 2026, 6 in January 2027, none in February 2027, none in March 2027, none in April 2027 and none in May 2027.02461Overdue0Dec6Jan0Feb0Mar0Apr0May1 overdue dose2 due soonmonths aheadJanuary is the heavy month — 6 doses.",
+        "preserveAspectRatio": null,
+        "chartContentInside": true,
+        "loggingContentInside": true,
+        "forecastOverflow": 0,
+        "loggingOverflow": 0,
+        "attention": {
+          "top": 690.9,
+          "bottom": 970.9,
+          "left": 304,
+          "right": 1327,
+          "width": 1023,
+          "height": 280
+        },
+        "nextVisit": {
+          "top": 690.9,
+          "bottom": 768.9,
+          "left": 1343,
+          "right": 1896,
+          "width": 553,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 784.9,
+          "bottom": 970.9,
+          "left": 1343,
+          "right": 1896,
+          "width": 553,
+          "height": 186
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "width": 1440,
+      "facts": {
+        "theme": "dark",
+        "content": {
+          "left": 321,
+          "right": 998.4375,
+          "width": 677.4375
+        },
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 846.8,
+          "right": 1416,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 280
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 280
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 604,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 280
+        },
+        "chartSvg": {
+          "top": 373.6,
+          "bottom": 556.4,
+          "left": 321,
+          "right": 998.4,
+          "width": 677.4,
+          "height": 182.8
+        },
+        "loggingSvg": {
+          "top": 444.2,
+          "bottom": 529.8,
+          "left": 1048.4,
+          "right": 1399,
+          "width": 350.6,
+          "height": 85.5
+        },
+        "svgSideGap": {
+          "left": 0,
+          "right": 0
+        },
+        "svgAspect": 3.705,
+        "plot": {
+          "left": 353.7,
+          "right": 990.7,
+          "leftGap": 32.7,
+          "rightGap": 7.7
+        },
+        "bars": 7,
+        "valueLabels": [
+          "1",
+          "0",
+          "6",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "axisLabels": [
+          "Overdue",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May"
+        ],
+        "tickLabels": [
+          "0",
+          "2",
+          "4",
+          "6"
+        ],
+        "gridlines": 5,
+        "loggingPoints": 10,
+        "loggingAxisLabels": [
+          "28 Sept",
+          "02 Nov",
+          "This week"
+        ],
+        "legend": "Due forecastnext 6 monthsVaccinationsDoses due, next six months1 dose overdue. None in December 2026, 6 in January 2027, none in February 2027, none in March 2027, none in April 2027 and none in May 2027.02461Overdue0Dec6Jan0Feb0Mar0Apr0May1 overdue dose2 due soonmonths aheadJanuary is the heavy month — 6 doses.",
+        "preserveAspectRatio": null,
+        "chartContentInside": true,
+        "loggingContentInside": true,
+        "forecastOverflow": 0,
+        "loggingOverflow": 0,
+        "attention": {
+          "top": 628,
+          "bottom": 908,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 280
+        },
+        "nextVisit": {
+          "top": 628,
+          "bottom": 706,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 78
+        },
+        "recentJournal": {
+          "top": 722,
+          "bottom": 908,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 186
+        },
+        "documentOverflow": 0
+      }
+    }
+  ],
+  "narrow": [
+    {
+      "width": 1024,
+      "facts": {
+        "theme": "light",
+        "content": {
+          "left": 289,
+          "right": 983,
+          "width": 694
+        },
+        "greeting": {
+          "top": 100,
+          "bottom": 240,
+          "left": 272,
+          "right": 1000,
+          "width": 728,
+          "height": 140
+        },
+        "counters": {
+          "top": 264,
+          "bottom": 467,
+          "left": 272,
+          "right": 1000,
+          "width": 728,
+          "height": 203
+        },
+        "quickLog": {
+          "top": 186,
+          "bottom": 240,
+          "left": 430.8,
+          "right": 1000,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 491,
+          "bottom": 754.3,
+          "left": 272,
+          "right": 1000,
+          "width": 728,
+          "height": 263.3
+        },
+        "forecast": {
+          "top": 491,
+          "bottom": 754.3,
+          "left": 272,
+          "right": 1000,
+          "width": 728,
+          "height": 263.3
+        },
+        "logging": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "chartSvg": {
+          "top": 530,
+          "bottom": 717.3,
+          "left": 289,
+          "right": 983,
+          "width": 694,
+          "height": 187.3
+        },
+        "loggingSvg": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "svgSideGap": {
+          "left": 0,
+          "right": 0
+        },
+        "svgAspect": 3.705,
+        "plot": {
+          "left": 322.5,
+          "right": 975.1,
+          "leftGap": 33.5,
+          "rightGap": 7.9
+        },
+        "bars": 7,
+        "valueLabels": [
+          "1",
+          "0",
+          "6",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "axisLabels": [
+          "Overdue",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May"
+        ],
+        "tickLabels": [
+          "0",
+          "2",
+          "4",
+          "6"
+        ],
+        "gridlines": 5,
+        "loggingPoints": 10,
+        "loggingAxisLabels": [
+          "28 Sept",
+          "02 Nov",
+          "This week"
+        ],
+        "legend": "Due forecastnext 6 monthsVaccinationsDoses due, next six months1 dose overdue. None in December 2026, 6 in January 2027, none in February 2027, none in March 2027, none in April 2027 and none in May 2027.02461Overdue0Dec6Jan0Feb0Mar0Apr0May1 overdue dose2 due soonmonths aheadJanuary is the heavy month — 6 doses.",
+        "preserveAspectRatio": null,
+        "chartContentInside": true,
+        "loggingContentInside": true,
+        "forecastOverflow": 0,
+        "loggingOverflow": 0,
+        "attention": {
+          "top": 778.3,
+          "bottom": 996.3,
+          "left": 272,
+          "right": 1000,
+          "width": 728,
+          "height": 218
+        },
+        "nextVisit": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "recentJournal": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "width": 900,
+      "facts": {
+        "theme": "light",
+        "content": {
+          "left": 105,
+          "right": 867,
+          "width": 762
+        },
+        "greeting": {
+          "top": 100,
+          "bottom": 240,
+          "left": 88,
+          "right": 884,
+          "width": 796,
+          "height": 140
+        },
+        "counters": {
+          "top": 264,
+          "bottom": 467,
+          "left": 88,
+          "right": 884,
+          "width": 796,
+          "height": 203
+        },
+        "quickLog": {
+          "top": 186,
+          "bottom": 240,
+          "left": 314.8,
+          "right": 884,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 491,
+          "bottom": 772.6,
+          "left": 88,
+          "right": 884,
+          "width": 796,
+          "height": 281.6
+        },
+        "forecast": {
+          "top": 491,
+          "bottom": 772.6,
+          "left": 88,
+          "right": 884,
+          "width": 796,
+          "height": 281.6
+        },
+        "logging": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "chartSvg": {
+          "top": 530,
+          "bottom": 735.6,
+          "left": 105,
+          "right": 867,
+          "width": 762,
+          "height": 205.6
+        },
+        "loggingSvg": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "svgSideGap": {
+          "left": 0,
+          "right": 0
+        },
+        "svgAspect": 3.705,
+        "plot": {
+          "left": 141.8,
+          "right": 858.3,
+          "leftGap": 36.8,
+          "rightGap": 8.7
+        },
+        "bars": 7,
+        "valueLabels": [
+          "1",
+          "0",
+          "6",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "axisLabels": [
+          "Overdue",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May"
+        ],
+        "tickLabels": [
+          "0",
+          "2",
+          "4",
+          "6"
+        ],
+        "gridlines": 5,
+        "loggingPoints": 10,
+        "loggingAxisLabels": [
+          "28 Sept",
+          "02 Nov",
+          "This week"
+        ],
+        "legend": "Due forecastnext 6 monthsVaccinationsDoses due, next six months1 dose overdue. None in December 2026, 6 in January 2027, none in February 2027, none in March 2027, none in April 2027 and none in May 2027.02461Overdue0Dec6Jan0Feb0Mar0Apr0May1 overdue dose2 due soonmonths aheadJanuary is the heavy month — 6 doses.",
+        "preserveAspectRatio": null,
+        "chartContentInside": true,
+        "loggingContentInside": true,
+        "forecastOverflow": 0,
+        "loggingOverflow": 0,
+        "attention": {
+          "top": 796.6,
+          "bottom": 1014.6,
+          "left": 88,
+          "right": 884,
+          "width": 796,
+          "height": 218
+        },
+        "nextVisit": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "recentJournal": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "documentOverflow": 0
+      }
+    }
+  ],
+  "secondRow": [
+    {
+      "width": 1920,
+      "attentionBottom": 970.9,
+      "nextVisitBottom": 768.9,
+      "recentJournalBottom": 970.9,
+      "rightStackBottom": 970.9,
+      "gapUnderRightStack": 0
+    },
+    {
+      "width": 1600,
+      "attentionBottom": 914.9,
+      "nextVisitBottom": 712.9,
+      "recentJournalBottom": 914.9,
+      "rightStackBottom": 914.9,
+      "gapUnderRightStack": 0
+    },
+    {
+      "width": 1440,
+      "attentionBottom": 908,
+      "nextVisitBottom": 706,
+      "recentJournalBottom": 908,
+      "rightStackBottom": 908,
+      "gapUnderRightStack": 0
+    },
+    {
+      "width": 1280,
+      "attentionBottom": 886,
+      "nextVisitBottom": 706,
+      "recentJournalBottom": 886,
+      "rightStackBottom": 886,
+      "gapUnderRightStack": 0
+    }
+  ]
+}

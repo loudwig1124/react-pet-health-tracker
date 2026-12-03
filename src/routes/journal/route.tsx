@@ -1,5 +1,6 @@
 import { useRouteError } from 'react-router'
 
+import { HiddenPageTitle } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 
 import { JournalPage } from './JournalPage'
@@ -20,6 +21,8 @@ export function ErrorBoundary() {
 
   return (
     <div data-testid="journal-error" role="alert" className="mx-auto max-w-lg py-16 text-center">
+      {/* The route owns the one h1, including this error state. */}
+      <HiddenPageTitle>Journal</HiddenPageTitle>
       <p className="text-overline text-status-overdue">Could not load the journal</p>
       <h2 className="text-title mt-2">The journal did not open</h2>
       <p className="text-small text-muted-foreground mt-3">

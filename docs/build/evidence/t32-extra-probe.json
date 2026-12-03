@@ -1,0 +1,901 @@
+{
+  "task": "t32-extra-probe",
+  "capturedAt": "2026-12-03T17:57:28.169Z",
+  "mobile": {
+    "360": {
+      "pets": {
+        "tables": 0,
+        "cards": 2,
+        "cardBoxes": [
+          {
+            "left": 16,
+            "top": 498,
+            "right": 344,
+            "bottom": 592,
+            "width": 328,
+            "height": 94
+          },
+          {
+            "left": 16,
+            "top": 600,
+            "right": 344,
+            "bottom": 694,
+            "width": 328,
+            "height": 94
+          }
+        ],
+        "edit": [
+          {
+            "left": 245,
+            "top": 523,
+            "right": 289,
+            "bottom": 567,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 245,
+            "top": 625,
+            "right": 289,
+            "bottom": 669,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "del": [
+          {
+            "left": 293,
+            "top": 523,
+            "right": 337,
+            "bottom": 567,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 293,
+            "top": 625,
+            "right": 337,
+            "bottom": 669,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "dueBadges": [
+          "BBellaDogOverdue· Rabies · 35 days overdue",
+          "MMisoCatDue soon· FeLV · due in 10 days"
+        ],
+        "viewportWidth": 360,
+        "docOverflow": 0,
+        "paneOverflow": 0,
+        "sort": {
+          "sort": {
+            "left": 196,
+            "top": 442,
+            "right": 292,
+            "bottom": 486,
+            "width": 96,
+            "height": 44
+          },
+          "dir": {
+            "left": 300,
+            "top": 442,
+            "right": 344,
+            "bottom": 486,
+            "width": 44,
+            "height": 44
+          }
+        },
+        "openPath": "/pets/audit-pet-bella",
+        "editPrefill": "Miso",
+        "deleteDialog": true
+      },
+      "homeCalendar": {
+        "day": {
+          "width": 44,
+          "height": 44
+        },
+        "arrow": {
+          "width": 44,
+          "height": 44
+        },
+        "gridOverflow": 0,
+        "card": {
+          "width": 328,
+          "height": 392
+        }
+      },
+      "appointmentsCalendar": {
+        "day": {
+          "width": 44,
+          "height": 44
+        },
+        "arrow": {
+          "width": 44,
+          "height": 44
+        },
+        "gridOverflow": 0,
+        "docOverflow": 0
+      },
+      "sheets": {
+        "vaccinationActions": [
+          {
+            "tag": "button",
+            "testid": "vaccination-manage-edit-audit-dose-soon",
+            "label": "Edit this dose",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": "vaccination-manage-add-audit-dose-soon",
+            "label": "Add a dose for Miso",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Close",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Close",
+            "width": 44,
+            "height": 44,
+            "left": 304,
+            "right": 348
+          }
+        ],
+        "vaccinationActionsWidth": 360,
+        "vaccinationForm": [
+          {
+            "tag": "select",
+            "testid": "vaccination-pet",
+            "label": "BellaMiso",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "select",
+            "testid": "vaccination-vaccine",
+            "label": "Rabies (core)DHPP (core)Leptospirosi",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": "vaccination-date",
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": "vaccination-next-due",
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": "vaccination-vet",
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": "vaccination-delete",
+            "label": "Delete dose",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Cancel",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": "vaccination-submit",
+            "label": "Save changes",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          }
+        ],
+        "recordForm": [
+          {
+            "tag": "select",
+            "testid": null,
+            "label": "Select a pet…BellaMiso",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "textarea",
+            "testid": null,
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": "record-form-cancel",
+            "label": "Cancel",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": "record-submit",
+            "label": "Add record",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Close",
+            "width": 44,
+            "height": 44,
+            "left": 304,
+            "right": 348
+          }
+        ],
+        "bookingForm": [
+          {
+            "tag": "select",
+            "testid": "booking-pet",
+            "label": "BellaMiso",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": "booking-clinic",
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": "booking-purpose",
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": "booking-date",
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "input",
+            "testid": "booking-time",
+            "label": "",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Cancel",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          },
+          {
+            "tag": "button",
+            "testid": "booking-submit",
+            "label": "Book visit",
+            "width": 328,
+            "height": 44,
+            "left": 16,
+            "right": 344
+          }
+        ]
+      },
+      "profileSwitch": {
+        "switch": {
+          "left": 32,
+          "top": 1317,
+          "right": 64,
+          "bottom": 1335.4,
+          "width": 32,
+          "height": 18.4
+        },
+        "role": "switch",
+        "label": {
+          "left": 32,
+          "top": 1241,
+          "right": 328,
+          "bottom": 1255,
+          "width": 296,
+          "height": 14
+        },
+        "row": {
+          "left": 32,
+          "top": 1241,
+          "right": 328,
+          "bottom": 1335.4,
+          "width": 296,
+          "height": 94.4
+        },
+        "pseudo": {
+          "width": "54px",
+          "height": "32.3906px",
+          "top": "-8px",
+          "right": "-12px",
+          "bottom": "-8px",
+          "left": "-12px",
+          "position": "absolute"
+        }
+      }
+    },
+    "390": {
+      "pets": {
+        "tables": 0,
+        "cards": 2,
+        "cardBoxes": [
+          {
+            "left": 16,
+            "top": 422,
+            "right": 374,
+            "bottom": 516,
+            "width": 358,
+            "height": 94
+          },
+          {
+            "left": 16,
+            "top": 524,
+            "right": 374,
+            "bottom": 618,
+            "width": 358,
+            "height": 94
+          }
+        ],
+        "edit": [
+          {
+            "left": 275,
+            "top": 447,
+            "right": 319,
+            "bottom": 491,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 275,
+            "top": 549,
+            "right": 319,
+            "bottom": 593,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "del": [
+          {
+            "left": 323,
+            "top": 447,
+            "right": 367,
+            "bottom": 491,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 323,
+            "top": 549,
+            "right": 367,
+            "bottom": 593,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "dueBadges": [
+          "BBellaDogOverdue· Rabies · 35 days overdue",
+          "MMisoCatDue soon· FeLV · due in 10 days"
+        ],
+        "viewportWidth": 390,
+        "docOverflow": 0,
+        "paneOverflow": 0,
+        "sort": {
+          "sort": {
+            "left": 226,
+            "top": 366,
+            "right": 322,
+            "bottom": 410,
+            "width": 96,
+            "height": 44
+          },
+          "dir": {
+            "left": 330,
+            "top": 366,
+            "right": 374,
+            "bottom": 410,
+            "width": 44,
+            "height": 44
+          }
+        },
+        "openPath": "/pets/audit-pet-bella",
+        "editPrefill": "Miso",
+        "deleteDialog": true
+      },
+      "homeCalendar": {
+        "day": {
+          "width": 44,
+          "height": 44
+        },
+        "arrow": {
+          "width": 44,
+          "height": 44
+        },
+        "gridOverflow": 0,
+        "card": {
+          "width": 358,
+          "height": 392
+        }
+      },
+      "appointmentsCalendar": {
+        "day": {
+          "width": 44,
+          "height": 44
+        },
+        "arrow": {
+          "width": 44,
+          "height": 44
+        },
+        "gridOverflow": 0,
+        "docOverflow": 0
+      },
+      "sheets": {
+        "vaccinationActions": [
+          {
+            "tag": "button",
+            "testid": "vaccination-manage-edit-audit-dose-soon",
+            "label": "Edit this dose",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": "vaccination-manage-add-audit-dose-soon",
+            "label": "Add a dose for Miso",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Close",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Close",
+            "width": 44,
+            "height": 44,
+            "left": 334,
+            "right": 378
+          }
+        ],
+        "vaccinationActionsWidth": 390,
+        "vaccinationForm": [
+          {
+            "tag": "select",
+            "testid": "vaccination-pet",
+            "label": "BellaMiso",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "select",
+            "testid": "vaccination-vaccine",
+            "label": "Rabies (core)DHPP (core)Leptospirosi",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": "vaccination-date",
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": "vaccination-next-due",
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": "vaccination-vet",
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": "vaccination-delete",
+            "label": "Delete dose",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Cancel",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": "vaccination-submit",
+            "label": "Save changes",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          }
+        ],
+        "recordForm": [
+          {
+            "tag": "select",
+            "testid": null,
+            "label": "Select a pet…BellaMiso",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "textarea",
+            "testid": null,
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": null,
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": "record-form-cancel",
+            "label": "Cancel",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": "record-submit",
+            "label": "Add record",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Close",
+            "width": 44,
+            "height": 44,
+            "left": 334,
+            "right": 378
+          }
+        ],
+        "bookingForm": [
+          {
+            "tag": "select",
+            "testid": "booking-pet",
+            "label": "BellaMiso",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": "booking-clinic",
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": "booking-purpose",
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": "booking-date",
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "input",
+            "testid": "booking-time",
+            "label": "",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": null,
+            "label": "Cancel",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          },
+          {
+            "tag": "button",
+            "testid": "booking-submit",
+            "label": "Book visit",
+            "width": 358,
+            "height": 44,
+            "left": 16,
+            "right": 374
+          }
+        ]
+      },
+      "profileSwitch": {
+        "switch": {
+          "left": 32,
+          "top": 1317,
+          "right": 64,
+          "bottom": 1335.4,
+          "width": 32,
+          "height": 18.4
+        },
+        "role": "switch",
+        "label": {
+          "left": 32,
+          "top": 1241,
+          "right": 358,
+          "bottom": 1255,
+          "width": 326,
+          "height": 14
+        },
+        "row": {
+          "left": 32,
+          "top": 1241,
+          "right": 358,
+          "bottom": 1335.4,
+          "width": 326,
+          "height": 94.4
+        },
+        "pseudo": {
+          "width": "54px",
+          "height": "32.3906px",
+          "top": "-8px",
+          "right": "-12px",
+          "bottom": "-8px",
+          "left": "-12px",
+          "position": "absolute"
+        }
+      }
+    }
+  },
+  "desktop": {
+    "homeCalendar": {
+      "day": {
+        "width": 24,
+        "height": 24
+      },
+      "arrow": {
+        "width": 28,
+        "height": 28
+      },
+      "card": {
+        "width": 384.6,
+        "height": 280
+      },
+      "padding": "0px"
+    },
+    "appointmentsCalendar": {
+      "day": {
+        "width": 32,
+        "height": 32
+      },
+      "arrow": {
+        "width": 32,
+        "height": 32
+      },
+      "padding": "12px"
+    },
+    "vaccinations": {
+      "filterHeight": 32,
+      "filterWidth": 119
+    },
+    "appointments": {
+      "segmentHeight": 32
+    },
+    "pets": {
+      "edit": {
+        "width": 28,
+        "height": 28
+      },
+      "tables": 1,
+      "cards": 0
+    },
+    "vaccinationDialog": []
+  },
+  "decision": {
+    "decisionOnRecord": true,
+    "mobileCoverageMentioned": true,
+    "snippet": " * Its surviving intent (the page never scrolls sideways at 360) did not move out\n * of the suite: `e2e/mobile.spec.ts` asserts it at 360 and 390 on the frame and\n * on every tab, next to the tab bar that replaces the band. Nothing else in this\n * file changed — every remaining test runs at ≥900 on the untouched desktop shell.\n *\n * DECISION ON RECORD (captain, 2026-12-04, t31 F4): the supersession is accepted\n * as plan-sanctioned. The retired 360 px desktop-fallback test must NOT be\n * restored, and this edit is not an audit failure; the P3 audit's F3 finding is\n * closed by this note. Mobile touch/layout coverage lives in `e2e/mobile*.spec.ts`.\n */\n"
+  }
+}

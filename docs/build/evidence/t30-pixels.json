@@ -1,0 +1,76 @@
+{
+  "home_fixture_closeup_vs_t21_prefix": {
+    "sizes": [
+      [
+        385,
+        280
+      ],
+      [
+        385,
+        280
+      ]
+    ],
+    "mean": 0.0,
+    "max": 0,
+    "pxOver8": 0,
+    "bbox": null
+  },
+  "appointments_calendar_neutral_vs_t15_prefix": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "mean": 0.0,
+    "max": 0,
+    "pxOver8": 0,
+    "bbox": null
+  },
+  "home_demo_neutral_vs_t20_prefix": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "mean": 2.5395,
+    "max": 255,
+    "pxOver8": 122388,
+    "bbox": [
+      24,
+      32,
+      1416,
+      900
+    ]
+  },
+  "home_t29fixture_neutral_vs_t29_frame": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "mean": 0.0075,
+    "max": 20,
+    "pxOver8": 674,
+    "bbox": [
+      857,
+      120,
+      1399,
+      395
+    ]
+  }
+}

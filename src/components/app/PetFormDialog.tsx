@@ -14,12 +14,12 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { DialogSheetContent } from '@/components/ui/dialog-sheet'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
@@ -173,7 +173,7 @@ export function PetFormDialog({
         }
       }}
     >
-      <DialogContent data-testid="pet-form" className="sm:max-w-lg">
+      <DialogSheetContent data-testid="pet-form" className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{editing ? `Edit ${pet?.name ?? 'pet'}` : 'Add a pet'}</DialogTitle>
           <DialogDescription>
@@ -314,7 +314,7 @@ export function PetFormDialog({
             </Button>
           </DialogFooter>
         </form>
-      </DialogContent>
+      </DialogSheetContent>
     </Dialog>
   )
 }

@@ -1,0 +1,70 @@
+{
+  "frames": [
+    {
+      "file": "vaccinations-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": [],
+      "hash": "3a0a184adca62e9b45223ac3e85dadb2083b69d37c55a7ae9dab5380518160ea",
+      "visibleScreen": "vaccinations",
+      "bandMaxNavDelta": 0
+    },
+    {
+      "file": "vaccinations-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": [],
+      "hash": "c3dcd9c8e957bfc8260538a9f21046a7bb580ec1c0cb772265fba94c8a6cb126",
+      "visibleScreen": "vaccinations",
+      "bandMaxNavDelta": 0
+    },
+    {
+      "file": "vaccinations-1024-light.png",
+      "width": 1024,
+      "height": 768,
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": [],
+      "hash": "51ab406807925315c6d92920926b1937d9411367f6f9e07f3722d64dcf69bcc2",
+      "visibleScreen": "vaccinations",
+      "bandMaxNavDelta": 1.3
+    },
+    {
+      "file": "appointments-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": [],
+      "hash": "e5cbef3c962b11e1539951f7c12f1c651e91130ec28ac1de3a13da374cf1bb62",
+      "visibleScreen": "appointments",
+      "bandMaxNavDelta": 0
+    },
+    {
+      "file": "appointments-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": [],
+      "hash": "e061953dab3759ec85c74d280be17e4d94405d84679e9dca7a9a070e9829bdde",
+      "visibleScreen": "appointments",
+      "bandMaxNavDelta": 0
+    },
+    {
+      "file": "appointments-1024-light.png",
+      "width": 1024,
+      "height": 768,
+      "ok": true,
+      "externalRequests": [],
+      "pageErrors": [],
+      "hash": "1931a512adb909377759bb21906874abbb97ec4638c557e0d2a70a8b9fa62e88",
+      "visibleScreen": "appointments",
+      "bandMaxNavDelta": 1.3
+    }
+  ]
+}

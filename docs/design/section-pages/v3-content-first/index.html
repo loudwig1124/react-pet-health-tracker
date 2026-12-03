@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PetLog · V3 content-first · Vaccinations</title>
+    <!--
+      V3 · content-first — section pages after nav 02.
+      Deliverable for the section-pages design round. One self-contained file:
+      every colour is copied from src/styles/tokens.css, every icon is inline,
+      the brand mark is a data URI, the font is the app's system stack. No CDN,
+      no webfont, no dependency.
+
+      Compared with the real Vaccinations page (docs/build/shots/t24-pet-section-1440-light.png):
+        - band and sidebar are the frozen shell, reproduced 1:1 (76 px band, 280/248 px column);
+        - the page has NO visible title (the band's h1 stays sr-only, as shipped);
+        - the page's secondary controls move onto the SAME row as the primary action,
+          left-anchored at the content gutter (x = 304 at 1440 / 272 at 1024);
+        - the count stops being a mid-air right-aligned line and becomes a quiet
+          chip inside the table card's header row;
+        - the table card starts at y = 174 instead of 230 (-56 px).
+    -->
+    <script>
+      // Theme before first paint, from ?theme=dark (the app's pre-paint pattern).
+      ;(() => {
+        const root = document.documentElement
+        const dark = new URLSearchParams(window.location.search).get('theme') === 'dark'
+        root.classList.toggle('dark', dark)
+        root.dataset.theme = dark ? 'dark' : 'light'
+        root.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
+    <style>
+      /* ==================================================================
+         Tokens — copied verbatim from src/styles/tokens.css (the app's only
+         literal-colour file). Light is the release palette; .dark is the
+         approved second palette.
+         ================================================================== */
+      :root {
+        color-scheme: light;
+
+        --paper: #faf8f5;
+        --surface: #ffffff;
+        --paper-raised: #f5f1eb;
+        --ink: #1b1a18;
+        --secondary-text: #6b6660;
+        --hairline: #ece7e1;
+        --brand-accent: #0e6b5f;
+        --accent-soft: #e7f0ef;
+
+        --status-overdue: #b3261e;
+        --status-overdue-soft: #fcebea;
+        --status-due-soon: #a16000;
+        --status-due-soon-soft: #fdf3e3;
+        --status-up-to-date: #2f6b3f;
+        --status-up-to-date-soft: #eaf3ec;
+        --status-neutral: #6b6660;
+
+        --background: var(--paper);
+        --foreground: var(--ink);
+        --card: var(--surface);
+        --card-foreground: var(--ink);
+        --primary: var(--brand-accent);
+        --primary-foreground: var(--surface);
+        --secondary: var(--paper-raised);
+        --muted: var(--paper-raised);
+        --muted-foreground: var(--secondary-text);
+        --border: var(--hairline);
+        --input: var(--hairline);
+        --ring: var(--brand-accent);
+
+        --nav-link: #4f4b47;
+        --sidebar: var(--paper);
+        --sidebar-foreground: var(--ink);
+        --sidebar-primary: var(--brand-accent);
+        --sidebar-accent: var(--accent-soft);
+        --sidebar-border: var(--hairline);
+
+        --radius: 10px;
+        --radius-card: 16px;
+        --radius-chip: 10px;
+
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-6: 24px;
+
+        --section-gap: 24px;
+        --sidebar-width: 280px;
+        --sidebar-width-mid: 248px;
+        --header-height: 76px;
+        --page-gutter: 24px;
+        --row-height: 44px;
+
+        --mark: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAA6GElEQVR42u29eZRW533n+fk9z73vXhs7xb4JtCABBVqQUKHNliy0OJ1SEmeSjmPndGYyk3TsxEm648HKMifJdNITJ9PHczJJ96Q748SaTmzZMrJlySoJSSBAEggBQmKpYt+KWt/l3vs8z/xx33opoCQhq4Cq4v6O6oCAWt77/vbl+xVGo6xHtb7Yqtrb2y1gh/7V0rvuaurzwuuwbrFYFlprliAyTSHTMCaLYyYCVgkignMOABEhkUuXwec2+HvtAAcIh9G6ZHHHce64UrLHKfV+qORdHfl7OzduPHvBl1Ktra2qfW275cnz38vRIDKqfpbWVk17u6k+agBmr2mZrp2+CxetFCe3IbLIwnTRSuIf31X/q36Kq71rtb9OZCTeHTlPY4T48cdOBpwxTluOWXHvWZHNStRWI2Zj58vbjn3Ue3xtG8B6FLvahKeeMoN/NGf1qmVKuM+JexjHSqV1nYjFIBgHXmQBZ889RBFAnIw6ox6XwUHcoKtxrhoVBEQ5JaAVIoK2jsiaPgtbtZNnrOP5jle3vFX7Km1tmhueclc7Klw9ZbngAcxe0zJdOdUG7nEca5XniXMOZy1Ya3A4BEFEJUo+eo0DV3NMglJaVGwQNoocwosg37Zin6pFhmEc4Pg2gPUonmQwo2T2mpYVCv0FcfbnRHtNOIc1BudcJCQKPx4MwoETEU9pDSI4E511or5pMX/b+fK2N2q6uB650hFBruj3amtTg5Y+787bHnCYXwceUp6nrTE4axOlvxaMQSlPaY2NIgNsEPTXD7yy+blaZvDUU/ZK1QhyxdKdquLPXtOyQll5Umm9Djjn7UV0ovTXUpPJmVpUiPXge1a59bWIMERnxrIBKNavhyeftHNWrZomKb6K8G+UUtoaY3HOESt+IteuKRhERGmtbFzr/V8u4A87tmw5zvr1iief5MJW+NgwgCEWPO/Oli8g+o9Eq2k2igZfdKL4iVxoCFp5Hs7Y4zjz+wde2fa3lzsaCJevnx/Nue2WuSqV+o+i1OPOWKy1kYh4ybudyIfkRpFSyhOtcNZ+2wbBb3Zs3n6Q1lbvcswPZMRTnvgHdPPuamkD+YZoPcGGkUkK20Q+bsGsfE87Y7rA/eqBjduequqPjGRKpEY05QFLS4s3986Vfy7K+xbIBBtGEUmBm8jHdcwi2oZRBDJBlPetuXeu/HNaWjzAVnVtFEWAODxFM2+/ZYbvpf6r8vQ9JggTr5/IiEUDnfK1icyPoyj4hcObth8Z1LmrbwDVH2Tebctvdin/KaXkOhOZUMBP3rtERs4KCLWnfWvdXgnCtgOb39wxEkYgI6H8s+9Ytlp5/gZB6q0xSaGbyOUrkLX2HK7XRu6hzte2vvpJjUA+ufKvXK08eVagzhmbtDcTueztUtFKO+izkXvwkxqBjIDybxBHvbPWVnP+RBK53EZgRSnlhE8cCdRPrPy3t9ypPNkgJMqfCFf6NkE5a61AvfJkw+zbW+6kvT2itdW7vAbQ1qZpb49m3bnqRvG9DTjqnUmUP5GrZATGWnHUK19tmHXnqhtpb48+botUPu6Qa86qVVNdhpdE9CKi0EiS8ydy1WsCrZ1z77kKd3ds2XLi4wzL5OOsN7T098vpDM8p32+NAhNpcUm3J5FR0R3Svu+ZKGzvKPMAhYK71LUJdYl5v6a9PTqT5s8832+1YRQmyp/I6MmGxDNRFHq+3zo3zZ9V64FLykz0JeX93/++mb165b/SnvcXNowiEUmGXImMNnQH7YyJlOetrpsxfWfPxtfeoa1Ns2uX+yQpkALczNtvafa81NtAAzFcRlL0JjIaxVbRK3qiKFh6eNP2ox9VD6iPSH0U4DzlfUNp1YS1LlH+REaxKKx1SqsmT3nfAFxVh3+CGqDa8pyzetUvKd9fN2SrM5FERnNBoG0YRcr3181ZveqXPqo1Kh98ygjNG1c1pUpujyiZ4JLUJ5ExlApVUQG7gowsOXrXlrM8ybCnleoDvL/wJNYvuT9WvjfJWmsT5U9kLKVC1lqrPG+SX3J/zJNY2trk0iJA9f5y9l233qBwb1eLXkn2+hNhzG1Q4xDBIks7N76+a7jb4ou9+g03xLmONf9BKaWqKKmJ8icy9jqjzjmllFLW/Iehuv3BEaAKSjT7jlvv8Xx53kZRst6cyJhflVCep6PQ3df52us/HgrOdnEEuOEpBzgl5rdrISSRRMZBKlTT6VjHh40AGrDz7265yVq1Dee8JPVJZLwYgUIijG3Zv2nbzqrjN+dHgLY2AGci+TWlte+cM8lzS2ScLMsZPO0bJb8GuKqunxcBBHDT7rprctqV3xOR+iHdn0QSGftpUDwX6K1IZtHxjRtPDeq8Amitbs6lXPkJ7XkNzlqTKH8i40jEWWu05zWkXPmJoTqvAKpcXIhzTzjnquQ3iSQyrrZFxTmHOPfEUJ1XrF+vADv/9palIrLaGZMgNicyLneEnDFOlKyeeXvLUsCyfr1SrS++qACMUg8oz/NIit9ExvNMQHueeDwA0Prii0q1r11rY+YzHnVJ4ZvIeK8FnEMcjwK0r11rBWDevbdNdRW3H3G5ZPUhkfHdDUJwFCWt5x94YfOJeA5QitZ4SudIuj+JjPda2DrjaZ2jFK05NwjTslLF5K/J6kMi4z4KGC0gsrJmANa62yMsTiTx/omM+3aQsxZwtwPIwltvrY88867x1DRlnEtmAImMd7YBtAjWHu8N9WJVTpslVslkbZIBWCLXBveMMg4nMjmXNkuUWJaIUrpKcZ88HxGUUrWPJCscl2HAKqW0Z1niadRilODAyTWs8M45jDFEUYSJybsREbTWtY+4Xkr8xDg4EHCIoFCLPYddoKwg11gLSCmFAJUgpFwuo5WjUCgwceIk6goFUqkUYRjR19fL2bNn6e/vATTZXB6lPZwN4wcmSe9sLF7IiHMY7AIPJzOc45rJ/5UoRKBYLBIZw6wZM2hZsYzly5azcMFCJk6cSDqTRinB2ohKOeT06TO8u/ddXn7tFV7fso2evm4a6upB4oggLrGAsTcRBpzMkHl3rnzPKVkoxjkn49kIBK0V5WKJKAxZunQpDz/yKHfevpKpkyaA04RhRBRFMQCeRIBFSQrP8/FTPsZE7Nm7l6f++V/40Y+eR0RIp9MEJkq6B2NK+3FOi4h178ucO1YcUlrPdON4BUIphbWOnr4+liy+jl/83M+xds0acpkcxeIAYRQiQrXgFc7VvQ7n4hzHWotCSOWyeGmfja+8xtf/8i85fPQouboGoihCRJCkRhgzrVCJzGGZc/sKp7Qat2ms1ppisUTK0/zczz7B5372c9TX5env68Vad1GnxzmHi8uk2p8P/XtrLcY5GuoaOHnmNF/7gz9g6xtvUN/YQGgMKtH/sXMgEFlk7h0tTuIu0LhU/p6eHhYvWsxvf+nXWbn8Fvr7ikQmQmmp7v3FSm9trOie5+H7HiIKay1RFBGGUbVbFBuCcmBDi5/PUjEhX/3qV3l18yYKjQ3YILGAsWIAKnLI7DtWOKXUuGttQpzyrPvUg3z5N3+TQl2agf4BtHjVRM/G3t5afN8nky9gIkNXVxddZ85QqVRIpdJMmjKFiRMmEkYhQbGIKAGJiyVjLX4qRRCG/Nsv/Sa79r5LPleHMYkRjAUdsdYic1a3jKsVIKUUxhjK5TJf/MLn+fwv/iJBuUwYVfB0qtqytFhr0FqTL9Rx8nQXL73yCps3beb999+nt6cHYwwiQkNTAyuWr+DRRx7h5ptuZKB/AKxjkBbQGEM2m+Xo8WP8T7/x6/T0DuB7fi26JDKq0SLGlwEopQjDEGstv/OVr/D4ww/R3XcW5ST23M7H2QjnDIVCnt6+Xv75O9/jO888y+HDR1BKkUql8DyNIFjnCGyZsFShkMnS9sQTfPHzvwyRITRBrTYwUURDUxPPPvdDvvrkH1LIF5KB2RgxAN04q/lr4yEFGlR+LcIfPvkHPHj//XR3d6GUoEWh0Fjj0J5QV6jjx6+8xB/+0f/Gd3/4A4IgoJDPkfK9OM93g7iqDl95ZDNZEMWrr7zGsePHaW1di3K2+m8EUYpiqcT1N1zPkSNH2bl7J34uAzZZrhrNKVDNAMbDi4miCN8T/ugPn+TuNXfS092Fpz0UCkQTmYhMNkNoQv7ir77OX/2nb3C2t49CXT14Hs7YquKDlXgvJJ4YUluLyOcL7Nixg1OnT7H2nrsJq61Pd27PigXzF/D8C88ThCFegi0w+hslTbNnfG28WPQfrP997l5zFz3dZ9G+RllBOUXoHHV1dRw+3Mnv/vvf47n2lygUGklrH4zDVu/kpNYmVjVE+KH9Mess+Xyet956i1whx223rqJSLIGW2AiDkOZp0+nrH2Dz5s3ksrmkFhjte2DjodU5MNDPA/ffyz2t99N1phutPcQqnEDgQhrr63jzrTf5td/4DXbu3svExomINVhnceLQzp6Xqihs7eNCMdZS39jI//Nf/p5du/aQzRfAxJ+vtaJULrJu3cNMmTyZMKyQLJOOdlKxcSDWWubPm0cUBihRg4B3RCaisbGRF9p/zJd++yuc7R2grlCPiaJPVDgpremtFPmbv/u76mph9UOEShAwc8YM7l17D8XiAOOtxZwYwKhccBMOHDhA2vfAWlxoMZFhQtMENmzYwFe/th4rQiqTw5hPDntkjaGuUM8rm1/jpc2vki+c6/qICDaM+PR995PLjsz3SyQxgA8UYwy5fIEfPf9jfvT8j5k4cTJ1jfU0TWjk6e9+lz/+kz9FeSk85eHCYAQfnGAdPP300zgnKCd4NjbGUqnE4sVLuHHx9QSlMlqSKDBqU+jG2WO/C6SUIjKGl15uZ3/HAd4/cIBv/ven+Id/+ieUn8ITjcUxogfPDvx0imOHD3PrylVMmz6NIApqE8Z8oY6urjNs2rSZTDaLTYrhUSke42Sg4XkexkV8d8MGrDWI51HIF9AonLE4BUbAsyN3VKGUoq9Y5KWXXmLp0psYKA7gVdOgMAxYtmwZ+Xw+ToOSYvjaTYFEBCWqenMpqMvQH3fOoUTTUN/AhMaJNObrURactbHndyOn/NVviIssfjrLpi2v09vXh++l4terhDAoM3fObJpnNlOJKslt8bVqACJCZAz95RIWiDAUy3246hR1pG/drLEYY67IKoJzjlQqxcHDh9jf0UE6lcLZuCVqjKFQKDBn7hyCIIhXMRK5tlIgESEKI7J1ee6+4zamTWvGuYCD+/fxxutvYYxBaTWmb2qV1vT09bJn925W3LSUvr4ePN+PDVCgVCzFrdCkBLjGDECq7cJ8gc+2fZZJzZMJg/h0cO7cOUyfPpOnn34a4yx6DDejnLVkvQw/ePYHfOZTn2bCxImUy2Xq6up47ZVNbH9rO9lcLlmOu5a6QOLiArFUKXNn650svmExvf29YOOhVblcprm5mTNnznD06FFSfmpMe0jf9zl+4jjbd7xFoa5Af3GA53/8Al//67+mWCmjPJ1EgGspAggQGUOhvo4FS+ZTDEpoz0Ps4ImhwkSGWbNnsWPHjjH/ECNnSeeybN+1i+2//+/JpNOUSmX8dAYvFd8GSNIGunYMwGohKgVcd/31NNY3USqVLlgJcDhtCU0Q39+O9U6CA2cc2UwuhgmylkJdGmsdzow/5bcSv2YZB2hqlycCOMFqx/xFc3COixbCRARrLAf2H4jXlRkvgHu2Zs7j+SxSVV/keIAS9C4D9igmMtQ11tM8czphGCBDVgGcc/i+T9fpLjoPHiLlp3E2SZAZZWvCgx/xsp+rrXXHK8SCEzA4GOOG7l2GzTTKQZkFMxbSkG+gVC6d1wMfnNru33+AcrlMLpeDKFG6q670Kh5WWusIw5AwCLDVCbZSCq3jM1FjDTYyWAHtadKZNCmtsdZix2BIuGxt0JnNMxhuGT5eEwjZ9/4+tPJwViEkLcKrdhAiMTBwuVQmCAIyvs+UKZOZO3cuc+fMonnGDCZMaCKTyaJEqFQqnD17ls7Dh9izdy/v7X2Pnp4eMtksfioz5rZfvcuRB6fSKaY3T8dE5+/AxN7fp6vrDKdOnYxXB1zSHblaiNhRFNJf7MfXHnPnzuX2225j1YrlLFy4kAlNTfj+ICre+SlQfActlIOAzoNHePGldp7ZsIFDR45QV8VMHStprTfSDzaMQhomNNLU2ISJzEWoa77ncfTIMUqlMoVUDpPQEl9BxQdRmiCMKPV2M3HCBNa23s2n7/0UN910A/X1BYwxBJWQYrEELjr3iResgAxu4c6eNZNf/ZUv8vgjj/D3/+0f+Na3/xnxPbJeekwM/0Y8AlhjaWpqws94VILKsF2eo0eOxg8xgRbnSp6ORlFEsbebKZMn8jOf/QU+89BDzJkzB3GOcrlMT08PSgmCii/r1EcvLQZBhUqlTKGQ57e+/GWWLr+FP/mzP6NSCkinU3E3TK6hCOCcY8KECYgSjJjzDEApRaVS4cyZM8Sk9C4ZD12hlKe3t5fG+iae+IXH+alH19E8Yw6VSoWBvn6UGJTy8JWPEwtOqnCR5ry0p4adWkXJGMRVHQQjO3v2LJ++7wGmTJzE7/zev6dYLOL7HmYU30JcliK4saER5TSe885Zv3NoLfQPDNDb14svXuL9uTJDq7BS4TOfeZhf/NzPs3D+LILiAD29Z1FK4Xkqvm9zgDM4Y1FKkU6l0Ok8ohzWWWxocQ48T6OVH0eTUgmcQaqoGFpD15lTLLt5Kev/16/yu//u97DOItVCe9wbgHMx2nJdQx32AlQoB4jyGOgrUilV8EQn+s/lv5QrFYv8my9+kV/55c8z0N8bQ8YoQWvvPFABgFQ6TS6TpVwp03n0KHvee4/9+/dx7NgRBvpKOAe5XI6ZM2ewYvlyli29mbSfolQqopXGAr7ncfbsWe68fRVf/OXP81f/53+irr5h1HaHRtwAtKfJ5jIYG8U7/0PQdrTS9PcNYCsGyXgJZs5lTnsqlQoL5s3niX/1U/SfPUPkDFornAjiquw2IhRyeZwW9nd0sPHV13ht02vs37ef7p4+nKsiY0sKROJoYEP+4Zvf5KYlS/jiF36ZVbfeSl9/H171vU5pj76es/xM20/z2utb2LbtDfL5/Kgsir0R5F8hkhBJgU7H249D8/+YfiM+GDeSFMBXwgDCMGTKlImk0xlK/f1o348nu9YiDurz9URRxJatb/D0hu+xecsWus/2QlqRSfnUFQpV5Dt37r2qImM759ixew9f+spX+NKXv8xjjz5KsacXrVXcBjUKX/l8/l//a3bseGvUkpB6I3eMZcGCLz5pnY6LKLEop87bky4FRc5hsSUWoJWqEfNYZ0csKsbXamn2HzxAd38vDfk6ysUBRCmyuQKIsHHTJr71rX9i25tvUgkDsvk8dU0NOGuxzn2kx87l8wQu5E/+9E9pytdxzz2t9PX3oZVGtGZgYIDly5ax+o47aG9/mXyhvlZYj8OTyNireHho8asoDOe/mU4ckQlxYq951ZeYk4m+3j56e3ro6e4mCIIRA9KKDcDn2MmTfP2v/5pyGFDf0ESuUGDH7l185d/9Hl/+3a+wadtWvFyGusYGRCtCG4IBceqS8JG0UqTSKf7i63/J0SNH47NQ52rYqhph3bpHEKVGZcj3RtaWYmK5+HVe/GK19RCn4RqkZb3wXsJaR2Qs9z/4KVYsXUp/Tw8bnnuOg4c6ydUVcFaqa9b2IkfycRDzCpk8P/zBc7y7Zy833Xg9PT3dbN26jVI5oFAo1GY3tlqvaaT6/S7te0oE6XSWYydO8s1/+ha//eXfIqj0xFirCooD/SxbeguL5s9n/8EDpNLZUVX7jWwRLBCJxUqEIoUdJu/TSicQIaIIKkW+/G9/g5994meJwgqe1jz66GN8+Xe+wps7tpNOpWNE6mwO4z5ZJMjn8xw5coT9+99HiSKXz1NXVzdinRkbWXKFPBtefJ6fbmtj1uRpFKMSIoIxEY2NDaxcuYJd775LJpsfVR2hETuJlEFYcSXcuPQGcpnceU5kcA36+PHj7N+/n5SXqsGRX2utyYFiidtWruBLv/G/0N/dTVApUywOUF/XwM1Ll7J82TLuu+ce+vp6OdjZQSqVHhHcpGw2TyqVxjlGvCjVnkdXdxfTpk2jpWUFpVKxls75vqIShjzf3o7n+aPqfVcjyb6tURBYTGBRohGrzp8SY8kXcvFBjNhrMgmKYWICFsyfhxaFcfF+jvY0xWI/M5un89AD9/PAvffy9T//c+679x6K/QPVYvmTGYExUbUIdZcDIwZfp9jy+utUgjKiYuZRESEIIhbOW8jkhkZMFIwqxGw10m+uiQylYqm6ChFdnJMWCnieN2x6xDVCy+MrzdEjRwmi8LxlQVGKIArp7eujt6cbjOXz/8MvkC/kiYwd1Yuzzjoyfob39x3g+MlT+H7s6eMFScOkCRNpbp5BEAajCiRs5A3AGPr7+kE7jJgLDMCQz+dJp9PX7B6QdY5UNsOW7W/yfudBMplzW5NuyKqy8j3KYUBdQwP1DfVEzsAohlp3OHzPp6e7lwMdnaRSqRoeqrWWbCrNjJkz4g3h8YwM55zjbPdZlNNoqy8wjjgCNDRUR+PXIFygU0I5Clix6laOHztNGA5GgfPPRqMwIp1O0322i56zXfhKjf7JuXKEJqCj8yBKDdn1cg6lFdOnTgNnR9X7rkYamlCUcPr06dqY/cIUKJ1KMXny5JiG9BqKAYNguqVSieuvX8Idd97O4eOH2N95kGwuizjH4IA8nUoxYcIEAhvxN//lP8fYQkqhxsiRyamTJ89T8sHJ8aRJk0bde+6NdBjU2qPrbBflcgnt6YuniSLMmDGD7du3X1OTYCWKoBIwadIkHrj/AYIoQKUUO997F+X7zJo2HaUE4xwdB/bzzts7efaFH7Fj1zvk8gWssYiT0V0HVCN9d3d3FRpSaiZgnaWuvg6l9TieAziH1pre3l56unuZMmUKFVOuRQJR8cXYzFkzyOVyhGGEUoKyavxPfY3DT3msW/cg2Xw6PhYSD5zjzR3b2XfwAOm0hwkNf//3/41dO3dRVyhQny0Qt81l9F+PVovegYEBrBmS68cvn7SfQo2ytFeNfJ873kI8duwYWp8PCSjEdKaNTY3MmDGDMArhGmFPqUQB937qfqY2T6NSqcQXV9WaQKU8egb6ONnTzeETJzh1uoumSZPwshnCMdYtE4kJxmMvL+cNikYjX9pl+4kOHjxYQ0ge7mZg8eLFcc1wLezkl0qsXnMnN9x8AwPl84nzpIqwpkSRzeQ5sP8gA739cd5s4v2qscjZdtGwy10j/ADOOjJehqOHj9Lb04Ovzwe+VUoRBAHz5y+gaUJTNQqMT+X3RBgoDnDz8mWsvusOSpUS4slF6yNOqp6zHLJ3z7vgC0bijVlBj6nrM0fMjaAEnI3nQGIdgsVEQa0mtDKOI4CnNf39/XR0dNZuf7mQ2K4uw4033UAURrV0YLx5/v5SieuWXMd9n7qXSlhGhGFBApxzeL7HydOnOHHiBL7nVzVkcGI+RtIf60in0+zZu5djp05Q19iAs/EaRjqb5dXXN1fvg6UGrzguDSCmKxL27NkdtzsvKHxECeWozE0330RDQyNhFI075S8Wi8xbtICHH32YiBCD+cBUYHBXp+NQJ5WggieqekcRr5S7sTPli08ie3v4oz/9E/Yf7EB7HqE1/N//+e/47g82kC3kYw43N46P4p1zpD2fzkOHOHbsGNObpxOE53iyBMGGlsb6RlbdupIfPfc8dZkckbVjPhvyRBgolZg1dzaPPLoOEYUYG6PgOTusRxeJmwOdBzsQrYjEVT2ToO3YeSKuCoiVy+R4640d/Or/+D8zZ/Zsunt7OHToENlstgaE5mScF8EiijAM2b59B3qY3q+SGCJl+fLlzJo5k6BcGfN8ukopBsplZs+bzeM//TheWmNchGjBViPAcIMgXU0ZT58+RUr5Y74t7KyLr8VMxDvv7uHYiRPkCgUYhTxp6vK1hC2pVIr33tvLiRMnSFUvhc6fDMcdodZ774GUR8jYpRON15yLzF0wn0c/+xg6JQRRCCq+hBs8arlQuQfTn7NdXZT6B/DEQxs1LkhDUMSYoekUxlmcXEsGgOCLR6lU4vXNr6OHwQESBeWgxKzZM7j7njWUyiXcGGFTHDx609UrqoGBAW5YegOP/9RjaK2xgcMjZsVxztVuoy86E60Oj06fOYMNYwpZo8YHaYhYcMaAsdX/d1xTNKnOOjLpDLv37ObgwYOk0hfjRcZ98iItLS2sWLGcgWJxVA5MhjsAEi2EzlKsVFi9ZjUPP/oQVgzWRYgakvZcQsJ75swZrMRAAuIStOxxxRPsrGPjxo0YE8U48xdRxsQYk/c/cD/XXXcdxWIR0WrUpzyVIMAp4cGHH6b13lYqphIDgmnBKRc/XQHFB++/DMJJ9vX14TTV/agELWP8GICBnJ/laOcRtm7eSjad40JAaKkuSzksj6z7DHMWzmWg1I9SOt6BGUWFgUg8nCoPlJk8ZTJP/PxPc/PyGxkoDqAsKKcRK/Hwx8bG77D4vj+sEQzi9xSLRfwqRKFLWOXHjwEMrkFn0hlefe01Dh48SDodE8gNd0wjnsfjn/0si5csYWCgDyUONUqaxkppgiikbIosu3U5P/O5J5gyZQrFUn81bVMxKkb10Q4uBxpjOHz48LBDwcHXHQQBTqmEKmQ8GsDQVOjZZ59lYGAA/wOUIXQGUYrHHn2UlbffSn9QInDRVa0LVPUYpVgs0Tihgcd/+jHufegenIIgCFGDhbs7h31jbdze1FrzzDPPsHv37mE7YYMOwhiDUwlfyLg1AOccGZ3m7OmzfP/73wc5l/9y3mTOYW1IaEMe+NQDPPLIo2QyGforA1jtcNpdsTJXVQF8i6Ui2vdYffedfO7nP8fCBQuoFCs1QvDaYxQHKKy1pFIeYRDwL//927yzYzeZTPYDkdYEASt4BrR1RCoBDmOsc4R9EH1SLptl3/59/PCHP+Shhx6KQ3+1FXje/nxV8W5aegMzZk7npfaXeffdd3HOkfUy5zGVXA6GxNBElIIBUpkUt7TczMqVq5g8eQqVoEylcg7BzQ3jzbPZLKdOnuKZ736fU6fOkM3ncM5Wv/YHHJIkVNrj3wAATNUIdmzfQSaT4d5776VSqQzPJ6xiIyjUFXjsscfYt28fmzZt4ljn0RrOUG3K7H6ynRmJQxEisfIGQYA1jmx9hhuXL+fmm29m2rRpmCiiVIqxNZX4OMyw/fxcLseePXv44Q9+SDBgyOZy9BZ7iaKoatgy7Pqw0irx+sM2m904igBSzRJCyKULbHltGy6E+x64jyiKMWsuHBTFZG4RURQxb8FcZs+dRcf+Dt7euZPOjk4GBvqrRA8eSvlohsAuug94pjU0U4cxBhMaIgyZTIbmmTNYsGgBCxcvoHFiI9ZYSqVy7KHVIKCvOS+HdMaSSsVdnhdfaGfz5s14nkcq5WOjEOWEsBLhTLUlOqTUHSQOzKTT9FqH86szhmscNzV2atQodi/XGaXHVcTHyWazbNmylVKlxKcf/DSe51MJyxcVvIMpUaVSAYQFCxcyf8F8zpw5zcEDnXR0dHDixAmKpTLlKIyPTIbQ+gzNNZxzNd4ClfIo1BWYMmkSzTOnM2fuHCZPnoyX9gmDgEqpgnIKpVR1QDU8WVw2l+X0qTP86EcvsH//PjKZTEw/GtmYf5cYFn64N9G5+FQyl8vjrL3mAYOttZSDgFTaR6eEcjFAiZDy/MtiBB5XGSQqn8+zc+dOent7efjhh2lsaqBYKg6rwOcbgqFpQj2Tp6yiZWULfX19dHWf5WxXFz3dPfQP9FMpV4iimKhDSUz2nMlmqKuro7GhkYammM2yrpAH7YiiiNCEVEoBGo0WD3GCIYojk+M8nqxUOo2zlm1bt7Lx5U2USgH5XCEmB3EORUxE4Um8Hh0EwbDPQERoaGjA4q5Z3z+YgopS3N26lnmL5oDn6DrVw5ZXN3Py2PEantS4MIDBvRBnDXWpPEc6jvDNf/hH7rlvLUuWLCEMA0ITDt/+VHG3JYwcQTiAiJDNZ5hdN5u5c+ZWW642njVUawORaqGp47Dqqvj3UWSohBVcGEcFEVW7wXJYnIo/T1tdU3zf9/D9FJ2HDvHKyxs5uL+TVCpNJpOCyMYQkUNWfpVSDAwMUC6XyefzRBchZcDEyROw2oESxOprbhosLk5H1617mBuX3shA2IezjqkTpzJ31iy+9c1vcebU6epA0YxYA3PEwHE/Ma5kyqccVNizZzd9/X00z2imUMgThuFFXaILOzaDodMYQxiFhFGIMQbrhnxYg7GGyESEYVitOexFX+eDItXg1mYmk6Gnp5eNL71K+3M/pqu7h3Q2i3KgjRu2jy8iBCbkuuuuo76+nshE530vpRSRidiz+91qJ0DG5C0wn+SAqFTmjjV3sGLVCvr6e7HOoqwiqFTIF/Kks2l279ldBddV4yMFurB96HkajeLNN9+ko6ODW29bxY033UjKT1GulLHWxueT8kGEE3xkMzH28nKJB07xXe5gt6mnp4dXX32Vt3fupNhdJu+lUX4KooghGdIwaOhCEAScOXOGGTNnQHjxJHjixInU1dXR29uHp/xrJgIMggYsuG4Rt62+nYFyH+JVz4GcQishCCtMmNJIKp/GBAaPi7twY9oAal7TxFs/hXSegZ5+nt3wA97esZNVq1axaNEi/LRPEASEJqgN0kaye17LL51BaY9sOgtWOHXqFDt37mT37nfo7uklk86RT6cxzmKcRX/khVN8LX7y5MmYGuqCiBZFEblcjubmZrq6duJnPK6JnQglhEFIfVMTDzz4QLxebr3q4YzDqAhlBUUKFypc6NBORkz5R1UEuCgaaA+V0hw7dozvfOc7TJ8+nZtuuokFCxbQ2NSAcxBFIZGJqgpVVbRLiAJDlX2QAC7mudV4nocIDPQVOfB+B7t27+LQoUMUi0VSqRSFXB2YeJ4Rb3peWoqndfxaKpXK8F0uB3PnzmXnzp3XhPcXEaxx4CsefvQhCnW5GCxMqWqXLgYQMM6Q9X32vb+PSqVCIZVlJM8KPEYxjHi8UpBCEE4cP8HRo0epr69n9uw5zF8wnxnNzRTq8vGSWbWnb609h7Y8RMnPGYXEaHQqbm9qrWteuL+/nxPHj3PgYAeHDh6i50w3RizpdIpcLoe18QhAOanBelxKru6I64czZ85w9uxZJk6eMAQU99xG6Jw5c2hoaKBYLOKJHtd2IEAYhHz6sQeZNXcmA8X+GDaRKhO9UzgDqXSGo0ePsu31LdVdqnHUBv3ICn3I+WDGS4MIQbHCzp1v8847O6kr1DFx0kSam5uZPHkyDQ0NFAoFUqlUdTAW1wtWmbiH78AZRxQZSuUSAwMDnD17lpMnT3Ly5AlOnTpNsX8A6+K+czqdjrMX68AOHqq7j5+dONDKo1gq0tHZwdSpUwnd+XhIkYmoayiwcOECtm7dhs5mkWj8tUUH96cGSiXuWnsXt9y8NL7/qC4cKicI1SjgxSnSs9//AWE5xE/5I44n6zGGiCVwDi2KQioLQFiq0NHRwYEDB1FKYvyZTJpcNkc2myWVSqG0QnSs+CaKVx2KpSKlYimuJ8KwRk6RUj75VB4rLt7jd27EvLDDoZSwf/9+VixfgYg6L9UZRIa4+ZabeeedXVhr0eNwJiBK01/u55aVMVhYsVysjtPjyzlxKp65WMj4Wb737DMcP3485kqzNr4xciO3NesxBmHGnRsE2/VI+6o2OrfWUi6VKQ4Uhyivq65gxJ4lPk6NUSmUUmQzmRoDurYaMYJgajSfMoIGnPJTHD1ylFOnTjF5ymTCKDgvDQrCgClTprJo0SJ27NhBIZWrkUyMH360ItfffAP3ffo+SkGp1sxQVlUn7YJxEYVsPds2bWPn9nfI5XMYF+GI96VGknDVY8yi7VfRiKPBE/yYo0yLRvTwuz/nkfYNsp9XP18Rc5hFQ3B7ZIQHf0opKsUye3bvicGBg7DK+uJqLVpjI1pWtbB37974NkIEZcd6JLAo5VEsFlm8ZAkPP7wOY8JabeZs9VdxWGvIZXO8//4+XmhvJ5tOV4/q1XkQjGPuHuBKDtXc0A875GPIn1+N01tXLep379lNT09PPNWMWalBXJVQLmDq1CmsWLEi7hhpNQ48v09/cYBF11/HZx57COcMzjo0Ot61qiq3rUIrnj59mg3PPINHdX3cjYODmESqTJqeR093Dzt37iSVSsWUQQx+nAMPvu22W5k6dSqVSmVUkcp9zBiNVoqBgSLX33gD6x5fh9OWyEUoVDXnr+b91RWTYqnIt7/9HUoDRVLq8pNpJAZwFYr5tJdlx7a36O7pIuVrUAoZkrdZa/HTPg986gGUUjGuqIw9LjREGBgosWzlLax75GHESLxz5QSLrQGGWUz1rsPyve88TdeJLjLpDCHR+DmJTORciuZ5mu7uHt7Y9ha+n8GYi2+jK5UKs2fP4p577qEcVECrUQkt+EHFroos5bDCbWvv4IFPPUBkQiLCi6LZ4FRclPDd73yPjv2HyH3I+WhiAOPBBmxEJpPhjW3bOXrkZMzePgxgWLFYYuXKlaxctYr+gfgabSwof6USYJXiM+seZO3au4jCeJ3cKjsMirjC8zTPfP8Z3t29l0K6cMWUf/Rsg3LtnfoppQiDCl1nu7jpxhvjUkDcRTvykQlZsGABA/1FDh8+SiqVrqZDwmgaFYvEEJHFUolJUyfz2Z/6LPMWzqVULJ9DzRgCDjyo/NpT/GDDs+zevodCLn/FCdR1w6zpX5MEiOmq1AKe73Py9EkymQzz58+jElSGTRGcsyy+7jr6+/voPNRJKu2fOy8dJV4/iiIqYcAtK27h4Uc/Q+OEeopBEa28QZWPf+bqMmBMBq7Z8L0N7Nqxm1w2d0U9f43UsXFW89fGAhbneK0HtKc5dOgQM2fOoKkppoy6ECEjHoIbFi++DlTMvyYSr1eM+HLMpdKhViHunThK5RIN9Y3c+6n7uf2u2zHKxMdMWqGcPjd5qa6V+L6PtZbvfu9p9ux8l3y6cMU9/+DwVDfOSlKgqykahTGGjs5OFi5aQDabvYhkfLAXHtmIBQvm09jUSOehToqlYrwfo2Ik5iu5xizE/A5WOW5ZfgufefgzzJo9k1KlGPNFO12d7LpzXMHWkkqnKZcrfPufv8PBvQcpZK982nN+DTCrOUmBrvJymPY1fQN9nDhxnOuvvz6GV7/ACAZXBsIwpLm5mUWLFtLf18+JEyfiHrr2L/v2plIKHITlgAjDrAWzeOjBB1m+YhloRyWqxJP4YVCOrLXkcnlOnjzFv/x//8KJI/F+j73KQAAyZ3WLUyIJJs1VNACrQDyhVCmyYMECHnvssdpu03DOqYaJJJp33tnF65s3c+r4KTzt4fsxroqLl6Z+4vRmMPQMfn8Txaeknucxa84cVqxaxuy5s9D4lKMSVlkU8VQ3ZrR35yNnZLO8u2cvGzY8S1iskEtliZzhat+dyNw7WlyMd5PIVTcGT1MqlVi0aBGPPPZw1eNH5+82XdA/z2QylEoldu3czds73ubEieO1+2XteegYc726F+g+EprBDR75OAhsRBSFOAf19Y3Mnz+bm25aQvOMWaCgHATxduYHZBDWxqjYSjSvvbKJTa9uQrTCUxqMvbrDPQEVOWTO7Stcgko2eqan8YF4kfkL5rFu3TrS6fSwWEnnCjmLiCKTylIul+no6GDf/v10dnTQ09MDQXWhTuu48yJyEQTf4H6UNRZrDREOSXnUF3I0T5/OvHnzmTtnLvWNdRgMQSWqdmKHv70b6vW7urr40Q9eYN++fVWSvGoL1F39ixyJLDLnjhWHlNYz3UXc9olclfWBwSFYeYCpU6fy6COPMmHyBEql4kWAAOd53uqKpO/7NRiWkydPcuzYMU6ePElvby/9ff0EYUxWPaikg6egqVSKfD5PU0MjkyZPYvK0qUye1ERdoRDPLMKAwES4amdn+L18h612eTyt2fH227S3v0S5r0Imm8a4KM73BpFtrt6ikkOLSGQOy7w7V77nlCwU45xL8FlH0eFIDAmSyWW571P3cf0N1xNUAiIbfihUfOzNQWuF7/lo5VUxT0OCoEK5XCYyBmdt7d+lUilSqTSplI+X9lBVpIoaXKVj2MhxYbqjlZDOZDh18jSvbNzIrt17SHlpUtofVah34nBOi4h178uc1StfFq3uEmOsE0kGAqPscDwyEZEz3LLsFtasWUM2n6FcLl8cAT7wim4Q6l1iYF81FBYmblM6R+2W2mHP7edcQnfQWotSinQ6TalU5M1tb7Hl9a0UyyXymRw6EsxoY7t3zqK1csZu9BB3ROSDOMwTuerTYu2htOaNN97g0KFD3HHn7Sy+bnENa+jDDGEQK2kw6lsXYaIPyYmrMDOXYliD7DfZbJYgCNi+fTtbtmzlzInTZLwM9ak8NnKjFd3FiYATd8QT1D5J2qCj2ggkirGSes708L2nn+Gdee9w2223M2vWrNoRjXHRR3ptQX7iKm9Q6UUEz9f4nk+xv8gbO99hx/YdHD96Ak975DN5MDFeUvy93KhsPcdMb2qfB/bd6o1tkv+PYrHW4leRLg4cOEhHRyfz5s1j2bJlzJ49m1wmX4ORt9VTyktJkz4SN2lQ6T0Pz4vriZMnT/D+3n3s3rWHU6dOkk5lKGTyOFeFpBnlmiSCxBjh9l2ZuablVs/KqxKDbiUyysUoWwPSipfnFNOnTWPRdYtYuHAhTU1NeCldw0o1xpw7Ax3i5oYOq4Y66TiKKLSOMZPiDlBId3c3hw8f5r2973Hk8BEqpQDfS+F7GnGq2t6MwQSswGjm+lYOrGAi41bLhFtvrW/S5l2r1bSkFTrWOkWxIYRhSMUGZLNZJk+ezKxZM2lunsHEiRPJ53P4fgqlpLaPLzYmMHZisMqgrRcrvhOMdZTDgFJfP11dXRw9epSjR49y4uQxSsWYLyGdSqOVEImtomiMsWtNJaIje/xsg14sAPPvaHnR+brVRdYg6ES1xl63SCBGv44iAhehPU02k6WhoYGG+gbq6uvIFjLksjlSXjqGIBSHsRFR2VAqV+gfGKCvp5ue7m76+vsolcsYY/C0R8qLMZacixlxBIdRLoYzGVvqb/CVVoFp3//atrUegNGySSnVCsYlAWBsFsoOQUSTSnl42gKOMAw5efIkx48fj6e8WLQoBI0TW8VEVUhUJX3SgicWXxRO6xgZbxDZzmiccTgxYzxJcA5RGG03QRUXSBm3VZTDfuioI5GxgMPgalhJgodGlAca8OUiPahFEF+GTHRdbV1h6E26xdTQ2waLCT028YpEW4c1bus5YCzrvWyNKYqSXBV8MbGDcRQdqptwH7oZcI30wR1KtDGmKNZ7OT6KX79eHdi8+YRzbotSOp6SJZLI+PQGVpTG4rYc2Lz5BOvXK9X64ouqCg/xdHUg5pInlcg4TRJd3O3iaYDWF19Uqn3tWhu3xnjORlEkIkkXKBHGabdM2yiKtOU5gPa1a2tVjALsnNUt7crz7nZRZEgMIZHxlf4Y8Txto+iljle3tQ7qvAJobW1V1Q2hbyVpUCLjOf1xIt8aqvPn7cVOu+uuyWlXfk9E6qttsqQblMj40P8YBqW3IplFxzduPDWo86r2D9ra9PGNG0/h+EeltTh3lS+WE0lk5FrBRmktOP7x+MaNp2hrqzGRy3kQNWDn391yk7VqG855SQRIZBxFgEgp27L/pW07q/m/uRAc17Ae2f/Strex9nmlNTgXJc8ukTHu/iOlNVj7/P6Xtr3N+nhtimHRoXe1Sczmo//3qvdPIkAijANG1nM6Hes4wxvAU08Z1q+Xztdef8FG0QbleZqkFkhkDLc+Vdz63ND52usvsH698NRT5sP5AXbtEgCr9G/Zc9BkSVs0kbGY94u11lqlf2uobn+4ATz1lKGtTXdufH2Xs+5vlOeppCOUyJjs/Hiectb9TefG13fR1qYv9P4f1udXrIfmjauaUmW3R0QmVE/qEtiURMaC2Cr8eVeQkSVH79pylierW92XSJFk2dUmR5/fcsY5+W3RWiVboomMqa1PrZVz8ttHn99yplr42g+qkD9YWls92tujuatbvqt8b50Nkx2hRMZA4et72obR9w6+uu2RQR3mQ1pEfASJnpt5+y3Nnpd6G2ggSYUSGc2U9PFNY08UBUsPb9p+tKrj9idlibS0tanDm7Yfsdb9ilIqSYUSGdWpj1JKWet+5fCm7Udoa1MfpvzAJSBA7NrlaG31eja+9k7DjGmNOuWvttaGQoIekcio2vYMvZTv2zD6Pzpe3fYfaW31+P73zaVMybikaVprq6a/X+ZkeE57fqsJw0hEvOTRJzIKWp6R9n3PRGF7R5kHKBQc7e3mUuZX8jFJtd2cVaumSpqXRGSRMyYpihO5+ocuWmvn3Huuwt0dW7ac+Ki8/ydlire0tamOLVuOG8dnHa5PlNJJTZDI1T1yV9rh+ozjsx1bthy/lLz/J40ADG2Nzr695U7lq+8L1DtjY56eRBK5or1+pRz02tB+pnPTtlc+quX5SSNALO3tEa2tXuemba/YyD3koFeS7lAiV97zx8ofuYd+UuX/ZCePg5HgjpWrlSfPCtQ5Y5OaIJErkPMr7aDPRu7Bzte2vvqTKv8nG2gNRoLXtr5qI/egg95qMZIc0SRy2bo9orWuev5PrPyffKI7xAgkiNY42Kt9z3MQJm9XIiPd56/q1l4JojUjofwwEsOsjg5La6vX/cqmY4XmSf8iopZ7vreg2iJNrsoSGQFSU2e9lO9ZY38cRcHjnZvfen8klH9kDGDQCNradO8PX+jpnjz9/21QLq88786YhcFFSYcokZ/0nleU0kprZSPzFwfL7pd6t7zZTVubvpQp7+Utgj9kWAa4eXe1tIF8Q7SeUN0iVUk0SOTjeH3le9oZ0wXuVw9s3PbUkDt1O5IKy4hu4wG0tnoHNm57yoZhi7P228r3tIhIUiAnckmFrogo39PO2m/bMGw5sHHbU7S2eufpGCN3MX95ZMgJ2rw7W76A6D8SrabZKIrZ1JJ2aSIXtDcR0crzcMYex5nfP/DKtr+9UJdGWi6fEu7a5ar8A9L9X7/5RsPU5n9AXA6RFSpul1qcSybIieIbRFCepx0YZ903XMDnDm7a+jLr1yva24Vdu+zlxEy5/DLEgmevaVmhrDyptF4HYGMaz0FY9qRGuGYyHWdExFM69sHWmO9Z5dZ3vrztjcvt9a+8AQx+r7Y2dS4tuu0Bh/l14CHledoag7M2EpCkYB6/ha0DJ0p5SmtsFBlgg6C/fuCVzc8NUXx7paB4rrySrUfxZNwpqkUE9BfE2Z8T7TXh3LmokBjD+FH6QW8vgjPRWSfqmxbztzWPD8J6hCe5ojtlV0+x2to0NzzlBl/w7DUt05VTbeAex7FWeZ4453DW4qw1MSU0AqKQxCBGs8Iz+F4ppUUplAgmihzCiyDftmKf6nx527GaQ9zVJlci3RldBjA0IlzwAOasXrVMCfc5cQ8DK5XWdVYJWIcYC9YBzhLT41Jldx1k8EyM4zIrubga54Q7p0einBLQKibutg5jTZ+DrdrIM1Z4vuPVLW99kAPkKgKHMmpATFtb9YWnbLPXtEzXTt+Fsytx7jZEFlmYrrQWkXM0oG7wU9zFPLiJfEINcZxjkK79ItXfx//AGeu05ZgTec+I26xEbTViNtY8/Ye8x4kBDBMVWl9sVe3t7fbCwcfsu+5qMl54nW/dYrF2obVuCSLTFDINY7I4ZiJghOoqUo0gLVHmj8svXH1uzjmUdYOJzWG0LlnccZw7rpTe4xTvo+RdG/l7OzduPHvBl1Ktra2qfW27vdrefjj5/wGzm1l8QERayAAAAABJRU5ErkJggg==");
+        --font-sans:
+          system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+          sans-serif;
+
+        --status-on: #ffffff;
+        --wordmark-pet: var(--ink);
+        --wordmark-log: var(--brand-accent);
+      }
+
+      :root.dark {
+        color-scheme: dark;
+
+        --paper: #14171a;
+        --surface: #1d2227;
+        --paper-raised: #262c32;
+        --ink: #f4f1ec;
+        --secondary-text: #a9a39b;
+        --hairline: #2e343a;
+        --brand-accent: #57c7b6;
+        --accent-soft: #1b4a44;
+
+        --status-overdue: #ff7a70;
+        --status-overdue-soft: #3a211f;
+        --status-due-soon: #f2b24e;
+        --status-due-soon-soft: #3a2d16;
+        --status-up-to-date: #74d18f;
+        --status-up-to-date-soft: #17331f;
+        --status-neutral: #a9a39b;
+
+        --primary-foreground: #0d1113;
+        --nav-link: #c3beb7;
+        --status-on: #0b0f10;
+        --wordmark-pet: var(--ink);
+        --wordmark-log: var(--brand-accent);
+      }
+
+      /* 1024–1279: the column keeps 248 px (D1), exactly like the app. */
+      @media (max-width: 1279px) {
+        :root {
+          --sidebar-width: var(--sidebar-width-mid);
+        }
+      }
+
+      /* ==================================================================
+         Base
+         ================================================================== */
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 20px;
+        font-synthesis-weight: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      select {
+        font-family: inherit;
+        font-size: inherit;
+        line-height: inherit;
+        color: inherit;
+      }
+
+      button {
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+
+      h1,
+      p,
+      ul {
+        margin: 0;
+      }
+
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+
+      svg {
+        display: block;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      ::selection {
+        background: var(--accent-soft);
+        color: var(--ink);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 60;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--card);
+        color: var(--foreground);
+        font-size: 13px;
+        font-weight: 500;
+        transform: translateY(-96px);
+        transition: transform 120ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      /* ==================================================================
+         Frozen shell — 280 / 248 px pets column + 76 px nav-02 band.
+         Reproduced from AppSidebar.tsx and AppTopNav.tsx so the page reads in
+         the real frame; nothing here is being redesigned in V3.
+         ================================================================== */
+      .app {
+        display: flex;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      /* ---------------------------------------------------------------- sidebar */
+
+      .sidebar {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        width: var(--sidebar-width);
+        height: 100vh;
+        overflow: hidden;
+        border-right: 1px solid var(--border);
+        background: var(--sidebar);
+        color: var(--sidebar-foreground);
+      }
+
+      .brand-row {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        height: var(--header-height);
+        padding: 0 24px;
+        border-bottom: 1px solid var(--sidebar-border);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        border-radius: 8px;
+      }
+
+      .mark {
+        display: block;
+        flex: none;
+        width: 32px;
+        height: 32px;
+        background-image: var(--mark);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: baseline;
+        font-size: 18px;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .wm-pet {
+        color: var(--wordmark-pet);
+        font-weight: 400;
+      }
+
+      .wm-log {
+        color: var(--wordmark-log);
+        font-weight: 700;
+      }
+
+      .pets-head {
+        flex: 0 0 auto;
+        padding: 16px 24px 4px;
+      }
+
+      .overline {
+        font-size: 11px;
+        line-height: 14px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+      }
+
+      .pet-scroll {
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 0 12px 12px;
+        scrollbar-gutter: stable;
+      }
+
+      .all-pets {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 44px;
+        padding: 0 12px;
+        border-radius: 8px;
+        color: var(--muted-foreground);
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .all-pets svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+
+      .all-pets:hover {
+        color: var(--foreground);
+      }
+
+      .all-pets .count {
+        margin-left: auto;
+        flex: none;
+        font-size: 12px;
+        line-height: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pet-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 16px;
+      }
+
+      .pet-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 52px;
+        padding: 0 12px;
+        border-radius: 8px;
+        color: var(--muted-foreground);
+        transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .pet-row:hover {
+        color: var(--foreground);
+      }
+
+      .pet-row[aria-current='page'] {
+        color: var(--foreground);
+      }
+
+      .pet-avatar {
+        position: relative;
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        overflow: hidden;
+        border-radius: 9999px;
+      }
+
+      .pet-avatar .species {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        opacity: 0.3;
+      }
+
+      .pet-avatar .initial {
+        position: relative;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pet-row[aria-current='page'] .pet-avatar {
+        box-shadow:
+          0 0 0 2px var(--paper),
+          0 0 0 4px var(--primary);
+      }
+
+      .tint-accent {
+        background: var(--accent-soft);
+        color: var(--primary);
+      }
+
+      .tint-due {
+        background: var(--status-due-soon-soft);
+        color: var(--status-due-soon);
+      }
+
+      .tint-uptodate {
+        background: var(--status-up-to-date-soft);
+        color: var(--status-up-to-date);
+      }
+
+      .tint-neutral {
+        background: var(--secondary);
+        color: var(--foreground);
+      }
+
+      .pet-name {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+        font-size: 14.5px;
+        line-height: 20px;
+        font-weight: 500;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .pet-row[aria-current='page'] .pet-name {
+        font-weight: 700;
+      }
+
+      .pet-status {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted-foreground);
+        font-size: 12px;
+        line-height: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pet-row[aria-current='page'] .pet-status {
+        font-weight: 500;
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        flex: none;
+        border-radius: 9999px;
+      }
+
+      .status-dot--overdue {
+        background: var(--status-overdue);
+      }
+
+      .status-dot--due {
+        background: var(--status-due-soon);
+      }
+
+      .status-dot--up {
+        background: var(--status-up-to-date);
+      }
+
+      .add-pet {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        height: 44px;
+        margin-top: 20px;
+        padding: 0 12px;
+        border-radius: var(--radius);
+        color: var(--muted-foreground);
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .add-pet:hover {
+        color: var(--foreground);
+      }
+
+      .add-pet svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+
+      /* ------------------------------------------------------------------ main */
+
+      .main {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-width: 0;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* ------------------------------------------------------- band (nav 02) */
+
+      .band {
+        position: relative;
+        z-index: 30;
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        width: 100%;
+        height: var(--header-height);
+        border-bottom: 1px solid var(--border);
+        background: var(--paper);
+      }
+
+      .band-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        gap: 4px;
+        padding: 0 var(--page-gutter);
+      }
+
+      @media (min-width: 1280px) {
+        .band-row {
+          gap: 12px;
+        }
+      }
+
+      .band-toggle {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: var(--radius);
+        color: var(--muted-foreground);
+        transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .band-toggle:hover {
+        color: var(--foreground);
+      }
+
+      .band-toggle svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .band-rule {
+        width: 1px;
+        height: 24px;
+        flex: none;
+        background: var(--border);
+      }
+
+      .band-scope {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 4px;
+        max-width: 260px;
+        overflow: hidden;
+        color: var(--muted-foreground);
+        font-size: 11px;
+        line-height: 14px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .band-scope a {
+        border-radius: 2px;
+        flex: none;
+      }
+
+      .band-scope a:hover {
+        color: var(--foreground);
+        text-decoration: underline;
+      }
+
+      .scope-sep,
+      .scope-pet {
+        flex: none;
+      }
+
+      .scope-pet {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* 1024–1279: the full `Household › Bella` does not fit the five-link row
+         (app behaviour); the Household link alone stays. */
+      @media (max-width: 1279px) {
+        .band-scope {
+          font-size: 10px;
+        }
+
+        .scope-sep,
+        .scope-pet {
+          display: none;
+        }
+      }
+
+      .band-nav {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        justify-content: flex-start;
+        min-width: 0;
+        gap: 0;
+        overflow-x: auto;
+      }
+
+      @media (min-width: 1280px) {
+        .band-nav {
+          gap: 2px;
+        }
+      }
+
+      .nav-item {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        gap: 4px;
+        height: 36px;
+        padding: 0 4px;
+        border-radius: 8px;
+        color: var(--nav-link);
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .nav-item:hover {
+        color: var(--foreground);
+      }
+
+      @media (min-width: 1280px) {
+        .nav-item {
+          padding: 0 8px;
+          font-size: 13px;
+        }
+      }
+
+      .nav-item[aria-current='page'] {
+        gap: 6px;
+        padding: 0 10px;
+        color: var(--foreground);
+        font-size: 15px;
+        line-height: 22px;
+        font-weight: 700;
+      }
+
+      @media (min-width: 1280px) {
+        .nav-item[aria-current='page'] {
+          padding: 0 12px;
+          font-size: 16px;
+          line-height: 24px;
+        }
+      }
+
+      .nav-dot {
+        display: none;
+        width: 6px;
+        height: 6px;
+        flex: none;
+        border-radius: 9999px;
+        background: var(--primary);
+      }
+
+      .nav-item[aria-current='page'] .nav-dot {
+        display: block;
+      }
+
+      /* The live band reserves the badge slot on every badge-bearing link even
+         when the count is zero (a 0 px wrapper with a 2 px margin); the slot is
+         what keeps the nav at the app's exact widths. */
+      .nav-slot {
+        display: inline-flex;
+        flex: none;
+        width: 0;
+      }
+
+      @media (min-width: 1280px) {
+        .nav-slot {
+          margin-left: 2px;
+        }
+      }
+
+      .nav-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 16px;
+        min-width: 16px;
+        flex: none;
+        padding: 0 4px;
+        border-radius: 9999px;
+        background: var(--status-overdue);
+        color: var(--status-on);
+        font-size: 10px;
+        line-height: 1;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      @media (min-width: 1280px) {
+        .nav-badge {
+          margin-left: 2px;
+        }
+      }
+
+      .band-actions {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .search-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--card);
+        color: var(--foreground);
+        transition: background 120ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .search-btn:hover {
+        background: var(--muted);
+      }
+
+      .search-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .search-label {
+        display: none;
+        font-size: 13px;
+        line-height: 18px;
+      }
+
+      @media (min-width: 1440px) {
+        .search-label {
+          display: inline;
+        }
+      }
+
+      .theme-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--card);
+        color: var(--foreground);
+      }
+
+      .theme-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .theme-icon--sun {
+        display: none;
+      }
+
+      :root.dark .theme-icon--sun {
+        display: block;
+      }
+
+      :root.dark .theme-icon--moon {
+        display: none;
+      }
+
+      .avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 9999px;
+        background: var(--accent-soft);
+        color: var(--primary);
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ------------------------------------------------------------------ scroll/content */
+
+      .scroll {
+        position: relative;
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow-x: clip;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
+      .content {
+        width: 100%;
+        min-width: 0;
+        padding: 24px var(--page-gutter) 40px;
+      }
+
+      .page {
+        display: flex;
+        flex-direction: column;
+        gap: var(--section-gap);
+        min-width: 0;
+      }
+
+      /* ==================================================================
+         V3 content-first page
+         ================================================================== */
+
+      /* One row: secondary controls (left, at the content gutter) + primary
+         action (right, same 32 px height and primary fill as today). */
+      .control-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .controls {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .field-label {
+        display: block;
+        color: var(--muted-foreground);
+        font-size: 12px;
+        line-height: 14px;
+        font-weight: 500;
+      }
+
+      .select-wrap {
+        position: relative;
+        display: inline-flex;
+        width: fit-content;
+      }
+
+      .select {
+        height: 32px;
+        min-width: 0;
+        padding: 0 32px 0 10px;
+        appearance: none;
+        -webkit-appearance: none;
+        border: 1px solid var(--input);
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--foreground);
+        font-size: 14px;
+        line-height: 20px;
+        cursor: pointer;
+      }
+
+      :root.dark .select {
+        /* The app's dark outline fill: input/30 over paper. */
+        background: color-mix(in srgb, var(--input) 30%, transparent);
+      }
+
+      .select:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      .select-icon {
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        width: 16px;
+        height: 16px;
+        color: var(--muted-foreground);
+        pointer-events: none;
+        transform: translateY(-50%);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 10px;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition:
+          background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+          color 120ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .btn svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: var(--primary-foreground);
+      }
+
+      .btn-primary:hover {
+        background: color-mix(in srgb, var(--primary) 80%, transparent);
+      }
+
+      .btn-outline {
+        height: 28px;
+        padding: 0 10px;
+        border-color: var(--border);
+        border-radius: 8px;
+        background: var(--background);
+        color: var(--foreground);
+        font-size: 12.8px;
+        line-height: 20px;
+      }
+
+      :root.dark .btn-outline {
+        border-color: var(--input);
+        background: color-mix(in srgb, var(--input) 30%, transparent);
+      }
+
+      .btn-outline:hover {
+        background: var(--muted);
+        color: var(--foreground);
+      }
+
+      /* Segmented controls — the app's ToggleGroup: 32 px items, 10 px radius,
+         selected = muted fill, ink label. */
+      .segmented {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        width: fit-content;
+        border-radius: var(--radius);
+      }
+
+      .segment {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 32px;
+        height: 32px;
+        padding: 0 10px;
+        border-radius: var(--radius);
+        color: var(--foreground);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .segment:hover {
+        background: var(--muted);
+      }
+
+      .segment[aria-pressed='true'] {
+        background: var(--muted);
+      }
+
+      /* -------------------------------------------------------- table card */
+
+      .table-card {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        background: var(--card);
+      }
+
+      /* The count is attached to the table card's header row — not a second
+         right-aligned line in the page body. It clears the Vet label at 1024. */
+      .table-count {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 5;
+        display: inline-flex;
+        align-items: center;
+        height: 24px;
+        gap: 4px;
+        padding: 0 8px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-chip);
+        background: var(--paper-raised);
+        color: var(--muted-foreground);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      .table-count .sep {
+        opacity: 0.65;
+      }
+
+      .table-count .overdue {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .table-count .count-dot {
+        width: 6px;
+        height: 6px;
+        flex: none;
+        border-radius: 9999px;
+        background: var(--status-overdue);
+      }
+
+      @media (max-width: 1279px) {
+        /* 1024: `1 pet` is redundant on a pet-scoped page and the full chip
+           would meet the Vet header. The summary keeps its two facts. */
+        .table-count .pet-part,
+        .table-count .pet-sep {
+          display: none;
+        }
+      }
+
+      .table-scroll {
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-gutter: stable;
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .data-table thead tr {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .data-table th {
+        height: 40px;
+        padding: 0 8px;
+        color: var(--muted-foreground);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        text-align: left;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      .data-table th.is-active {
+        color: var(--foreground);
+      }
+
+      .sort {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border-radius: 2px;
+        color: inherit;
+        font: inherit;
+        font-weight: 500;
+        text-align: left;
+      }
+
+      .sort:hover {
+        color: var(--foreground);
+      }
+
+      .sort .chev {
+        width: 14px;
+        height: 14px;
+        flex: none;
+      }
+
+      .sort .chev[data-hidden='true'] {
+        opacity: 0;
+      }
+
+      /* The app's row pitch is 44 px of content + the 1 px hairline = 45 px
+         (measured live: tbody tr 45 px, thead 40 px). */
+      .data-table tbody tr {
+        height: calc(var(--row-height) + 1px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .data-table tbody tr:last-child {
+        border-bottom: 0;
+      }
+
+      .data-table tbody tr:hover {
+        background: color-mix(in srgb, var(--muted) 50%, transparent);
+      }
+
+      .data-table td {
+        height: calc(var(--row-height) + 1px);
+        padding: 0 8px;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      /* 1024-only: the real Appointments table overflows its pane by 44 px
+         there (measured on the current build) and clips the Manage button. The
+         long clinic is the only shrinkable cell, so it may take a second line
+         inside the same 45 px row; every column and the row action stay whole.
+         At 1440 nothing wraps, so the frame matches the app exactly. */
+      @media (max-width: 1279px) {
+        .data-table--visits .clinic-cell {
+          white-space: normal;
+        }
+      }
+
+      .sticky-id {
+        position: sticky;
+        left: 0;
+        z-index: 10;
+        background: var(--card);
+      }
+
+      .cell-strong {
+        font-weight: 500;
+      }
+
+      .text-small {
+        font-size: 13px;
+        line-height: 18px;
+      }
+
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .muted {
+        color: var(--muted-foreground);
+      }
+
+      .actions-cell {
+        text-align: right;
+      }
+
+      /* -------------------------------------------------------------- chips */
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 24px;
+        padding: 0 8px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-chip);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .chip svg {
+        width: 14px;
+        height: 14px;
+        flex: none;
+      }
+
+      .chip--up {
+        border-color: color-mix(in srgb, var(--status-up-to-date) 25%, transparent);
+        background: var(--status-up-to-date-soft);
+        color: var(--status-up-to-date);
+      }
+
+      .chip--due {
+        border-color: color-mix(in srgb, var(--status-due-soon) 25%, transparent);
+        background: var(--status-due-soon-soft);
+        color: var(--status-due-soon);
+      }
+
+      .chip--overdue {
+        border-color: color-mix(in srgb, var(--status-overdue) 25%, transparent);
+        background: var(--status-overdue-soft);
+        color: var(--status-overdue);
+      }
+
+      .chip--superseded {
+        border-color: var(--border);
+        background: var(--muted);
+        color: var(--muted-foreground);
+      }
+
+      .chip--scheduled {
+        border-color: color-mix(in srgb, var(--primary) 25%, transparent);
+        background: var(--accent-soft);
+        color: var(--primary);
+      }
+
+      /* ---------------------------------------------------------- responsive */
+
+      @media (max-width: 1023px) {
+        :root {
+          --page-gutter: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="app" data-testid="app-shell">
+      <!-- ============================================================ sidebar -->
+      <aside class="sidebar" id="pets-sidebar" aria-label="Pets">
+        <div class="brand-row">
+          <a class="brand" href="#" aria-label="PetLog — Home">
+            <span class="mark" aria-hidden="true"></span>
+            <span class="wordmark" role="img" aria-label="PetLog">
+              <span class="wm-pet">Pet</span><span class="wm-log">Log</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="pets-head">
+          <p class="overline">Pets</p>
+        </div>
+
+        <div class="pet-scroll">
+          <a class="all-pets" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+            <span>All pets</span>
+            <span class="count">6</span>
+          </a>
+
+          <ul class="pet-list" aria-label="Pets">
+            <li>
+              <a class="pet-row" href="#" aria-current="page">
+                <span class="pet-avatar tint-accent" aria-hidden="true">
+                  <svg class="species" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+                  <span class="initial">B</span>
+                </span>
+                <span class="pet-name">Bella</span>
+                <span class="pet-status"><span class="status-dot status-dot--overdue" aria-hidden="true"></span>1 overdue</span>
+              </a>
+            </li>
+            <li>
+              <a class="pet-row" href="#">
+                <span class="pet-avatar tint-accent" aria-hidden="true">
+                  <svg class="species" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+                  <span class="initial">C</span>
+                </span>
+                <span class="pet-name">Coco</span>
+                <span class="pet-status"><span class="status-dot status-dot--due" aria-hidden="true"></span>1 due soon</span>
+              </a>
+            </li>
+            <li>
+              <a class="pet-row" href="#">
+                <span class="pet-avatar tint-neutral" aria-hidden="true">
+                  <svg class="species" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/></svg>
+                  <span class="initial">J</span>
+                </span>
+                <span class="pet-name">Juniper</span>
+                <span class="pet-status"><span class="status-dot status-dot--up" aria-hidden="true"></span>Up to date</span>
+              </a>
+            </li>
+            <li>
+              <a class="pet-row" href="#">
+                <span class="pet-avatar tint-due" aria-hidden="true">
+                  <svg class="species" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg>
+                  <span class="initial">M</span>
+                </span>
+                <span class="pet-name">Miso</span>
+                <span class="pet-status"><span class="status-dot status-dot--due" aria-hidden="true"></span>1 due soon</span>
+              </a>
+            </li>
+            <li>
+              <a class="pet-row" href="#">
+                <span class="pet-avatar tint-due" aria-hidden="true">
+                  <svg class="species" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg>
+                  <span class="initial">N</span>
+                </span>
+                <span class="pet-name">Nala</span>
+                <span class="pet-status"><span class="status-dot status-dot--overdue" aria-hidden="true"></span>1 overdue</span>
+              </a>
+            </li>
+            <li>
+              <a class="pet-row" href="#">
+                <span class="pet-avatar tint-uptodate" aria-hidden="true">
+                  <svg class="species" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/></svg>
+                  <span class="initial">P</span>
+                </span>
+                <span class="pet-name">Pepper</span>
+                <span class="pet-status"><span class="status-dot status-dot--due" aria-hidden="true"></span>1 due soon</span>
+              </a>
+            </li>
+          </ul>
+
+          <button class="add-pet" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>Add pet</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <!-- ========================================================== band (nav 02) -->
+        <header class="band" data-measure="band">
+          <div class="band-row">
+            <!-- The frozen shell's only h1 is visually hidden; V3 keeps it that way. -->
+            <h1 class="sr-only" data-testid="page-title">Bella</h1>
+
+            <button class="band-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="pets-sidebar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+            </button>
+            <span class="band-rule" aria-hidden="true"></span>
+
+            <p class="band-scope" data-breadcrumb="true">
+              <a href="#" aria-label="Household home">Household</a>
+              <span class="scope-sep" aria-hidden="true">›</span>
+              <span class="scope-pet">Bella</span>
+            </p>
+
+            <nav class="band-nav" aria-label="Sections">
+              <a class="nav-item" data-nav="overview" href="#"><span class="nav-dot" aria-hidden="true"></span><span>Overview</span></a>
+              <a class="nav-item" data-nav="appointments" href="?screen=appointments"><span class="nav-dot" aria-hidden="true"></span><span>Appointments</span><span class="nav-slot" aria-hidden="true"></span></a>
+              <a class="nav-item" data-nav="vaccinations" href="?screen=vaccinations" aria-current="page">
+                <span class="nav-dot" aria-hidden="true"></span><span>Vaccinations</span><span class="nav-badge" aria-label="5 doses need attention" title="2 overdue · 3 due soon">5</span>
+              </a>
+              <a class="nav-item" data-nav="records" href="#"><span class="nav-dot" aria-hidden="true"></span><span>Health Records</span></a>
+              <a class="nav-item" data-nav="journal" href="#"><span class="nav-dot" aria-hidden="true"></span><span>Journal</span></a>
+            </nav>
+
+            <div class="band-actions">
+              <button class="search-btn" type="button" aria-label="Search and commands" title="Search and commands">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                <span class="search-label">Search</span>
+              </button>
+              <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+                <svg class="theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+                <svg class="theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              </button>
+              <a class="avatar" href="#" aria-label="Profile — Daniel Ludwig" title="Profile — Daniel Ludwig">D</a>
+            </div>
+          </div>
+        </header>
+
+        <!-- ========================================================== content -->
+        <main class="scroll" id="main-content" tabindex="-1">
+          <div class="content" data-measure="content">
+            <!-- ==================================================== vaccinations -->
+            <section class="page" data-page="vaccinations" aria-label="Vaccinations" data-measure="page">
+              <!-- One row: filters left at the 304 px gutter, action right. -->
+              <div class="control-row" data-measure="control-row">
+                <div class="controls" data-measure="controls">
+                  <div class="field" data-measure="first-control">
+                    <label class="field-label" for="filter-status">Status</label>
+                    <span class="select-wrap">
+                      <select class="select" id="filter-status">
+                        <option selected>All statuses</option>
+                        <option>Overdue</option>
+                        <option>Due soon</option>
+                        <option>Up to date</option>
+                      </select>
+                      <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="filter-vaccine">Vaccine</label>
+                    <span class="select-wrap">
+                      <select class="select" id="filter-vaccine">
+                        <option selected>All vaccines</option>
+                        <option>Bordetella</option>
+                        <option>Deworming</option>
+                        <option>DHPP</option>
+                        <option>Leptospirosis</option>
+                        <option>Rabies</option>
+                      </select>
+                      <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary" type="button" data-measure="action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  Add vaccination
+                </button>
+              </div>
+
+              <div class="table-card" data-measure="table-card">
+                <!-- The count lives on the table card's header row (quiet chip). -->
+                <p class="table-count" data-measure="count-chip" title="8 doses · 1 pet · 1 overdue">
+                  <span aria-hidden="true">8 doses</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="pet-part" aria-hidden="true">1 pet</span>
+                  <span class="sep pet-sep" aria-hidden="true">·</span>
+                  <span class="overdue" aria-hidden="true"><span class="count-dot"></span>1 overdue</span>
+                  <span class="sr-only">8 doses, 1 pet, 1 overdue</span>
+                </p>
+
+                <div class="table-scroll">
+                  <table class="data-table" aria-label="Bella's vaccinations">
+                    <thead data-measure="table-head">
+                      <tr>
+                        <th scope="col" aria-sort="none" class="sticky-id">
+                          <button class="sort" type="button">Pet<svg class="chev" data-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        </th>
+                        <th scope="col" aria-sort="none">
+                          <button class="sort" type="button">Vaccine<svg class="chev" data-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        </th>
+                        <th scope="col" aria-sort="descending" class="is-active">
+                          <button class="sort" type="button">Given<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        </th>
+                        <th scope="col" aria-sort="none">
+                          <button class="sort" type="button">Next due<svg class="chev" data-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        </th>
+                        <th scope="col" aria-sort="none">
+                          <button class="sort" type="button">Status<svg class="chev" data-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        </th>
+                        <th scope="col">Vet</th>
+                        <th scope="col" class="actions-cell"><span class="sr-only">Actions</span></th>
+                      </tr>
+                    </thead>
+                    <tbody data-measure="table-body">
+                      <tr>
+                        <td class="sticky-id cell-strong">Bella</td>
+                        <td><span class="text-small">Deworming</span></td>
+                        <td class="num">19 Oct 2026</td>
+                        <td class="muted num">17 Jan 2027</td>
+                        <td><span class="chip chip--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Up to date</span></td>
+                        <td class="muted">Dr. Ana Cruz</td>
+                        <td class="actions-cell"><button class="btn btn-outline" type="button">Manage</button></td>
+                      </tr>
+                      <tr>
+                        <td class="sticky-id cell-strong">Bella</td>
+                        <td><span class="text-small">Deworming</span></td>
+                        <td class="num">06 Jun 2026</td>
+                        <td class="muted num">04 Sept 2026</td>
+                        <td><span class="chip chip--superseded"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Superseded</span></td>
+                        <td class="muted">Dr. Ana Cruz</td>
+                        <td class="actions-cell"><button class="btn btn-outline" type="button">Manage</button></td>
+                      </tr>
+                      <tr>
+                        <td class="sticky-id cell-strong">Bella</td>
+                        <td><span class="text-small">Bordetella</span></td>
+                        <td class="num">17 May 2026</td>
+                        <td class="muted num">17 May 2027</td>
+                        <td><span class="chip chip--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Up to date</span></td>
+                        <td class="muted">Dr. Marcus Bell</td>
+                        <td class="actions-cell"><button class="btn btn-outline" type="button">Manage</button></td>
+                      </tr>
+                      <tr>
+                        <td class="sticky-id cell-strong">Bella</td>
+                        <td><span class="text-small">Leptospirosis</span></td>
+                        <td class="num">17 May 2026</td>
+                        <td class="muted num">17 May 2027</td>
+                        <td><span class="chip chip--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Up to date</span></td>
+                        <td class="muted">Dr. Marcus Bell</td>
+                        <td class="actions-cell"><button class="btn btn-outline" type="button">Manage</button></td>
+                      </tr>
+                      <tr>
+                        <td class="sticky-id cell-strong">Bella</td>
+                        <td><span class="text-small">DHPP</span></td>
+                        <td class="num">07 May 2026</td>
+                        <td class="muted num">07 May 2027</td>
+                        <td><span class="chip chip--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Up to date</span></td>
+                        <td class="muted">Dr. Marcus Bell</td>
+                        <td class="actions-cell"><button class="btn btn-outline" type="button">Manage</button></td>
+                      </tr>
+                      <tr>
+                        <td class="sticky-id cell-strong">Bella</td>
+                        <td><span class="text-small">Rabies</span></td>
+                        <td class="num">28 Nov 2025</td>
+                        <td class="muted num">28 Nov 2026</td>
+                        <td><span class="chip chip--overdue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>Overdue</span></td>
+                        <td class="muted">Dr. Marcus Bell</td>
+                        <td class="actions-cell"><button class="btn btn-outline" type="button">Manage</button></td>
+                      </tr>
+                      <tr>
+                        <td class="sticky-id cell-strong">Bella</td>
+                        <td><span class="text-small">DHPP</span></td>
+                        <td class="num">03 Dec 2024</td>
+                        <td class="muted num">28 Nov 2025</td>
+                        <td><span class="chip chip--superseded"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Superseded</span></td>
+                        <td class="muted">Dr. Ana Cruz</td>
+                        <td class="actions-cell"><button class="btn btn-outline" type="button">Manage</button></td>
+                      </tr>
+                      <tr>
+                        <td class="sticky-id cell-strong">Bella</td>
+                        <td><span class="text-small">Rabies</span></td>
+                        <td class="num">03 Nov 2024</td>
+                        <td class="muted num">29 Oct 2025</td>
+                        <td><span class="chip chip--superseded"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Superseded</span></td>
+                        <td class="muted">Dr. Ana Cruz</td>
+                        <td class="actions-cell"><button class="btn btn-outline" type="button">Manage</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- ==================================================== appointments -->
+            <section class="page" data-page="appointments" aria-label="Appointments" data-measure="page" hidden>
+              <!-- Same one row, with the wider segmented control on the left. -->
+              <div class="control-row" data-measure="control-row">
+                <div class="controls" data-measure="controls">
+                  <div class="segmented" role="group" aria-label="Visit status" data-measure="first-control">
+                    <button class="segment" type="button" aria-pressed="true">Upcoming</button>
+                    <button class="segment" type="button" aria-pressed="false">Past</button>
+                  </div>
+                  <div class="segmented" role="group" aria-label="View">
+                    <button class="segment" type="button" aria-pressed="true">Table</button>
+                    <button class="segment" type="button" aria-pressed="false">Calendar</button>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary" type="button" data-measure="action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg>
+                  Book visit
+                </button>
+              </div>
+
+              <div class="table-card" data-measure="table-card">
+                <p class="table-count" data-measure="count-chip" title="1 visit">
+                  <span aria-hidden="true">1 visit</span>
+                  <span class="sr-only">1 visit</span>
+                </p>
+
+                <div class="table-scroll">
+                  <table class="data-table data-table--visits" aria-label="Bella's visits">
+                    <thead data-measure="table-head">
+                      <tr>
+                        <th scope="col" aria-sort="ascending" class="sticky-id is-active">
+                          <button class="sort" type="button">When<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+                        </th>
+                        <th scope="col" aria-sort="none">
+                          <button class="sort" type="button">Pet<svg class="chev" data-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        </th>
+                        <th scope="col" aria-sort="none">
+                          <button class="sort" type="button">Clinic<svg class="chev" data-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        </th>
+                        <th scope="col">Purpose</th>
+                        <th scope="col" aria-sort="none">
+                          <button class="sort" type="button">Status<svg class="chev" data-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        </th>
+                        <th scope="col" class="actions-cell"><span class="sr-only">Actions</span></th>
+                      </tr>
+                    </thead>
+                    <tbody data-measure="table-body">
+                      <tr>
+                        <td class="sticky-id num">Sat 05 Dec 09:30</td>
+                        <td class="cell-strong">Bella</td>
+                        <td class="clinic-cell">Paws &amp; Claws Veterinary Clinic</td>
+                        <td class="muted">Annual wellness check</td>
+                        <td><span class="chip chip--scheduled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Scheduled</span></td>
+                        <td class="actions-cell"><button class="btn btn-outline" type="button">Manage</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      ;(() => {
+        const query = new URLSearchParams(window.location.search)
+        // Primary switch is ?screen=; the aliases keep a generic capture harness
+        // working without reading this file.
+        const requestedScreen =
+          query.get('screen') ?? query.get('page') ?? query.get('route') ?? query.get('view')
+        const screen = requestedScreen === 'appointments' ? 'appointments' : 'vaccinations'
+
+        // Screen switch: one section visible at a time, matching nav current.
+        document.querySelectorAll('[data-page]').forEach((section) => {
+          section.hidden = section.getAttribute('data-page') !== screen
+        })
+        document.querySelectorAll('[data-nav]').forEach((link) => {
+          const current = link.getAttribute('data-nav') === screen
+          link.classList.toggle('is-current', current)
+          if (current) {
+            link.setAttribute('aria-current', 'page')
+          } else {
+            link.removeAttribute('aria-current')
+          }
+        })
+        document.title = `${screen === 'appointments' ? 'Appointments' : 'Vaccinations'} · Bella · PetLog`
+
+        // Theme switch, so the mockup can be read in both palettes.
+        document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+          const root = document.documentElement
+          const dark = root.classList.toggle('dark')
+          root.dataset.theme = dark ? 'dark' : 'light'
+          root.style.colorScheme = dark ? 'dark' : 'light'
+        })
+      })()
+    </script>
+  </body>
+</html>

@@ -12,12 +12,12 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { DialogSheetContent } from '@/components/ui/dialog-sheet'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
@@ -197,7 +197,7 @@ export function VaccinationDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogSheetContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{editing ? 'Edit vaccination' : 'Add vaccination'}</DialogTitle>
           <DialogDescription>
@@ -339,7 +339,7 @@ export function VaccinationDialog({
             </DialogFooter>
           </form>
         )}
-      </DialogContent>
+      </DialogSheetContent>
     </Dialog>
   )
 }

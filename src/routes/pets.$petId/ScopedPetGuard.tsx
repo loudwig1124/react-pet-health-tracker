@@ -18,7 +18,10 @@ export function ScopedPetGuard({ children }: { children: ReactNode }) {
   if (pets !== undefined && !pets.some((pet) => pet.id === petId)) {
     return (
       <div data-testid="pet-section-missing">
-        {/* The band owns the page h1 and already reads this path as Pet not found. */}
+        {/* Plan 09: the route owns the one h1, including this missing-pet state. */}
+        <h1 data-testid="page-title" className="sr-only">
+          Pet not found
+        </h1>
         <EmptyState
           icon={<PawPrint aria-hidden="true" />}
           title="Pet not found"

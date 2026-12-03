@@ -2,18 +2,12 @@ import { useLiveQuery } from 'dexie-react-hooks'
 
 import { loadAttentionRows } from '@/lib/db/repositories/attention'
 import { listJournal } from '@/lib/db/repositories/journal'
+import { buildLoggingRhythm, type LoggingRhythm } from '@/lib/derivations/home-signals'
 import {
-  buildDueForecast,
-  buildLoggingRhythm,
-  type DueForecast,
-  type LoggingRhythm,
-} from '@/lib/derivations/home-signals'
-import {
-  computeHouseholdAttention,
-  nextVisitDay,
-  type HouseholdAttention,
-  type NextVisitDay,
-} from '@/lib/desktop/attention'
+  buildUpcomingAppointments,
+  type UpcomingAppointment,
+} from '@/lib/derivations/upcoming-appointments'
+import { computeHouseholdAttention, type HouseholdAttention } from '@/lib/desktop/attention'
 import type { JournalEntry, Pet } from '@/lib/rules/types'
 
 /** How many recent journal rows Home lists; CSS reveals 3–6 by width. */
@@ -22,19 +16,19 @@ export const DASHBOARD_RECENT_LIMIT = 6
 export interface DashboardData {
   pets: Pet[]
   attention: HouseholdAttention
-  nextVisit: NextVisitDay | null
+  /** Plan 11: scheduled visits strictly after now, soonest first. */
+  upcoming: UpcomingAppointment[]
   recentJournal: JournalEntry[]
-  /** Plan 08 P3: seven bars — overdue + the six forward months. */
-  dueForecast: DueForecast
-  /** Plan 08 P3: ten weekly buckets + the 90-day total. */
+  /** Plan 08 P3 (kept by plan 11): ten weekly buckets + the 90-day total. */
   loggingRhythm: LoggingRhythm
 }
 
 /**
  * F1's read model, live (R10): pets + doses + appointments in one read, the
  * dashboard's recent journal entries, the four counters / attention list
- * derived by `computeHouseholdAttention` from the shared R1/R4 rules, and the
- * two Home trend series (plan 08 P3).
+ * derived by `computeHouseholdAttention` from the shared R1/R4 rules, the
+ * upcoming appointments for plan 11's Next appointments card, and the logging
+ * rhythm (the one chart plan 11 keeps).
  *
  * The journal read is **wider than the list needs** on purpose: the logging
  * rhythm buckets ten weeks and totals ninety days, so the newest-six limit
@@ -59,9 +53,12 @@ export function useDashboardData(windowDays: number): DashboardData | undefined 
           now,
           windowDays,
         }),
-        nextVisit: nextVisitDay(rows.appointments, rows.pets, now),
+        upcoming: buildUpcomingAppointments({
+          appointments: rows.appointments,
+          pets: rows.pets,
+          now,
+        }),
         recentJournal: journal.slice(0, DASHBOARD_RECENT_LIMIT),
-        dueForecast: buildDueForecast({ doses: rows.doses, now, windowDays }),
         loggingRhythm: buildLoggingRhythm({ entries: journal, now }),
       }
     },

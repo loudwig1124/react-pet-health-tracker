@@ -1,5 +1,7 @@
 import { useRouteError } from 'react-router'
 
+import { HiddenPageTitle } from '@/components/layout/PageToolbar'
+
 import { DashboardPage } from './DashboardPage'
 
 /**
@@ -17,6 +19,8 @@ export function ErrorBoundary() {
 
   return (
     <div data-testid="dashboard-error" role="alert" className="mx-auto max-w-lg py-16 text-center">
+      {/* The route owns the one h1, including this error state. */}
+      <HiddenPageTitle>Home</HiddenPageTitle>
       <p className="text-overline text-status-overdue">Could not load the dashboard</p>
       <h2 className="text-title mt-2">The household did not load</h2>
       <p className="text-small text-muted-foreground mt-3">

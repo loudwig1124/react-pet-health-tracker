@@ -1,0 +1,1782 @@
+{
+  "database": "pet-health",
+  "counts": {
+    "owner": 1,
+    "pet": 6,
+    "journal_entry": 60,
+    "health_record": 30,
+    "vaccination": 40,
+    "appointment": 24,
+    "vaccine_type": 7
+  },
+  "tables": {
+    "owner": [
+      {
+        "id": "owner",
+        "name": "Daniel Ludwig",
+        "email": "daniel.ludwig@example.com",
+        "phone": "+63 917 555 0142",
+        "address": "18 Rosario Street, Barangay Poblacion, Makati City 1210",
+        "createdAt": "2026-12-03T14:19:09.117Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      }
+    ],
+    "pet": [
+      {
+        "id": "demo-pet-bella",
+        "ownerId": "owner",
+        "name": "Bella",
+        "species": "Dog",
+        "breed": "Golden Retriever mix",
+        "sex": "female",
+        "dateOfBirth": "2021-10-03",
+        "weightKg": 12.4,
+        "microchip": "900215004123456",
+        "createdAt": "2026-12-03T14:16:32.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-pet-coco",
+        "ownerId": "owner",
+        "name": "Coco",
+        "species": "Dog",
+        "breed": "Border Collie",
+        "sex": "male",
+        "dateOfBirth": "2025-06-03",
+        "weightKg": 8.1,
+        "microchip": "900215004123470",
+        "createdAt": "2026-12-03T14:16:34.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-pet-juniper",
+        "ownerId": "owner",
+        "name": "Juniper",
+        "species": "Rabbit",
+        "breed": "Mini Rex",
+        "sex": "male",
+        "dateOfBirth": "2024-12-03",
+        "weightKg": 2.05,
+        "microchip": null,
+        "createdAt": "2026-12-03T14:16:37.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-pet-miso",
+        "ownerId": "owner",
+        "name": "Miso",
+        "species": "Cat",
+        "breed": "Domestic shorthair",
+        "sex": "male",
+        "dateOfBirth": "2023-08-03",
+        "weightKg": 4.2,
+        "microchip": null,
+        "createdAt": "2026-12-03T14:16:33.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-pet-nala",
+        "ownerId": "owner",
+        "name": "Nala",
+        "species": "Cat",
+        "breed": "Maine Coon",
+        "sex": "female",
+        "dateOfBirth": "2020-09-03",
+        "weightKg": 6.3,
+        "microchip": "900215004123488",
+        "createdAt": "2026-12-03T14:16:35.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-pet-pepper",
+        "ownerId": "owner",
+        "name": "Pepper",
+        "species": "Rabbit",
+        "breed": "Holland Lop",
+        "sex": "female",
+        "dateOfBirth": "2024-06-03",
+        "weightKg": 1.9,
+        "microchip": null,
+        "createdAt": "2026-12-03T14:16:36.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      }
+    ],
+    "journal_entry": [
+      {
+        "id": "demo-journal-bella-01",
+        "petId": "demo-pet-bella",
+        "kind": "walk",
+        "occurredAt": "2026-12-02T23:10:00.000Z",
+        "note": "Morning loop around the block",
+        "durationMinutes": 30,
+        "createdAt": "2026-12-03T14:18:12.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-bella-02",
+        "petId": "demo-pet-bella",
+        "kind": "fed",
+        "occurredAt": "2026-12-03T10:05:00.000Z",
+        "note": "Dinner: chicken and rice",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:13.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-bella-03",
+        "petId": "demo-pet-bella",
+        "kind": "walk",
+        "occurredAt": "2026-11-30T22:55:00.000Z",
+        "note": "Sunrise walk at the park",
+        "durationMinutes": 45,
+        "createdAt": "2026-12-03T14:18:14.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-bella-04",
+        "petId": "demo-pet-bella",
+        "kind": "training",
+        "occurredAt": "2026-11-28T11:00:00.000Z",
+        "note": "Recall practice in the garden",
+        "durationMinutes": 20,
+        "createdAt": "2026-12-03T14:18:15.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-bella-05",
+        "petId": "demo-pet-bella",
+        "kind": "meds",
+        "occurredAt": "2026-11-24T00:30:00.000Z",
+        "note": "Joint supplement with breakfast",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:16.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-bella-06",
+        "petId": "demo-pet-bella",
+        "kind": "walk",
+        "occurredAt": "2026-11-18T23:15:00.000Z",
+        "note": "River trail, off-leash",
+        "durationMinutes": 60,
+        "createdAt": "2026-12-03T14:18:17.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-bella-07",
+        "petId": "demo-pet-bella",
+        "kind": "grooming",
+        "occurredAt": "2026-11-12T02:00:00.000Z",
+        "note": "Bath and brush after the beach",
+        "durationMinutes": 40,
+        "createdAt": "2026-12-03T14:18:18.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-bella-08",
+        "petId": "demo-pet-bella",
+        "kind": "note",
+        "occurredAt": "2026-10-31T12:15:00.000Z",
+        "note": "Slept through the thunderstorm",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:19.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-bella-09",
+        "petId": "demo-pet-bella",
+        "kind": "walk",
+        "occurredAt": "2026-10-12T23:40:00.000Z",
+        "note": "Short sniff walk, hot morning",
+        "durationMinutes": 15,
+        "createdAt": "2026-12-03T14:18:20.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-bella-10",
+        "petId": "demo-pet-bella",
+        "kind": "symptom",
+        "occurredAt": "2026-09-16T01:00:00.000Z",
+        "note": "Sneezed twice after breakfast",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:21.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-01",
+        "petId": "demo-pet-coco",
+        "kind": "walk",
+        "occurredAt": "2026-12-02T22:30:00.000Z",
+        "note": "Early park run",
+        "durationMinutes": 45,
+        "createdAt": "2026-12-03T14:18:32.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-02",
+        "petId": "demo-pet-coco",
+        "kind": "fed",
+        "occurredAt": "2026-12-01T11:15:00.000Z",
+        "note": "Puppy kibble, split portion",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:33.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-03",
+        "petId": "demo-pet-coco",
+        "kind": "training",
+        "occurredAt": "2026-11-29T09:00:00.000Z",
+        "note": "Sit-stay with distractions",
+        "durationMinutes": 25,
+        "createdAt": "2026-12-03T14:18:34.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-04",
+        "petId": "demo-pet-coco",
+        "kind": "meds",
+        "occurredAt": "2026-11-25T00:00:00.000Z",
+        "note": "Worming tablet",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:35.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-05",
+        "petId": "demo-pet-coco",
+        "kind": "walk",
+        "occurredAt": "2026-11-19T23:00:00.000Z",
+        "note": "Neighbourhood loop",
+        "durationMinutes": 30,
+        "createdAt": "2026-12-03T14:18:36.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-06",
+        "petId": "demo-pet-coco",
+        "kind": "fed",
+        "occurredAt": "2026-11-13T10:30:00.000Z",
+        "note": "Dinner with pumpkin purée",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:37.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-07",
+        "petId": "demo-pet-coco",
+        "kind": "grooming",
+        "occurredAt": "2026-11-04T03:00:00.000Z",
+        "note": "Nail trim",
+        "durationMinutes": 15,
+        "createdAt": "2026-12-03T14:18:38.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-08",
+        "petId": "demo-pet-coco",
+        "kind": "note",
+        "occurredAt": "2026-10-23T01:45:00.000Z",
+        "note": "First swim in the river",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:39.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-09",
+        "petId": "demo-pet-coco",
+        "kind": "walk",
+        "occurredAt": "2026-10-01T23:30:00.000Z",
+        "note": "Long sniff walk",
+        "durationMinutes": 55,
+        "createdAt": "2026-12-03T14:18:40.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-coco-10",
+        "petId": "demo-pet-coco",
+        "kind": "symptom",
+        "occurredAt": "2026-09-08T06:00:00.000Z",
+        "note": "Scratching the right ear",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:41.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-01",
+        "petId": "demo-pet-juniper",
+        "kind": "fed",
+        "occurredAt": "2026-12-02T23:45:00.000Z",
+        "note": "Pellet breakfast and hay",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:19:02.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-02",
+        "petId": "demo-pet-juniper",
+        "kind": "grooming",
+        "occurredAt": "2026-12-01T00:00:00.000Z",
+        "note": "Fur check",
+        "durationMinutes": 8,
+        "createdAt": "2026-12-03T14:19:03.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-03",
+        "petId": "demo-pet-juniper",
+        "kind": "note",
+        "occurredAt": "2026-11-28T11:30:00.000Z",
+        "note": "Digging in the corner of the pen",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:19:04.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-04",
+        "petId": "demo-pet-juniper",
+        "kind": "meds",
+        "occurredAt": "2026-11-24T00:15:00.000Z",
+        "note": "Deworming paste",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:19:05.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-05",
+        "petId": "demo-pet-juniper",
+        "kind": "fed",
+        "occurredAt": "2026-11-18T10:30:00.000Z",
+        "note": "Evening greens",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:19:06.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-06",
+        "petId": "demo-pet-juniper",
+        "kind": "training",
+        "occurredAt": "2026-11-11T01:00:00.000Z",
+        "note": "Crate confidence, five minutes",
+        "durationMinutes": 5,
+        "createdAt": "2026-12-03T14:19:07.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-07",
+        "petId": "demo-pet-juniper",
+        "kind": "symptom",
+        "occurredAt": "2026-11-02T12:15:00.000Z",
+        "note": "Soft droppings",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:19:08.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-08",
+        "petId": "demo-pet-juniper",
+        "kind": "fed",
+        "occurredAt": "2026-10-19T23:30:00.000Z",
+        "note": "Hay refill",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:19:09.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-09",
+        "petId": "demo-pet-juniper",
+        "kind": "grooming",
+        "occurredAt": "2026-10-05T02:30:00.000Z",
+        "note": "Brush after the moult",
+        "durationMinutes": 10,
+        "createdAt": "2026-12-03T14:19:10.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-juniper-10",
+        "petId": "demo-pet-juniper",
+        "kind": "note",
+        "occurredAt": "2026-09-06T00:45:00.000Z",
+        "note": "Settled in quickly after the move",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:19:11.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-01",
+        "petId": "demo-pet-miso",
+        "kind": "fed",
+        "occurredAt": "2026-12-02T23:00:00.000Z",
+        "note": "Half a can of salmon pâté",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:22.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-02",
+        "petId": "demo-pet-miso",
+        "kind": "note",
+        "occurredAt": "2026-12-02T12:30:00.000Z",
+        "note": "Claimed the sunny windowsill all afternoon",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:23.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-03",
+        "petId": "demo-pet-miso",
+        "kind": "grooming",
+        "occurredAt": "2026-11-30T13:00:00.000Z",
+        "note": "Brushed out the winter coat",
+        "durationMinutes": 15,
+        "createdAt": "2026-12-03T14:18:24.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-04",
+        "petId": "demo-pet-miso",
+        "kind": "meds",
+        "occurredAt": "2026-11-27T00:45:00.000Z",
+        "note": "Flea spot-on treatment",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:25.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-05",
+        "petId": "demo-pet-miso",
+        "kind": "fed",
+        "occurredAt": "2026-11-21T23:20:00.000Z",
+        "note": "Dry food refill, measured portion",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:26.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-06",
+        "petId": "demo-pet-miso",
+        "kind": "note",
+        "occurredAt": "2026-11-15T14:00:00.000Z",
+        "note": "Zoomies at 10 pm",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:27.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-07",
+        "petId": "demo-pet-miso",
+        "kind": "symptom",
+        "occurredAt": "2026-11-07T01:30:00.000Z",
+        "note": "Watery left eye",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:28.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-08",
+        "petId": "demo-pet-miso",
+        "kind": "training",
+        "occurredAt": "2026-10-25T12:40:00.000Z",
+        "note": "Clicker session: target touch",
+        "durationMinutes": 10,
+        "createdAt": "2026-12-03T14:18:29.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-09",
+        "petId": "demo-pet-miso",
+        "kind": "fed",
+        "occurredAt": "2026-10-06T23:05:00.000Z",
+        "note": "Dinner: tuna in broth",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:30.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-miso-10",
+        "petId": "demo-pet-miso",
+        "kind": "note",
+        "occurredAt": "2026-09-11T00:00:00.000Z",
+        "note": "Vet says the weight is stable",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:31.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-01",
+        "petId": "demo-pet-nala",
+        "kind": "fed",
+        "occurredAt": "2026-12-03T00:15:00.000Z",
+        "note": "Senior wet food, half a packet",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:42.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-02",
+        "petId": "demo-pet-nala",
+        "kind": "meds",
+        "occurredAt": "2026-12-01T13:30:00.000Z",
+        "note": "Glucosamine mixed into dinner",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:43.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-03",
+        "petId": "demo-pet-nala",
+        "kind": "grooming",
+        "occurredAt": "2026-11-28T11:00:00.000Z",
+        "note": "Gentle brush and nail check",
+        "durationMinutes": 20,
+        "createdAt": "2026-12-03T14:18:44.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-04",
+        "petId": "demo-pet-nala",
+        "kind": "fed",
+        "occurredAt": "2026-11-23T00:30:00.000Z",
+        "note": "Breakfast, two small servings",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:45.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-05",
+        "petId": "demo-pet-nala",
+        "kind": "note",
+        "occurredAt": "2026-11-16T04:00:00.000Z",
+        "note": "Napped on the warm laundry",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:46.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-06",
+        "petId": "demo-pet-nala",
+        "kind": "note",
+        "occurredAt": "2026-11-09T13:15:00.000Z",
+        "note": "Slow on the stairs today; carried her up",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:47.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-07",
+        "petId": "demo-pet-nala",
+        "kind": "symptom",
+        "occurredAt": "2026-10-29T01:00:00.000Z",
+        "note": "Limped after a jump",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:48.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-08",
+        "petId": "demo-pet-nala",
+        "kind": "fed",
+        "occurredAt": "2026-10-15T23:45:00.000Z",
+        "note": "Breakfast: senior kibble",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:49.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-09",
+        "petId": "demo-pet-nala",
+        "kind": "grooming",
+        "occurredAt": "2026-09-29T12:00:00.000Z",
+        "note": "Brushed the matted patch",
+        "durationMinutes": 15,
+        "createdAt": "2026-12-03T14:18:50.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-nala-10",
+        "petId": "demo-pet-nala",
+        "kind": "meds",
+        "occurredAt": "2026-09-14T02:30:00.000Z",
+        "note": "Joint supplement",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:51.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-01",
+        "petId": "demo-pet-pepper",
+        "kind": "fed",
+        "occurredAt": "2026-12-02T23:30:00.000Z",
+        "note": "Fresh timothy hay and greens",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:52.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-02",
+        "petId": "demo-pet-pepper",
+        "kind": "fed",
+        "occurredAt": "2026-12-02T11:00:00.000Z",
+        "note": "Evening pellets, measured",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:53.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-03",
+        "petId": "demo-pet-pepper",
+        "kind": "grooming",
+        "occurredAt": "2026-11-29T01:00:00.000Z",
+        "note": "Gentle coat brush",
+        "durationMinutes": 10,
+        "createdAt": "2026-12-03T14:18:54.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-04",
+        "petId": "demo-pet-pepper",
+        "kind": "meds",
+        "occurredAt": "2026-11-26T00:00:00.000Z",
+        "note": "Gut motility support",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:55.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-05",
+        "petId": "demo-pet-pepper",
+        "kind": "note",
+        "occurredAt": "2026-11-21T10:45:00.000Z",
+        "note": "Binkies after the hay refill",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:56.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-06",
+        "petId": "demo-pet-pepper",
+        "kind": "fed",
+        "occurredAt": "2026-11-13T23:45:00.000Z",
+        "note": "Parsley and romaine",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:57.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-07",
+        "petId": "demo-pet-pepper",
+        "kind": "symptom",
+        "occurredAt": "2026-11-06T12:00:00.000Z",
+        "note": "Slightly fewer droppings overnight",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:18:58.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-08",
+        "petId": "demo-pet-pepper",
+        "kind": "training",
+        "occurredAt": "2026-10-26T02:00:00.000Z",
+        "note": "Hand-feeding to build trust",
+        "durationMinutes": 10,
+        "createdAt": "2026-12-03T14:18:59.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-09",
+        "petId": "demo-pet-pepper",
+        "kind": "grooming",
+        "occurredAt": "2026-10-10T00:30:00.000Z",
+        "note": "Nail trim",
+        "durationMinutes": 12,
+        "createdAt": "2026-12-03T14:19:00.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-journal-pepper-10",
+        "petId": "demo-pet-pepper",
+        "kind": "fed",
+        "occurredAt": "2026-09-18T23:20:00.000Z",
+        "note": "Morning hay top-up",
+        "durationMinutes": null,
+        "createdAt": "2026-12-03T14:19:01.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      }
+    ],
+    "health_record": [
+      {
+        "id": "demo-record-bella-01",
+        "petId": "demo-pet-bella",
+        "recordedOn": "2026-11-03",
+        "condition": "Otitis externa (left ear)",
+        "diagnosis": "Bacterial ear infection",
+        "treatment": "Ear cleaning and antibiotic drops for 10 days",
+        "prescribedMedication": "Ofloxacin otic drops",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:18.705Z"
+      },
+      {
+        "id": "demo-record-bella-02",
+        "petId": "demo-pet-bella",
+        "recordedOn": "2026-08-30",
+        "condition": "Lameness (left hind)",
+        "diagnosis": "Soft-tissue strain",
+        "treatment": "Rest and anti-inflammatory for a week",
+        "prescribedMedication": "Meloxicam 1.5 mg/ml",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:19.705Z"
+      },
+      {
+        "id": "demo-record-bella-03",
+        "petId": "demo-pet-bella",
+        "recordedOn": "2026-06-06",
+        "condition": "Annual wellness exam",
+        "diagnosis": null,
+        "treatment": "None needed",
+        "prescribedMedication": null,
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:20.705Z"
+      },
+      {
+        "id": "demo-record-bella-04",
+        "petId": "demo-pet-bella",
+        "recordedOn": "2026-02-06",
+        "condition": "Dental tartar",
+        "diagnosis": "Mild gingivitis",
+        "treatment": "Scale and polish under sedation",
+        "prescribedMedication": null,
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:21.705Z"
+      },
+      {
+        "id": "demo-record-bella-05",
+        "petId": "demo-pet-bella",
+        "recordedOn": "2025-10-09",
+        "condition": "Vomiting after a garbage raid",
+        "diagnosis": "Dietary indiscretion",
+        "treatment": "Bland diet for 48 hours",
+        "prescribedMedication": null,
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:22.705Z"
+      },
+      {
+        "id": "demo-record-coco-01",
+        "petId": "demo-pet-coco",
+        "recordedOn": "2026-11-08",
+        "condition": "Torn pad (right front paw)",
+        "diagnosis": null,
+        "treatment": "Bandage and leash rest for five days",
+        "prescribedMedication": "Silver sulfadiazine cream",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:28.705Z"
+      },
+      {
+        "id": "demo-record-coco-02",
+        "petId": "demo-pet-coco",
+        "recordedOn": "2026-08-20",
+        "condition": "Annual wellness exam",
+        "diagnosis": null,
+        "treatment": "None needed",
+        "prescribedMedication": null,
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:29.705Z"
+      },
+      {
+        "id": "demo-record-coco-03",
+        "petId": "demo-pet-coco",
+        "recordedOn": "2026-06-26",
+        "condition": "Cough after a kennel visit",
+        "diagnosis": "Kennel cough",
+        "treatment": "Rest, fluids and monitoring",
+        "prescribedMedication": null,
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:30.705Z"
+      },
+      {
+        "id": "demo-record-coco-04",
+        "petId": "demo-pet-coco",
+        "recordedOn": "2026-03-08",
+        "condition": "Ticks found after a hike",
+        "diagnosis": "Tick infestation",
+        "treatment": "Tick removal and recheck",
+        "prescribedMedication": null,
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:31.705Z"
+      },
+      {
+        "id": "demo-record-coco-05",
+        "petId": "demo-pet-coco",
+        "recordedOn": "2025-11-08",
+        "condition": "Puppy check",
+        "diagnosis": null,
+        "treatment": "None needed",
+        "prescribedMedication": null,
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:32.705Z"
+      },
+      {
+        "id": "demo-record-juniper-01",
+        "petId": "demo-pet-juniper",
+        "recordedOn": "2026-10-14",
+        "condition": "Sneezing",
+        "diagnosis": "Rhinitis",
+        "treatment": "Steam and monitoring",
+        "prescribedMedication": null,
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:43.705Z"
+      },
+      {
+        "id": "demo-record-juniper-02",
+        "petId": "demo-pet-juniper",
+        "recordedOn": "2026-06-16",
+        "condition": "Annual wellness exam",
+        "diagnosis": null,
+        "treatment": "None needed",
+        "prescribedMedication": null,
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:44.705Z"
+      },
+      {
+        "id": "demo-record-juniper-03",
+        "petId": "demo-pet-juniper",
+        "recordedOn": "2026-03-18",
+        "condition": "Dental overgrowth",
+        "diagnosis": "Malocclusion",
+        "treatment": "Incisor trim",
+        "prescribedMedication": null,
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:45.705Z"
+      },
+      {
+        "id": "demo-record-juniper-04",
+        "petId": "demo-pet-juniper",
+        "recordedOn": "2025-11-18",
+        "condition": "Scratch on the nose",
+        "diagnosis": null,
+        "treatment": "Cleaned and monitored",
+        "prescribedMedication": null,
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:46.705Z"
+      },
+      {
+        "id": "demo-record-juniper-05",
+        "petId": "demo-pet-juniper",
+        "recordedOn": "2025-07-01",
+        "condition": "Weight check",
+        "diagnosis": null,
+        "treatment": "None needed",
+        "prescribedMedication": null,
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:47.705Z"
+      },
+      {
+        "id": "demo-record-miso-01",
+        "petId": "demo-pet-miso",
+        "recordedOn": "2026-10-19",
+        "condition": "Sneezing and watery eyes",
+        "diagnosis": "Upper respiratory infection",
+        "treatment": "Isolate from the other cats and monitor",
+        "prescribedMedication": null,
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:23.705Z"
+      },
+      {
+        "id": "demo-record-miso-02",
+        "petId": "demo-pet-miso",
+        "recordedOn": "2026-08-15",
+        "condition": "Annual wellness exam",
+        "diagnosis": null,
+        "treatment": "None needed",
+        "prescribedMedication": null,
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:24.705Z"
+      },
+      {
+        "id": "demo-record-miso-03",
+        "petId": "demo-pet-miso",
+        "recordedOn": "2026-05-17",
+        "condition": "Weight gain",
+        "diagnosis": "Obesity, early",
+        "treatment": "Measured portions and play sessions",
+        "prescribedMedication": null,
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:25.705Z"
+      },
+      {
+        "id": "demo-record-miso-04",
+        "petId": "demo-pet-miso",
+        "recordedOn": "2026-01-07",
+        "condition": "Dental tartar",
+        "diagnosis": "Gingivitis",
+        "treatment": "Dental cleaning under sedation",
+        "prescribedMedication": null,
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:26.705Z"
+      },
+      {
+        "id": "demo-record-miso-05",
+        "petId": "demo-pet-miso",
+        "recordedOn": "2025-08-20",
+        "condition": "Ear mites",
+        "diagnosis": "Otodectes cynotis",
+        "treatment": "Otic treatment for three weeks",
+        "prescribedMedication": "Ivermectin otic",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:27.705Z"
+      },
+      {
+        "id": "demo-record-nala-01",
+        "petId": "demo-pet-nala",
+        "recordedOn": "2026-10-24",
+        "condition": "Morning stiffness",
+        "diagnosis": "Osteoarthritis",
+        "treatment": "Joint support and weight control",
+        "prescribedMedication": "Glucosamine supplement",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:33.705Z"
+      },
+      {
+        "id": "demo-record-nala-02",
+        "petId": "demo-pet-nala",
+        "recordedOn": "2026-07-26",
+        "condition": "Annual wellness exam",
+        "diagnosis": null,
+        "treatment": "None needed",
+        "prescribedMedication": null,
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:34.705Z"
+      },
+      {
+        "id": "demo-record-nala-03",
+        "petId": "demo-pet-nala",
+        "recordedOn": "2026-04-27",
+        "condition": "Matted fur on the flank",
+        "diagnosis": "Matting",
+        "treatment": "Shave and groom",
+        "prescribedMedication": null,
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:35.705Z"
+      },
+      {
+        "id": "demo-record-nala-04",
+        "petId": "demo-pet-nala",
+        "recordedOn": "2025-12-28",
+        "condition": "Raised thyroid value",
+        "diagnosis": "Hyperthyroidism suspected",
+        "treatment": "Recheck bloodwork in 3 months",
+        "prescribedMedication": null,
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:36.705Z"
+      },
+      {
+        "id": "demo-record-nala-05",
+        "petId": "demo-pet-nala",
+        "recordedOn": "2025-08-30",
+        "condition": "Dental tartar",
+        "diagnosis": "Gingivitis",
+        "treatment": "Scale and polish",
+        "prescribedMedication": null,
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:37.705Z"
+      },
+      {
+        "id": "demo-record-pepper-01",
+        "petId": "demo-pet-pepper",
+        "recordedOn": "2026-10-29",
+        "condition": "Reduced appetite",
+        "diagnosis": "Gut slowdown",
+        "treatment": "Fluids and syringe feeding for two days",
+        "prescribedMedication": "Cisapride",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:38.705Z"
+      },
+      {
+        "id": "demo-record-pepper-02",
+        "petId": "demo-pet-pepper",
+        "recordedOn": "2026-07-16",
+        "condition": "Nail overgrowth",
+        "diagnosis": null,
+        "treatment": "Trimmed",
+        "prescribedMedication": null,
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:39.705Z"
+      },
+      {
+        "id": "demo-record-pepper-03",
+        "petId": "demo-pet-pepper",
+        "recordedOn": "2026-04-17",
+        "condition": "Sore hock",
+        "diagnosis": null,
+        "treatment": "Soft bedding and a hock check",
+        "prescribedMedication": null,
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:40.705Z"
+      },
+      {
+        "id": "demo-record-pepper-04",
+        "petId": "demo-pet-pepper",
+        "recordedOn": "2025-12-18",
+        "condition": "Weight check",
+        "diagnosis": null,
+        "treatment": "None needed",
+        "prescribedMedication": null,
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:41.705Z"
+      },
+      {
+        "id": "demo-record-pepper-05",
+        "petId": "demo-pet-pepper",
+        "recordedOn": "2025-07-21",
+        "condition": "Ear check",
+        "diagnosis": "Ear wax build-up",
+        "treatment": "Routine cleaning",
+        "prescribedMedication": null,
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:42.705Z"
+      }
+    ],
+    "vaccination": [
+      {
+        "id": "demo-vaccination-bella-01",
+        "petId": "demo-pet-bella",
+        "vaccineTypeId": "vaccine-rabies",
+        "vaccineName": "Rabies",
+        "vaccinationDate": "2024-11-03",
+        "nextDueDate": "2025-10-29",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:16:38.705Z"
+      },
+      {
+        "id": "demo-vaccination-bella-02",
+        "petId": "demo-pet-bella",
+        "vaccineTypeId": "vaccine-dhpp",
+        "vaccineName": "DHPP",
+        "vaccinationDate": "2024-12-03",
+        "nextDueDate": "2025-11-28",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:16:39.705Z"
+      },
+      {
+        "id": "demo-vaccination-bella-03",
+        "petId": "demo-pet-bella",
+        "vaccineTypeId": "vaccine-dhpp",
+        "vaccineName": "DHPP",
+        "vaccinationDate": "2026-05-07",
+        "nextDueDate": "2027-05-07",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:16:40.705Z"
+      },
+      {
+        "id": "demo-vaccination-bella-04",
+        "petId": "demo-pet-bella",
+        "vaccineTypeId": "vaccine-rabies",
+        "vaccineName": "Rabies",
+        "vaccinationDate": "2025-11-28",
+        "nextDueDate": "2026-11-28",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:16:41.705Z"
+      },
+      {
+        "id": "demo-vaccination-bella-05",
+        "petId": "demo-pet-bella",
+        "vaccineTypeId": "vaccine-leptospirosis",
+        "vaccineName": "Leptospirosis",
+        "vaccinationDate": "2026-05-17",
+        "nextDueDate": "2027-05-17",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:16:42.705Z"
+      },
+      {
+        "id": "demo-vaccination-bella-06",
+        "petId": "demo-pet-bella",
+        "vaccineTypeId": "vaccine-bordetella",
+        "vaccineName": "Bordetella",
+        "vaccinationDate": "2026-05-17",
+        "nextDueDate": "2027-05-17",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:16:43.705Z"
+      },
+      {
+        "id": "demo-vaccination-bella-07",
+        "petId": "demo-pet-bella",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-06-06",
+        "nextDueDate": "2026-09-04",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:16:44.705Z"
+      },
+      {
+        "id": "demo-vaccination-bella-08",
+        "petId": "demo-pet-bella",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-10-19",
+        "nextDueDate": "2027-01-17",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:16:45.705Z"
+      },
+      {
+        "id": "demo-vaccination-coco-01",
+        "petId": "demo-pet-coco",
+        "vaccineTypeId": "vaccine-rabies",
+        "vaccineName": "Rabies",
+        "vaccinationDate": "2025-12-28",
+        "nextDueDate": "2026-12-21",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:16:53.705Z"
+      },
+      {
+        "id": "demo-vaccination-coco-02",
+        "petId": "demo-pet-coco",
+        "vaccineTypeId": "vaccine-dhpp",
+        "vaccineName": "DHPP",
+        "vaccinationDate": "2025-01-02",
+        "nextDueDate": "2025-12-28",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:16:54.705Z"
+      },
+      {
+        "id": "demo-vaccination-coco-03",
+        "petId": "demo-pet-coco",
+        "vaccineTypeId": "vaccine-dhpp",
+        "vaccineName": "DHPP",
+        "vaccinationDate": "2026-05-27",
+        "nextDueDate": "2027-05-27",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:16:55.705Z"
+      },
+      {
+        "id": "demo-vaccination-coco-04",
+        "petId": "demo-pet-coco",
+        "vaccineTypeId": "vaccine-leptospirosis",
+        "vaccineName": "Leptospirosis",
+        "vaccinationDate": "2026-05-27",
+        "nextDueDate": "2027-05-27",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:16:56.705Z"
+      },
+      {
+        "id": "demo-vaccination-coco-05",
+        "petId": "demo-pet-coco",
+        "vaccineTypeId": "vaccine-bordetella",
+        "vaccineName": "Bordetella",
+        "vaccinationDate": "2026-10-04",
+        "nextDueDate": "2027-10-04",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:16:57.705Z"
+      },
+      {
+        "id": "demo-vaccination-coco-06",
+        "petId": "demo-pet-coco",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-08-05",
+        "nextDueDate": "2026-11-03",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:16:58.705Z"
+      },
+      {
+        "id": "demo-vaccination-coco-07",
+        "petId": "demo-pet-coco",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-11-03",
+        "nextDueDate": "2027-02-01",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:16:59.705Z"
+      },
+      {
+        "id": "demo-vaccination-juniper-01",
+        "petId": "demo-pet-juniper",
+        "vaccineTypeId": null,
+        "vaccineName": "RHDV2",
+        "vaccinationDate": "2025-01-12",
+        "nextDueDate": "2026-01-12",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:13.705Z"
+      },
+      {
+        "id": "demo-vaccination-juniper-02",
+        "petId": "demo-pet-juniper",
+        "vaccineTypeId": null,
+        "vaccineName": "RHDV2",
+        "vaccinationDate": "2026-01-07",
+        "nextDueDate": "2027-01-07",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:14.705Z"
+      },
+      {
+        "id": "demo-vaccination-juniper-03",
+        "petId": "demo-pet-juniper",
+        "vaccineTypeId": null,
+        "vaccineName": "Myxomatosis",
+        "vaccinationDate": "2026-01-07",
+        "nextDueDate": "2027-01-07",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:15.705Z"
+      },
+      {
+        "id": "demo-vaccination-juniper-04",
+        "petId": "demo-pet-juniper",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-07-21",
+        "nextDueDate": "2026-10-19",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:16.705Z"
+      },
+      {
+        "id": "demo-vaccination-juniper-05",
+        "petId": "demo-pet-juniper",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-10-19",
+        "nextDueDate": "2027-01-17",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:17.705Z"
+      },
+      {
+        "id": "demo-vaccination-miso-01",
+        "petId": "demo-pet-miso",
+        "vaccineTypeId": "vaccine-fvrcp",
+        "vaccineName": "FVRCP",
+        "vaccinationDate": "2024-12-03",
+        "nextDueDate": "2025-12-03",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:16:46.705Z"
+      },
+      {
+        "id": "demo-vaccination-miso-02",
+        "petId": "demo-pet-miso",
+        "vaccineTypeId": "vaccine-felv",
+        "vaccineName": "FeLV",
+        "vaccinationDate": "2025-01-02",
+        "nextDueDate": "2026-01-02",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:16:47.705Z"
+      },
+      {
+        "id": "demo-vaccination-miso-03",
+        "petId": "demo-pet-miso",
+        "vaccineTypeId": "vaccine-fvrcp",
+        "vaccineName": "FVRCP",
+        "vaccinationDate": "2026-02-06",
+        "nextDueDate": "2027-02-06",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:16:48.705Z"
+      },
+      {
+        "id": "demo-vaccination-miso-04",
+        "petId": "demo-pet-miso",
+        "vaccineTypeId": "vaccine-felv",
+        "vaccineName": "FeLV",
+        "vaccinationDate": "2025-12-13",
+        "nextDueDate": "2026-12-13",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:16:49.705Z"
+      },
+      {
+        "id": "demo-vaccination-miso-05",
+        "petId": "demo-pet-miso",
+        "vaccineTypeId": "vaccine-rabies",
+        "vaccineName": "Rabies",
+        "vaccinationDate": "2025-07-21",
+        "nextDueDate": "2027-07-21",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:16:50.705Z"
+      },
+      {
+        "id": "demo-vaccination-miso-06",
+        "petId": "demo-pet-miso",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-05-17",
+        "nextDueDate": "2026-08-15",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:16:51.705Z"
+      },
+      {
+        "id": "demo-vaccination-miso-07",
+        "petId": "demo-pet-miso",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-11-13",
+        "nextDueDate": "2027-02-11",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:16:52.705Z"
+      },
+      {
+        "id": "demo-vaccination-nala-01",
+        "petId": "demo-pet-nala",
+        "vaccineTypeId": "vaccine-fvrcp",
+        "vaccineName": "FVRCP",
+        "vaccinationDate": "2024-11-23",
+        "nextDueDate": "2025-11-23",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:00.705Z"
+      },
+      {
+        "id": "demo-vaccination-nala-02",
+        "petId": "demo-pet-nala",
+        "vaccineTypeId": "vaccine-fvrcp",
+        "vaccineName": "FVRCP",
+        "vaccinationDate": "2025-11-21",
+        "nextDueDate": "2026-11-21",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:01.705Z"
+      },
+      {
+        "id": "demo-vaccination-nala-03",
+        "petId": "demo-pet-nala",
+        "vaccineTypeId": "vaccine-felv",
+        "vaccineName": "FeLV",
+        "vaccinationDate": "2025-01-02",
+        "nextDueDate": "2026-01-02",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:02.705Z"
+      },
+      {
+        "id": "demo-vaccination-nala-04",
+        "petId": "demo-pet-nala",
+        "vaccineTypeId": "vaccine-felv",
+        "vaccineName": "FeLV",
+        "vaccinationDate": "2026-03-28",
+        "nextDueDate": "2027-03-28",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:03.705Z"
+      },
+      {
+        "id": "demo-vaccination-nala-05",
+        "petId": "demo-pet-nala",
+        "vaccineTypeId": "vaccine-rabies",
+        "vaccineName": "Rabies",
+        "vaccinationDate": "2026-05-17",
+        "nextDueDate": "2027-05-17",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:04.705Z"
+      },
+      {
+        "id": "demo-vaccination-nala-06",
+        "petId": "demo-pet-nala",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-02-06",
+        "nextDueDate": "2026-05-07",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:05.705Z"
+      },
+      {
+        "id": "demo-vaccination-nala-07",
+        "petId": "demo-pet-nala",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-11-03",
+        "nextDueDate": "2027-02-01",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:06.705Z"
+      },
+      {
+        "id": "demo-vaccination-pepper-01",
+        "petId": "demo-pet-pepper",
+        "vaccineTypeId": null,
+        "vaccineName": "RHDV2",
+        "vaccinationDate": "2023-12-04",
+        "nextDueDate": "2024-12-03",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:07.705Z"
+      },
+      {
+        "id": "demo-vaccination-pepper-02",
+        "petId": "demo-pet-pepper",
+        "vaccineTypeId": null,
+        "vaccineName": "RHDV2",
+        "vaccinationDate": "2024-12-03",
+        "nextDueDate": "2025-12-03",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:08.705Z"
+      },
+      {
+        "id": "demo-vaccination-pepper-03",
+        "petId": "demo-pet-pepper",
+        "vaccineTypeId": null,
+        "vaccineName": "RHDV2",
+        "vaccinationDate": "2025-12-28",
+        "nextDueDate": "2026-12-28",
+        "vetName": "Dr. Marcus Bell",
+        "createdAt": "2026-12-03T14:17:09.705Z"
+      },
+      {
+        "id": "demo-vaccination-pepper-04",
+        "petId": "demo-pet-pepper",
+        "vaccineTypeId": null,
+        "vaccineName": "Myxomatosis",
+        "vaccinationDate": "2026-05-17",
+        "nextDueDate": "2027-05-17",
+        "vetName": "Dr. Priya Raman",
+        "createdAt": "2026-12-03T14:17:10.705Z"
+      },
+      {
+        "id": "demo-vaccination-pepper-05",
+        "petId": "demo-pet-pepper",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-07-06",
+        "nextDueDate": "2026-10-04",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:11.705Z"
+      },
+      {
+        "id": "demo-vaccination-pepper-06",
+        "petId": "demo-pet-pepper",
+        "vaccineTypeId": "vaccine-deworming",
+        "vaccineName": "Deworming",
+        "vaccinationDate": "2026-11-03",
+        "nextDueDate": "2027-02-01",
+        "vetName": "Dr. Ana Cruz",
+        "createdAt": "2026-12-03T14:17:12.705Z"
+      }
+    ],
+    "appointment": [
+      {
+        "id": "demo-appointment-01",
+        "petId": "demo-pet-bella",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Annual wellness check",
+        "scheduledAt": "2026-12-05T01:30:00.000Z",
+        "status": "scheduled",
+        "completedAt": null,
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:48.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-02",
+        "petId": "demo-pet-miso",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "FeLV booster review",
+        "scheduledAt": "2026-12-07T06:15:00.000Z",
+        "status": "scheduled",
+        "completedAt": null,
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:49.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-03",
+        "petId": "demo-pet-coco",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Rabies booster",
+        "scheduledAt": "2026-12-10T02:00:00.000Z",
+        "status": "scheduled",
+        "completedAt": null,
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:50.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-04",
+        "petId": "demo-pet-nala",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Dental cleaning",
+        "scheduledAt": "2026-12-14T03:30:00.000Z",
+        "status": "scheduled",
+        "completedAt": null,
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:51.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-05",
+        "petId": "demo-pet-pepper",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "RHDV2 booster",
+        "scheduledAt": "2026-12-19T07:45:00.000Z",
+        "status": "scheduled",
+        "completedAt": null,
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:52.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-06",
+        "petId": null,
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Household visit — multi-pet check",
+        "scheduledAt": "2026-12-24T01:00:00.000Z",
+        "status": "scheduled",
+        "completedAt": null,
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:53.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-07",
+        "petId": "demo-pet-bella",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Ear infection recheck",
+        "scheduledAt": "2026-11-13T06:00:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-11-13T06:45:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:54.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-08",
+        "petId": "demo-pet-miso",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Annual wellness check",
+        "scheduledAt": "2026-10-26T01:30:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-10-26T02:15:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:55.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-09",
+        "petId": "demo-pet-coco",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Puppy vaccination series",
+        "scheduledAt": "2026-09-24T02:15:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-09-24T03:00:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:56.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-10",
+        "petId": "demo-pet-nala",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Senior cat wellness check",
+        "scheduledAt": "2026-08-30T05:00:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-08-30T05:45:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:57.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-11",
+        "petId": "demo-pet-pepper",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Nail trim and weight check",
+        "scheduledAt": "2026-08-05T08:00:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-08-05T08:45:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:58.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-12",
+        "petId": "demo-pet-juniper",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Wellness check",
+        "scheduledAt": "2026-07-06T03:00:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-07-06T03:45:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:17:59.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-13",
+        "petId": "demo-pet-bella",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Dental cleaning",
+        "scheduledAt": "2026-05-27T00:45:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-05-27T01:30:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:18:00.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-14",
+        "petId": "demo-pet-miso",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Dental cleaning",
+        "scheduledAt": "2026-05-02T07:30:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-05-02T08:15:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:18:01.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-15",
+        "petId": "demo-pet-coco",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Bordetella booster",
+        "scheduledAt": "2026-03-28T01:00:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-03-28T01:45:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:18:02.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-16",
+        "petId": "demo-pet-nala",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Bloodwork review",
+        "scheduledAt": "2026-02-26T06:45:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-02-26T07:30:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:18:03.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-17",
+        "petId": "demo-pet-pepper",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "GI check",
+        "scheduledAt": "2026-01-27T02:30:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-01-27T03:15:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:18:04.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-18",
+        "petId": "demo-pet-juniper",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Deworming follow-up",
+        "scheduledAt": "2026-01-07T08:15:00.000Z",
+        "status": "completed",
+        "completedAt": "2026-01-07T09:00:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:18:05.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-19",
+        "petId": "demo-pet-bella",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Limp check",
+        "scheduledAt": "2025-12-08T04:00:00.000Z",
+        "status": "completed",
+        "completedAt": "2025-12-08T04:45:00.000Z",
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:18:06.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-20",
+        "petId": "demo-pet-coco",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Grooming appointment",
+        "scheduledAt": "2026-10-09T02:00:00.000Z",
+        "status": "cancelled",
+        "completedAt": null,
+        "cancelReason": "Household was sick; rebooked for the following week",
+        "createdAt": "2026-12-03T14:18:07.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-21",
+        "petId": "demo-pet-miso",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Dental cleaning",
+        "scheduledAt": "2026-06-26T06:00:00.000Z",
+        "status": "cancelled",
+        "completedAt": null,
+        "cancelReason": "Clinic rescheduled the theatre slot",
+        "createdAt": "2026-12-03T14:18:08.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-22",
+        "petId": "demo-pet-nala",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Vaccination appointment",
+        "scheduledAt": "2026-04-07T01:15:00.000Z",
+        "status": "cancelled",
+        "completedAt": null,
+        "cancelReason": "Owner was travelling for work",
+        "createdAt": "2026-12-03T14:18:09.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-23",
+        "petId": "demo-pet-pepper",
+        "clinicName": "Riverside Animal Hospital",
+        "purpose": "Wellness check",
+        "scheduledAt": "2026-09-09T03:00:00.000Z",
+        "status": "no_show",
+        "completedAt": null,
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:18:10.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      },
+      {
+        "id": "demo-appointment-24",
+        "petId": "demo-pet-juniper",
+        "clinicName": "Paws & Claws Veterinary Clinic",
+        "purpose": "Vaccination appointment",
+        "scheduledAt": "2026-05-17T05:30:00.000Z",
+        "status": "no_show",
+        "completedAt": null,
+        "cancelReason": null,
+        "createdAt": "2026-12-03T14:18:11.705Z",
+        "updatedAt": "2026-12-03T14:19:11.705Z"
+      }
+    ],
+    "vaccine_type": [
+      {
+        "id": "vaccine-bordetella",
+        "name": "Bordetella",
+        "intervalMonths": 12,
+        "isCore": false,
+        "sortOrder": 40
+      },
+      {
+        "id": "vaccine-deworming",
+        "name": "Deworming",
+        "intervalMonths": 3,
+        "isCore": false,
+        "sortOrder": 70
+      },
+      {
+        "id": "vaccine-dhpp",
+        "name": "DHPP",
+        "intervalMonths": 12,
+        "isCore": true,
+        "sortOrder": 20
+      },
+      {
+        "id": "vaccine-felv",
+        "name": "FeLV",
+        "intervalMonths": 12,
+        "isCore": false,
+        "sortOrder": 60
+      },
+      {
+        "id": "vaccine-fvrcp",
+        "name": "FVRCP",
+        "intervalMonths": 12,
+        "isCore": true,
+        "sortOrder": 50
+      },
+      {
+        "id": "vaccine-leptospirosis",
+        "name": "Leptospirosis",
+        "intervalMonths": 12,
+        "isCore": false,
+        "sortOrder": 30
+      },
+      {
+        "id": "vaccine-rabies",
+        "name": "Rabies",
+        "intervalMonths": 12,
+        "isCore": true,
+        "sortOrder": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "task": "t33-pet-form-sheet",
+ "capturedAt": "2026-12-03T18:20:53.910Z",
+ "before": "t28 B-01: 835.75 px tall, top −17.875, overflow-y visible, Close 9.9 px off-screen, footer 17.9 px below the viewport",
+ "after": [
+  {
+   "width": 390,
+   "height": 844,
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "sheet": {
+    "top": 11.3,
+    "bottom": 844,
+    "width": 390,
+    "height": 832.8
+   },
+   "overflowY": "auto",
+   "maxHeight": "836px",
+   "paddingBottom": "0px",
+   "scrollHeight": 832,
+   "clientHeight": 832,
+   "footer": {
+    "top": 719,
+    "bottom": 844,
+    "width": 390,
+    "height": 125
+   },
+   "close": {
+    "top": 24.3,
+    "bottom": 68.3,
+    "width": 44,
+    "height": 44
+   },
+   "sheets": 1,
+   "centredDialogs": 0
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "sheet": {
+    "top": 8,
+    "bottom": 800,
+    "width": 360,
+    "height": 792
+   },
+   "overflowY": "auto",
+   "maxHeight": "792px",
+   "paddingBottom": "0px",
+   "scrollHeight": 832,
+   "clientHeight": 791,
+   "footer": {
+    "top": 675,
+    "bottom": 800,
+    "width": 360,
+    "height": 125
+   },
+   "close": {
+    "top": 21,
+    "bottom": 65,
+    "width": 44,
+    "height": 44
+   },
+   "sheets": 1,
+   "centredDialogs": 0
+  }
+ ]
+}

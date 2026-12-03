@@ -7,6 +7,7 @@ import { requestFirstRun } from '@/app/first-run-state'
 import { EmptyState } from '@/components/app/EmptyState'
 import { OwnerFormDialog } from '@/components/app/OwnerFormDialog'
 import { ResetHouseholdDialog } from '@/components/app/ResetHouseholdDialog'
+import { HiddenPageTitle } from '@/components/layout/PageToolbar'
 import { PageToolbar } from '@/components/layout/PageToolbar'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -76,6 +77,7 @@ export function ProfilePage() {
   if (owner === undefined || household === undefined) {
     return (
       <div data-testid="profile-page" className="flex flex-col gap-4">
+        <HiddenPageTitle>Profile</HiddenPageTitle>
         <Skeleton className="h-40 rounded-xl" />
         <Skeleton className="h-48 rounded-xl" />
         <Skeleton className="h-56 rounded-xl" />
@@ -117,6 +119,8 @@ export function ProfilePage() {
 
   return (
     <div data-testid="profile-page" className="mx-auto flex max-w-3xl flex-col gap-6">
+      {/* Plan 09: the route owns the heading; Profile has no visible one. */}
+      <HiddenPageTitle>Profile</HiddenPageTitle>
       <PageToolbar meta="Owner, preferences and the household data in this browser." />
       <Card data-testid="profile-owner">
         <CardHeader className="flex flex-row items-start justify-between gap-3">
@@ -410,7 +414,7 @@ function ContactLine({
       {value.trim() === '' ? (
         <button
           type="button"
-          className="text-primary text-left underline-offset-4 hover:underline"
+          className="text-primary text-left underline-offset-4 hover:underline max-[767px]:inline-flex max-[767px]:min-h-11 max-[767px]:items-center"
           onClick={onAdd}
         >
           {emptyLabel}

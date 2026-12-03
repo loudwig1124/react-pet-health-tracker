@@ -1,0 +1,405 @@
+{
+  "task": "t11-verify-chart-row",
+  "capturedAt": "2026-12-03T12:21:53.338Z",
+  "frames": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "facts": {
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1896,
+          "width": 1592,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1896,
+          "width": 1592,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 1326.8,
+          "right": 1896,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1896,
+          "width": 1592,
+          "height": 280
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1327,
+          "width": 1023,
+          "height": 280
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 604,
+          "left": 1343,
+          "right": 1896,
+          "width": 553,
+          "height": 280
+        },
+        "bars": 7,
+        "loggingPoints": 10,
+        "documentOverflow": 0
+      }
+    },
+    {
+      "width": 1600,
+      "height": 1000,
+      "facts": {
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1576,
+          "width": 1272,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1576,
+          "width": 1272,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 1006.8,
+          "right": 1576,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1576,
+          "width": 1272,
+          "height": 280
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1119.3,
+          "width": 815.3,
+          "height": 280
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 604,
+          "left": 1135.3,
+          "right": 1576,
+          "width": 440.7,
+          "height": 280
+        },
+        "bars": 7,
+        "loggingPoints": 10,
+        "documentOverflow": 0
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "facts": {
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 846.8,
+          "right": 1416,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1416,
+          "width": 1112,
+          "height": 280
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 280
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 604,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 280
+        },
+        "bars": 7,
+        "loggingPoints": 10,
+        "documentOverflow": 0
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "facts": {
+        "greeting": {
+          "top": 100,
+          "bottom": 174,
+          "left": 304,
+          "right": 1256,
+          "width": 952,
+          "height": 74
+        },
+        "counters": {
+          "top": 198,
+          "bottom": 300,
+          "left": 304,
+          "right": 1256,
+          "width": 952,
+          "height": 102
+        },
+        "quickLog": {
+          "top": 120,
+          "bottom": 174,
+          "left": 686.8,
+          "right": 1256,
+          "width": 569.2,
+          "height": 54
+        },
+        "charts": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1256,
+          "width": 952,
+          "height": 280
+        },
+        "forecast": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 911.6,
+          "width": 607.6,
+          "height": 280
+        },
+        "logging": {
+          "top": 324,
+          "bottom": 604,
+          "left": 927.6,
+          "right": 1256,
+          "width": 328.4,
+          "height": 280
+        },
+        "bars": 7,
+        "loggingPoints": 10,
+        "documentOverflow": 0
+      }
+    }
+  ],
+  "checks": [
+    {
+      "width": 1920,
+      "check": "equal card bottoms",
+      "pass": true,
+      "detail": {
+        "forecast": 604,
+        "logging": 604,
+        "row": 604
+      }
+    },
+    {
+      "width": 1920,
+      "check": "greeting/KPI/quick-log unchanged vs pre-fix",
+      "pass": true,
+      "detail": {
+        "before": {
+          "greeting": 100,
+          "counters": 198,
+          "quickLog": 120
+        },
+        "now": {
+          "greeting": 100,
+          "counters": 198,
+          "quickLog": 120
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "check": "7 bars + 10 logging points",
+      "pass": true,
+      "detail": {
+        "bars": 7,
+        "points": 10
+      }
+    },
+    {
+      "width": 1920,
+      "check": "no document overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "width": 1600,
+      "check": "equal card bottoms",
+      "pass": true,
+      "detail": {
+        "forecast": 604,
+        "logging": 604,
+        "row": 604
+      }
+    },
+    {
+      "width": 1600,
+      "check": "greeting/KPI/quick-log unchanged vs pre-fix",
+      "pass": true,
+      "detail": {
+        "before": {
+          "greeting": 100,
+          "counters": 198,
+          "quickLog": 120
+        },
+        "now": {
+          "greeting": 100,
+          "counters": 198,
+          "quickLog": 120
+        }
+      }
+    },
+    {
+      "width": 1600,
+      "check": "7 bars + 10 logging points",
+      "pass": true,
+      "detail": {
+        "bars": 7,
+        "points": 10
+      }
+    },
+    {
+      "width": 1600,
+      "check": "no document overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "width": 1440,
+      "check": "equal card bottoms",
+      "pass": true,
+      "detail": {
+        "forecast": 604,
+        "logging": 604,
+        "row": 604
+      }
+    },
+    {
+      "width": 1440,
+      "check": "greeting/KPI/quick-log unchanged vs pre-fix",
+      "pass": true,
+      "detail": {
+        "before": {
+          "greeting": 100,
+          "counters": 198,
+          "quickLog": 120
+        },
+        "now": {
+          "greeting": 100,
+          "counters": 198,
+          "quickLog": 120
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "check": "7 bars + 10 logging points",
+      "pass": true,
+      "detail": {
+        "bars": 7,
+        "points": 10
+      }
+    },
+    {
+      "width": 1440,
+      "check": "no document overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "width": 1280,
+      "check": "equal card bottoms",
+      "pass": true,
+      "detail": {
+        "forecast": 604,
+        "logging": 604,
+        "row": 604
+      }
+    },
+    {
+      "width": 1280,
+      "check": "greeting/KPI/quick-log unchanged vs pre-fix",
+      "pass": true,
+      "detail": {
+        "before": {
+          "greeting": 100,
+          "counters": 198,
+          "quickLog": 120
+        },
+        "now": {
+          "greeting": 100,
+          "counters": 198,
+          "quickLog": 120
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "check": "7 bars + 10 logging points",
+      "pass": true,
+      "detail": {
+        "bars": 7,
+        "points": 10
+      }
+    },
+    {
+      "width": 1280,
+      "check": "no document overflow",
+      "pass": true,
+      "detail": 0
+    }
+  ],
+  "baseline": "docs/build/shots/t8-home-charts-before.json"
+}

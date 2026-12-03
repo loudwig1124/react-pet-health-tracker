@@ -1,0 +1,279 @@
+ M docs/build/ACCEPTANCE.md
+ M docs/build/shots/edge-1024-appointments.png
+ M docs/build/shots/edge-1024-dashboard.png
+ M docs/build/shots/edge-1024-journal.png
+ M docs/build/shots/edge-1024-pets.png
+ M docs/build/shots/edge-1440-appointments.png
+ M docs/build/shots/edge-1440-dashboard.png
+ M docs/build/shots/edge-1440-journal.png
+ M docs/build/shots/edge-1440-pets.png
+ M docs/build/shots/local-1024-appointments.png
+ M docs/build/shots/local-1024-dashboard.png
+ M docs/build/shots/local-1024-journal.png
+ M docs/build/shots/local-1024-pets.png
+ M docs/build/shots/local-1440-appointments.png
+ M docs/build/shots/local-1440-dashboard.png
+ M docs/build/shots/local-1440-journal.png
+ M docs/build/shots/local-1440-pets.png
+ M docs/build/shots/local-1920-appointments.png
+ M docs/build/shots/local-1920-dashboard.png
+ M docs/build/shots/local-1920-journal.png
+ M docs/build/shots/local-1920-pets.png
+ M docs/build/shots/local-900-appointments.png
+ M docs/build/shots/local-900-dashboard.png
+ M docs/build/shots/local-900-journal.png
+ M docs/build/shots/local-900-pets.png
+ M docs/build/shots/t11-legacy-redirect-vaccinations-1440.png
+ M docs/build/shots/t11-legacy-unknown-notice-1440.png
+ M docs/build/shots/t17-home-1440-light.png
+ M docs/build/shots/t21-home-1440-light.png
+ M e2e/dashboard.spec.ts
+ M e2e/journal.spec.ts
+ M e2e/layout.spec.ts
+ M e2e/legacy-pet-redirect.spec.ts
+ M e2e/reduced-motion.spec.ts
+ M e2e/schedule.spec.ts
+ M e2e/shell.spec.ts
+ M src/app/__tests__/desktop-shell.test.tsx
+ M src/app/__tests__/shell.test.tsx
+ M src/components/app/AppointmentCalendar.tsx
+ M src/components/layout/AppShell.tsx
+ M src/components/layout/AppTopNav.tsx
+ M src/components/layout/NavAttentionBadge.tsx
+ M src/components/layout/PageToolbar.tsx
+ M src/components/ui/magicui/__tests__/animated-theme-toggler.test.tsx
+ M src/components/ui/magicui/animated-theme-toggler.tsx
+ M src/lib/__tests__/desktop-attention.test.ts
+ M src/lib/__tests__/home-signals.test.ts
+ M src/lib/__tests__/theme.test.ts
+ M src/lib/derivations/home-signals.ts
+ M src/lib/desktop/attention.ts
+ M src/lib/hooks/useAttentionCounts.ts
+ M src/lib/hooks/useDashboardData.ts
+ M src/lib/theme.ts
+ M src/routes/appointments/AppointmentsPage.tsx
+ M src/routes/dashboard/DashboardOverview.tsx
+ M src/routes/dashboard/DashboardPage.tsx
+ D src/routes/dashboard/DueForecastCard.tsx
+ M src/routes/dashboard/HomeKpiStrip.tsx
+ D src/routes/dashboard/LoggingRhythmCard.tsx
+ M src/routes/dashboard/__tests__/dashboard-overview.test.tsx
+ M src/routes/dashboard/route.tsx
+ M src/routes/journal/JournalPage.tsx
+ M src/routes/journal/route.tsx
+ M src/routes/not-found.tsx
+ M src/routes/pets.$petId/ScopedPetGuard.tsx
+ M src/routes/pets.$petId/page.tsx
+ M src/routes/pets/page.tsx
+ M src/routes/profile/ProfilePage.tsx
+ M src/routes/profile/route.tsx
+ M src/routes/records/page.tsx
+ M src/routes/vaccinations/VaccinationsPage.tsx
+?? .cache/actions-zoom.png
+?? .cache/right-cluster.png
+?? .cache/second-row-gap.png
+?? docs/build/evidence/_t21-nav-probe.mjs
+?? docs/build/evidence/_t21-nav-probe2.mjs
+?? docs/build/evidence/_t6-gap-probe.mjs
+?? docs/build/evidence/_t6-nongoal-pets-with-h1.png
+?? docs/build/evidence/_t6-nongoal-pets-without-h1.png
+?? docs/build/evidence/_t6-nongoal-probe.mjs
+?? docs/build/evidence/_t6-nongoal-profile-with-h1.png
+?? docs/build/evidence/_t6-nongoal-profile-without-h1.png
+?? docs/build/evidence/_t9-badge-before.png
+?? docs/build/evidence/_t9-badge-fresh.png
+?? docs/build/evidence/_t9-badge-t8after.png
+?? docs/build/evidence/_t9-legend-after.png
+?? docs/build/evidence/_t9-legend-before.png
+?? docs/build/evidence/_t9-toprows-before.png
+?? docs/build/evidence/_t9-toprows-fresh.png
+?? docs/build/evidence/desktop-baseline/
+?? docs/build/evidence/react-indexeddb-export.json
+?? docs/build/evidence/t11-chart-row.json
+?? docs/build/evidence/t11-frozen-dist-path.txt
+?? docs/build/evidence/t11-gate-summary.txt
+?? docs/build/evidence/t11-gate.sh
+?? docs/build/evidence/t11-head-measure.json
+?? docs/build/evidence/t11-mockup-pixels.json
+?? docs/build/evidence/t11-mockup-pixels.py
+?? docs/build/evidence/t11-report.md
+?? docs/build/evidence/t11-verify.mjs
+?? docs/build/evidence/t14-badges.json
+?? docs/build/evidence/t14-band.json
+?? docs/build/evidence/t14-calendar.json
+?? docs/build/evidence/t14-final-dist-path.txt
+?? docs/build/evidence/t14-frozen-dist-path.txt
+?? docs/build/evidence/t14-gate-summary.txt
+?? docs/build/evidence/t14-gate.sh
+?? docs/build/evidence/t14-report.md
+?? docs/build/evidence/t14-summary.json
+?? docs/build/evidence/t14-theme.json
+?? docs/build/evidence/t14-verify.mjs
+?? docs/build/evidence/t18-frozen-dist-path.txt
+?? docs/build/evidence/t18-gate-summary.txt
+?? docs/build/evidence/t18-gate.sh
+?? docs/build/evidence/t18-home.json
+?? docs/build/evidence/t18-report.md
+?? docs/build/evidence/t18-verify.mjs
+?? docs/build/evidence/t21-frozen-dist-path.txt
+?? docs/build/evidence/t21-gate-summary.txt
+?? docs/build/evidence/t21-gate.sh
+?? docs/build/evidence/t21-verify.mjs
+?? docs/build/evidence/t6-band-pixels.json
+?? docs/build/evidence/t6-band.json
+?? docs/build/evidence/t6-gap-hypothetical.json
+?? docs/build/evidence/t6-gate-final-summary.txt
+?? docs/build/evidence/t6-gate-final.sh
+?? docs/build/evidence/t6-gate-summary.txt
+?? docs/build/evidence/t6-gate.sh
+?? docs/build/evidence/t6-head-measure.json
+?? docs/build/evidence/t6-nongoal-invariance.json
+?? docs/build/evidence/t6-nongoals.json
+?? docs/build/evidence/t6-report.md
+?? docs/build/evidence/t6-routes.json
+?? docs/build/evidence/t6-verify.mjs
+?? docs/build/evidence/t6-vs-t5-stills.json
+?? docs/build/evidence/t9-gate-current-summary.txt
+?? docs/build/evidence/t9-gate-current.sh
+?? docs/build/evidence/t9-gate-final-summary.txt
+?? docs/build/evidence/t9-gate-final.sh
+?? docs/build/evidence/t9-gate-summary.txt
+?? docs/build/evidence/t9-gate.sh
+?? docs/build/evidence/t9-home-charts.json
+?? docs/build/evidence/t9-pixels.json
+?? docs/build/evidence/t9-report.md
+?? docs/build/evidence/t9-verify.mjs
+?? docs/build/shots/db-react-indexeddb-1440.png
+?? docs/build/shots/t10-head-spacing.json
+?? docs/build/shots/t11-head-1024-light-appointments.png
+?? docs/build/shots/t11-head-1024-light-journal.png
+?? docs/build/shots/t11-head-1024-light-records.png
+?? docs/build/shots/t11-head-1024-light-vaccinations.png
+?? docs/build/shots/t11-head-1440-light-appointments.png
+?? docs/build/shots/t11-head-1440-light-journal.png
+?? docs/build/shots/t11-head-1440-light-records.png
+?? docs/build/shots/t11-head-1440-light-vaccinations.png
+?? docs/build/shots/t12-repro-dark-after-one-dead-click.png
+?? docs/build/shots/t12-repro-dark-before.png
+?? docs/build/shots/t12-theme-dark-after-one-click.png
+?? docs/build/shots/t12-theme-dark-before.png
+?? docs/build/shots/t12-theme-light-after-one-click.png
+?? docs/build/shots/t12-theme-light-before.png
+?? docs/build/shots/t13-band-1440-both-badges-pet.png
+?? docs/build/shots/t13-band-1440-both-badges.png
+?? docs/build/shots/t13-band-1440-demo-pet-scope.png
+?? docs/build/shots/t14-band-1440-both-badges-pet.png
+?? docs/build/shots/t14-band-1440-both-badges.png
+?? docs/build/shots/t14-band-collateral-1440.png
+?? docs/build/shots/t14-calendar-1024.png
+?? docs/build/shots/t14-calendar-1280.png
+?? docs/build/shots/t14-calendar-1440.png
+?? docs/build/shots/t14-calendar-day-1440.png
+?? docs/build/shots/t14-theme-dark-after-two-clicks.png
+?? docs/build/shots/t14-theme-dark-after.png
+?? docs/build/shots/t14-theme-dark-before.png
+?? docs/build/shots/t14-theme-light-after.png
+?? docs/build/shots/t14-theme-light-before.png
+?? docs/build/shots/t15-appointments-calendar-after-1024.png
+?? docs/build/shots/t15-appointments-calendar-after-1440.png
+?? docs/build/shots/t15-appointments-calendar-before-1024.png
+?? docs/build/shots/t15-appointments-calendar-before-1440.png
+?? docs/build/shots/t15-appointments-day-filter-1440.png
+?? docs/build/shots/t16-forecast-after-1440-dark.png
+?? docs/build/shots/t16-forecast-after-1440-light.png
+?? docs/build/shots/t16-forecast-after-1920-dark.png
+?? docs/build/shots/t16-forecast-after-1920-light.png
+?? docs/build/shots/t16-forecast-before-1440-dark.png
+?? docs/build/shots/t16-forecast-before-1440-light.png
+?? docs/build/shots/t16-forecast-before-1920-dark.png
+?? docs/build/shots/t16-forecast-before-1920-light.png
+?? docs/build/shots/t16-forecast-before-measure.json
+?? docs/build/shots/t16-forecast-measure.json
+?? docs/build/shots/t17-home-1024-light.png
+?? docs/build/shots/t17-home-1440-dark.png
+?? docs/build/shots/t17-home-empty-1440.png
+?? docs/build/shots/t17-home-measure.json
+?? docs/build/shots/t18-home-1024-light.png
+?? docs/build/shots/t18-home-1280-light.png
+?? docs/build/shots/t18-home-1440-dark.png
+?? docs/build/shots/t18-home-1440-light.png
+?? docs/build/shots/t18-home-empty-1440.png
+?? docs/build/shots/t20-home-1024-light.png
+?? docs/build/shots/t20-home-1440-dark.png
+?? docs/build/shots/t20-home-1440-light.png
+?? docs/build/shots/t20-home-appointments-after-click-1440.png
+?? docs/build/shots/t20-home-calendar-closeup-1440.png
+?? docs/build/shots/t20-home-calendar-measure.json
+?? docs/build/shots/t21-home-calendar-1440.png
+?? docs/build/shots/t5-page-head-1024-light-appointments.png
+?? docs/build/shots/t5-page-head-1024-light-journal.png
+?? docs/build/shots/t5-page-head-1024-light-records.png
+?? docs/build/shots/t5-page-head-1024-light-vaccinations.png
+?? docs/build/shots/t5-page-head-1440-dark-appointments.png
+?? docs/build/shots/t5-page-head-1440-dark-journal.png
+?? docs/build/shots/t5-page-head-1440-dark-records.png
+?? docs/build/shots/t5-page-head-1440-dark-vaccinations.png
+?? docs/build/shots/t5-page-head-1440-light-appointments.png
+?? docs/build/shots/t5-page-head-1440-light-journal.png
+?? docs/build/shots/t5-page-head-1440-light-records.png
+?? docs/build/shots/t5-page-head-1440-light-vaccinations.png
+?? docs/build/shots/t5-page-head-measure.json
+?? docs/build/shots/t5-page-head-type.json
+?? docs/build/shots/t6-band-1024-light.png
+?? docs/build/shots/t6-band-1440-dark.png
+?? docs/build/shots/t6-band-1440-light.png
+?? docs/build/shots/t6-head-1024-light-appointments.png
+?? docs/build/shots/t6-head-1024-light-journal.png
+?? docs/build/shots/t6-head-1024-light-records.png
+?? docs/build/shots/t6-head-1024-light-vaccinations.png
+?? docs/build/shots/t6-head-1440-dark-appointments.png
+?? docs/build/shots/t6-head-1440-dark-journal.png
+?? docs/build/shots/t6-head-1440-dark-records.png
+?? docs/build/shots/t6-head-1440-dark-vaccinations.png
+?? docs/build/shots/t6-head-1440-light-appointments.png
+?? docs/build/shots/t6-head-1440-light-journal.png
+?? docs/build/shots/t6-head-1440-light-records.png
+?? docs/build/shots/t6-head-1440-light-vaccinations.png
+?? docs/build/shots/t6-nongoal-1024-light-pets.png
+?? docs/build/shots/t6-nongoal-1024-light-profile.png
+?? docs/build/shots/t6-nongoal-1440-light-pets.png
+?? docs/build/shots/t6-nongoal-1440-light-profile.png
+?? docs/build/shots/t6-overflow-1024-appointments.png
+?? docs/build/shots/t8-home-charts-1024.png
+?? docs/build/shots/t8-home-charts-1280.png
+?? docs/build/shots/t8-home-charts-1440.png
+?? docs/build/shots/t8-home-charts-1600.png
+?? docs/build/shots/t8-home-charts-1920-before.png
+?? docs/build/shots/t8-home-charts-1920.png
+?? docs/build/shots/t8-home-charts-900.png
+?? docs/build/shots/t8-home-charts-before.json
+?? docs/build/shots/t8-home-charts-measure.json
+?? docs/build/shots/t8-home-demo-1920.png
+?? docs/build/shots/t8-home-second-row.json
+?? docs/build/shots/t9-home-1024-light.png
+?? docs/build/shots/t9-home-1280-light.png
+?? docs/build/shots/t9-home-1440-dark.png
+?? docs/build/shots/t9-home-1440-light.png
+?? docs/build/shots/t9-home-1600-light.png
+?? docs/build/shots/t9-home-1920-dark.png
+?? docs/build/shots/t9-home-1920-light.png
+?? docs/build/shots/t9-home-900-light.png
+?? docs/design/flutter-latest/
+?? docs/design/for-docs/
+?? docs/design/section-pages/
+?? docs/plan/09-section-page-head.md
+?? docs/plan/10-nav-badge-scope.md
+?? docs/plan/11-home-composition.md
+?? docs/plan/12-flutter-parity.md
+?? docs/plan/13-mobile-layout.md
+?? e2e/appointments-calendar.spec.ts
+?? e2e/nav-badge.spec.ts
+?? e2e/page-head.spec.ts
+?? e2e/theme-toggle.spec.ts
+?? src/app/__tests__/page-head.test.tsx
+?? src/components/layout/__tests__/
+?? src/lib/derivations/__tests__/
+?? src/lib/derivations/upcoming-appointments.ts
+?? src/routes/dashboard/HomeCalendarCard.tsx
+?? src/routes/dashboard/NextAppointmentsCard.tsx
+?? src/routes/dashboard/card-header.tsx

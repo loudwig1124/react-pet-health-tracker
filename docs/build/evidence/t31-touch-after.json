@@ -1,0 +1,616 @@
+{
+ "task": "t31-mobile-touch-after",
+ "capturedAt": "2026-12-03T17:25:24.846Z",
+ "before": "docs/build/evidence/t27-touch-failures.json",
+ "sizes": [
+  {
+   "viewportWidth": 390,
+   "theme": "light",
+   "route": "/vaccinations",
+   "testid": "vaccinations-filter-status",
+   "controlWidth": 119,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "light",
+   "route": "/vaccinations",
+   "testid": "vaccinations-filter-vaccine",
+   "controlWidth": 121,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "light",
+   "route": "/appointments",
+   "testid": "appointments-status-upcoming",
+   "controlWidth": 87.5,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "light",
+   "route": "/appointments",
+   "testid": "appointments-view-calendar",
+   "controlWidth": 79.3,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "light",
+   "route": "/journal",
+   "testid": "journal-filter-kind",
+   "controlWidth": 144,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "light",
+   "route": "/profile",
+   "testid": "settings-window",
+   "controlWidth": 152,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "light",
+   "route": "/profile",
+   "testid": "profile-owner-edit",
+   "controlWidth": 45.7,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "light",
+   "route": "/pets",
+   "testid": "pet-add",
+   "controlWidth": 95.8,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "light",
+   "route": "/pets",
+   "testid": "pets-cards-sort",
+   "controlWidth": 96,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "dark",
+   "route": "/vaccinations",
+   "testid": "vaccinations-filter-status",
+   "controlWidth": 119,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "dark",
+   "route": "/vaccinations",
+   "testid": "vaccinations-filter-vaccine",
+   "controlWidth": 121,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "dark",
+   "route": "/appointments",
+   "testid": "appointments-status-upcoming",
+   "controlWidth": 87.5,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "dark",
+   "route": "/appointments",
+   "testid": "appointments-view-calendar",
+   "controlWidth": 79.3,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "dark",
+   "route": "/journal",
+   "testid": "journal-filter-kind",
+   "controlWidth": 144,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "dark",
+   "route": "/profile",
+   "testid": "settings-window",
+   "controlWidth": 152,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "dark",
+   "route": "/profile",
+   "testid": "profile-owner-edit",
+   "controlWidth": 45.7,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "dark",
+   "route": "/pets",
+   "testid": "pet-add",
+   "controlWidth": 95.8,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "theme": "dark",
+   "route": "/pets",
+   "testid": "pets-cards-sort",
+   "controlWidth": 96,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "light",
+   "route": "/vaccinations",
+   "testid": "vaccinations-filter-status",
+   "controlWidth": 119,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "light",
+   "route": "/vaccinations",
+   "testid": "vaccinations-filter-vaccine",
+   "controlWidth": 121,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "light",
+   "route": "/appointments",
+   "testid": "appointments-status-upcoming",
+   "controlWidth": 87.5,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "light",
+   "route": "/appointments",
+   "testid": "appointments-view-calendar",
+   "controlWidth": 79.3,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "light",
+   "route": "/journal",
+   "testid": "journal-filter-kind",
+   "controlWidth": 144,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "light",
+   "route": "/profile",
+   "testid": "settings-window",
+   "controlWidth": 152,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "light",
+   "route": "/profile",
+   "testid": "profile-owner-edit",
+   "controlWidth": 45.7,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "light",
+   "route": "/pets",
+   "testid": "pet-add",
+   "controlWidth": 95.8,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "light",
+   "route": "/pets",
+   "testid": "pets-cards-sort",
+   "controlWidth": 96,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "dark",
+   "route": "/vaccinations",
+   "testid": "vaccinations-filter-status",
+   "controlWidth": 119,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "dark",
+   "route": "/vaccinations",
+   "testid": "vaccinations-filter-vaccine",
+   "controlWidth": 121,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "dark",
+   "route": "/appointments",
+   "testid": "appointments-status-upcoming",
+   "controlWidth": 87.5,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "dark",
+   "route": "/appointments",
+   "testid": "appointments-view-calendar",
+   "controlWidth": 79.3,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "dark",
+   "route": "/journal",
+   "testid": "journal-filter-kind",
+   "controlWidth": 144,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "dark",
+   "route": "/profile",
+   "testid": "settings-window",
+   "controlWidth": 152,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "dark",
+   "route": "/profile",
+   "testid": "profile-owner-edit",
+   "controlWidth": 45.7,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "dark",
+   "route": "/pets",
+   "testid": "pet-add",
+   "controlWidth": 95.8,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "theme": "dark",
+   "route": "/pets",
+   "testid": "pets-cards-sort",
+   "controlWidth": 96,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "route": "/",
+   "label": "quick-log select",
+   "controlWidth": 152,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "route": "/",
+   "label": "quick-log walk",
+   "controlWidth": 51.5,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "route": "/",
+   "label": "quick-log more",
+   "controlWidth": 62,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "route": "/journal",
+   "label": "journal search",
+   "controlWidth": 224,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "route": "/pets",
+   "label": "pets search",
+   "controlWidth": 332,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "route": "/profile",
+   "label": "profile add email",
+   "controlWidth": 77.9,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 390,
+   "route": "/profile",
+   "label": "profile manage pets",
+   "controlWidth": 100.7,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "route": "/",
+   "label": "quick-log select",
+   "controlWidth": 152,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "route": "/",
+   "label": "quick-log walk",
+   "controlWidth": 51.5,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "route": "/",
+   "label": "quick-log more",
+   "controlWidth": 62,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "route": "/journal",
+   "label": "journal search",
+   "controlWidth": 224,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "route": "/pets",
+   "label": "pets search",
+   "controlWidth": 302,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "route": "/profile",
+   "label": "profile add email",
+   "controlWidth": 77.9,
+   "controlHeight": 44
+  },
+  {
+   "viewportWidth": 360,
+   "route": "/profile",
+   "label": "profile manage pets",
+   "controlWidth": 100.7,
+   "controlHeight": 44
+  }
+ ],
+ "calendars": [
+  {
+   "width": 390,
+   "theme": "light",
+   "surface": "home",
+   "day": {
+    "width": 44,
+    "height": 44
+   },
+   "arrow": {
+    "width": 44,
+    "height": 44
+   },
+   "gridOverflow": 0
+  },
+  {
+   "width": 390,
+   "theme": "light",
+   "surface": "appointments",
+   "day": {
+    "width": 44,
+    "height": 44
+   },
+   "arrow": {
+    "width": 44,
+    "height": 44
+   },
+   "gridOverflow": 0
+  },
+  {
+   "width": 390,
+   "theme": "dark",
+   "surface": "home",
+   "day": {
+    "width": 44,
+    "height": 44
+   },
+   "arrow": {
+    "width": 44,
+    "height": 44
+   },
+   "gridOverflow": 0
+  },
+  {
+   "width": 390,
+   "theme": "dark",
+   "surface": "appointments",
+   "day": {
+    "width": 44,
+    "height": 44
+   },
+   "arrow": {
+    "width": 44,
+    "height": 44
+   },
+   "gridOverflow": 0
+  },
+  {
+   "width": 360,
+   "theme": "light",
+   "surface": "home",
+   "day": {
+    "width": 44,
+    "height": 44
+   },
+   "arrow": {
+    "width": 44,
+    "height": 44
+   },
+   "gridOverflow": 0
+  },
+  {
+   "width": 360,
+   "theme": "light",
+   "surface": "appointments",
+   "day": {
+    "width": 44,
+    "height": 44
+   },
+   "arrow": {
+    "width": 44,
+    "height": 44
+   },
+   "gridOverflow": 0
+  },
+  {
+   "width": 360,
+   "theme": "dark",
+   "surface": "home",
+   "day": {
+    "width": 44,
+    "height": 44
+   },
+   "arrow": {
+    "width": 44,
+    "height": 44
+   },
+   "gridOverflow": 0
+  },
+  {
+   "width": 360,
+   "theme": "dark",
+   "surface": "appointments",
+   "day": {
+    "width": 44,
+    "height": 44
+   },
+   "arrow": {
+    "width": 44,
+    "height": 44
+   },
+   "gridOverflow": 0
+  }
+ ],
+ "pets": [
+  {
+   "width": 390,
+   "theme": "light",
+   "viewport": 390,
+   "card": {
+    "width": 358,
+    "height": 94,
+    "left": 16,
+    "right": 374
+   },
+   "edit": {
+    "width": 44,
+    "height": 44,
+    "left": 275,
+    "right": 319
+   },
+   "del": {
+    "width": 44,
+    "height": 44,
+    "left": 323,
+    "right": 367
+   }
+  },
+  {
+   "width": 390,
+   "theme": "dark",
+   "viewport": 390,
+   "card": {
+    "width": 358,
+    "height": 94,
+    "left": 16,
+    "right": 374
+   },
+   "edit": {
+    "width": 44,
+    "height": 44,
+    "left": 275,
+    "right": 319
+   },
+   "del": {
+    "width": 44,
+    "height": 44,
+    "left": 323,
+    "right": 367
+   }
+  },
+  {
+   "width": 360,
+   "theme": "light",
+   "viewport": 360,
+   "card": {
+    "width": 328,
+    "height": 94,
+    "left": 16,
+    "right": 344
+   },
+   "edit": {
+    "width": 44,
+    "height": 44,
+    "left": 245,
+    "right": 289
+   },
+   "del": {
+    "width": 44,
+    "height": 44,
+    "left": 293,
+    "right": 337
+   }
+  },
+  {
+   "width": 360,
+   "theme": "dark",
+   "viewport": 360,
+   "card": {
+    "width": 328,
+    "height": 94,
+    "left": 16,
+    "right": 344
+   },
+   "edit": {
+    "width": 44,
+    "height": 44,
+    "left": 245,
+    "right": 289
+   },
+   "del": {
+    "width": 44,
+    "height": 44,
+    "left": 293,
+    "right": 337
+   }
+  }
+ ],
+ "frames": [
+  "t31-pets-cards-390-light.png",
+  "t31-calendar-appointments-390-light.png",
+  "t31-calendar-home-390-light.png",
+  "t31-pets-cards-390-dark.png",
+  "t31-calendar-appointments-390-dark.png",
+  "t31-calendar-home-390-dark.png",
+  "t31-pets-cards-360-light.png",
+  "t31-calendar-appointments-360-light.png",
+  "t31-calendar-home-360-light.png",
+  "t31-pets-cards-360-dark.png",
+  "t31-calendar-appointments-360-dark.png",
+  "t31-calendar-home-360-dark.png"
+ ],
+ "note": "AFTER the t31 repair. Every row is a rendered box at the stated viewport. The full audit (e2e/mobile-touch.spec.ts) additionally proves every interactive control in the content pane is >=44x44 on 12 routes x 2 widths x 2 themes, and t27-touch-failures.json is the BEFORE snapshot."
+}

@@ -63,25 +63,27 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
     fireEvent.click(petItem)
 
     await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/pets\//))
-    expect(await screen.findByTestId('page-title')).toHaveTextContent('Bella')
+    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Bella'))
   })
 
-  it('keeps the theme toggle tri-state (system → light → dark)', async () => {
+  it('flips the theme in one click per direction (t12)', async () => {
     renderApp('/')
     await waitForShell()
 
     const toggle = screen.getByTestId('header-theme-toggle')
-    expect(toggle).toHaveAccessibleName('Theme: system (light)')
-    expect(toggle).toHaveAttribute('aria-description', 'Switch to light theme')
+    expect(toggle).toHaveAccessibleName('Switch to dark theme')
+    expect(toggle).toHaveAttribute(
+      'aria-description',
+      'Switch to dark theme. Your choice is remembered in this browser.',
+    )
     expect(toggle).not.toHaveAttribute('aria-pressed')
 
     fireEvent.click(toggle)
-    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: light'))
-    fireEvent.click(toggle)
-    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: dark'))
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Switch to light theme'))
     expect(document.documentElement.classList.contains('dark')).toBe(true)
     fireEvent.click(toggle)
-    await waitFor(() => expect(toggle).toHaveAccessibleName('Theme: system (light)'))
+    await waitFor(() => expect(toggle).toHaveAccessibleName('Switch to dark theme'))
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 
   it('runs a palette create command by clicking it', async () => {
@@ -171,7 +173,7 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
     expect(screen.getByTestId('header-search')).toHaveAttribute('aria-label', 'Search and commands')
     expect(screen.getByTestId('sidebar-toggle')).toHaveAttribute('aria-label', 'Toggle sidebar')
     expect(screen.getByTestId('topnav-appointments').getAttribute('title')).toBeNull()
-    expect(screen.getByTestId('header-theme-toggle')).toHaveAccessibleName('Theme: system (light)')
+    expect(screen.getByTestId('header-theme-toggle')).toHaveAccessibleName('Switch to dark theme')
     await waitFor(() =>
       expect(screen.getByTestId('header-profile')).toHaveAttribute(
         'aria-label',
@@ -194,11 +196,12 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
       expect(element.className).not.toContain('content-max')
     }
     // nav 02: the band leads with its bare toggle, then the scope line and the
-    // nav; the header and the content still share the gutter. The one h1 is
-    // sr-only inside the band row.
+    // nav; the header and the content still share the gutter. Plan 09: the
+    // route owns the h1 inside <main>, so the band row is heading-free.
     const toggle = screen.getByTestId('sidebar-toggle')
     expect(bandRow.contains(toggle)).toBe(true)
-    expect(bandRow.firstElementChild).toBe(screen.getByTestId('page-title'))
+    expect(bandRow.firstElementChild).toBe(toggle)
+    expect(bandRow.contains(screen.getByTestId('page-title'))).toBe(false)
     expect(bandRow.contains(screen.getByTestId('topnav'))).toBe(true)
     expect(screen.getByTestId('app-sidebar').contains(toggle)).toBe(false)
   })

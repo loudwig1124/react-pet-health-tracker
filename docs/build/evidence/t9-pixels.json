@@ -1,0 +1,99 @@
+{
+  "aboveChartRow_1920_vs_prefix": {
+    "label": "1920 y0..324 fresh vs pre-fix",
+    "mean": 0.3322,
+    "max": 236,
+    "pxOver8": 2139,
+    "pctOver8": 0.3438,
+    "bbox": [
+      709,
+      30,
+      1020,
+      46
+    ]
+  },
+  "greeting_vs_prefix": {
+    "label": "greeting",
+    "mean": 0.0,
+    "max": 0,
+    "pxOver8": 0,
+    "pctOver8": 0.0,
+    "bbox": null
+  },
+  "kpi_vs_prefix": {
+    "label": "kpi",
+    "mean": 0.0,
+    "max": 0,
+    "pxOver8": 0,
+    "pctOver8": 0.0,
+    "bbox": null
+  },
+  "quicklog_vs_prefix": {
+    "label": "quicklog",
+    "mean": 0.0,
+    "max": 0,
+    "pxOver8": 0,
+    "pctOver8": 0.0,
+    "bbox": null
+  },
+  "chartRow_1920_vs_t8after": {
+    "label": "chart row fresh vs t8 after",
+    "mean": 0.0,
+    "max": 0,
+    "pxOver8": 0,
+    "pctOver8": 0.0,
+    "bbox": null
+  },
+  "full_1920_vs_t8after": {
+    "label": "full fresh vs t8 after",
+    "mean": 0.0989,
+    "max": 236,
+    "pxOver8": 2140,
+    "pctOver8": 0.1032,
+    "bbox": [
+      709,
+      30,
+      1020,
+      46
+    ]
+  },
+  "1024_vs_t8": {
+    "label": "1024 fresh vs t8 after",
+    "mean": 0.2506,
+    "max": 236,
+    "pxOver8": 2021,
+    "pctOver8": 0.257,
+    "bbox": [
+      479,
+      30,
+      744,
+      46
+    ]
+  },
+  "900_vs_t8": {
+    "label": "900 fresh vs t8 after",
+    "mean": 0.2738,
+    "max": 236,
+    "pxOver8": 2021,
+    "pctOver8": 0.2807,
+    "bbox": [
+      252,
+      30,
+      884,
+      280
+    ]
+  },
+  "1440_vs_t8": {
+    "label": "1440 fresh vs t8 after",
+    "mean": 0.1583,
+    "max": 236,
+    "pxOver8": 2140,
+    "pctOver8": 0.1651,
+    "bbox": [
+      304,
+      30,
+      1020,
+      290
+    ]
+  }
+}

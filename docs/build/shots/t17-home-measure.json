@@ -1,0 +1,15 @@
+{
+  "task": "t17-home-composition",
+  "rule": "Plan 11: row 1 Next appointments + Logging pinned to 280 px; row 2 Needs attention + Recent journal natural height, journal stretched to its grid cell; forecast and Next visit removed.",
+  "renderedAt": "2026-12-03T13:34:10.110Z",
+  "viewport": 1440,
+  "row1Height": 280,
+  "appointmentsHeight": 280,
+  "loggingHeight": 280,
+  "row2Height": 186,
+  "attentionHeight": 186,
+  "journalHeight": 186,
+  "appointmentRows": 4,
+  "countChip": "6",
+  "charts": 1
+}

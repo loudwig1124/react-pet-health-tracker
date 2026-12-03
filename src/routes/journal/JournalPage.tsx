@@ -8,7 +8,7 @@ import { JournalEditor } from '@/components/app/JournalEditor'
 import { JournalEntryRow } from '@/components/app/JournalEntryRow'
 import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { QuickLogBar } from '@/components/app/QuickLogBar'
-import { PageToolbar } from '@/components/layout/PageToolbar'
+import { PageHead } from '@/components/layout/PageToolbar'
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -51,6 +51,7 @@ import { todayKey } from '@/lib/rules/calendar'
 import { JOURNAL_KINDS, JOURNAL_KIND_LABELS } from '@/lib/rules/constants'
 import { groupJournalEntriesByDay } from '@/lib/rules/journal'
 import type { JournalEntry } from '@/lib/rules/types'
+import { sectionLabel } from '@/lib/shell'
 import { showToast } from '@/lib/toast'
 import { cn } from '@/lib/utils'
 
@@ -321,6 +322,26 @@ export function JournalPage({ petId }: JournalPageProps = {}) {
     />
   )
 
+  // Plan 09 §Meta: the entry count (pet-scoped when the path fixes a pet) lives
+  // in the head's meta line, never in the filter toolbar.
+  const scopedEntries =
+    data === undefined
+      ? []
+      : fixedPetId === null
+        ? data.entries
+        : data.entries.filter((entry) => entry.petId === fixedPetId)
+  const totalEntries = data?.entries.length ?? 0
+  const empty = filteredEntries.length === 0
+  const filtered = hasActiveFilters(filters)
+  const meta =
+    data === undefined ? null : (
+      <span data-testid="journal-count">
+        {filtered
+          ? `${filteredEntries.length} of ${formatCount(scopedEntries.length, 'entry', 'entries')}`
+          : formatCount(scopedEntries.length, 'entry', 'entries')}
+      </span>
+    )
+
   if (data === undefined) {
     return (
       <div
@@ -328,6 +349,7 @@ export function JournalPage({ petId }: JournalPageProps = {}) {
         data-pet-section={fixedPetId === null ? undefined : 'journal'}
         className="flex flex-col gap-4"
       >
+        <PageHead title={sectionLabel('journal')} />
         <div className="flex flex-wrap items-center gap-3">
           <Skeleton className="h-9 w-40 rounded-lg" />
           <Skeleton className="h-9 w-36 rounded-lg" />
@@ -346,88 +368,80 @@ export function JournalPage({ petId }: JournalPageProps = {}) {
     )
   }
 
-  const totalEntries = data.entries.length
-  const empty = filteredEntries.length === 0
-  const filtered = hasActiveFilters(filters)
-
   return (
     <div
       data-testid={fixedPetId === null ? 'journal-page' : 'pet-section-journal'}
       data-pet-section={fixedPetId === null ? undefined : 'journal'}
       className="flex flex-col gap-4"
     >
-      <PageToolbar
-        actions={
-          <Button type="button" onClick={startCreate} data-testid="journal-add-header">
-            <Plus aria-hidden="true" />
-            Log entry
-          </Button>
-        }
-      />
-
-      <LegacyPetNotice />
-
-      {fixedPetId === null ? null : (
-        <QuickLogBar
-          pets={scopedQuickLogPets}
-          petId={quickLog.petId}
-          pendingKind={quickLog.pendingKind}
-          onPetChange={quickLog.setPetId}
-          onLog={(kind) => {
-            void quickLog.log(kind)
-          }}
+      {/* Head + quick-log/secondary row carry the approved V1 mockup spacing
+       * (plan 09 revised): 8 px title→meta inside the head, 24 px head→next row. */}
+      <div className="flex flex-col gap-6">
+        <PageHead
+          title={sectionLabel('journal')}
+          meta={meta}
+          actions={
+            <Button type="button" onClick={startCreate} data-testid="journal-add-header">
+              <Plus aria-hidden="true" />
+              Log entry
+            </Button>
+          }
         />
-      )}
 
-      <div className="flex flex-wrap items-center gap-2.5" data-testid="journal-toolbar">
-        <NativeSelect
-          aria-label="Filter by kind"
-          data-testid="journal-filter-kind"
-          size="sm"
-          className="w-[9rem]"
-          value={filters.kind ?? 'all'}
-          onChange={(event) => {
-            const value = event.currentTarget.value
-            updateFilters({
-              kind: value === 'all' ? null : (value as JournalFilters['kind']),
-            })
-          }}
-        >
-          <NativeSelectOption value="all">All kinds</NativeSelectOption>
-          {JOURNAL_KINDS.map((kind) => (
-            <NativeSelectOption key={kind} value={kind}>
-              {JOURNAL_KIND_LABELS[kind]}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
+        <LegacyPetNotice />
 
-        <label className="relative">
-          <span className="sr-only">Search journal</span>
-          <Search
-            aria-hidden="true"
-            className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2"
-          />
-          <Input
-            aria-label="Search journal"
-            type="search"
-            placeholder="Search notes…"
-            className="w-56 pl-8"
-            value={filters.search}
-            onChange={(event) => {
-              updateFilters({ search: event.currentTarget.value })
+        {fixedPetId === null ? null : (
+          <QuickLogBar
+            pets={scopedQuickLogPets}
+            petId={quickLog.petId}
+            pendingKind={quickLog.pendingKind}
+            onPetChange={quickLog.setPetId}
+            onLog={(kind) => {
+              void quickLog.log(kind)
             }}
           />
-        </label>
+        )}
 
-        {/* The primary create action lives in the sticky header (PageAction), as it
-            does on every other screen; keeping a second one in the filter toolbar
-            duplicated it. The count anchors the right edge instead. */}
-        <span
-          className="text-caption text-muted-foreground ml-auto tabular-nums"
-          data-testid="journal-count"
-        >
-          {formatCount(filteredEntries.length, 'entry', 'entries')}
-        </span>
+        <div data-testid="page-secondary" className="flex flex-wrap items-center gap-2.5">
+          <NativeSelect
+            aria-label="Filter by kind"
+            data-testid="journal-filter-kind"
+            size="sm"
+            className="w-[9rem]"
+            value={filters.kind ?? 'all'}
+            onChange={(event) => {
+              const value = event.currentTarget.value
+              updateFilters({
+                kind: value === 'all' ? null : (value as JournalFilters['kind']),
+              })
+            }}
+          >
+            <NativeSelectOption value="all">All kinds</NativeSelectOption>
+            {JOURNAL_KINDS.map((kind) => (
+              <NativeSelectOption key={kind} value={kind}>
+                {JOURNAL_KIND_LABELS[kind]}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+
+          <label className="relative">
+            <span className="sr-only">Search journal</span>
+            <Search
+              aria-hidden="true"
+              className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2"
+            />
+            <Input
+              aria-label="Search journal"
+              type="search"
+              placeholder="Search notes…"
+              className="w-56 pl-8"
+              value={filters.search}
+              onChange={(event) => {
+                updateFilters({ search: event.currentTarget.value })
+              }}
+            />
+          </label>
+        </div>
       </div>
 
       <div className="grid min-w-0 gap-4 xl:grid-cols-[200px_minmax(0,1fr)_320px]">
@@ -551,6 +565,13 @@ export function JournalPage({ petId }: JournalPageProps = {}) {
       </div>
 
       {isWide ? null : (
+        /*
+         * DECISION ON RECORD (captain, 2026-12-04, t28 M-03): the mobile Journal
+         * editor stays this right-side Sheet — it is not converted to the P2
+         * bottom-sheet surface. Measured at 360: a usable 292.5×844 pane, 44 px
+         * controls, scrolling body. `docs/plan/13-mobile-layout.md` §P3 records
+         * the scope: DialogSheetContent covers the table-row dialogs only.
+         */
         <Sheet open={sheetOpen} onOpenChange={handleSheetOpenChange}>
           <SheetContent
             side="right"

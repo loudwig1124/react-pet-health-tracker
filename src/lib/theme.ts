@@ -8,6 +8,13 @@
  * synchronously, and it matches the density preference's pattern (a display
  * preference is not household data).
  *
+ * Store contract (unchanged by t12): the first run has no key and therefore
+ * resolves as `system`; an explicit choice (`light` or `dark`) is persisted and
+ * wins over the OS on reload; the pre-paint script resolves the same tri-state
+ * so there is no flash. What changed is only the click transition: it now
+ * writes the explicit opposite of the appearance on screen, because writing
+ * `system` from dark on a dark OS repainted dark and needed a second click.
+ *
  * The `.dark` class on <html> is the shadcn/Tailwind v4 convention and the same
  * class `index.css` keys its `dark` variant on, so any class-based toggler
  * (including the Magic UI one) drives exactly the same switch.
@@ -36,28 +43,24 @@ export function resolveTheme(preference: ThemePreference, prefersDark: boolean):
   return preference
 }
 
-/** One click always has a next state and `system` stays reachable. */
-export function nextThemePreference(preference: ThemePreference): ThemePreference {
-  switch (preference) {
-    case 'system':
-      return 'light'
-    case 'light':
-      return 'dark'
-    case 'dark':
-      return 'system'
-  }
+/**
+ * The preference one click writes: always the explicit opposite of the
+ * appearance currently on screen, so a click never repaints the same look.
+ *
+ * `system` is still the stored first-run default and still resolves against the
+ * OS, but it is no longer a stop on the click path. The old cycle ended
+ * `dark → system`, and on a dark OS `system` resolves back to dark — the owner
+ * report (t12) that one click appeared dead. Writing the opposite explicitly
+ * also covers the first-run mirror case: `system` on a light OS would once
+ * write `light` and repaint nothing.
+ */
+export function nextThemePreference(resolved: ResolvedTheme): ThemePreference {
+  return resolved === 'dark' ? 'light' : 'dark'
 }
 
-/** Accessible name of the toggle: it states the action the next click performs. */
-export function themeToggleLabel(preference: ThemePreference): string {
-  switch (preference) {
-    case 'system':
-      return 'Switch to light theme'
-    case 'light':
-      return 'Switch to dark theme'
-    case 'dark':
-      return 'Switch to system theme'
-  }
+/** Accessible name + title of the toggle: the action the next click performs. */
+export function themeToggleLabel(resolved: ResolvedTheme): string {
+  return resolved === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
 }
 
 /* ------------------------------------------------------------------ system */

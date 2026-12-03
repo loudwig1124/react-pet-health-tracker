@@ -1,0 +1,233 @@
+{
+  "task": "t6-verify",
+  "base": "http://127.0.0.1:4452",
+  "capturedAt": "2026-12-03T11:38:16.219Z",
+  "note": "The pre-change tree is uncommitted and the verifier is barred from git commands, so /pets and /profile are proven unchanged structurally (PageToolbar still rendered, PageHead absent, same meta copy) plus fresh screenshots; the Appointments clip is measured live.",
+  "pages": {
+    "1440-light-pets": {
+      "file": "t6-nongoal-1440-light-pets.png",
+      "pathname": "/pets",
+      "theme": "light",
+      "toolbarCount": 1,
+      "pageHeadCount": 0,
+      "toolbar": {
+        "left": 304,
+        "top": 100,
+        "right": 1416,
+        "bottom": 132,
+        "width": 1112,
+        "height": 32
+      },
+      "meta": {
+        "text": "6 pets · 5 alerts needing attention",
+        "box": {
+          "left": 304,
+          "top": 107,
+          "right": 508.45,
+          "bottom": 125,
+          "width": 204.45,
+          "height": 18
+        },
+        "testid": "page-meta"
+      },
+      "actions": {
+        "left": 1320.2,
+        "top": 100,
+        "right": 1416,
+        "bottom": 132,
+        "width": 95.8,
+        "height": 32
+      },
+      "action": {
+        "text": "Add pet",
+        "box": {
+          "left": 1320.2,
+          "top": 100,
+          "right": 1416,
+          "bottom": 132,
+          "width": 95.8,
+          "height": 32
+        }
+      },
+      "pageTitle": {
+        "text": "All pets",
+        "srOnly": true,
+        "box": {
+          "left": 303,
+          "top": 99,
+          "right": 304,
+          "bottom": 100,
+          "width": 1,
+          "height": 1
+        }
+      },
+      "bandHeadingCount": 0,
+      "h1Count": 1,
+      "documentOverflow": 0
+    },
+    "1440-light-profile": {
+      "file": "t6-nongoal-1440-light-profile.png",
+      "pathname": "/profile",
+      "theme": "light",
+      "toolbarCount": 1,
+      "pageHeadCount": 0,
+      "toolbar": {
+        "left": 476,
+        "top": 100,
+        "right": 1244,
+        "bottom": 118,
+        "width": 768,
+        "height": 18
+      },
+      "meta": {
+        "text": "Owner, preferences and the household data in this browser.",
+        "box": {
+          "left": 476,
+          "top": 100,
+          "right": 835.98,
+          "bottom": 118,
+          "width": 359.98,
+          "height": 18
+        },
+        "testid": "page-meta"
+      },
+      "actions": null,
+      "action": {
+        "text": null,
+        "box": null
+      },
+      "pageTitle": {
+        "text": "Profile",
+        "srOnly": true,
+        "box": {
+          "left": 475,
+          "top": 99,
+          "right": 476,
+          "bottom": 100,
+          "width": 1,
+          "height": 1
+        }
+      },
+      "bandHeadingCount": 0,
+      "h1Count": 1,
+      "documentOverflow": 0
+    },
+    "1024-light-pets": {
+      "file": "t6-nongoal-1024-light-pets.png",
+      "pathname": "/pets",
+      "theme": "light",
+      "toolbarCount": 1,
+      "pageHeadCount": 0,
+      "toolbar": {
+        "left": 272,
+        "top": 100,
+        "right": 1000,
+        "bottom": 132,
+        "width": 728,
+        "height": 32
+      },
+      "meta": {
+        "text": "6 pets · 5 alerts needing attention",
+        "box": {
+          "left": 272,
+          "top": 107,
+          "right": 476.45,
+          "bottom": 125,
+          "width": 204.45,
+          "height": 18
+        },
+        "testid": "page-meta"
+      },
+      "actions": {
+        "left": 904.2,
+        "top": 100,
+        "right": 1000,
+        "bottom": 132,
+        "width": 95.8,
+        "height": 32
+      },
+      "action": {
+        "text": "Add pet",
+        "box": {
+          "left": 904.2,
+          "top": 100,
+          "right": 1000,
+          "bottom": 132,
+          "width": 95.8,
+          "height": 32
+        }
+      },
+      "pageTitle": {
+        "text": "All pets",
+        "srOnly": true,
+        "box": {
+          "left": 271,
+          "top": 99,
+          "right": 272,
+          "bottom": 100,
+          "width": 1,
+          "height": 1
+        }
+      },
+      "bandHeadingCount": 0,
+      "h1Count": 1,
+      "documentOverflow": 0
+    },
+    "1024-light-profile": {
+      "file": "t6-nongoal-1024-light-profile.png",
+      "pathname": "/profile",
+      "theme": "light",
+      "toolbarCount": 1,
+      "pageHeadCount": 0,
+      "toolbar": {
+        "left": 272,
+        "top": 100,
+        "right": 1000,
+        "bottom": 118,
+        "width": 728,
+        "height": 18
+      },
+      "meta": {
+        "text": "Owner, preferences and the household data in this browser.",
+        "box": {
+          "left": 272,
+          "top": 100,
+          "right": 631.98,
+          "bottom": 118,
+          "width": 359.98,
+          "height": 18
+        },
+        "testid": "page-meta"
+      },
+      "actions": null,
+      "action": {
+        "text": null,
+        "box": null
+      },
+      "pageTitle": {
+        "text": "Profile",
+        "srOnly": true,
+        "box": {
+          "left": 271,
+          "top": 99,
+          "right": 272,
+          "bottom": 100,
+          "width": 1,
+          "height": 1
+        }
+      },
+      "bandHeadingCount": 0,
+      "h1Count": 1,
+      "documentOverflow": 0
+    }
+  },
+  "appointments1024Clip": {
+    "scrollWidth": 770,
+    "clientWidth": 726,
+    "hidden": 44,
+    "overflowX": "auto",
+    "purposeText": true,
+    "purposeRowCount": 1,
+    "documentOverflow": 0
+  }
+}

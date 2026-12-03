@@ -12,7 +12,7 @@ export interface QuickLogBarProps {
 }
 
 const QUICK_BUTTON =
-  'border-border bg-background hover:bg-muted focus-visible:border-ring focus-visible:ring-ring/50 inline-flex h-7 items-center justify-center gap-1 rounded-[min(var(--radius-md),12px)] border px-2.5 text-[0.8rem] font-medium whitespace-nowrap transition-colors focus-visible:ring-3 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50'
+  'border-border bg-background hover:bg-muted focus-visible:border-ring focus-visible:ring-ring/50 inline-flex h-7 items-center justify-center gap-1 rounded-[min(var(--radius-md),12px)] border px-2.5 text-[0.8rem] font-medium whitespace-nowrap transition-colors focus-visible:ring-3 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 max-[767px]:min-h-11'
 
 /**
  * The dashboard quick-log bar (03 §3): pick a pet, then one click logs that
@@ -37,7 +37,7 @@ export function QuickLogBar({ pets, petId, pendingKind, onPetChange, onLog }: Qu
 
       <select
         aria-label="Pet for quick log"
-        className="border-input bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-7 w-[9.5rem] appearance-none rounded-[min(var(--radius-md),10px)] border py-0.5 pr-7 pl-2.5 text-sm focus-visible:ring-3 focus-visible:outline-none disabled:opacity-50"
+        className="border-input bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-7 w-[9.5rem] appearance-none rounded-[min(var(--radius-md),10px)] border py-0.5 pr-7 pl-2.5 text-sm focus-visible:ring-3 focus-visible:outline-none disabled:opacity-50 max-[767px]:min-h-11"
         value={petId}
         disabled={disabled}
         onChange={(event) => {
@@ -76,7 +76,7 @@ export function QuickLogBar({ pets, petId, pendingKind, onPetChange, onLog }: Qu
       <Link
         to="/journal"
         aria-label="Open the journal for a full entry"
-        className="text-foreground hover:bg-muted focus-visible:ring-ring ml-auto inline-flex h-7 shrink-0 items-center gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        className="text-foreground hover:bg-muted focus-visible:ring-ring ml-auto inline-flex h-7 shrink-0 items-center gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none max-[767px]:min-h-11"
       >
         More…
       </Link>

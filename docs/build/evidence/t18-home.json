@@ -1,0 +1,1463 @@
+{
+  "task": "t18-verify-home-composition",
+  "capturedAt": "2026-12-03T13:24:32.272Z",
+  "base": "http://127.0.0.1:4561",
+  "fixture": "plan-11 home fixture: 2 pets, 6 upcoming visits (+1…+6 days), 2 attention doses, 6 journal entries; frozen clock today 09:00",
+  "frames": {
+    "at1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "greeting": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 74
+      },
+      "counters": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 102
+      },
+      "quickLog": {
+        "top": 120,
+        "bottom": 174,
+        "left": 846.8,
+        "right": 1416,
+        "width": 569.2,
+        "height": 54
+      },
+      "row1": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 280
+      },
+      "row2": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 186
+      },
+      "appointments": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 280
+      },
+      "logging": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 280
+      },
+      "attention": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 186
+      },
+      "journal": {
+        "top": 628,
+        "bottom": 814,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 186
+      },
+      "rowCount": 4,
+      "rowTexts": [
+        "Fri 04 Dec 09:00BellaScheduled",
+        "Sat 05 Dec 09:00MisoScheduled",
+        "Sun 06 Dec 09:00BellaScheduled",
+        "Mon 07 Dec 09:00MisoScheduled"
+      ],
+      "rowHeights": [
+        52,
+        52,
+        52,
+        52
+      ],
+      "rowSpans": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "countChip": "6",
+      "allAppointmentsHref": "/appointments",
+      "statusChips": [
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        }
+      ],
+      "cardText": "Next appointments6All appointmentsFri 04 Dec 09:00BellaScheduledSat 05 Dec 09:00MisoScheduledSun 06 Dec 09:00BellaScheduledMon 07 Dec 09:00MisoScheduled",
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ],
+      "loggingText": "Logging10 weeksJournal6entries · 90 daysJournal entries per weekJournal entries per week: 0, 0, 0, 0, 0, 0, 0, 0, 0, 6. 6 this week, 0 last week, 6 across the ten weeks from the week of 28 Sept to the week of 30 Nov.28 Sept02 NovThis week6 this week0 last week0.5 / week",
+      "charts": 1,
+      "dueForecast": 0,
+      "nextVisit": 0,
+      "forecastText": false,
+      "band": {
+        "header": {
+          "top": 0,
+          "bottom": 76,
+          "left": 280,
+          "right": 1440,
+          "width": 1160,
+          "height": 76
+        },
+        "nav": {
+          "box": {
+            "top": 19.5,
+            "bottom": 55.5,
+            "left": 524.2,
+            "right": 1231.9,
+            "width": 707.7,
+            "height": 36
+          },
+          "clientWidth": 708,
+          "scrollWidth": 708
+        },
+        "links": [
+          {
+            "testId": "topnav-home",
+            "label": "Home",
+            "current": "page",
+            "left": 524.2,
+            "right": 605.9
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "current": null,
+            "left": 607.9,
+            "right": 732.8
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "current": null,
+            "left": 734.8,
+            "right": 851.7
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "current": null,
+            "left": 853.7,
+            "right": 964.5
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "current": null,
+            "left": 966.5,
+            "right": 1028.7
+          }
+        ],
+        "firstLinkLeft": 524.2,
+        "lastLinkRight": 1028.7,
+        "badgeBoxes": [
+          {
+            "id": "nav-badge-appointments",
+            "count": "6",
+            "width": 16
+          },
+          {
+            "id": "nav-badge-vaccinations",
+            "count": "2",
+            "width": 16
+          }
+        ],
+        "actionsLeft": 1243.9,
+        "themeLeft": 1338,
+        "avatarLeft": 1380,
+        "overline": "Household·2pets"
+      },
+      "sidebar": {
+        "box": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 280,
+          "width": 280,
+          "height": 900
+        },
+        "petRows": 2,
+        "addPet": true,
+        "brand": true
+      },
+      "badges": [
+        {
+          "id": "nav-badge-appointments",
+          "count": "6"
+        },
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "2"
+        }
+      ],
+      "documentOverflow": 0
+    },
+    "at1440Dark": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "greeting": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 74
+      },
+      "counters": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 102
+      },
+      "quickLog": {
+        "top": 120,
+        "bottom": 174,
+        "left": 846.8,
+        "right": 1416,
+        "width": 569.2,
+        "height": 54
+      },
+      "row1": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 280
+      },
+      "row2": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 186
+      },
+      "appointments": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 280
+      },
+      "logging": {
+        "top": 324,
+        "bottom": 604,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 280
+      },
+      "attention": {
+        "top": 628,
+        "bottom": 814,
+        "left": 304,
+        "right": 1015.4,
+        "width": 711.4,
+        "height": 186
+      },
+      "journal": {
+        "top": 628,
+        "bottom": 814,
+        "left": 1031.4,
+        "right": 1416,
+        "width": 384.6,
+        "height": 186
+      },
+      "rowCount": 4,
+      "rowTexts": [
+        "Fri 04 Dec 09:00BellaScheduled",
+        "Sat 05 Dec 09:00MisoScheduled",
+        "Sun 06 Dec 09:00BellaScheduled",
+        "Mon 07 Dec 09:00MisoScheduled"
+      ],
+      "rowHeights": [
+        52,
+        52,
+        52,
+        52
+      ],
+      "rowSpans": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "countChip": "6",
+      "allAppointmentsHref": "/appointments",
+      "statusChips": [
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        }
+      ],
+      "cardText": "Next appointments6All appointmentsFri 04 Dec 09:00BellaScheduledSat 05 Dec 09:00MisoScheduledSun 06 Dec 09:00BellaScheduledMon 07 Dec 09:00MisoScheduled",
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ],
+      "loggingText": "Logging10 weeksJournal6entries · 90 daysJournal entries per weekJournal entries per week: 0, 0, 0, 0, 0, 0, 0, 0, 0, 6. 6 this week, 0 last week, 6 across the ten weeks from the week of 28 Sept to the week of 30 Nov.28 Sept02 NovThis week6 this week0 last week0.5 / week",
+      "charts": 1,
+      "dueForecast": 0,
+      "nextVisit": 0,
+      "forecastText": false,
+      "band": {
+        "header": {
+          "top": 0,
+          "bottom": 76,
+          "left": 280,
+          "right": 1440,
+          "width": 1160,
+          "height": 76
+        },
+        "nav": {
+          "box": {
+            "top": 19.5,
+            "bottom": 55.5,
+            "left": 524.2,
+            "right": 1231.9,
+            "width": 707.7,
+            "height": 36
+          },
+          "clientWidth": 708,
+          "scrollWidth": 708
+        },
+        "links": [
+          {
+            "testId": "topnav-home",
+            "label": "Home",
+            "current": "page",
+            "left": 524.2,
+            "right": 605.9
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "current": null,
+            "left": 607.9,
+            "right": 732.8
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "current": null,
+            "left": 734.8,
+            "right": 851.7
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "current": null,
+            "left": 853.7,
+            "right": 964.5
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "current": null,
+            "left": 966.5,
+            "right": 1028.7
+          }
+        ],
+        "firstLinkLeft": 524.2,
+        "lastLinkRight": 1028.7,
+        "badgeBoxes": [
+          {
+            "id": "nav-badge-appointments",
+            "count": "6",
+            "width": 16
+          },
+          {
+            "id": "nav-badge-vaccinations",
+            "count": "2",
+            "width": 16
+          }
+        ],
+        "actionsLeft": 1243.9,
+        "themeLeft": 1338,
+        "avatarLeft": 1380,
+        "overline": "Household·2pets"
+      },
+      "sidebar": {
+        "box": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 280,
+          "width": 280,
+          "height": 900
+        },
+        "petRows": 2,
+        "addPet": true,
+        "brand": true
+      },
+      "badges": [
+        {
+          "id": "nav-badge-appointments",
+          "count": "6"
+        },
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "2"
+        }
+      ],
+      "documentOverflow": 0
+    },
+    "at1280": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "theme": "light",
+      "greeting": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1256,
+        "width": 952,
+        "height": 74
+      },
+      "counters": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1256,
+        "width": 952,
+        "height": 102
+      },
+      "quickLog": {
+        "top": 120,
+        "bottom": 174,
+        "left": 686.8,
+        "right": 1256,
+        "width": 569.2,
+        "height": 54
+      },
+      "row1": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 1256,
+        "width": 952,
+        "height": 280
+      },
+      "row2": {
+        "top": 628,
+        "bottom": 795,
+        "left": 304,
+        "right": 1256,
+        "width": 952,
+        "height": 167
+      },
+      "appointments": {
+        "top": 324,
+        "bottom": 604,
+        "left": 304,
+        "right": 911.6,
+        "width": 607.6,
+        "height": 280
+      },
+      "logging": {
+        "top": 324,
+        "bottom": 604,
+        "left": 927.6,
+        "right": 1256,
+        "width": 328.4,
+        "height": 280
+      },
+      "attention": {
+        "top": 628,
+        "bottom": 795,
+        "left": 304,
+        "right": 911.6,
+        "width": 607.6,
+        "height": 167
+      },
+      "journal": {
+        "top": 628,
+        "bottom": 795,
+        "left": 927.6,
+        "right": 1256,
+        "width": 328.4,
+        "height": 167
+      },
+      "rowCount": 4,
+      "rowTexts": [
+        "Fri 04 Dec 09:00BellaScheduled",
+        "Sat 05 Dec 09:00MisoScheduled",
+        "Sun 06 Dec 09:00BellaScheduled",
+        "Mon 07 Dec 09:00MisoScheduled"
+      ],
+      "rowHeights": [
+        52,
+        52,
+        52,
+        52
+      ],
+      "rowSpans": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "countChip": "6",
+      "allAppointmentsHref": "/appointments",
+      "statusChips": [
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        }
+      ],
+      "cardText": "Next appointments6All appointmentsFri 04 Dec 09:00BellaScheduledSat 05 Dec 09:00MisoScheduledSun 06 Dec 09:00BellaScheduledMon 07 Dec 09:00MisoScheduled",
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ],
+      "loggingText": "Logging10 weeksJournal6entries · 90 daysJournal entries per weekJournal entries per week: 0, 0, 0, 0, 0, 0, 0, 0, 0, 6. 6 this week, 0 last week, 6 across the ten weeks from the week of 28 Sept to the week of 30 Nov.28 Sept02 NovThis week6 this week0 last week0.5 / week",
+      "charts": 1,
+      "dueForecast": 0,
+      "nextVisit": 0,
+      "forecastText": false,
+      "band": {
+        "header": {
+          "top": 0,
+          "bottom": 76,
+          "left": 280,
+          "right": 1280,
+          "width": 1000,
+          "height": 76
+        },
+        "nav": {
+          "box": {
+            "top": 19.5,
+            "bottom": 55.5,
+            "left": 524.2,
+            "right": 1122,
+            "width": 597.8,
+            "height": 36
+          },
+          "clientWidth": 598,
+          "scrollWidth": 598
+        },
+        "links": [
+          {
+            "testId": "topnav-home",
+            "label": "Home",
+            "current": "page",
+            "left": 524.2,
+            "right": 605.9
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "current": null,
+            "left": 607.9,
+            "right": 732.8
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "current": null,
+            "left": 734.8,
+            "right": 851.7
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "current": null,
+            "left": 853.7,
+            "right": 964.5
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "current": null,
+            "left": 966.5,
+            "right": 1028.7
+          }
+        ],
+        "firstLinkLeft": 524.2,
+        "lastLinkRight": 1028.7,
+        "badgeBoxes": [
+          {
+            "id": "nav-badge-appointments",
+            "count": "6",
+            "width": 16
+          },
+          {
+            "id": "nav-badge-vaccinations",
+            "count": "2",
+            "width": 16
+          }
+        ],
+        "actionsLeft": 1134,
+        "themeLeft": 1178,
+        "avatarLeft": 1220,
+        "overline": "Household·2pets"
+      },
+      "sidebar": {
+        "box": {
+          "top": 0,
+          "bottom": 800,
+          "left": 0,
+          "right": 280,
+          "width": 280,
+          "height": 800
+        },
+        "petRows": 2,
+        "addPet": true,
+        "brand": true
+      },
+      "badges": [
+        {
+          "id": "nav-badge-appointments",
+          "count": "6"
+        },
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "2"
+        }
+      ],
+      "documentOverflow": 0
+    },
+    "at1024": {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "light",
+      "greeting": {
+        "top": 100,
+        "bottom": 240,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 140
+      },
+      "counters": {
+        "top": 264,
+        "bottom": 467,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 203
+      },
+      "quickLog": {
+        "top": 186,
+        "bottom": 240,
+        "left": 430.8,
+        "right": 1000,
+        "width": 569.2,
+        "height": 54
+      },
+      "row1": {
+        "top": 491,
+        "bottom": 761,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 270
+      },
+      "row2": {
+        "top": 785,
+        "bottom": 952,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 167
+      },
+      "appointments": {
+        "top": 491,
+        "bottom": 761,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 270
+      },
+      "logging": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "attention": {
+        "top": 785,
+        "bottom": 952,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 167
+      },
+      "journal": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      },
+      "rowCount": 4,
+      "rowTexts": [
+        "Fri 04 Dec 09:00BellaScheduled",
+        "Sat 05 Dec 09:00MisoScheduled",
+        "Sun 06 Dec 09:00BellaScheduled",
+        "Mon 07 Dec 09:00MisoScheduled"
+      ],
+      "rowHeights": [
+        52,
+        52,
+        52,
+        52
+      ],
+      "rowSpans": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "countChip": "6",
+      "allAppointmentsHref": "/appointments",
+      "statusChips": [
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        }
+      ],
+      "cardText": "Next appointments6All appointmentsFri 04 Dec 09:00BellaScheduledSat 05 Dec 09:00MisoScheduledSun 06 Dec 09:00BellaScheduledMon 07 Dec 09:00MisoScheduled",
+      "loggingPoints": 10,
+      "loggingAxisLabels": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ],
+      "loggingText": "Logging10 weeksJournal6entries · 90 daysJournal entries per weekJournal entries per week: 0, 0, 0, 0, 0, 0, 0, 0, 0, 6. 6 this week, 0 last week, 6 across the ten weeks from the week of 28 Sept to the week of 30 Nov.28 Sept02 NovThis week6 this week0 last week0.5 / week",
+      "charts": 1,
+      "dueForecast": 0,
+      "nextVisit": 0,
+      "forecastText": false,
+      "band": {
+        "header": {
+          "top": 0,
+          "bottom": 76,
+          "left": 248,
+          "right": 1024,
+          "width": 776,
+          "height": 76
+        },
+        "nav": {
+          "box": {
+            "top": 19.5,
+            "bottom": 55.5,
+            "left": 315,
+            "right": 874,
+            "width": 559,
+            "height": 36
+          },
+          "clientWidth": 559,
+          "scrollWidth": 559
+        },
+        "links": [
+          {
+            "testId": "topnav-home",
+            "label": "Home",
+            "current": "page",
+            "left": 315,
+            "right": 390.1
+          },
+          {
+            "testId": "topnav-appointments",
+            "label": "Appointments",
+            "current": null,
+            "left": 390.1,
+            "right": 499.2
+          },
+          {
+            "testId": "topnav-vaccinations",
+            "label": "Vaccinations",
+            "current": null,
+            "left": 499.2,
+            "right": 600.8
+          },
+          {
+            "testId": "topnav-records",
+            "label": "Health Records",
+            "current": null,
+            "left": 600.8,
+            "right": 697.4
+          },
+          {
+            "testId": "topnav-journal",
+            "label": "Journal",
+            "current": null,
+            "left": 697.4,
+            "right": 748.5
+          }
+        ],
+        "firstLinkLeft": 315,
+        "lastLinkRight": 748.5,
+        "badgeBoxes": [
+          {
+            "id": "nav-badge-appointments",
+            "count": "6",
+            "width": 16
+          },
+          {
+            "id": "nav-badge-vaccinations",
+            "count": "2",
+            "width": 16
+          }
+        ],
+        "actionsLeft": 878,
+        "themeLeft": 922,
+        "avatarLeft": 964,
+        "overline": "Household·2pets"
+      },
+      "sidebar": {
+        "box": {
+          "top": 0,
+          "bottom": 768,
+          "left": 0,
+          "right": 248,
+          "width": 248,
+          "height": 768
+        },
+        "petRows": 2,
+        "addPet": true,
+        "brand": true
+      },
+      "badges": [
+        {
+          "id": "nav-badge-appointments",
+          "count": "6"
+        },
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "2"
+        }
+      ],
+      "documentOverflow": 0
+    },
+    "empty": {
+      "emptyText": "No upcoming visitsBook visit",
+      "bookHref": "/appointments?new=1",
+      "countChip": null,
+      "rows": 0,
+      "dueForecast": 0,
+      "nextVisit": 0,
+      "cardText": "Next appointmentsAll appointmentsNo upcoming visitsBook visit"
+    }
+  },
+  "checks": [
+    {
+      "name": "1440: Next appointments height 280",
+      "pass": true,
+      "detail": 280
+    },
+    {
+      "name": "1440: Logging height 280",
+      "pass": true,
+      "detail": 280
+    },
+    {
+      "name": "1440: row 1 height 280",
+      "pass": true,
+      "detail": 280
+    },
+    {
+      "name": "1440: row 1 tops equal",
+      "pass": true,
+      "detail": {
+        "a": 324,
+        "l": 324
+      }
+    },
+    {
+      "name": "1440: row 1 bottoms equal",
+      "pass": true,
+      "detail": {
+        "a": 604,
+        "l": 604
+      }
+    },
+    {
+      "name": "1440: row 2 sits below row 1",
+      "pass": true,
+      "detail": {
+        "row1Bottom": 604,
+        "row2Top": 628
+      }
+    },
+    {
+      "name": "1440: row 2 has attention + journal on equal tops",
+      "pass": true,
+      "detail": {
+        "a": 628,
+        "j": 628
+      }
+    },
+    {
+      "name": "1440: journal stretches to row 2 height",
+      "pass": true,
+      "detail": {
+        "journal": 186,
+        "row2": 186
+      }
+    },
+    {
+      "name": "1440: exactly one chart on Home",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "1440: due forecast gone",
+      "pass": true,
+      "detail": {
+        "forecast": 0,
+        "text": false
+      }
+    },
+    {
+      "name": "1440: Next visit card gone",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "Next appointments: 4 rows max from 6 upcoming",
+      "pass": true,
+      "detail": 4
+    },
+    {
+      "name": "Next appointments: count chip 6",
+      "pass": true,
+      "detail": "6"
+    },
+    {
+      "name": "Next appointments: All appointments link",
+      "pass": true,
+      "detail": "/appointments"
+    },
+    {
+      "name": "Next appointments: 3 spans per row (When · Pet · Status)",
+      "pass": true,
+      "detail": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "Next appointments: 4 status badges",
+      "pass": true,
+      "detail": [
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        }
+      ]
+    },
+    {
+      "name": "Next appointments: status vocabulary is the app chip",
+      "pass": true,
+      "detail": [
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        },
+        {
+          "testid": "appointment-status-scheduled",
+          "text": "Scheduled"
+        }
+      ]
+    },
+    {
+      "name": "Next appointments: no clinic/purpose duplication",
+      "pass": true,
+      "detail": "Next appointments6All appointmentsFri 04 Dec 09:00BellaScheduledSat 05 Dec 09:00MisoScheduledSun 06 Dec 09:00BellaSchedu"
+    },
+    {
+      "name": "Next appointments: soonest first (visit 1 then visit 2)",
+      "pass": true,
+      "detail": [
+        "Fri 04 Dec 09:00BellaScheduled",
+        "Sat 05 Dec 09:00MisoScheduled",
+        "Sun 06 Dec 09:00BellaScheduled",
+        "Mon 07 Dec 09:00MisoScheduled"
+      ]
+    },
+    {
+      "name": "Next appointments: first row is the soonest visit (tomorrow)",
+      "pass": true,
+      "detail": {
+        "first": "Fri 04 Dec 09:00BellaScheduled",
+        "expectedFirstDay": "04 Dec"
+      }
+    },
+    {
+      "name": "Logging: ten points",
+      "pass": true,
+      "detail": 10
+    },
+    {
+      "name": "Logging: three axis labels",
+      "pass": true,
+      "detail": [
+        "28 Sept",
+        "02 Nov",
+        "This week"
+      ]
+    },
+    {
+      "name": "Logging: stats present",
+      "pass": true,
+      "detail": "Logging10 weeksJournal6entries · 90 daysJournal entries per weekJournal entries per week: 0, 0, 0, 0, 0, 0, 0, 0, 0, 6. 6 this week, 0 last week, 6 across the t"
+    },
+    {
+      "name": "greeting unchanged (100/174)",
+      "pass": true,
+      "detail": {
+        "top": 100,
+        "bottom": 174,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 74
+      }
+    },
+    {
+      "name": "KPI strip unchanged (198/300)",
+      "pass": true,
+      "detail": {
+        "top": 198,
+        "bottom": 300,
+        "left": 304,
+        "right": 1416,
+        "width": 1112,
+        "height": 102
+      }
+    },
+    {
+      "name": "quick log unchanged (120/174)",
+      "pass": true,
+      "detail": {
+        "top": 120,
+        "bottom": 174,
+        "left": 846.8,
+        "right": 1416,
+        "width": 569.2,
+        "height": 54
+      }
+    },
+    {
+      "name": "band: header 76",
+      "pass": true,
+      "detail": 76
+    },
+    {
+      "name": "band: right cluster still starts at 1243.875",
+      "pass": true,
+      "detail": 1243.9
+    },
+    {
+      "name": "band: theme/avatar unchanged (1338/1380)",
+      "pass": true,
+      "detail": {
+        "theme": 1338,
+        "avatar": 1380
+      }
+    },
+    {
+      "name": "band: breadcrumb is the household scope line",
+      "pass": true,
+      "detail": "Household·2pets"
+    },
+    {
+      "name": "band: five links, Home current",
+      "pass": true,
+      "detail": [
+        {
+          "testId": "topnav-home",
+          "label": "Home",
+          "current": "page",
+          "left": 524.2,
+          "right": 605.9
+        },
+        {
+          "testId": "topnav-appointments",
+          "label": "Appointments",
+          "current": null,
+          "left": 607.9,
+          "right": 732.8
+        },
+        {
+          "testId": "topnav-vaccinations",
+          "label": "Vaccinations",
+          "current": null,
+          "left": 734.8,
+          "right": 851.7
+        },
+        {
+          "testId": "topnav-records",
+          "label": "Health Records",
+          "current": null,
+          "left": 853.7,
+          "right": 964.5
+        },
+        {
+          "testId": "topnav-journal",
+          "label": "Journal",
+          "current": null,
+          "left": 966.5,
+          "right": 1028.7
+        }
+      ]
+    },
+    {
+      "name": "band: nav fits with two badges",
+      "pass": true,
+      "detail": {
+        "box": {
+          "top": 19.5,
+          "bottom": 55.5,
+          "left": 524.2,
+          "right": 1231.9,
+          "width": 707.7,
+          "height": 36
+        },
+        "clientWidth": 708,
+        "scrollWidth": 708
+      }
+    },
+    {
+      "name": "band: both badges present in household scope",
+      "pass": true,
+      "detail": [
+        {
+          "id": "nav-badge-appointments",
+          "count": "6"
+        },
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "2"
+        }
+      ]
+    },
+    {
+      "name": "band: nav container 708 ±1 vs the t24 home reference 707",
+      "pass": true,
+      "detail": 708
+    },
+    {
+      "name": "band: last link right = t24 home 1013.15625 + the appointments badge width",
+      "pass": true,
+      "detail": {
+        "lastLinkRight": 1028.7,
+        "badgeWidth": 16,
+        "expected": 1029.15625
+      }
+    },
+    {
+      "name": "sidebar: 280 px with 2 pet rows + add + brand",
+      "pass": true,
+      "detail": {
+        "box": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 280,
+          "width": 280,
+          "height": 900
+        },
+        "petRows": 2,
+        "addPet": true,
+        "brand": true
+      }
+    },
+    {
+      "name": "home: no document overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "dark: row 1 cards 280 with equal bottoms",
+      "pass": true,
+      "detail": {
+        "a": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 1015.4,
+          "width": 711.4,
+          "height": 280
+        },
+        "l": {
+          "top": 324,
+          "bottom": 604,
+          "left": 1031.4,
+          "right": 1416,
+          "width": 384.6,
+          "height": 280
+        }
+      }
+    },
+    {
+      "name": "dark: one chart, no forecast/next visit",
+      "pass": true,
+      "detail": {
+        "charts": 1,
+        "forecast": 0,
+        "nextVisit": 0
+      }
+    },
+    {
+      "name": "dark: theme applied",
+      "pass": true,
+      "detail": "dark"
+    },
+    {
+      "name": "1280: row 1 cards 280 with equal bottoms",
+      "pass": true,
+      "detail": {
+        "a": {
+          "top": 324,
+          "bottom": 604,
+          "left": 304,
+          "right": 911.6,
+          "width": 607.6,
+          "height": 280
+        },
+        "l": {
+          "top": 324,
+          "bottom": 604,
+          "left": 927.6,
+          "right": 1256,
+          "width": 328.4,
+          "height": 280
+        }
+      }
+    },
+    {
+      "name": "1280: greeting/KPI/quick log unchanged",
+      "pass": true,
+      "detail": {
+        "greeting": 100,
+        "counters": 198,
+        "quickLog": 120
+      }
+    },
+    {
+      "name": "1280: one chart",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "1024: Next appointments visible",
+      "pass": true,
+      "detail": {
+        "top": 491,
+        "bottom": 761,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 270
+      }
+    },
+    {
+      "name": "1024: Logging hidden (0×0)",
+      "pass": true,
+      "detail": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "name": "1024: Recent journal hidden (0×0)",
+      "pass": true,
+      "detail": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "name": "1024: Needs attention stays",
+      "pass": true,
+      "detail": {
+        "top": 785,
+        "bottom": 952,
+        "left": 272,
+        "right": 1000,
+        "width": 728,
+        "height": 167
+      }
+    },
+    {
+      "name": "1024: greeting/KPI/quick log match pre-change",
+      "pass": true,
+      "detail": {
+        "greeting": 100,
+        "counters": 264,
+        "quickLog": 186
+      }
+    },
+    {
+      "name": "1024: sidebar 248",
+      "pass": true,
+      "detail": 248
+    },
+    {
+      "name": "1024: no document overflow",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "empty: No upcoming visits copy",
+      "pass": true,
+      "detail": "No upcoming visitsBook visit"
+    },
+    {
+      "name": "empty: Book visit action",
+      "pass": true,
+      "detail": "/appointments?new=1"
+    },
+    {
+      "name": "empty: count chip hidden and no rows",
+      "pass": true,
+      "detail": {
+        "chip": null,
+        "rows": 0
+      }
+    },
+    {
+      "name": "empty: no forecast/next visit",
+      "pass": true,
+      "detail": {
+        "forecast": 0,
+        "nextVisit": 0
+      }
+    }
+  ],
+  "summary": {
+    "total": 54,
+    "passed": 54,
+    "failed": []
+  }
+}

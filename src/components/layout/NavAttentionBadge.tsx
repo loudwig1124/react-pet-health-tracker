@@ -6,6 +6,13 @@ export type NavBadgeKind = 'vaccinations' | 'appointments'
 
 export interface NavAttentionBadgeProps {
   kind: NavBadgeKind
+  /**
+   * The path's pet scope (plan 10). `null` = household, i.e. every pet. Both
+   * badges count in scope, so the number always matches the page below.
+   */
+  petId?: string | null
+  /** The scoped pet's name for the copy; `null` while the read is in flight. */
+  scopeName?: string | null
 }
 
 const BADGE_BASE =
@@ -29,8 +36,12 @@ function toneClass(kind: NavBadgeKind, hasOverdue: boolean): string {
  * mounts it behind its own Suspense boundary and the eager shell never pays for
  * the derivation (D8).
  */
-export function NavAttentionBadge({ kind }: NavAttentionBadgeProps) {
-  const attention = useAttentionCounts()
+export function NavAttentionBadge({
+  kind,
+  petId = null,
+  scopeName = null,
+}: NavAttentionBadgeProps) {
+  const attention = useAttentionCounts(petId)
   if (attention === undefined) {
     return null
   }
@@ -38,15 +49,22 @@ export function NavAttentionBadge({ kind }: NavAttentionBadgeProps) {
   const overdueDoses = attention.attention.filter((dose) => dose.status === 'overdue').length
   const dueSoonDoses = attention.attention.filter((dose) => dose.status === 'due_soon').length
   const hasOverdue = overdueDoses > 0
-  const count = kind === 'vaccinations' ? overdueDoses + dueSoonDoses : attention.todayVisits
+  const count = kind === 'vaccinations' ? overdueDoses + dueSoonDoses : attention.upcomingVisits
   if (count === 0) {
     return null
   }
 
+  // Plan 10: name the scope so the number is never ambiguous. On a pet route the
+  // name arrives with the live pet read; hold the badge until then rather than
+  // printing a generic placeholder.
+  if (petId !== null && scopeName === null) {
+    return null
+  }
+  const scopeLabel = petId === null ? 'Household' : scopeName
   const split =
     kind === 'vaccinations'
-      ? `${overdueDoses} overdue · ${dueSoonDoses} due soon`
-      : `${count} ${count === 1 ? 'visit' : 'visits'} booked today`
+      ? `${scopeLabel} · ${overdueDoses} overdue · ${dueSoonDoses} due soon`
+      : `${scopeLabel} · ${count} scheduled ${count === 1 ? 'visit' : 'visits'}`
 
   return (
     <Tooltip>

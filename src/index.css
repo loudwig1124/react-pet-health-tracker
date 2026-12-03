@@ -123,6 +123,23 @@
       var(--shadow-sticky);
   }
 
+  /*
+   * Mobile frame (plan 13 P0, below 768 px only). The frame is a flex column at
+   * `100svh`: the content pane takes whatever the two bars leave, so no element
+   * can sit under a cutout and the bars never overlap content. Heights come from
+   * the tokens; the safe-area inset is padding, not added box, so a bar's
+   * controls keep their 44 px boxes on a notched device.
+   */
+  .app-mobile-top-bar {
+    height: calc(var(--mobile-top-bar-height) + var(--safe-top));
+    padding-top: var(--safe-top);
+  }
+
+  .app-mobile-tab-bar {
+    height: calc(var(--mobile-tab-bar-height) + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
+  }
+
   /* Route change: 80 ms out → 200 ms in (03 §4). Transform/opacity only. */
   .app-page {
     animation: app-page-in var(--dur-page-in) var(--ease-standard);

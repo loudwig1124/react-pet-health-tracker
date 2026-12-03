@@ -1,0 +1,1290 @@
+{
+  "generatedAt": "2026-12-03T10:22:10.035Z",
+  "browser": "Playwright 1.65.1 · Chromium 159.0.8154.6",
+  "deviceScaleFactor": 1,
+  "sourceHtml": {
+    "v1-page-head": {
+      "file": "v1-page-head/index.html",
+      "sha256": "1f4df90f462ca116c1fcb458284103c8421135e95e1c7bb6e6c8a2f931edf71f",
+      "bytes": 65355,
+      "mtime": "2026-12-03T07:42:17.098Z"
+    },
+    "v2-toolbar": {
+      "file": "v2-toolbar/index.html",
+      "sha256": "d5e50b4c89b85becffe63fb42b55604279b274bd199f1769ed9f14053fd75cb5",
+      "bytes": 75331,
+      "mtime": "2026-12-03T07:41:01.518Z"
+    },
+    "v3-content-first": {
+      "file": "v3-content-first/index.html",
+      "sha256": "036736fb04c679af599d5402edc89a9848e342ff0c352fd386c6b0beef4a903f",
+      "bytes": 79779,
+      "mtime": "2026-12-03T07:48:41.420Z"
+    }
+  },
+  "variants": {
+    "v1": {
+      "label": "V1 page head",
+      "dir": "v1-page-head",
+      "htmlSha256": "1f4df90f462ca116c1fcb458284103c8421135e95e1c7bb6e6c8a2f931edf71f",
+      "states": {
+        "vaccinations-1440x900-light": {
+          "page": "vaccinations",
+          "theme": "light",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v1/vaccinations-1440x900-light.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Vaccinations — V1 page head",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-1440x900-dark": {
+          "page": "vaccinations",
+          "theme": "dark",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v1/vaccinations-1440x900-dark.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Vaccinations — V1 page head",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-1024x768-light": {
+          "page": "vaccinations",
+          "theme": "light",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v1/vaccinations-1024x768-light.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Vaccinations — V1 page head",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-1024x768-dark": {
+          "page": "vaccinations",
+          "theme": "dark",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v1/vaccinations-1024x768-dark.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Vaccinations — V1 page head",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-900x800-light": {
+          "page": "vaccinations",
+          "theme": "light",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v1/vaccinations-900x800-light.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Vaccinations — V1 page head",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-900x800-dark": {
+          "page": "vaccinations",
+          "theme": "dark",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v1/vaccinations-900x800-dark.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Vaccinations — V1 page head",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1440x900-light": {
+          "page": "appointments",
+          "theme": "light",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v1/appointments-1440x900-light.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Appointments — V1 page head",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1440x900-dark": {
+          "page": "appointments",
+          "theme": "dark",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v1/appointments-1440x900-dark.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Appointments — V1 page head",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1024x768-light": {
+          "page": "appointments",
+          "theme": "light",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v1/appointments-1024x768-light.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Appointments — V1 page head",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1024x768-dark": {
+          "page": "appointments",
+          "theme": "dark",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v1/appointments-1024x768-dark.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Appointments — V1 page head",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-900x800-light": {
+          "page": "appointments",
+          "theme": "light",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v1/appointments-900x800-light.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Appointments — V1 page head",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-900x800-dark": {
+          "page": "appointments",
+          "theme": "dark",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v1/appointments-900x800-dark.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Appointments — V1 page head",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        }
+      }
+    },
+    "v2": {
+      "label": "V2 unified toolbar",
+      "dir": "v2-toolbar",
+      "htmlSha256": "d5e50b4c89b85becffe63fb42b55604279b274bd199f1769ed9f14053fd75cb5",
+      "states": {
+        "vaccinations-1440x900-light": {
+          "page": "vaccinations",
+          "theme": "light",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v2/vaccinations-1440x900-light.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Vaccinations",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations 3"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-1440x900-dark": {
+          "page": "vaccinations",
+          "theme": "dark",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v2/vaccinations-1440x900-dark.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Vaccinations",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations 3"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-1024x768-light": {
+          "page": "vaccinations",
+          "theme": "light",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v2/vaccinations-1024x768-light.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Vaccinations",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations 3"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-1024x768-dark": {
+          "page": "vaccinations",
+          "theme": "dark",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v2/vaccinations-1024x768-dark.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Vaccinations",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations 3"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-900x800-light": {
+          "page": "vaccinations",
+          "theme": "light",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v2/vaccinations-900x800-light.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Vaccinations",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations 3"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-900x800-dark": {
+          "page": "vaccinations",
+          "theme": "dark",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v2/vaccinations-900x800-dark.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Vaccinations",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations 3"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1440x900-light": {
+          "page": "appointments",
+          "theme": "light",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v2/appointments-1440x900-light.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Appointments",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1440x900-dark": {
+          "page": "appointments",
+          "theme": "dark",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v2/appointments-1440x900-dark.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Appointments",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1024x768-light": {
+          "page": "appointments",
+          "theme": "light",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v2/appointments-1024x768-light.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Appointments",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1024x768-dark": {
+          "page": "appointments",
+          "theme": "dark",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v2/appointments-1024x768-dark.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Appointments",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-900x800-light": {
+          "page": "appointments",
+          "theme": "light",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v2/appointments-900x800-light.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 914,
+            "scrollHeight": 800,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "PetLog · Appointments",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": false
+        },
+        "appointments-900x800-dark": {
+          "page": "appointments",
+          "theme": "dark",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v2/appointments-900x800-dark.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 914,
+            "scrollHeight": 800,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "PetLog · Appointments",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": false
+        }
+      }
+    },
+    "v3": {
+      "label": "V3 content-first",
+      "dir": "v3-content-first",
+      "htmlSha256": "036736fb04c679af599d5402edc89a9848e342ff0c352fd386c6b0beef4a903f",
+      "states": {
+        "vaccinations-1440x900-light": {
+          "page": "vaccinations",
+          "theme": "light",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v3/vaccinations-1440x900-light.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "Vaccinations · Bella · PetLog",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-1440x900-dark": {
+          "page": "vaccinations",
+          "theme": "dark",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v3/vaccinations-1440x900-dark.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "Vaccinations · Bella · PetLog",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-1024x768-light": {
+          "page": "vaccinations",
+          "theme": "light",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v3/vaccinations-1024x768-light.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "Vaccinations · Bella · PetLog",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-1024x768-dark": {
+          "page": "vaccinations",
+          "theme": "dark",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v3/vaccinations-1024x768-dark.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "Vaccinations · Bella · PetLog",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-900x800-light": {
+          "page": "vaccinations",
+          "theme": "light",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v3/vaccinations-900x800-light.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "Vaccinations · Bella · PetLog",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "vaccinations-900x800-dark": {
+          "page": "vaccinations",
+          "theme": "dark",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v3/vaccinations-900x800-dark.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "Vaccinations · Bella · PetLog",
+            "visibleSections": [
+              "vaccinations"
+            ],
+            "activeNav": [
+              "Vaccinations5"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1440x900-light": {
+          "page": "appointments",
+          "theme": "light",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v3/appointments-1440x900-light.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "Appointments · Bella · PetLog",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1440x900-dark": {
+          "page": "appointments",
+          "theme": "dark",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "frames/v3/appointments-1440x900-dark.png",
+          "png": {
+            "width": 1440,
+            "height": 900
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "scrollHeight": 900,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "Appointments · Bella · PetLog",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1024x768-light": {
+          "page": "appointments",
+          "theme": "light",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v3/appointments-1024x768-light.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "Appointments · Bella · PetLog",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-1024x768-dark": {
+          "page": "appointments",
+          "theme": "dark",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "screenshot": "frames/v3/appointments-1024x768-dark.png",
+          "png": {
+            "width": 1024,
+            "height": 768
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 1024,
+            "innerHeight": 768,
+            "scrollWidth": 1024,
+            "scrollHeight": 768,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "Appointments · Bella · PetLog",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-900x800-light": {
+          "page": "appointments",
+          "theme": "light",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v3/appointments-900x800-light.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": false,
+            "bodyBackground": "rgb(250, 248, 245)",
+            "title": "Appointments · Bella · PetLog",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        },
+        "appointments-900x800-dark": {
+          "page": "appointments",
+          "theme": "dark",
+          "viewport": {
+            "width": 900,
+            "height": 800
+          },
+          "screenshot": "frames/v3/appointments-900x800-dark.png",
+          "png": {
+            "width": 900,
+            "height": 800
+          },
+          "pngExact": true,
+          "externalRequests": [],
+          "pageErrors": [],
+          "consoleErrors": [],
+          "dom": {
+            "innerWidth": 900,
+            "innerHeight": 800,
+            "scrollWidth": 900,
+            "scrollHeight": 800,
+            "darkClass": true,
+            "bodyBackground": "rgb(20, 23, 26)",
+            "title": "Appointments · Bella · PetLog",
+            "visibleSections": [
+              "appointments"
+            ],
+            "activeNav": [
+              "Appointments"
+            ]
+          },
+          "ok": true
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "variant": "v2",
+      "state": "appointments-900x800-light",
+      "reason": "state check failed",
+      "dims": {
+        "width": 900,
+        "height": 800
+      },
+      "dom": {
+        "innerWidth": 900,
+        "innerHeight": 800,
+        "scrollWidth": 914,
+        "scrollHeight": 800,
+        "darkClass": false,
+        "bodyBackground": "rgb(250, 248, 245)",
+        "title": "PetLog · Appointments",
+        "visibleSections": [
+          "appointments"
+        ],
+        "activeNav": [
+          "Appointments"
+        ]
+      },
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    {
+      "variant": "v2",
+      "state": "appointments-900x800-dark",
+      "reason": "state check failed",
+      "dims": {
+        "width": 900,
+        "height": 800
+      },
+      "dom": {
+        "innerWidth": 900,
+        "innerHeight": 800,
+        "scrollWidth": 914,
+        "scrollHeight": 800,
+        "darkClass": true,
+        "bodyBackground": "rgb(20, 23, 26)",
+        "title": "PetLog · Appointments",
+        "visibleSections": [
+          "appointments"
+        ],
+        "activeNav": [
+          "Appointments"
+        ]
+      },
+      "externalRequests": [],
+      "pageErrors": []
+    }
+  ]
+}

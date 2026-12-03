@@ -17,12 +17,12 @@ import { AppointmentStatusChip } from '@/components/app/ScheduleChips'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { DialogSheetContent } from '@/components/ui/dialog-sheet'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { updateAppointmentStatus, rescheduleAppointment } from '@/lib/db/repositories/appointments'
@@ -156,7 +156,7 @@ export function AppointmentActionsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
+      <DialogSheetContent
         className="sm:max-w-md"
         data-testid="appointment-actions-dialog"
         data-appointment-id={appointment.id}
@@ -360,7 +360,7 @@ export function AppointmentActionsDialog({
             </Button>
           </DialogFooter>
         ) : null}
-      </DialogContent>
+      </DialogSheetContent>
     </Dialog>
   )
 }
