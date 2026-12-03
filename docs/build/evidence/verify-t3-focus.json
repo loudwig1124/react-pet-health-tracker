@@ -1,0 +1,62 @@
+{
+  "light:selected-sidebar": {
+    "presses": 24,
+    "label": "light:selected-sidebar",
+    "testId": "sidebar-pet-demo-pet-bella",
+    "text": "BBella1 overdue",
+    "ariaCurrent": "page",
+    "matchesFocusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "1px",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(14, 107, 95) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "colour": "rgb(42, 40, 37)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "400",
+    "backgroundImage": "none"
+  },
+  "light:focused-survivor": {
+    "presses": 9,
+    "label": "light:focused-survivor",
+    "testId": "topnav-vaccinations",
+    "text": "Vaccinations5",
+    "ariaCurrent": null,
+    "matchesFocusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "1px",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(14, 107, 95) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "colour": "rgb(79, 75, 71)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "backgroundImage": "none"
+  },
+  "dark:selected-sidebar": {
+    "presses": 24,
+    "label": "dark:selected-sidebar",
+    "testId": "sidebar-pet-demo-pet-bella",
+    "text": "BBella1 overdue",
+    "ariaCurrent": "page",
+    "matchesFocusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "1px",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(87, 199, 182) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "colour": "rgb(218, 214, 208)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "400",
+    "backgroundImage": "none"
+  },
+  "dark:focused-survivor": {
+    "presses": 9,
+    "label": "dark:focused-survivor",
+    "testId": "topnav-vaccinations",
+    "text": "Vaccinations5",
+    "ariaCurrent": null,
+    "matchesFocusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "1px",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(87, 199, 182) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "colour": "rgb(195, 190, 183)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "backgroundImage": "none"
+  }
+}

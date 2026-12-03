@@ -1,0 +1,244 @@
+/*
+ * Direction 01 — Title Band.
+ * One 76 px band: the sidebar toggle and the page's only h1 live in it, then
+ * the five section links, then the utilities. Active = 2 px accent underline
+ * sitting on the label's own baseline group + 600 weight. No fill anywhere.
+ */
+
+:root {
+  --header-h: 76px;
+}
+
+.topbar {
+  background: var(--paper);
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  /* The topbar's own 1 px hairline completes the band's height, so the band
+     lines up with the sidebar's brand row (both border-box). */
+  height: calc(var(--header-h) - 1px);
+  padding: 0 var(--gutter);
+}
+
+.band-identity {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.band-toggle {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--secondary-text);
+}
+
+.band-toggle:hover {
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+.band-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.band-rule {
+  flex: none;
+  width: 1px;
+  height: 24px;
+  background: var(--hairline);
+}
+
+.band-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.band-title .overline {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.band-h1 {
+  position: relative;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* On household routes the current section is the h1, so the underline moves
+   with it; on a pet route the title is the pet and the underline stays on the
+   Vaccinations link. Same marker, one printed label. */
+body[data-screen='home'] .band-h1::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--brand-accent);
+  content: '';
+}
+
+.band-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin-left: 2px;
+}
+
+.band-nav .nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--secondary-text);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.band-nav .nav-item svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+
+.band-nav .nav-item:hover,
+.band-nav .nav-item.is-hover {
+  color: var(--ink);
+}
+
+.band-nav .nav-item:hover svg,
+.band-nav .nav-item.is-hover svg {
+  opacity: 1;
+}
+
+.band-nav .nav-item[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.band-nav .nav-item[aria-current='page'] svg {
+  color: var(--brand-accent);
+  opacity: 1;
+}
+
+.band-nav .nav-item[aria-current='page']::after {
+  position: absolute;
+  right: 10px;
+  bottom: -1px;
+  left: 10px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--brand-accent);
+  content: '';
+}
+
+.band-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.search-trigger:hover {
+  background: var(--paper-raised);
+}
+
+.search-trigger svg {
+  width: 16px;
+  height: 16px;
+  color: var(--secondary-text);
+}
+
+/* When the sidebar is expanded at any width below 1440 the band loses 168 px
+   against its 1440 layout; the overline is the first thing to go, leaving the
+   one h1 as the identity beside the nav. In the rail the overline stays. */
+@media (max-width: 1439px) {
+  .app:not(.is-rail) .band-title .overline {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .band {
+    gap: 12px;
+  }
+
+  .band-identity {
+    gap: 10px;
+  }
+
+  .band-h1 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .band-nav .nav-item svg {
+    display: none;
+  }
+
+  .band-nav .nav-item {
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+
+  .band-nav .nav-item[aria-current='page']::after {
+    right: 8px;
+    left: 8px;
+  }
+
+  .search-trigger {
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+  }
+
+  .search-label {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .band {
+    gap: 8px;
+  }
+
+  .band-rule,
+  .band-nav .nav-badge {
+    display: none;
+  }
+}

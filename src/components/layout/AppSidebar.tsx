@@ -1,4 +1,4 @@
-import { LayoutGrid, PanelLeft, Plus } from 'lucide-react'
+import { LayoutGrid, Plus } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 
@@ -10,8 +10,9 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { usePetSummaries } from '@/lib/hooks/usePetSummaries'
 import { useSettings } from '@/lib/hooks/useSettings'
+import { useViewportWidth } from '@/lib/hooks/useSidebar'
 import type { VaccinationDueStatus } from '@/lib/rules/types'
-import { PETS_PATH, currentScope, petHref } from '@/lib/shell'
+import { PETS_PATH, currentScope, petHref, sidebarWidth } from '@/lib/shell'
 import { cn } from '@/lib/utils'
 
 /**
@@ -31,9 +32,6 @@ export const PET_FILTER_THRESHOLD = 8
 
 export interface AppSidebarProps {
   open: boolean
-  onToggle: () => void
-  /** False when the rail is forced (<1024): there is nothing to expand to. */
-  showToggle: boolean
 }
 
 /** The row shape the presentational list needs (a subset of the summary row). */
@@ -69,18 +67,23 @@ function statusDotClass(status: VaccinationDueStatus): string {
 }
 
 /**
- * The pets sidebar (07 §3.1): one messenger-style row per pet with its
- * R1/R4 worst status, the All-pets link, a filter past 8 pets and an Add pet
- * action that sits **under the last row and scrolls with the list** (owner
- * revision), so a long list can always reach it and the collapsed rail keeps a
- * 40 px tile. The brand row is one link home — mark + wordmark expanded, the
- * mark alone in the rail. Profile lives in the top nav.
+ * The pets column, D1 "Quiet column" (owner decision, 2026-12-02):
+ *
+ * - 280 px ≥1280 / 248 px on 1024–1279 (the column never auto-collapses at
+ *   1024 — that owner fix stays); 24 px gutter, 52 px single-line rows with a
+ *   6 px gap, 32 px avatars;
+ * - selection is **700 ink + a 2 px accent avatar ring**, hover is **ink + a
+ *   1.5 px muted ring** — no row background is filled in any state;
+ * - the brand row is mark + wordmark again; the band owns the only toggle;
+ * - `sidebar-pet-*`, `sidebar-all-pets`, `sidebar-add-pet` and `aria-current`
+ *   are unchanged, and Add pet still scrolls under the last row.
  */
-export function AppSidebar({ open, onToggle, showToggle }: AppSidebarProps) {
+export function AppSidebar({ open }: AppSidebarProps) {
   const { pathname } = useLocation()
   const scope = currentScope(pathname)
   const settings = useSettings()
   const pets = usePetSummaries(settings.dueSoonWindowDays)
+  const viewportWidth = useViewportWidth()
   const [query, setQuery] = useState('')
   const [addOpen, setAddOpen] = useState(false)
 
@@ -114,30 +117,33 @@ export function AppSidebar({ open, onToggle, showToggle }: AppSidebarProps) {
       aria-label="Add pet"
       title="Add pet"
       className={cn(
-        'text-small border-border text-foreground hover:bg-sidebar-accent focus-visible:ring-sidebar-ring inline-flex items-center justify-center gap-1.5 rounded-[var(--radius)] border bg-transparent font-medium transition-colors duration-[var(--dur-fast)] focus-visible:ring-2 focus-visible:outline-none',
-        rail ? 'size-10 px-0' : 'h-9 w-full',
+        'text-muted-foreground hover:text-foreground focus-visible:ring-sidebar-ring inline-flex items-center justify-center gap-2 rounded-lg bg-transparent font-medium transition-colors duration-[var(--dur-fast)] focus-visible:ring-2 focus-visible:outline-none',
+        rail ? 'size-10 px-0' : 'h-11 w-full justify-start px-3',
       )}
     >
-      <Plus aria-hidden="true" className="size-4" />
-      {rail ? null : <span>Add pet</span>}
+      <Plus aria-hidden="true" className="size-4 shrink-0" />
+      {/* MERGE-01: the size sits outside cn() — tailwind-merge would read
+          text-small as a colour and drop it beside text-muted-foreground. */}
+      {rail ? null : <span className="text-small">Add pet</span>}
     </button>
   )
 
   return (
     <aside
+      id="pets-sidebar"
       data-testid="app-sidebar"
       data-state={open ? 'expanded' : 'collapsed'}
       data-rail={rail ? 'true' : 'false'}
       aria-label="Pets"
       // Literal px, not var(): the width must interpolate for the 180 ms
       // transition (mirrors --sidebar-width / --sidebar-width-rail).
-      style={{ width: open ? 240 : 72 }}
+      style={{ width: open ? sidebarWidth(viewportWidth) : 72 }}
       className="border-border bg-sidebar text-sidebar-foreground flex h-svh shrink-0 flex-col overflow-hidden border-r transition-[width] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)] will-change-[width]"
     >
       <div
         className={cn(
           'border-sidebar-border flex h-[var(--header-height)] shrink-0 items-center border-b transition-[height] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)]',
-          rail ? 'justify-start px-4' : 'justify-between gap-2 px-4',
+          rail ? 'justify-center px-0' : 'justify-start px-6',
         )}
       >
         <Link
@@ -150,83 +156,29 @@ export function AppSidebar({ open, onToggle, showToggle }: AppSidebarProps) {
           )}
         >
           <PetLogMark size={32} className="shrink-0" />
-          {rail ? null : <PetLogWordmark className="text-[17px]" />}
+          {rail ? null : <PetLogWordmark className="text-[18px]" />}
         </Link>
-        {rail ? null : showToggle ? (
-          <button
-            type="button"
-            aria-label="Collapse sidebar"
-            aria-pressed={open}
-            title="Collapse sidebar"
-            onClick={onToggle}
-            data-testid="sidebar-toggle"
-            className="hover:bg-sidebar-accent focus-visible:ring-sidebar-ring inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--radius)] transition-colors duration-[var(--dur-fast)] focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <PanelLeft aria-hidden="true" className="size-4" />
-          </button>
-        ) : null}
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col">
         {rail ? null : (
-          <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2">
-            <p className="text-overline text-muted-foreground tracking-[0.14em] uppercase">Pets</p>
-            <Link
-              to={PETS_PATH}
-              data-testid="sidebar-all-pets"
-              className="text-caption text-muted-foreground hover:text-foreground focus-visible:ring-sidebar-ring rounded-sm focus-visible:ring-2 focus-visible:outline-none"
-            >
-              All pets
-            </Link>
+          <div className="px-6 pt-4 pb-1">
+            <p className="text-overline text-muted-foreground tracking-[0.16em] uppercase">Pets</p>
           </div>
         )}
 
-        {!rail && (pets?.length ?? 0) > PET_FILTER_THRESHOLD ? (
-          <div className="px-4 pb-2">
-            <Input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Filter pets"
-              aria-label="Filter pets"
-              data-testid="sidebar-pet-filter"
-              className="h-8"
-            />
-          </div>
-        ) : null}
-
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-1">
+        <div className={cn('min-h-0 flex-1 overflow-y-auto', rail ? 'px-4 py-2' : 'px-3 pb-3')}>
           {rail ? (
-            <div className="flex flex-col items-center gap-1 pb-2">
-              {showToggle ? (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button
-                      type="button"
-                      aria-label="Expand sidebar"
-                      aria-pressed={open}
-                      title="Expand sidebar"
-                      onClick={onToggle}
-                      data-testid="sidebar-toggle"
-                      className="hover:bg-sidebar-accent focus-visible:ring-sidebar-ring inline-flex size-10 items-center justify-center rounded-lg transition-colors duration-[var(--dur-fast)] focus-visible:ring-2 focus-visible:outline-none"
-                    >
-                      <PanelLeft aria-hidden="true" className="size-4" />
-                    </button>
-                  </TooltipTrigger>
-                  <TooltipContent side="right" align="center">
-                    Expand sidebar
-                  </TooltipContent>
-                </Tooltip>
-              ) : null}
+            <div className="flex flex-col items-center gap-1 pb-1">
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Link
                     to={PETS_PATH}
                     data-testid="sidebar-all-pets"
                     aria-label="All pets"
-                    className="hover:bg-sidebar-accent focus-visible:ring-sidebar-ring text-sidebar-foreground/85 inline-flex size-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    className="focus-visible:ring-sidebar-ring text-muted-foreground hover:text-foreground inline-flex size-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
                   >
-                    <LayoutGrid aria-hidden="true" className="size-4" />
+                    <LayoutGrid aria-hidden="true" className="size-[18px]" />
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent side="right" align="center">
@@ -234,20 +186,48 @@ export function AppSidebar({ open, onToggle, showToggle }: AppSidebarProps) {
                 </TooltipContent>
               </Tooltip>
             </div>
+          ) : (
+            <Link
+              to={PETS_PATH}
+              data-testid="sidebar-all-pets"
+              className="group text-small text-muted-foreground hover:text-foreground focus-visible:ring-sidebar-ring flex h-11 items-center gap-2.5 rounded-lg px-3 font-medium transition-colors duration-[var(--dur-fast)] focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <LayoutGrid aria-hidden="true" className="size-[18px] shrink-0" />
+              <span className="truncate">All pets</span>
+              {pets === undefined ? null : (
+                <span className="text-caption ml-auto shrink-0 tabular-nums">{pets.length}</span>
+              )}
+            </Link>
+          )}
+
+          {!rail && (pets?.length ?? 0) > PET_FILTER_THRESHOLD ? (
+            <div className="px-3 pb-2">
+              <Input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Filter pets"
+                aria-label="Filter pets"
+                data-testid="sidebar-pet-filter"
+                className="h-8"
+              />
+            </div>
           ) : null}
 
-          <SidebarPetList
-            pets={visiblePets}
-            loading={pets === undefined}
-            query={query}
-            rail={rail}
-            activePetId={scope.petId}
-            section={scope.section}
-          />
+          <div className={rail ? 'pt-1' : 'pt-4'}>
+            <SidebarPetList
+              pets={visiblePets}
+              loading={pets === undefined}
+              query={query}
+              rail={rail}
+              activePetId={scope.petId}
+              section={scope.section}
+            />
+          </div>
 
           {/* Owner revision: directly under the last row, inside the scroll
               container — never a pinned footer. */}
-          <div className={cn('pt-2', rail ? 'flex justify-center pb-3' : 'pb-3')}>
+          <div className={cn(rail ? 'flex justify-center pb-2' : 'pt-5')}>
             {rail ? (
               <Tooltip>
                 <TooltipTrigger asChild>{addPet}</TooltipTrigger>
@@ -283,7 +263,8 @@ export interface SidebarPetListProps {
 /**
  * Presentational pet rows. No fixed width, no absolute positioning against the
  * viewport: the same component can be dropped into the 72 px rail or a mobile
- * sheet. Each expanded row carries the R1/R4 worst-status line and dot; the
+ * sheet. Selection is weight + ink (never a fill) plus the avatar ring; the
+ * expanded row puts the status at the right edge in tabular figures, and the
  * rail tile carries the same information in its tooltip/accessible name.
  */
 export function SidebarPetList({
@@ -296,11 +277,11 @@ export function SidebarPetList({
 }: SidebarPetListProps) {
   if (loading) {
     return (
-      <div data-testid="sidebar-pets-loading" className="flex flex-col gap-1">
+      <div data-testid="sidebar-pets-loading" className="flex flex-col gap-1.5">
         {[0, 1, 2].map((index) => (
           <Skeleton
             key={index}
-            className={rail ? 'size-10 rounded-lg' : 'h-12 w-full rounded-md'}
+            className={rail ? 'size-10 rounded-lg' : 'h-[52px] w-full rounded-lg'}
           />
         ))}
       </div>
@@ -311,22 +292,29 @@ export function SidebarPetList({
     return (
       <div
         data-testid="sidebar-pets-empty"
-        className={cn(
-          'text-caption text-muted-foreground',
-          rail ? 'px-1 pt-2 text-center' : 'px-1 pt-2',
-        )}
+        className={cn('text-muted-foreground', rail ? 'px-1 pt-2 text-center' : 'px-3 pt-2')}
       >
-        {query.trim() === '' ? 'No pets yet.' : 'No pets match this filter.'}
+        <span className="text-caption">
+          {query.trim() === '' ? 'No pets yet.' : 'No pets match this filter.'}
+        </span>
       </div>
     )
   }
 
   return (
-    <ul data-testid="sidebar-pets" className={cn('flex flex-col gap-1', rail && 'items-center')}>
+    <ul
+      data-testid="sidebar-pets"
+      className={cn('flex flex-col', rail ? 'items-center gap-1' : 'gap-1.5')}
+    >
       {pets.map((pet) => {
         const active = pet.id === activePetId
         const href = petHref(pet.id, { section, activePetId })
         const label = `${pet.name} — ${sidebarStatusText(pet)}`
+        const avatarRing = cn(
+          'ring-offset-sidebar transition-shadow duration-[var(--dur-fast)]',
+          'group-hover:ring-[1.5px] group-hover:ring-muted-foreground/50 group-hover:ring-offset-2',
+          active && 'ring-2 ring-primary ring-offset-2',
+        )
         const row = (
           <Link
             to={href}
@@ -337,27 +325,48 @@ export function SidebarPetList({
             aria-label={rail ? label : undefined}
             title={rail ? label : undefined}
             className={cn(
-              'app-nav-item group text-sidebar-foreground/85 flex items-center gap-2.5 transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)]',
-              'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
-              'focus-visible:ring-sidebar-ring focus-visible:ring-2 focus-visible:outline-none',
+              'group focus-visible:ring-sidebar-ring focus-visible:ring-2 focus-visible:outline-none',
+              'text-muted-foreground transition-colors duration-[var(--dur-fast)] ease-[var(--ease-standard)] hover:text-foreground',
               rail
-                ? 'size-10 justify-center rounded-lg'
-                : 'text-small min-h-12 w-full rounded-md px-2 py-1.5',
-              active && 'bg-sidebar-accent text-sidebar-accent-foreground',
+                ? 'relative flex size-10 items-center justify-center rounded-lg'
+                : 'flex h-[52px] w-full items-center gap-3 rounded-lg px-3',
+              active && 'text-foreground',
             )}
           >
-            <PetAvatar pet={pet} size={rail ? 'md' : 'sm'} />
-            {rail ? null : (
-              <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                <span className="truncate font-medium">{pet.name}</span>
-                <span className="text-caption text-muted-foreground flex min-w-0 items-center gap-1">
+            <PetAvatar pet={pet} size="sm" className={avatarRing} />
+            {rail ? (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'ring-sidebar absolute right-0.5 bottom-0.5 size-[7px] rounded-full ring-2',
+                  statusDotClass(pet.dueStatus),
+                )}
+              />
+            ) : (
+              <>
+                <span
+                  className={cn(
+                    'min-w-0 flex-1 truncate text-[14.5px] leading-5 font-medium',
+                    active && 'font-bold',
+                  )}
+                >
+                  {pet.name}
+                </span>
+                <span className="flex shrink-0 items-center gap-1.5">
                   <span
                     aria-hidden="true"
                     className={cn('size-1.5 shrink-0 rounded-full', statusDotClass(pet.dueStatus))}
                   />
-                  <span className="truncate">{sidebarStatusText(pet)}</span>
+                  <span
+                    className={`text-caption ${cn(
+                      'text-muted-foreground tabular-nums',
+                      active && 'font-medium',
+                    )}`}
+                  >
+                    {sidebarStatusText(pet)}
+                  </span>
                 </span>
-              </span>
+              </>
             )}
           </Link>
         )

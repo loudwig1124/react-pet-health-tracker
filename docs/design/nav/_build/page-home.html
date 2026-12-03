@@ -1,0 +1,182 @@
+<section class="page page-home" data-page="home" aria-labelledby="home-greeting">
+  <div class="home-intro">
+    <div>
+      <p class="home-date">Wednesday 2 December 2026</p>
+      <h2 class="home-greeting" id="home-greeting">Good afternoon, Daniel</h2>
+      <p class="home-sub">Everything stays on this computer.</p>
+    </div>
+    {{HOME_ACTION}}
+  </div>
+
+  <div class="stat-grid">
+    <a class="stat" href="#">
+      <span class="stat-top"><span class="stat-value">6</span><span class="stat-label">pets</span></span>
+      <span class="stat-detail">In the household</span>
+    </a>
+    <a class="stat stat--overdue" href="#">
+      <span class="stat-top"><span class="stat-value">2</span><span class="stat-label">overdue</span></span>
+      <span class="stat-detail">See every pet's doses</span>
+    </a>
+    <a class="stat stat--duesoon" href="#">
+      <span class="stat-top"><span class="stat-value">3</span><span class="stat-label">due soon</span></span>
+      <span class="stat-detail">Within 30 days</span>
+    </a>
+    <a class="stat stat--brand" href="#">
+      <span class="stat-top"><span class="stat-value">2</span><span class="stat-label">visits this week</span></span>
+      <span class="stat-detail">Mon–Sun, upcoming</span>
+    </a>
+  </div>
+
+  <div class="home-grid">
+    <section class="card" aria-labelledby="home-pets">
+      <div class="card-head">
+        <h3 class="card-title" id="home-pets">Pets <span class="count">6</span></h3>
+        <a class="card-link" href="#">View all pets</a>
+      </div>
+      <ul class="pet-summary">
+        <li>
+          <a class="pet-summary-row" href="#">
+            <span class="pet-avatar tint-0">{{icon:paw-print}}<span class="pet-initial">B</span></span>
+            <span class="pet-text"><span class="pet-summary-name">Bella</span><span class="pet-summary-meta">Dog · Golden Retriever mix</span></span>
+            <span class="chip chip--overdue">{{icon:circle-alert}}Overdue · 5 days</span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-summary-row" href="#">
+            <span class="pet-avatar tint-0">{{icon:paw-print}}<span class="pet-initial">C</span></span>
+            <span class="pet-text"><span class="pet-summary-name">Coco</span><span class="pet-summary-meta">Dog · Border Collie</span></span>
+            <span class="chip chip--duesoon">{{icon:clock}}Due soon · in 18 days</span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-summary-row" href="#">
+            <span class="pet-avatar tint-3">{{icon:rabbit}}<span class="pet-initial">J</span></span>
+            <span class="pet-text"><span class="pet-summary-name">Juniper</span><span class="pet-summary-meta">Rabbit · Mini Rex</span></span>
+            <span class="chip chip--uptodate">{{icon:circle-check}}In date</span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-summary-row" href="#">
+            <span class="pet-avatar tint-1">{{icon:cat}}<span class="pet-initial">M</span></span>
+            <span class="pet-text"><span class="pet-summary-name">Miso</span><span class="pet-summary-meta">Cat · Domestic shorthair</span></span>
+            <span class="chip chip--duesoon">{{icon:clock}}Due soon · in 10 days</span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-summary-row" href="#">
+            <span class="pet-avatar tint-1">{{icon:cat}}<span class="pet-initial">N</span></span>
+            <span class="pet-text"><span class="pet-summary-name">Nala</span><span class="pet-summary-meta">Cat · Maine Coon</span></span>
+            <span class="chip chip--overdue">{{icon:circle-alert}}Overdue · 12 days</span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-summary-row" href="#">
+            <span class="pet-avatar tint-2">{{icon:rabbit}}<span class="pet-initial">P</span></span>
+            <span class="pet-text"><span class="pet-summary-name">Pepper</span><span class="pet-summary-meta">Rabbit · Holland Lop</span></span>
+            <span class="chip chip--duesoon">{{icon:clock}}Due soon · in 25 days</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="home-attention">
+      <div class="card-head">
+        <h3 class="card-title" id="home-attention">Needs attention <span class="count">5</span></h3>
+        <a class="card-link" href="#">View all vaccinations</a>
+      </div>
+      <ul class="attention">
+        <li>
+          <span class="dot dot--overdue" aria-hidden="true"></span>
+          <span class="attention-main"><span class="attention-name">Nala · FVRCP</span><span class="attention-state attention-state--overdue">12 days overdue</span></span>
+          <a class="review" href="#">Review →</a>
+        </li>
+        <li>
+          <span class="dot dot--overdue" aria-hidden="true"></span>
+          <span class="attention-main"><span class="attention-name">Bella · Rabies</span><span class="attention-state attention-state--overdue">5 days overdue</span></span>
+          <a class="review" href="#">Review →</a>
+        </li>
+        <li>
+          <span class="dot dot--duesoon" aria-hidden="true"></span>
+          <span class="attention-main"><span class="attention-name">Miso · FeLV</span><span class="attention-state attention-state--duesoon">due in 10 days</span></span>
+          <a class="review" href="#">Review →</a>
+        </li>
+        <li>
+          <span class="dot dot--duesoon" aria-hidden="true"></span>
+          <span class="attention-main"><span class="attention-name">Coco · Rabies</span><span class="attention-state attention-state--duesoon">due in 18 days</span></span>
+          <a class="review" href="#">Review →</a>
+        </li>
+        <li>
+          <span class="dot dot--duesoon" aria-hidden="true"></span>
+          <span class="attention-main"><span class="attention-name">Pepper · RHDV2</span><span class="attention-state attention-state--duesoon">due in 25 days</span></span>
+          <a class="review" href="#">Review →</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="home-visit">
+      <div class="card-head">
+        <h3 class="card-title" id="home-visit">Next visit</h3>
+        <a class="card-link" href="#">All appointments</a>
+      </div>
+      <div class="visit-list">
+        <div class="visit-row">
+          <div class="visit-date"><span class="visit-dow">Fri</span><span class="visit-day">04 Dec</span><span class="visit-time">09:30</span></div>
+          <div class="visit-info">
+            <p class="visit-title">Bella · Annual wellness check</p>
+            <p class="visit-sub">Paws &amp; Claws Veterinary Clinic</p>
+          </div>
+          <button class="btn btn--ghost" type="button">Open</button>
+        </div>
+        <div class="visit-row">
+          <div class="visit-date"><span class="visit-dow">Sun</span><span class="visit-day">06 Dec</span><span class="visit-time">14:15</span></div>
+          <div class="visit-info">
+            <p class="visit-title">Miso · FeLV booster review</p>
+            <p class="visit-sub">Riverside Animal Hospital</p>
+          </div>
+          <button class="btn btn--ghost" type="button">Open</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="home-journal">
+      <div class="card-head">
+        <h3 class="card-title" id="home-journal">Recent journal</h3>
+        <a class="card-link" href="#">View all</a>
+      </div>
+      <ul class="journal">
+        <li>
+          <span class="journal-avatar tint-0">{{icon:paw-print}}<span>B</span></span>
+          <div class="journal-main">
+            <div class="journal-top"><span class="journal-name">Bella</span><span class="journal-kind">Fed</span></div>
+            <p class="journal-note">Dinner: chicken and rice</p>
+          </div>
+          <span class="journal-time">18:05</span>
+        </li>
+        <li>
+          <span class="journal-avatar tint-1">{{icon:cat}}<span>N</span></span>
+          <div class="journal-main">
+            <div class="journal-top"><span class="journal-name">Nala</span><span class="journal-kind">Fed</span></div>
+            <p class="journal-note">Senior wet food, half a packet</p>
+          </div>
+          <span class="journal-time">08:15</span>
+        </li>
+        <li>
+          <span class="journal-avatar tint-0">{{icon:paw-print}}<span>B</span></span>
+          <div class="journal-main">
+            <div class="journal-top"><span class="journal-name">Bella</span><span class="journal-kind">Walk</span></div>
+            <p class="journal-note">Morning loop around the block · 30 min</p>
+          </div>
+          <span class="journal-time">07:10</span>
+        </li>
+        <li>
+          <span class="journal-avatar tint-1">{{icon:cat}}<span>M</span></span>
+          <div class="journal-main">
+            <div class="journal-top"><span class="journal-name">Miso</span><span class="journal-kind">Note</span></div>
+            <p class="journal-note">Claimed the sunny windowsill all afternoon</p>
+          </div>
+          <span class="journal-time">Yest.</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</section>

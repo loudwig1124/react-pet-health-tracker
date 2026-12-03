@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>PetLog Home — concept 2: the week ahead</title>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const root = document.documentElement;
+  if (params.get('theme') === 'dark') root.classList.add('dark');
+  if (params.get('state') === 'empty') root.setAttribute('data-scenario', 'empty');
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #faf8f5;
+  --surface: #ffffff;
+  --paper-raised: #f5f1eb;
+  --ink: #1b1a18;
+  --secondary-text: #6b6660;
+  --hairline: #ece7e1;
+  --brand-accent: #0e6b5f;
+  --accent-soft: #e7f0ef;
+  --status-overdue: #b3261e;
+  --status-overdue-soft: #fcebea;
+  --status-due-soon: #a16000;
+  --status-due-soon-soft: #fdf3e3;
+  --status-up-to-date: #2f6b3f;
+  --status-up-to-date-soft: #eaf3ec;
+  --status-neutral: #6b6660;
+  --ring: var(--brand-accent);
+  --radius: 10px;
+  --radius-card: 16px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.03);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+:root.dark {
+  color-scheme: dark;
+  --paper: #14171a;
+  --surface: #1d2227;
+  --paper-raised: #262c32;
+  --ink: #f4f1ec;
+  --secondary-text: #a9a39b;
+  --hairline: #2e343a;
+  --brand-accent: #57c7b6;
+  --accent-soft: #1b4a44;
+  --status-overdue: #ff7a70;
+  --status-overdue-soft: #3a211f;
+  --status-due-soon: #f2b24e;
+  --status-due-soon-soft: #3a2d16;
+  --status-up-to-date: #74d18f;
+  --status-up-to-date-soft: #17331f;
+  --status-neutral: #a9a39b;
+  --ring: var(--brand-accent);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.45);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p, figure { margin: 0; }
+svg { display: block; }
+.icon { flex: 0 0 auto; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.t-overline {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary-text);
+}
+.t-title { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em; }
+.t-heading { font-size: 17px; line-height: 24px; font-weight: 600; }
+.t-body { font-size: 14px; line-height: 20px; }
+.t-small { font-size: 13px; line-height: 18px; }
+.t-caption { font-size: 12px; line-height: 16px; }
+.t-stat {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--secondary-text); }
+.strong { font-weight: 600; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.when-empty { display: none !important; }
+html[data-scenario='empty'] .when-empty { display: revert !important; }
+html[data-scenario='empty'] .when-populated { display: none !important; }
+html[data-scenario='empty'] .when-empty.block { display: block !important; }
+html[data-scenario='empty'] .when-empty.flex { display: flex !important; }
+html[data-scenario='empty'] .when-empty.grid { display: grid !important; }
+html[data-scenario='empty'] .nav-badge { display: none !important; }
+
+/* ------------------------------------------------------------------- shell */
+
+.shell { display: flex; height: 100vh; width: 100%; overflow: hidden; }
+.sidebar {
+  width: 240px;
+  flex: 0 0 240px;
+  height: 100vh;
+  background: var(--paper);
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sidebar-brand {
+  height: 64px;
+  flex: 0 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.brand-link { display: flex; align-items: center; gap: 10px; min-width: 0; border-radius: 6px; }
+.brand-mark { width: 32px; height: 32px; flex: 0 0 auto; background: url("data:image/png;base64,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") center / contain no-repeat; }
+.wordmark { display: inline-flex; align-items: baseline; font-size: 17px; letter-spacing: -0.01em; line-height: 1; }
+.wordmark-pet { font-weight: 400; color: var(--ink); }
+.wordmark-log { font-weight: 700; color: var(--brand-accent); }
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  color: var(--ink);
+  transition: background 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+.icon-btn:hover { background: var(--paper-raised); }
+.sidebar-body { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 16px 8px; }
+.sidebar-all { font-size: 12px; line-height: 16px; color: var(--secondary-text); border-radius: 4px; }
+.sidebar-all:hover { color: var(--ink); }
+.pet-list { display: flex; flex-direction: column; gap: 4px; padding: 0 16px; overflow-y: auto; scrollbar-width: none; }
+.pet-list::-webkit-scrollbar { display: none; }
+.pet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  transition: background 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+.pet-row:hover { background: var(--paper-raised); }
+.pet-avatar {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.pet-avatar .species { position: absolute; opacity: 0.3; width: 16px; height: 16px; }
+.pet-avatar .initial { position: relative; font-size: 12px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tint-dog { background: var(--accent-soft); color: var(--brand-accent); }
+.tint-cat { background: var(--status-due-soon-soft); color: var(--status-due-soon); }
+.tint-rabbit { background: var(--paper-raised); color: var(--ink); }
+.pet-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.pet-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pet-status { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 12px; line-height: 16px; color: var(--secondary-text); }
+.pet-status span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status-dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 999px; background: var(--status-neutral); }
+.dot-overdue { background: var(--status-overdue); }
+.dot-due-soon { background: var(--status-due-soon); }
+.dot-up-to-date { background: var(--status-up-to-date); }
+.sidebar-empty { padding: 4px 8px 0; font-size: 12px; line-height: 16px; color: var(--secondary-text); }
+.add-pet {
+  margin: 10px 16px 16px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+.add-pet:hover { background: var(--paper-raised); }
+
+.main { flex: 1; min-width: 0; height: 100vh; display: flex; flex-direction: column; }
+.header {
+  height: 64px;
+  flex: 0 0 64px;
+  z-index: 30;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+}
+.header-inner { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; padding: 0 24px; }
+.sections { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; }
+.nav-item {
+  position: relative;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--secondary-text);
+  white-space: nowrap;
+  transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+.nav-item .icon { opacity: 0.7; transition: opacity 120ms; }
+.nav-item:hover { color: var(--ink); }
+.nav-item:hover .icon { opacity: 1; }
+.nav-item[aria-current='page'] { color: var(--ink); font-weight: 600; }
+.nav-item[aria-current='page'] .icon { opacity: 1; }
+.nav-item[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--brand-accent);
+}
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  min-width: 16px;
+  padding: 0 4px;
+  margin-left: 1px;
+  border-radius: 999px;
+  background: var(--status-overdue);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+:root.dark .nav-badge { color: #0b0f10; }
+.header-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.search {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--ink);
+  transition: background 120ms;
+}
+.search:hover { background: var(--paper-raised); }
+.search .icon { color: var(--secondary-text); }
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.theme-toggle:hover { background: var(--paper-raised); }
+.theme-toggle .icon-sun { display: none; }
+:root.dark .theme-toggle .icon-sun { display: block; }
+:root.dark .theme-toggle .icon-moon { display: none; }
+.avatar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--brand-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.app-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: clip; scrollbar-width: none; }
+.app-scroll::-webkit-scrollbar { display: none; }
+.content { padding: 24px; }
+.page-scenario { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.narrow-only { display: none !important; }
+@media (max-width: 1199px) {
+  .wide-only { display: none !important; }
+  .narrow-only { display: revert !important; }
+}
+@media (max-width: 1279px) {
+  .nav-item .icon { display: none; }
+  .nav-item { padding: 0 8px; }
+  .nav-item[aria-current='page']::after { left: 8px; right: 8px; }
+  .search { width: 36px; padding: 0; justify-content: center; }
+  .search span { display: none; }
+}
+@media (max-width: 1023px) {
+  .content { padding: 16px; }
+}
+
+/* --------------------------------------------------------------- primitives */
+
+.card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px 0; }
+.card-head-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.card-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--brand-accent); border-radius: 4px; }
+.card-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.count { font-size: 12px; line-height: 16px; color: var(--secondary-text); font-variant-numeric: tabular-nums; }
+.hairline { height: 1px; background: var(--hairline); border: 0; margin: 0; }
+
+.row-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  transition: background 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+.row-link:hover { background: var(--paper-raised); }
+.row-link .trail { color: var(--secondary-text); transition: color 120ms, transform 120ms; }
+.row-link:hover .trail { color: var(--brand-accent); transform: translateX(2px); }
+.status-text { font-weight: 600; }
+.status-overdue { color: var(--status-overdue); }
+.status-due-soon { color: var(--status-due-soon); }
+.status-up-to-date { color: var(--status-up-to-date); }
+
+.chart text { font-family: var(--font-sans); font-size: 11px; fill: var(--secondary-text); font-variant-numeric: tabular-nums; }
+.chart .grid { stroke: var(--hairline); stroke-width: 1; }
+.chart .baseline { stroke: var(--hairline); stroke-width: 1; }
+.chart .label { fill: var(--secondary-text); }
+.chart .value { fill: var(--ink); font-weight: 600; }
+.chart .bar-later { fill: var(--brand-accent); opacity: 0.4; }
+.chart .bar-soon { fill: var(--status-due-soon); }
+.chart .bar-overdue { fill: var(--status-overdue); }
+.chart .bar-empty { stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 2 3; fill: none; }
+.chart .area { fill: var(--brand-accent); fill-opacity: 0.1; }
+.chart .line { fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chart .point { fill: var(--brand-accent); }
+.chart .point-halo { fill: var(--brand-accent); opacity: 0.14; }
+.chart .point-last { fill: var(--brand-accent); stroke: var(--surface); stroke-width: 2; }
+.btn-primary {
+  height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px;
+  border-radius: var(--radius); background: var(--brand-accent); color: #fff;
+  font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+:root.dark .btn-primary { color: #0b0f10; }
+
+/* ---------------------------------------------------------------- opener */
+.opener { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; min-height: 64px; }
+.opener-date { font-size: 12px; line-height: 16px; color: var(--secondary-text); }
+.greeting { margin-top: 2px; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; }
+.opener-sub { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--secondary-text); }
+.status-line { display: flex; align-items: center; gap: 14px; padding-bottom: 3px; }
+.status-line a { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--secondary-text); border-radius: 4px; }
+.status-line a strong { color: var(--ink); font-weight: 600; }
+.status-line a:hover strong { color: var(--brand-accent); }
+.status-line .status-dot { width: 7px; height: 7px; }
+.status-sep { width: 1px; height: 12px; background: var(--hairline); }
+
+/* ------------------------------------------------------------ week board */
+.week-card { overflow: hidden; }
+.week-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--hairline); }
+.week-head-left { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.week-range { font-size: 12px; line-height: 16px; color: var(--secondary-text); white-space: nowrap; }
+.week-head-right { display: flex; align-items: center; gap: 14px; }
+.carry { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--status-overdue); font-weight: 600; white-space: nowrap; }
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.day { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 140px; padding: 10px 12px 12px; border-left: 1px solid var(--hairline); }
+.day:first-child { border-left: 0; }
+.day[data-today='true'] { box-shadow: inset 0 3px 0 var(--brand-accent); }
+.day-head { display: flex; align-items: baseline; gap: 6px; }
+.day-name { font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--secondary-text); }
+.day[data-today='true'] .day-name { color: var(--brand-accent); }
+.day-date { margin-left: auto; font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.day[data-today='true'] .day-date { color: var(--brand-accent); }
+.day-events { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.day-none { color: var(--hairline); font-size: 12px; line-height: 16px; }
+.day[data-today='true'] .day-none { color: var(--status-neutral); opacity: 0.75; }
+.visit-chip {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 6px 8px;
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--brand-accent);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: background 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms;
+}
+.visit-chip:hover { background: var(--paper-raised); border-color: var(--hairline); border-left-color: var(--brand-accent); }
+.chip-time { font-size: 11px; line-height: 14px; color: var(--secondary-text); font-variant-numeric: tabular-nums; }
+.chip-pet { font-size: 12px; line-height: 16px; font-weight: 600; }
+.chip-purpose { font-size: 11px; line-height: 14px; color: var(--secondary-text); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.day-log { margin-top: auto; display: flex; align-items: center; gap: 6px; }
+.log-track { flex: 1; height: 3px; border-radius: 2px; background: var(--hairline); overflow: hidden; }
+.log-fill { display: block; height: 100%; border-radius: 2px; background: var(--brand-accent); opacity: 0.4; }
+.day[data-today='true'] .log-fill { opacity: 1; }
+.log-text { font-size: 11px; line-height: 14px; color: var(--secondary-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.log-none { font-size: 11px; line-height: 14px; color: var(--secondary-text); }
+
+/* ------------------------------------------------------------------ lane */
+.lane-card { padding-bottom: 12px; }
+.lane-body { padding: 4px 16px 0; }
+.lane-svg { width: 100%; height: auto; display: block; }
+.lane-caption { padding: 4px 16px 0; font-size: 12px; line-height: 16px; color: var(--secondary-text); }
+.legend-row { display: flex; align-items: center; gap: 12px; }
+.legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; line-height: 14px; color: var(--secondary-text); white-space: nowrap; }
+.legend-mark { width: 9px; height: 9px; border-radius: 999px; flex: 0 0 auto; }
+.mark-visit { border: 1.5px solid var(--brand-accent); background: var(--surface); }
+.mark-overdue { background: var(--status-overdue); }
+.mark-soon { background: var(--status-due-soon); }
+.mark-in { border: 1.5px solid var(--status-up-to-date); background: var(--surface); }
+
+/* --------------------------------------------------------------- bottom */
+.row-bottom { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; align-items: stretch; }
+.attention { display: flex; flex-direction: column; min-width: 0; }
+.att-groups { padding: 6px 10px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; justify-content: center; }
+.group-label { display: flex; align-items: center; gap: 6px; padding: 6px 8px 2px; font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.group-label .status-dot { width: 6px; height: 6px; }
+.att-row { min-height: 34px; padding: 0 8px; }
+.att-name { font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+.att-name .sep { color: var(--secondary-text); font-weight: 400; }
+.att-due { margin-left: 8px; font-size: 12px; line-height: 16px; color: var(--secondary-text); font-variant-numeric: tabular-nums; }
+.att-phrase { margin-left: auto; font-size: 12px; line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.att-trail { width: 56px; display: inline-flex; justify-content: flex-end; font-size: 12px; color: var(--secondary-text); flex: 0 0 auto; }
+.att-trail .icon { margin-left: 2px; }
+
+.today-card { display: flex; flex-direction: column; min-width: 0; }
+.quicklog-row { display: flex; align-items: center; gap: 6px; padding: 8px 16px 2px; flex-wrap: wrap; }
+.q-select, .q-chip { height: 28px; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface); font-size: 12px; line-height: 16px; color: var(--ink); }
+.q-select { font-size: 12px; }
+.q-select:hover, .q-chip:hover { background: var(--paper-raised); }
+.log-list { padding: 6px 10px 10px; display: flex; flex-direction: column; }
+.log-row { min-height: 38px; padding: 0 8px; }
+.log-row .time { width: 40px; flex: 0 0 auto; font-size: 12px; color: var(--secondary-text); font-variant-numeric: tabular-nums; }
+.log-row .who { width: 58px; flex: 0 0 auto; font-size: 12px; font-weight: 600; }
+.log-row .what { font-size: 12px; color: var(--secondary-text); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------------------------------------------------------------- empty */
+.empty-callout { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.empty-callout .empty-icon { width: 36px; height: 36px; }
+.empty-callout p { font-size: 13px; line-height: 18px; color: var(--secondary-text); max-width: 720px; }
+.empty-callout p strong { color: var(--ink); font-weight: 600; }
+.empty-callout .btn-primary { margin-left: auto; }
+.empty-icon { flex: 0 0 auto; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--brand-accent); }
+.empty-note { font-size: 13px; color: var(--secondary-text); padding: 10px 16px; }
+
+@media (max-width: 1279px) {
+  .status-line { gap: 10px; }
+}
+@media (max-width: 1199px) {
+  .opener { min-height: 0; }
+  .week-head-right .card-link { display: none; }
+  .day { min-height: 144px; padding: 8px; }
+  .day-date { font-size: 19px; line-height: 22px; }
+  .chip-purpose { -webkit-line-clamp: 2; }
+  .row-bottom { grid-template-columns: 1fr; }
+  .today-card { display: none; }
+}
+</style>
+</head>
+<body>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Pets">
+      <div class="sidebar-brand">
+        <a class="brand-link" href="#" aria-label="PetLog — Home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="wordmark" role="img" aria-label="PetLog"><span class="wordmark-pet">Pet</span><span class="wordmark-log">Log</span></span>
+        </a>
+        <button class="icon-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+      </div>
+      <div class="sidebar-body">
+        <div class="sidebar-head">
+          <p class="t-overline">Pets</p>
+          <a class="sidebar-all" href="#">All pets</a>
+        </div>
+        <nav aria-label="Pets">
+          <ul class="pet-list when-populated">
+        <li>
+          <a class="pet-row" href="#" aria-label="Bella — 1 overdue">
+            <span class="pet-avatar tint-dog">
+              <svg class="icon species" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+              <span class="initial">B</span>
+            </span>
+            <span class="pet-copy">
+              <span class="pet-name">Bella</span>
+              <span class="pet-status"><span class="status-dot dot-overdue" aria-hidden="true"></span><span>1 overdue</span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-row" href="#" aria-label="Coco — 1 due soon">
+            <span class="pet-avatar tint-dog">
+              <svg class="icon species" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+              <span class="initial">C</span>
+            </span>
+            <span class="pet-copy">
+              <span class="pet-name">Coco</span>
+              <span class="pet-status"><span class="status-dot dot-due-soon" aria-hidden="true"></span><span>1 due soon</span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-row" href="#" aria-label="Juniper — Up to date">
+            <span class="pet-avatar tint-rabbit">
+              <svg class="icon species" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/></svg>
+              <span class="initial">J</span>
+            </span>
+            <span class="pet-copy">
+              <span class="pet-name">Juniper</span>
+              <span class="pet-status"><span class="status-dot dot-up-to-date" aria-hidden="true"></span><span>Up to date</span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-row" href="#" aria-label="Miso — 1 due soon">
+            <span class="pet-avatar tint-cat">
+              <svg class="icon species" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg>
+              <span class="initial">M</span>
+            </span>
+            <span class="pet-copy">
+              <span class="pet-name">Miso</span>
+              <span class="pet-status"><span class="status-dot dot-due-soon" aria-hidden="true"></span><span>1 due soon</span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-row" href="#" aria-label="Nala — 1 overdue">
+            <span class="pet-avatar tint-cat">
+              <svg class="icon species" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg>
+              <span class="initial">N</span>
+            </span>
+            <span class="pet-copy">
+              <span class="pet-name">Nala</span>
+              <span class="pet-status"><span class="status-dot dot-overdue" aria-hidden="true"></span><span>1 overdue</span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pet-row" href="#" aria-label="Pepper — 1 due soon">
+            <span class="pet-avatar tint-rabbit">
+              <svg class="icon species" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/></svg>
+              <span class="initial">P</span>
+            </span>
+            <span class="pet-copy">
+              <span class="pet-name">Pepper</span>
+              <span class="pet-status"><span class="status-dot dot-due-soon" aria-hidden="true"></span><span>1 due soon</span></span>
+            </span>
+          </a>
+        </li>
+          </ul>
+          <p class="sidebar-empty when-empty">No pets yet.</p>
+        </nav>
+        <button class="add-pet" type="button"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Add pet</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div class="header-inner">
+          <nav class="sections" aria-label="Sections">
+          <a class="nav-item" href="#" aria-current="page"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Home</span></a>
+          <a class="nav-item" href="#"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg><span>Appointments</span></a>
+          <a class="nav-item" href="#"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg><span>Vaccinations</span><span class="nav-badge" aria-label="5 doses need attention" title="2 overdue · 3 due soon">5</span></a>
+          <a class="nav-item" href="#"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v7"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M3.62 18.8A2.25 2.25 0 1 1 7 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a1 1 0 0 1-1.507 0z"/></svg><span>Health Records</span></a>
+          <a class="nav-item" href="#"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg><span>Journal</span></a>
+          </nav>
+          <div class="header-actions">
+            <button class="search" type="button" aria-label="Search and commands"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>Search</span></button>
+            <button class="theme-toggle" type="button" aria-label="Theme: light"><svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+            <a class="avatar-btn" href="#" aria-label="Profile — Daniel Ludwig">D</a>
+          </div>
+        </div>
+      </header>
+      <div class="app-scroll">
+        <div class="content">
+          <h1 class="sr-only">Home</h1>
+          <div class="page ">
+
+
+<div class="page-scenario when-populated">
+  
+  <div class="opener">
+    <div class="opener-left">
+      <p class="opener-date">Wednesday 2 December 2026</p>
+      <p class="greeting">Good evening, Daniel</p>
+      <p class="opener-sub">6 pets · 2 bookings this week · 13 entries logged</p>
+    </div>
+    <div class="status-line">
+      <a href="#"><span class="status-dot dot-overdue" aria-hidden="true"></span><strong>2</strong> pets overdue</a>
+      <span class="status-sep" aria-hidden="true"></span>
+      <a href="#"><span class="status-dot dot-due-soon" aria-hidden="true"></span><strong>3</strong> due soon</a>
+      <span class="status-sep" aria-hidden="true"></span>
+      <a href="#"><span class="status-dot dot-up-to-date" aria-hidden="true"></span><strong>2</strong> visits this week</a>
+    </div>
+  </div>
+  <section class="card week-card" aria-labelledby="week-heading">
+      <div class="week-head">
+        <div class="week-head-left">
+          <h2 class="t-overline" id="week-heading">This week</h2>
+          <span class="week-range">Mon 30 Nov – Sun 6 Dec</span>
+          <span class="count">13 logged</span>
+        </div>
+        <div class="week-head-right">
+          <span class="carry"><span class="status-dot dot-overdue" aria-hidden="true"></span>2 overdue carry over</span>
+          <a class="card-link" href="#">Appointments <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="week-grid">
+        <article class="day" data-day="mon">
+        <div class="day-head"><span class="day-name">Mon</span><span class="day-date">30</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-track" aria-hidden="true"><span class="log-fill" style="width:57%"></span></span><span class="log-text">4 logged</span></div>
+      </article>
+        <article class="day" data-day="tue">
+        <div class="day-head"><span class="day-name">Tue</span><span class="day-date">1</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-track" aria-hidden="true"><span class="log-fill" style="width:29%"></span></span><span class="log-text">2 logged</span></div>
+      </article>
+        <article class="day" data-day="wed" data-today="true" aria-current="date">
+        <div class="day-head"><span class="day-name">Wed</span><span class="day-date">2</span></div>
+        <div class="day-events"><span class="day-none">No visits booked</span></div>
+        <div class="day-log"><span class="log-track" aria-hidden="true"><span class="log-fill" style="width:100%"></span></span><span class="log-text">7 logged</span></div>
+      </article>
+        <article class="day" data-day="thu">
+        <div class="day-head"><span class="day-name">Thu</span><span class="day-date">3</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-track" aria-hidden="true"></span><span class="log-none">—</span></div>
+      </article>
+        <article class="day" data-day="fri">
+        <div class="day-head"><span class="day-name">Fri</span><span class="day-date">4</span></div>
+        <div class="day-events"><a class="visit-chip" href="#">
+        <span class="chip-time">09:30</span>
+        <span class="chip-pet">Bella</span>
+        <span class="chip-purpose">Annual wellness check</span>
+      </a></div>
+        <div class="day-log"><span class="log-track" aria-hidden="true"></span><span class="log-none">—</span></div>
+      </article>
+        <article class="day" data-day="sat">
+        <div class="day-head"><span class="day-name">Sat</span><span class="day-date">5</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-track" aria-hidden="true"></span><span class="log-none">—</span></div>
+      </article>
+        <article class="day" data-day="sun">
+        <div class="day-head"><span class="day-name">Sun</span><span class="day-date">6</span></div>
+        <div class="day-events"><a class="visit-chip" href="#">
+        <span class="chip-time">14:15</span>
+        <span class="chip-pet">Miso</span>
+        <span class="chip-purpose">FeLV booster review</span>
+      </a></div>
+        <div class="day-log"><span class="log-track" aria-hidden="true"></span><span class="log-none">—</span></div>
+      </article>
+      </div>
+    </section>
+  <section class="card lane-card" aria-labelledby="lane-heading">
+      <div class="card-head">
+        <div class="card-head-left">
+          <h2 class="t-overline" id="lane-heading">Ahead</h2>
+          <span class="count">18 Nov – 6 Jan · 7 weeks</span>
+        </div>
+        <div class="legend-row" aria-label="Legend">
+          <span class="legend-item"><span class="legend-mark mark-visit"></span>Visit</span>
+          <span class="legend-item"><span class="legend-mark mark-overdue"></span>Overdue</span>
+          <span class="legend-item"><span class="legend-mark mark-soon"></span>Due soon</span>
+          <span class="legend-item"><span class="legend-mark mark-in"></span>In date</span>
+        </div>
+      </div>
+      <div class="lane-body">
+        <svg class="chart lane-svg wide-only" viewBox="0 0 1120 132" role="img" aria-labelledby="lane-title-wide">
+  <title id="lane-title-wide">Visits and doses between 18 November and 6 January</title>
+  <desc>Visits: Bella 4 December, Miso 6 December, Coco 9 December, Nala 13 December, Pepper 18 December, household 23 December. Doses: Nala FVRCP and Bella rabies are overdue; Miso FeLV, Coco rabies and Pepper RHDV2 are due soon; Juniper RHDV2 is due 6 January.</desc>
+  <rect x="66" y="16" width="298.3" height="86" fill="var(--status-overdue)" fill-opacity="0.025"/>
+  <line class="grid" x1="66" y1="40" x2="1110" y2="40"/>
+  <line class="grid" x1="66" y1="84" x2="1110" y2="84"/>
+  <line class="baseline" x1="66" y1="106" x2="1110" y2="106"/>
+  <text x="0" y="44">Visits</text><text x="0" y="88">Doses</text>
+  <line class="grid" x1="66" y1="106" x2="66" y2="110"/>
+  <text x="66" y="121" text-anchor="start">18 Nov</text>
+  <line class="grid" x1="215.1" y1="106" x2="215.1" y2="110"/>
+  <text x="215.1" y="121" text-anchor="middle">25 Nov</text>
+  <line class="grid" x1="364.3" y1="106" x2="364.3" y2="110"/>
+  <text x="364.3" y="121" text-anchor="middle">2 Dec</text>
+  <line class="grid" x1="513.4" y1="106" x2="513.4" y2="110"/>
+  <text x="513.4" y="121" text-anchor="middle">9 Dec</text>
+  <line class="grid" x1="662.6" y1="106" x2="662.6" y2="110"/>
+  <text x="662.6" y="121" text-anchor="middle">16 Dec</text>
+  <line class="grid" x1="811.7" y1="106" x2="811.7" y2="110"/>
+  <text x="811.7" y="121" text-anchor="middle">23 Dec</text>
+  <line class="grid" x1="960.9" y1="106" x2="960.9" y2="110"/>
+  <text x="960.9" y="121" text-anchor="middle">30 Dec</text>
+  <line class="grid" x1="1110" y1="106" x2="1110" y2="110"/>
+  <text x="1110" y="121" text-anchor="end">6 Jan</text>
+  <line x1="364.3" y1="14" x2="364.3" y2="106" stroke="var(--brand-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <text x="359.3" y="12" text-anchor="end" style="fill: var(--brand-accent); font-weight: 600">Today</text>
+  <text x="151.2" y="100" style="fill: var(--status-overdue); font-weight: 600">2 overdue</text>
+  <circle cx="406.9" cy="40" r="9" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="406.9" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:9px">B</text>
+  <text x="406.9" y="24" text-anchor="middle" class="value">Bella</text>
+  <circle cx="449.5" cy="40" r="9" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="449.5" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:9px">M</text>
+  <text x="449.5" y="24" text-anchor="middle" class="value">Miso</text>
+  <circle cx="513.4" cy="40" r="9" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="513.4" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:9px">C</text>
+  <text x="513.4" y="24" text-anchor="middle" class="value">Coco</text>
+  <circle cx="598.7" cy="40" r="9" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="598.7" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:9px">N</text>
+  <text x="598.7" y="24" text-anchor="middle" class="value">Nala</text>
+  <circle cx="705.2" cy="40" r="9" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="705.2" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:9px">P</text>
+  <text x="705.2" y="24" text-anchor="middle" class="value">Pepper</text>
+  <circle cx="811.7" cy="40" r="9" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="811.7" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:9px">H</text>
+  <text x="811.7" y="24" text-anchor="middle" class="value">Household</text>
+  <circle cx="108.6" cy="84" r="7" fill="var(--status-overdue)" stroke="var(--status-overdue)" stroke-width="1.5"/>
+  <text x="108.6" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:8px; font-weight: 600;">N</text>
+  <text x="108.6" y="70" text-anchor="middle">Nala · FVRCP</text>
+  <circle cx="257.8" cy="84" r="7" fill="var(--status-overdue)" stroke="var(--status-overdue)" stroke-width="1.5"/>
+  <text x="257.8" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:8px; font-weight: 600;">B</text>
+  <text x="257.8" y="70" text-anchor="middle">Bella · Rabies</text>
+  <circle cx="577.3" cy="84" r="7" fill="var(--status-due-soon)" stroke="var(--status-due-soon)" stroke-width="1.5"/>
+  <text x="577.3" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:8px; font-weight: 600;">M</text>
+  <text x="577.3" y="70" text-anchor="middle">Miso · FeLV</text>
+  <circle cx="747.8" cy="84" r="7" fill="var(--status-due-soon)" stroke="var(--status-due-soon)" stroke-width="1.5"/>
+  <text x="747.8" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:8px; font-weight: 600;">C</text>
+  <text x="747.8" y="70" text-anchor="middle">Coco · Rabies</text>
+  <circle cx="896.9" cy="84" r="7" fill="var(--status-due-soon)" stroke="var(--status-due-soon)" stroke-width="1.5"/>
+  <text x="896.9" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:8px; font-weight: 600;">P</text>
+  <text x="896.9" y="70" text-anchor="middle">Pepper · RHDV2</text>
+  <circle cx="1110" cy="84" r="7" fill="var(--surface)" stroke="var(--status-up-to-date)" stroke-width="1.5"/>
+  <text x="1110" y="87" text-anchor="middle" style="fill: var(--status-up-to-date); font-size:8px; font-weight: 600;">J</text>
+  <text x="1118" y="70" text-anchor="end">Juniper · RHDV2</text>
+</svg>
+        <svg class="chart lane-svg narrow-only" viewBox="0 0 704 124" role="img" aria-labelledby="lane-title-narrow">
+  <title id="lane-title-narrow">Visits and doses between 18 November and 6 January</title>
+  <desc>Visits: Bella 4 December, Miso 6 December, Coco 9 December, Nala 13 December, Pepper 18 December, household 23 December. Doses: Nala FVRCP and Bella rabies are overdue; Miso FeLV, Coco rabies and Pepper RHDV2 are due soon; Juniper RHDV2 is due 6 January.</desc>
+  <rect x="54" y="16" width="183.4" height="84" fill="var(--status-overdue)" fill-opacity="0.025"/>
+  <line class="grid" x1="54" y1="40" x2="696" y2="40"/>
+  <line class="grid" x1="54" y1="84" x2="696" y2="84"/>
+  <line class="baseline" x1="54" y1="104" x2="696" y2="104"/>
+  <text x="0" y="44">Visits</text><text x="0" y="88">Doses</text>
+  <line class="grid" x1="54" y1="104" x2="54" y2="108"/>
+  <text x="54" y="119" text-anchor="start">18 Nov</text>
+  <line class="grid" x1="237.4" y1="104" x2="237.4" y2="108"/>
+  <text x="237.4" y="119" text-anchor="middle">2 Dec</text>
+  <line class="grid" x1="420.9" y1="104" x2="420.9" y2="108"/>
+  <text x="420.9" y="119" text-anchor="middle">16 Dec</text>
+  <line class="grid" x1="604.3" y1="104" x2="604.3" y2="108"/>
+  <text x="604.3" y="119" text-anchor="middle">30 Dec</text>
+  <line class="grid" x1="696" y1="104" x2="696" y2="108"/>
+  <text x="696" y="119" text-anchor="end">6 Jan</text>
+  <line x1="237.4" y1="14" x2="237.4" y2="104" stroke="var(--brand-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <text x="232.4" y="12" text-anchor="end" style="fill: var(--brand-accent); font-weight: 600">Today</text>
+  <text x="106.4" y="98" style="fill: var(--status-overdue); font-weight: 600">2 overdue</text>
+  <circle cx="263.6" cy="40" r="8" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="263.6" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:8px">B</text>
+  <circle cx="289.8" cy="40" r="8" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="289.8" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:8px">M</text>
+  <circle cx="329.1" cy="40" r="8" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="329.1" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:8px">C</text>
+  <circle cx="381.6" cy="40" r="8" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="381.6" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:8px">N</text>
+  <circle cx="447.1" cy="40" r="8" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="447.1" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:8px">P</text>
+  <circle cx="512.6" cy="40" r="8" fill="var(--surface)" stroke="var(--brand-accent)" stroke-width="1.5"/>
+  <text x="512.6" y="43.5" text-anchor="middle" style="fill: var(--brand-accent); font-weight: 600; font-size:8px">H</text>
+  <circle cx="80.2" cy="84" r="6.5" fill="var(--status-overdue)" stroke="var(--status-overdue)" stroke-width="1.5"/>
+  <text x="80.2" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:7px; font-weight: 600;">N</text>
+  <circle cx="171.9" cy="84" r="6.5" fill="var(--status-overdue)" stroke="var(--status-overdue)" stroke-width="1.5"/>
+  <text x="171.9" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:7px; font-weight: 600;">B</text>
+  <circle cx="368.4" cy="84" r="6.5" fill="var(--status-due-soon)" stroke="var(--status-due-soon)" stroke-width="1.5"/>
+  <text x="368.4" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:7px; font-weight: 600;">M</text>
+  <circle cx="473.3" cy="84" r="6.5" fill="var(--status-due-soon)" stroke="var(--status-due-soon)" stroke-width="1.5"/>
+  <text x="473.3" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:7px; font-weight: 600;">C</text>
+  <circle cx="565" cy="84" r="6.5" fill="var(--status-due-soon)" stroke="var(--status-due-soon)" stroke-width="1.5"/>
+  <text x="565" y="87" text-anchor="middle" style="fill: var(--status-on); font-size:7px; font-weight: 600;">P</text>
+  <circle cx="696" cy="84" r="6.5" fill="var(--surface)" stroke="var(--status-up-to-date)" stroke-width="1.5"/>
+  <text x="696" y="87" text-anchor="middle" style="fill: var(--status-up-to-date); font-size:7px; font-weight: 600;">J</text>
+</svg>
+      </div>
+      <p class="lane-caption">2 doses overdue · 3 due soon · 6 visits before 24 December.</p>
+    </section>
+  <div class="row-bottom">
+    <section class="card attention" aria-labelledby="attention-heading">
+      <div class="card-head">
+        <div class="card-head-left"><h2 class="t-overline" id="attention-heading">Needs attention</h2><span class="count">5 doses</span></div>
+        <a class="card-link" href="#">View all <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <div class="att-groups">
+        <p class="group-label status-overdue"><span class="status-dot dot-overdue" aria-hidden="true"></span>Overdue · 2</p>
+        <ul>
+          <li><a class="row-link att-row" href="#">
+            <span class="status-dot dot-overdue" aria-hidden="true"></span>
+            <span class="att-name">Nala <span class="sep">·</span> FVRCP</span>
+            <span class="att-due">20 Nov</span>
+            <span class="att-phrase status-overdue">12 days overdue</span>
+            <span class="att-trail">Review <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a></li>
+          <li><a class="row-link att-row" href="#">
+            <span class="status-dot dot-overdue" aria-hidden="true"></span>
+            <span class="att-name">Bella <span class="sep">·</span> Rabies</span>
+            <span class="att-due">27 Nov</span>
+            <span class="att-phrase status-overdue">5 days overdue</span>
+            <span class="att-trail">Review <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a></li>
+        </ul>
+        <p class="group-label status-due-soon"><span class="status-dot dot-due-soon" aria-hidden="true"></span>Due soon · 3</p>
+        <ul>
+          <li><a class="row-link att-row" href="#">
+            <span class="status-dot dot-due-soon" aria-hidden="true"></span>
+            <span class="att-name">Miso <span class="sep">·</span> FeLV</span>
+            <span class="att-due">12 Dec</span>
+            <span class="att-phrase status-due-soon">due in 10 days</span>
+            <span class="att-trail">Review <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a></li>
+          <li><a class="row-link att-row" href="#">
+            <span class="status-dot dot-due-soon" aria-hidden="true"></span>
+            <span class="att-name">Coco <span class="sep">·</span> Rabies</span>
+            <span class="att-due">20 Dec</span>
+            <span class="att-phrase status-due-soon">due in 18 days</span>
+            <span class="att-trail">Review <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a></li>
+          <li><a class="row-link att-row" href="#">
+            <span class="status-dot dot-due-soon" aria-hidden="true"></span>
+            <span class="att-name">Pepper <span class="sep">·</span> RHDV2</span>
+            <span class="att-due">27 Dec</span>
+            <span class="att-phrase status-due-soon">due in 25 days</span>
+            <span class="att-trail">Review <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="card today-card" aria-labelledby="today-heading">
+      <div class="card-head">
+        <div class="card-head-left"><h2 class="t-overline" id="today-heading">Today's log</h2><span class="count">7 entries</span></div>
+        <a class="card-link" href="#">Journal <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <div class="quicklog-row" aria-label="Quick log">
+        <button class="q-select" type="button">Bella <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="q-chip" type="button">Walk</button>
+        <button class="q-chip" type="button">Fed</button>
+        <button class="q-chip" type="button">Meds</button>
+        <button class="q-chip" type="button">Note</button>
+      </div>
+      <ul class="log-list">
+        <li><a class="row-link log-row" href="#"><span class="time">18:05</span><span class="who">Bella</span><span class="what">Fed · Dinner: chicken and rice</span></a></li>
+        <li><a class="row-link log-row" href="#"><span class="time">08:15</span><span class="who">Nala</span><span class="what">Fed · Senior wet food, half a packet</span></a></li>
+        <li><a class="row-link log-row" href="#"><span class="time">07:45</span><span class="who">Juniper</span><span class="what">Fed · Pellet breakfast and hay</span></a></li>
+        <li><a class="row-link log-row" href="#"><span class="time">07:10</span><span class="who">Bella</span><span class="what">Walk · Morning loop around the block</span></a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="page-scenario when-empty">
+  <div class="opener">
+    <div class="opener-left">
+      <p class="opener-date">Wednesday 2 December 2026</p>
+      <p class="greeting">Good evening, Daniel</p>
+      <p class="opener-sub">No pets yet — the week starts with the first one.</p>
+    </div>
+  </div>
+  <section class="card empty-callout" aria-label="Get started">
+    <span class="empty-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>
+    <p><strong>No pets yet.</strong> Add your first pet to see visits, due dates and the week ahead here.</p>
+    <button class="btn-primary" type="button"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add pet</button>
+  </section>
+  <section class="card week-card" aria-labelledby="week-heading-empty">
+      <div class="week-head">
+        <div class="week-head-left">
+          <h2 class="t-overline" id="week-heading-empty">This week</h2>
+          <span class="week-range">Mon 30 Nov – Sun 6 Dec</span>
+          <span class="count">0 logged</span>
+        </div>
+        <div class="week-head-right">
+          <span class="carry"></span>
+          
+        </div>
+      </div>
+      <div class="week-grid">
+        <article class="day" data-day="mon">
+        <div class="day-head"><span class="day-name">Mon</span><span class="day-date">30</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-none">—</span></div>
+      </article>
+        <article class="day" data-day="tue">
+        <div class="day-head"><span class="day-name">Tue</span><span class="day-date">1</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-none">—</span></div>
+      </article>
+        <article class="day" data-day="wed" data-today="true" aria-current="date">
+        <div class="day-head"><span class="day-name">Wed</span><span class="day-date">2</span></div>
+        <div class="day-events"><span class="day-none">No visits booked</span></div>
+        <div class="day-log"><span class="log-none">—</span></div>
+      </article>
+        <article class="day" data-day="thu">
+        <div class="day-head"><span class="day-name">Thu</span><span class="day-date">3</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-none">—</span></div>
+      </article>
+        <article class="day" data-day="fri">
+        <div class="day-head"><span class="day-name">Fri</span><span class="day-date">4</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-none">—</span></div>
+      </article>
+        <article class="day" data-day="sat">
+        <div class="day-head"><span class="day-name">Sat</span><span class="day-date">5</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-none">—</span></div>
+      </article>
+        <article class="day" data-day="sun">
+        <div class="day-head"><span class="day-name">Sun</span><span class="day-date">6</span></div>
+        <div class="day-events"></div>
+        <div class="day-log"><span class="log-none">—</span></div>
+      </article>
+      </div>
+    </section>
+  <section class="card lane-card" aria-labelledby="lane-heading-empty">
+      <div class="card-head">
+        <div class="card-head-left">
+          <h2 class="t-overline" id="lane-heading-empty">Ahead</h2>
+          <span class="count">18 Nov – 6 Jan · 7 weeks</span>
+        </div>
+        
+      </div>
+      <div class="lane-body">
+        <svg class="chart lane-svg" viewBox="0 0 1120 132" role="img" aria-label="No visits or doses scheduled">
+    <line class="grid" x1="66" y1="42" x2="1110" y2="42"/>
+    <line class="grid" x1="66" y1="88" x2="1110" y2="88"/>
+    <line class="baseline" x1="66" y1="106" x2="1110" y2="106"/>
+    <line x1="364.3" y1="16" x2="364.3" y2="106" stroke="var(--brand-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text x="0" y="44">Visits</text><text x="0" y="88">Doses</text>
+    <text x="359.3" y="12" text-anchor="end" style="fill: var(--brand-accent); font-weight: 600">Today</text>
+    <text x="560" y="62" text-anchor="middle" class="value">No visits or doses scheduled yet</text>
+    <text x="560" y="78" text-anchor="middle">Add a pet and the week ahead fills in here.</text>
+    <line class="grid" x1="66" y1="106" x2="66" y2="110"/><text x="66" y="121" text-anchor="start">18 Nov</text><line class="grid" x1="215.1" y1="106" x2="215.1" y2="110"/><text x="215.1" y="121" text-anchor="middle">25 Nov</text><line class="grid" x1="364.3" y1="106" x2="364.3" y2="110"/><text x="364.3" y="121" text-anchor="middle">2 Dec</text><line class="grid" x1="513.4" y1="106" x2="513.4" y2="110"/><text x="513.4" y="121" text-anchor="middle">9 Dec</text><line class="grid" x1="662.6" y1="106" x2="662.6" y2="110"/><text x="662.6" y="121" text-anchor="middle">16 Dec</text><line class="grid" x1="811.7" y1="106" x2="811.7" y2="110"/><text x="811.7" y="121" text-anchor="middle">23 Dec</text><line class="grid" x1="960.9" y1="106" x2="960.9" y2="110"/><text x="960.9" y="121" text-anchor="middle">30 Dec</text><line class="grid" x1="1110" y1="106" x2="1110" y2="110"/><text x="1110" y="121" text-anchor="end">6 Jan</text>
+  </svg>
+      </div>
+      
+    </section>
+  <section class="card attention" aria-labelledby="attention-heading-empty">
+      <div class="card-head">
+        <div class="card-head-left"><h2 class="t-overline" id="attention-heading-empty">Needs attention</h2><span class="count">0 doses</span></div>
+        <a class="card-link" href="#">View all <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <p class="empty-note">Nothing needs attention. Every tracked booster is in date.</p>
+    </section>
+</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

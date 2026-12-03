@@ -18,8 +18,8 @@ import { EmptyState } from '@/components/app/EmptyState'
 import { HealthRecordDialog } from '@/components/app/HealthRecordDialog'
 import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { ListErrorState, TableSkeleton } from '@/components/app/ListStates'
-import { PageHeading } from '@/components/app/PageHeading'
 import { RecordsTable } from '@/components/app/RecordsTable'
+import { PageToolbar } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -95,10 +95,7 @@ export function RecordsPage({ petId }: RecordsPageProps = {}) {
       data-testid={fixedPetId === null ? 'records-page' : 'pet-section-records'}
       data-pet-section={fixedPetId === null ? undefined : 'records'}
     >
-      <PageHeading
-        section="records"
-        petId={fixedPetId}
-        title="Health Records"
+      <PageToolbar
         actions={
           <Button
             type="button"

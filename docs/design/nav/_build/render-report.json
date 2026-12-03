@@ -1,0 +1,3643 @@
+[
+  {
+    "direction": "01-title-band",
+    "shot": "home-light-1440",
+    "diagnostic": false,
+    "path": "01-title-band/home-light-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 150
+      },
+      "titleBlock": {
+        "left": 327,
+        "right": 477,
+        "width": 150,
+        "height": 45
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "home-dark-1440",
+    "diagnostic": false,
+    "path": "01-title-band/home-dark-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 150
+      },
+      "titleBlock": {
+        "left": 327,
+        "right": 477,
+        "width": 150,
+        "height": 45
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "pet-light-1440",
+    "diagnostic": false,
+    "path": "01-title-band/pet-light-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 213
+      },
+      "titleBlock": {
+        "left": 327,
+        "right": 540,
+        "width": 213,
+        "height": 45
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "pet-dark-1440",
+    "diagnostic": false,
+    "path": "01-title-band/pet-dark-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 213
+      },
+      "titleBlock": {
+        "left": 327,
+        "right": 540,
+        "width": 213,
+        "height": 45
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "home-light-1024-rail",
+    "diagnostic": false,
+    "path": "01-title-band/home-light-1024-rail.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 150
+      },
+      "titleBlock": {
+        "left": 151,
+        "right": 301,
+        "width": 150,
+        "height": 41
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "home-light-1440-hover",
+    "diagnostic": false,
+    "path": "01-title-band/home-light-1440-hover.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 150
+      },
+      "titleBlock": {
+        "left": 327,
+        "right": 477,
+        "width": 150,
+        "height": 45
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "active-appointments-1440",
+    "diagnostic": false,
+    "path": "01-title-band/active-appointments-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 574
+      },
+      "firstHeading": {
+        "text": "Appointments",
+        "width": 152
+      },
+      "titleBlock": {
+        "left": 327,
+        "right": 479,
+        "width": 152,
+        "height": 45
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "active-vaccinations-1440",
+    "diagnostic": false,
+    "path": "01-title-band/active-vaccinations-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Vaccinations",
+        "width": 150
+      },
+      "titleBlock": {
+        "left": 327,
+        "right": 477,
+        "width": 150,
+        "height": 45
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "diag-home-light-1024-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/01-title-band-diag-home-light-1024-expanded.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 890
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 54
+      },
+      "titleBlock": {
+        "left": 319,
+        "right": 373,
+        "width": 54,
+        "height": 26
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "diag-pet-light-1024-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/01-title-band-diag-pet-light-1024-expanded.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 44
+      },
+      "titleBlock": {
+        "left": 319,
+        "right": 363,
+        "width": 44,
+        "height": 26
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "diag-pet-light-1024-rail",
+    "diagnostic": true,
+    "path": "_build/diagnostics/01-title-band-diag-pet-light-1024-rail.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 213
+      },
+      "titleBlock": {
+        "left": 151,
+        "right": 364,
+        "width": 213,
+        "height": 41
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "diag-home-light-1280-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/01-title-band-diag-home-light-1280-expanded.png",
+    "width": 1280,
+    "height": 800,
+    "expectedWidth": 1280,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "documentScrollWidth": 1280,
+      "topbar": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 64
+      },
+      "titleBlock": {
+        "left": 327,
+        "right": 391,
+        "width": 64,
+        "height": 30
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "01-title-band",
+    "shot": "diag-pet-light-1280-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/01-title-band-diag-pet-light-1280-expanded.png",
+    "width": 1280,
+    "height": 800,
+    "expectedWidth": 1280,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "documentScrollWidth": 1280,
+      "topbar": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 76
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 52
+      },
+      "titleBlock": {
+        "left": 327,
+        "right": 379,
+        "width": 52,
+        "height": 30
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "home-light-1440",
+    "diagnostic": false,
+    "path": "02-weight-air/home-light-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 349,
+        "width": 85,
+        "height": 14
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "home-dark-1440",
+    "diagnostic": false,
+    "path": "02-weight-air/home-dark-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 349,
+        "width": 85,
+        "height": 14
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "pet-light-1440",
+    "diagnostic": false,
+    "path": "02-weight-air/pet-light-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 363,
+        "width": 99,
+        "height": 30
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "pet-dark-1440",
+    "diagnostic": false,
+    "path": "02-weight-air/pet-dark-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 363,
+        "width": 99,
+        "height": 30
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "home-light-1024-rail",
+    "diagnostic": false,
+    "path": "02-weight-air/home-light-1024-rail.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 96,
+        "right": 177,
+        "width": 81,
+        "height": 14
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "home-light-1440-hover",
+    "diagnostic": false,
+    "path": "02-weight-air/home-light-1440-hover.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 349,
+        "width": 85,
+        "height": 14
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "active-appointments-1440",
+    "diagnostic": false,
+    "path": "02-weight-air/active-appointments-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 574
+      },
+      "firstHeading": {
+        "text": "Appointments",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 349,
+        "width": 85,
+        "height": 14
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "active-vaccinations-1440",
+    "diagnostic": false,
+    "path": "02-weight-air/active-vaccinations-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Vaccinations",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 349,
+        "width": 85,
+        "height": 14
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "diag-home-light-1024-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/02-weight-air-diag-home-light-1024-expanded.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 890
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 345,
+        "width": 81,
+        "height": 14
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "diag-pet-light-1024-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/02-weight-air-diag-pet-light-1024-expanded.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 363,
+        "width": 99,
+        "height": 30
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "diag-pet-light-1024-rail",
+    "diagnostic": true,
+    "path": "_build/diagnostics/02-weight-air-diag-pet-light-1024-rail.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 96,
+        "right": 195,
+        "width": 99,
+        "height": 30
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "diag-home-light-1280-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/02-weight-air-diag-home-light-1280-expanded.png",
+    "width": 1280,
+    "height": 800,
+    "expectedWidth": 1280,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "documentScrollWidth": 1280,
+      "topbar": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 349,
+        "width": 85,
+        "height": 14
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "02-weight-air",
+    "shot": "diag-pet-light-1280-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/02-weight-air-diag-pet-light-1280-expanded.png",
+    "width": 1280,
+    "height": 800,
+    "expectedWidth": 1280,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "documentScrollWidth": 1280,
+      "topbar": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 64
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 1
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 363,
+        "width": 99,
+        "height": 30
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "home-light-1440",
+    "diagnostic": false,
+    "path": "03-masthead/home-light-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 836
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 81
+      },
+      "titleBlock": {
+        "left": 250,
+        "right": 530,
+        "width": 280,
+        "height": 48
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "home-dark-1440",
+    "diagnostic": false,
+    "path": "03-masthead/home-dark-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 836
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 81
+      },
+      "titleBlock": {
+        "left": 250,
+        "right": 530,
+        "width": 280,
+        "height": 48
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "pet-light-1440",
+    "diagnostic": false,
+    "path": "03-masthead/pet-light-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 558
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 66
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 473,
+        "width": 209,
+        "height": 48
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "pet-dark-1440",
+    "diagnostic": false,
+    "path": "03-masthead/pet-dark-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 558
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 66
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 473,
+        "width": 209,
+        "height": 48
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "home-light-1024-rail",
+    "diagnostic": false,
+    "path": "03-masthead/home-light-1024-rail.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 836
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 70
+      },
+      "titleBlock": {
+        "left": 82,
+        "right": 243,
+        "width": 161,
+        "height": 44
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "home-light-1440-hover",
+    "diagnostic": false,
+    "path": "03-masthead/home-light-1440-hover.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 836
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 81
+      },
+      "titleBlock": {
+        "left": 250,
+        "right": 530,
+        "width": 280,
+        "height": 48
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "diag-home-light-1024-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/03-masthead-diag-home-light-1024-expanded.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 868
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 70
+      },
+      "titleBlock": {
+        "left": 250,
+        "right": 411,
+        "width": 161,
+        "height": 44
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "diag-pet-light-1024-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/03-masthead-diag-pet-light-1024-expanded.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 558
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 57
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 473,
+        "width": 209,
+        "height": 44
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "diag-pet-light-1024-rail",
+    "diagnostic": true,
+    "path": "_build/diagnostics/03-masthead-diag-pet-light-1024-rail.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 558
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 57
+      },
+      "titleBlock": {
+        "left": 96,
+        "right": 305,
+        "width": 209,
+        "height": 44
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "diag-home-light-1280-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/03-masthead-diag-home-light-1280-expanded.png",
+    "width": 1280,
+    "height": 800,
+    "expectedWidth": 1280,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "documentScrollWidth": 1280,
+      "topbar": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 836
+      },
+      "firstHeading": {
+        "text": "Home",
+        "width": 81
+      },
+      "titleBlock": {
+        "left": 250,
+        "right": 530,
+        "width": 280,
+        "height": 48
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "03-masthead",
+    "shot": "diag-pet-light-1280-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/03-masthead-diag-pet-light-1280-expanded.png",
+    "width": 1280,
+    "height": 800,
+    "expectedWidth": 1280,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "documentScrollWidth": 1280,
+      "topbar": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 90
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 558
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 66
+      },
+      "titleBlock": {
+        "left": 264,
+        "right": 473,
+        "width": 209,
+        "height": 48
+      },
+      "scopeBand": null,
+      "scopeLeft": null,
+      "scopeNav": null,
+      "scopeRight": null,
+      "navZonesOverlap": null,
+      "navZonesGap": null,
+      "scopeNavScroll": null,
+      "navLinks": []
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "home-light-1440",
+    "diagnostic": false,
+    "path": "04-scope-band/home-light-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Household",
+        "width": 142
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 533,
+        "width": 269,
+        "height": 45
+      },
+      "scopeNav": {
+        "left": 533,
+        "right": 1147,
+        "width": 614,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 1204,
+        "right": 1416,
+        "width": 212,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 57
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 614,
+        "clientWidth": 614
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 80,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 130,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 145,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 138,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 89,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "home-dark-1440",
+    "diagnostic": false,
+    "path": "04-scope-band/home-dark-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Household",
+        "width": 142
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 533,
+        "width": 269,
+        "height": 45
+      },
+      "scopeNav": {
+        "left": 533,
+        "right": 1147,
+        "width": 614,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 1204,
+        "right": 1416,
+        "width": 212,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 57
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 614,
+        "clientWidth": 614
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "color": "rgb(244, 241, 236)",
+          "width": 80,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(169, 163, 155)",
+          "width": 130,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(169, 163, 155)",
+          "width": 145,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(169, 163, 155)",
+          "width": 138,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(169, 163, 155)",
+          "width": 89,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "pet-light-1440",
+    "diagnostic": false,
+    "path": "04-scope-band/pet-light-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 67
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 532,
+        "width": 268,
+        "height": 45
+      },
+      "scopeNav": {
+        "left": 532,
+        "right": 1148,
+        "width": 615,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 1204,
+        "right": 1416,
+        "width": 212,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 56
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 615,
+        "clientWidth": 615
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 79,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 130,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 147,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 138,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 89,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "pet-dark-1440",
+    "diagnostic": false,
+    "path": "04-scope-band/pet-dark-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 67
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 532,
+        "width": 268,
+        "height": 45
+      },
+      "scopeNav": {
+        "left": 532,
+        "right": 1148,
+        "width": 615,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 1204,
+        "right": 1416,
+        "width": 212,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 56
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 615,
+        "clientWidth": 615
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(169, 163, 155)",
+          "width": 79,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(169, 163, 155)",
+          "width": 130,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "color": "rgb(244, 241, 236)",
+          "width": 147,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(169, 163, 155)",
+          "width": 138,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(169, 163, 155)",
+          "width": 89,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "home-light-1024-rail",
+    "diagnostic": false,
+    "path": "04-scope-band/home-light-1024-rail.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Household",
+        "width": 142
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 96,
+        "right": 326,
+        "width": 230,
+        "height": 41
+      },
+      "scopeNav": {
+        "left": 326,
+        "right": 770,
+        "width": 444,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 858,
+        "right": 1000,
+        "width": 142,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 88
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 444,
+        "clientWidth": 444
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "12.5px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 52,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 100,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 115,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 108,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 61,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "home-light-1440-hover",
+    "diagnostic": false,
+    "path": "04-scope-band/home-light-1440-hover.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Household",
+        "width": 142
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 533,
+        "width": 269,
+        "height": 45
+      },
+      "scopeNav": {
+        "left": 533,
+        "right": 1147,
+        "width": 614,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 1204,
+        "right": 1416,
+        "width": 212,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 57
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 614,
+        "clientWidth": 614
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 80,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(27, 26, 24)",
+          "width": 130,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 145,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 138,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 89,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "active-appointments-1440",
+    "diagnostic": false,
+    "path": "04-scope-band/active-appointments-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 574
+      },
+      "firstHeading": {
+        "text": "Household",
+        "width": 142
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 532,
+        "width": 268,
+        "height": 45
+      },
+      "scopeNav": {
+        "left": 532,
+        "right": 1148,
+        "width": 616,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 1204,
+        "right": 1416,
+        "width": 212,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 56
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 616,
+        "clientWidth": 616
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 79,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 132,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 145,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 138,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 89,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "active-vaccinations-1440",
+    "diagnostic": false,
+    "path": "04-scope-band/active-vaccinations-1440.png",
+    "width": 1440,
+    "height": 900,
+    "expectedWidth": 1440,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentScrollWidth": 1440,
+      "topbar": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Household",
+        "width": 142
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1440,
+        "width": 1200,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 532,
+        "width": 268,
+        "height": 45
+      },
+      "scopeNav": {
+        "left": 532,
+        "right": 1148,
+        "width": 615,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 1204,
+        "right": 1416,
+        "width": 212,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 56
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 615,
+        "clientWidth": 615
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 79,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 130,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 147,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 138,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 89,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "home-light-1024-expanded",
+    "diagnostic": false,
+    "path": "04-scope-band/home-light-1024-expanded.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 890
+      },
+      "firstHeading": {
+        "text": "Household",
+        "width": 98
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 417,
+        "width": 153,
+        "height": 30
+      },
+      "scopeNav": {
+        "left": 417,
+        "right": 847,
+        "width": 430,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 858,
+        "right": 1000,
+        "width": 142,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 11
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 430,
+        "clientWidth": 430
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "12.5px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 50,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 98,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 113,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 106,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 59,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "diag-home-light-1024-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/04-scope-band-diag-home-light-1024-expanded.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 890
+      },
+      "firstHeading": {
+        "text": "Household",
+        "width": 98
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 417,
+        "width": 153,
+        "height": 30
+      },
+      "scopeNav": {
+        "left": 417,
+        "right": 847,
+        "width": 430,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 858,
+        "right": 1000,
+        "width": 142,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 11
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 430,
+        "clientWidth": 430
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "12.5px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 50,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 98,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 113,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 106,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 59,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "diag-pet-light-1024-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/04-scope-band-diag-pet-light-1024-expanded.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 44
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1024,
+        "width": 784,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 417,
+        "width": 153,
+        "height": 30
+      },
+      "scopeNav": {
+        "left": 417,
+        "right": 847,
+        "width": 431,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 858,
+        "right": 1000,
+        "width": 142,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 11
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 431,
+        "clientWidth": 431
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 49,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 98,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "12.5px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 115,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 106,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 59,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "diag-pet-light-1024-rail",
+    "diagnostic": true,
+    "path": "_build/diagnostics/04-scope-band-diag-pet-light-1024-rail.png",
+    "width": 1024,
+    "height": 768,
+    "expectedWidth": 1024,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentScrollWidth": 1024,
+      "topbar": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 67
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 72,
+        "right": 1024,
+        "width": 952,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 96,
+        "right": 326,
+        "width": 230,
+        "height": 41
+      },
+      "scopeNav": {
+        "left": 326,
+        "right": 770,
+        "width": 445,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 858,
+        "right": 1000,
+        "width": 142,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 88
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 445,
+        "clientWidth": 445
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 51,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 100,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "12.5px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 117,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 108,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 61,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "diag-home-light-1280-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/04-scope-band-diag-home-light-1280-expanded.png",
+    "width": 1280,
+    "height": 800,
+    "expectedWidth": 1280,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "home",
+      "dense": "",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "documentScrollWidth": 1280,
+      "topbar": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 858
+      },
+      "firstHeading": {
+        "text": "Household",
+        "width": 142
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 511,
+        "width": 247,
+        "height": 45
+      },
+      "scopeNav": {
+        "left": 511,
+        "right": 1009,
+        "width": 499,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 1044,
+        "right": 1256,
+        "width": 212,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 34
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 499,
+        "clientWidth": 499
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 57,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 107,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 122,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 115,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 66,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "direction": "04-scope-band",
+    "shot": "diag-pet-light-1280-expanded",
+    "diagnostic": true,
+    "path": "_build/diagnostics/04-scope-band-diag-pet-light-1280-expanded.png",
+    "width": 1280,
+    "height": 800,
+    "expectedWidth": 1280,
+    "ok": true,
+    "externalRequests": [],
+    "pageErrors": [],
+    "metrics": {
+      "screen": "pet",
+      "dense": "",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "documentScrollWidth": 1280,
+      "topbar": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 72
+      },
+      "topbarOverflow": 0,
+      "navOverflow": 0,
+      "content": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 560
+      },
+      "firstHeading": {
+        "text": "Bella",
+        "width": 67
+      },
+      "titleBlock": null,
+      "scopeBand": {
+        "left": 240,
+        "right": 1280,
+        "width": 1040,
+        "height": 71
+      },
+      "scopeLeft": {
+        "left": 264,
+        "right": 510,
+        "width": 246,
+        "height": 45
+      },
+      "scopeNav": {
+        "left": 510,
+        "right": 1010,
+        "width": 500,
+        "height": 36
+      },
+      "scopeRight": {
+        "left": 1044,
+        "right": 1256,
+        "width": 212,
+        "height": 36
+      },
+      "navZonesOverlap": 0,
+      "navZonesGap": {
+        "left": 0,
+        "right": 34
+      },
+      "scopeNavScroll": {
+        "scrollWidth": 500,
+        "clientWidth": 500
+      },
+      "navLinks": [
+        {
+          "label": "Home",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 56,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Appointments",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 107,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Vaccinations5",
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "color": "rgb(27, 26, 24)",
+          "width": 124,
+          "current": "page",
+          "visible": true
+        },
+        {
+          "label": "Health Records",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 115,
+          "current": null,
+          "visible": true
+        },
+        {
+          "label": "Journal",
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "color": "rgb(107, 102, 96)",
+          "width": 66,
+          "current": null,
+          "visible": true
+        }
+      ]
+    }
+  }
+]

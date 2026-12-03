@@ -43,12 +43,16 @@ const CommandPalette = lazy(() =>
 )
 
 /**
- * The shell (03 §1): fixed sidebar | content column. The content column is the
- * single scroll container, its header is sticky and opaque. Header and content
- * share one page gutter and run the full width of the main area — nothing is
- * centred or capped — so the rail toggle sits beside the sidebar and the page
- * title lines up with the cards below it. Route children are lazy; only the
+ * The shell (03 §1): fixed sidebar | content column. The 01 Title Band is the
+ * column's real `banner` — it sits **outside** `<main>` so the landmark exists
+ * — and `<main>` is the single scroll container below it. Header and content
+ * share one page gutter and run the full width of the main area; the band's
+ * left pin keeps the nav row at a stable x. Route children are lazy; only the
  * shell is eager (D8).
+ *
+ * The content no longer renders a heading of its own: `PageHeading` is gone, the
+ * band prints the page's only `h1`, and a skip link is the first focusable
+ * control so keyboard users can jump past the band and the pets column.
  *
  * M4 adds three cross-cutting pieces here:
  * - the first-run **mode** (03 §5): no pets + an unnamed/reset household hides
@@ -111,27 +115,48 @@ export function AppShell() {
 
   return (
     <AppProviders>
+      {/*
+       * Skip link (APG): the first focusable element, visible only while
+       * focused. `main` takes `tabIndex={-1}` so the target actually receives
+       * focus, not just a scroll.
+       */}
+      <a
+        href="#main-content"
+        data-testid="skip-link"
+        className="border-border bg-card text-small text-foreground focus-visible:ring-ring fixed top-2 left-2 z-50 -translate-y-24 rounded-[var(--radius)] border px-3 py-2 font-medium transition-transform duration-[var(--dur-fast)] focus:translate-y-0 focus-visible:ring-2 focus-visible:outline-none"
+      >
+        Skip to content
+      </a>
       <div
         className="flex h-svh w-full overflow-hidden"
         data-testid="app-shell"
         data-sidebar-mode={sidebar.mode}
       >
-        <AppSidebar open={sidebar.open} onToggle={sidebar.toggle} showToggle={!sidebar.forced} />
-        <main
-          ref={scrollRef}
-          className="app-scroll relative h-svh min-w-0 flex-1"
-          data-testid="app-scroll"
-        >
-          <AppTopNav />
-          <div
-            data-testid="app-content"
-            className="w-full min-w-0 shrink-0 px-[var(--page-gutter)] pt-6 pb-10 transition-[padding] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)]"
+        <AppSidebar open={sidebar.open} />
+        <div className="flex h-svh min-w-0 flex-1 flex-col">
+          {/* A real `banner`: the header is a sibling of `<main>`, never nested. */}
+          <AppTopNav
+            sidebarOpen={sidebar.open}
+            showSidebarToggle={!sidebar.forced}
+            onToggleSidebar={sidebar.toggle}
+          />
+          <main
+            id="main-content"
+            ref={scrollRef}
+            tabIndex={-1}
+            className="app-scroll relative min-h-0 flex-1 focus-visible:ring-0 focus-visible:outline-none"
+            data-testid="app-scroll"
           >
-            <div key={location.pathname} className="app-page">
-              <Outlet />
+            <div
+              data-testid="app-content"
+              className="w-full min-w-0 shrink-0 px-[var(--page-gutter)] pt-6 pb-10 transition-[padding] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)]"
+            >
+              <div key={location.pathname} className="app-page">
+                <Outlet />
+              </div>
             </div>
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
       <Suspense fallback={null}>
         <Toaster />

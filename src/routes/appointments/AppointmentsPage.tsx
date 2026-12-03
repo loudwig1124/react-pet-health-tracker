@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/app/EmptyState'
 import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
-import { PageHeading } from '@/components/app/PageHeading'
+import { PageToolbar } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -256,10 +256,7 @@ export function AppointmentsPage({ petId }: AppointmentsPageProps = {}) {
       data-testid={fixedPetId === null ? undefined : 'pet-section-appointments'}
       data-pet-section={fixedPetId === null ? undefined : 'appointments'}
     >
-      <PageHeading
-        section="appointments"
-        petId={fixedPetId}
-        title="Appointments"
+      <PageToolbar
         actions={
           <Button type="button" data-testid="appointment-book" onClick={() => setBookingOpen(true)}>
             <CalendarDays aria-hidden="true" />

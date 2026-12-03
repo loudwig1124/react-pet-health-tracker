@@ -169,8 +169,8 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
     expect(document.body.textContent).not.toContain('⌘')
     expect(document.querySelectorAll('kbd')).toHaveLength(0)
     expect(screen.getByTestId('header-search')).toHaveAttribute('aria-label', 'Search and commands')
-    expect(screen.getByTestId('sidebar-toggle').getAttribute('title')).toBe('Collapse sidebar')
-    expect(screen.getByTestId('topnav-home').getAttribute('title')).toBeNull()
+    expect(screen.getByTestId('sidebar-toggle')).toHaveAttribute('aria-label', 'Toggle sidebar')
+    expect(screen.getByTestId('topnav-appointments').getAttribute('title')).toBeNull()
     expect(screen.getByTestId('header-theme-toggle')).toHaveAccessibleName('Theme: system (light)')
     await waitFor(() =>
       expect(screen.getByTestId('header-profile')).toHaveAttribute(
@@ -184,19 +184,22 @@ describe('desktop shell — mouse paths and no keyboard shortcuts', () => {
     renderApp('/pets')
     await waitForShell()
 
-    const headerInner = screen.getByTestId('app-header').firstElementChild as HTMLElement
+    const bandRow = screen.getByTestId('band-row')
     const content = screen.getByTestId('app-content')
 
-    for (const element of [headerInner, content]) {
+    for (const element of [bandRow, content]) {
       expect(element.className).toContain('px-[var(--page-gutter)]')
       expect(element.className).not.toMatch(/\bmx-auto\b/)
       expect(element.className).not.toContain('max-w-')
       expect(element.className).not.toContain('content-max')
     }
-    // The rail toggle lives in the sidebar's brand row; the header starts with
-    // the PetLog wordmark and lines up with the cards below.
-    expect(screen.queryByTestId('sidebar-toggle')).toBeInTheDocument()
-    expect(headerInner.contains(screen.getByTestId('sidebar-toggle'))).toBe(false)
-    expect(headerInner.firstElementChild).toBe(screen.getByTestId('topnav'))
+    // nav 02: the band leads with its bare toggle, then the scope line and the
+    // nav; the header and the content still share the gutter. The one h1 is
+    // sr-only inside the band row.
+    const toggle = screen.getByTestId('sidebar-toggle')
+    expect(bandRow.contains(toggle)).toBe(true)
+    expect(bandRow.firstElementChild).toBe(screen.getByTestId('page-title'))
+    expect(bandRow.contains(screen.getByTestId('topnav'))).toBe(true)
+    expect(screen.getByTestId('app-sidebar').contains(toggle)).toBe(false)
   })
 })

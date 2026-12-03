@@ -1,0 +1,111 @@
+<section class="page page-pet" data-page="pet" aria-labelledby="pet-greeting" hidden>
+  <div class="pet-toolbar">
+    <div class="filters">
+      <button class="select" type="button">
+        <span class="select-label">Status</span>All
+        {{icon:chevron-down}}
+      </button>
+      <button class="select" type="button">
+        <span class="select-label">Vaccine</span>All vaccines
+        {{icon:chevron-down}}
+      </button>
+      <button class="link-btn" type="button">Clear filters</button>
+    </div>
+    <div class="toolbar-right">
+      <span class="toolbar-meta">8 of 8 doses · 1 overdue</span>
+      <button class="btn btn--primary toolbar-add" type="button">{{icon:plus}}Add vaccination</button>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Pet</th>
+          <th scope="col">Vaccine</th>
+          <th scope="col">Given</th>
+          <th scope="col">Next due</th>
+          <th scope="col">Status</th>
+          <th scope="col">Vet</th>
+          <th scope="col"><span class="sr-only">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cell-name">Bella</td>
+          <td>Deworming</td>
+          <td class="cell-num">18 Oct 2026</td>
+          <td class="cell-num">16 Jan 2027</td>
+          <td><span class="chip chip--uptodate">{{icon:circle-check}}Up to date</span></td>
+          <td class="cell-muted">Dr. Ana Cruz</td>
+          <td class="row-actions"><a class="row-action" href="#">Edit</a><a class="row-action" href="#">Add dose</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Bella</td>
+          <td>Deworming</td>
+          <td class="cell-num">05 Jun 2026</td>
+          <td class="cell-num">03 Sep 2026</td>
+          <td><span class="chip chip--superseded">{{icon:history}}Superseded</span></td>
+          <td class="cell-muted">Dr. Ana Cruz</td>
+          <td class="row-actions"><a class="row-action" href="#">Edit</a><a class="row-action" href="#">Add dose</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Bella</td>
+          <td>Leptospirosis</td>
+          <td class="cell-num">16 May 2026</td>
+          <td class="cell-num">16 May 2027</td>
+          <td><span class="chip chip--uptodate">{{icon:circle-check}}Up to date</span></td>
+          <td class="cell-muted">Dr. Marcus Bell</td>
+          <td class="row-actions"><a class="row-action" href="#">Edit</a><a class="row-action" href="#">Add dose</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Bella</td>
+          <td>Bordetella</td>
+          <td class="cell-num">16 May 2026</td>
+          <td class="cell-num">16 May 2027</td>
+          <td><span class="chip chip--uptodate">{{icon:circle-check}}Up to date</span></td>
+          <td class="cell-muted">Dr. Marcus Bell</td>
+          <td class="row-actions"><a class="row-action" href="#">Edit</a><a class="row-action" href="#">Add dose</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Bella</td>
+          <td>DHPP</td>
+          <td class="cell-num">06 May 2026</td>
+          <td class="cell-num">06 May 2027</td>
+          <td><span class="chip chip--uptodate">{{icon:circle-check}}Up to date</span></td>
+          <td class="cell-muted">Dr. Marcus Bell</td>
+          <td class="row-actions"><a class="row-action" href="#">Edit</a><a class="row-action" href="#">Add dose</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Bella</td>
+          <td>Rabies</td>
+          <td class="cell-num">27 Nov 2025</td>
+          <td class="cell-num">27 Nov 2026</td>
+          <td><span class="chip chip--overdue">{{icon:circle-alert}}Overdue</span></td>
+          <td class="cell-muted">Dr. Marcus Bell</td>
+          <td class="row-actions"><a class="row-action" href="#">Edit</a><a class="row-action" href="#">Add dose</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Bella</td>
+          <td>DHPP</td>
+          <td class="cell-num">02 Dec 2024</td>
+          <td class="cell-num">27 Nov 2025</td>
+          <td><span class="chip chip--superseded">{{icon:history}}Superseded</span></td>
+          <td class="cell-muted">Dr. Ana Cruz</td>
+          <td class="row-actions"><a class="row-action" href="#">Edit</a><a class="row-action" href="#">Add dose</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Bella</td>
+          <td>Rabies</td>
+          <td class="cell-num">02 Nov 2024</td>
+          <td class="cell-num">28 Oct 2025</td>
+          <td><span class="chip chip--superseded">{{icon:history}}Superseded</span></td>
+          <td class="cell-muted">Dr. Ana Cruz</td>
+          <td class="row-actions"><a class="row-action" href="#">Edit</a><a class="row-action" href="#">Add dose</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="table-foot">Doses superseded by a newer dose stay in the history.</p>
+</section>

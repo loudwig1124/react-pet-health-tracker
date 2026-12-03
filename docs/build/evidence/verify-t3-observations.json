@@ -1,0 +1,67 @@
+{
+  "1024": {
+    "viewport": 1024,
+    "h1": "Bella",
+    "navLabels": [
+      "Home",
+      "Appointments",
+      "Health Records",
+      "Journal"
+    ],
+    "overlineText": "Vaccinations",
+    "overlineDisplay": "none",
+    "overlineRect": {
+      "width": 0,
+      "height": 0
+    },
+    "headerText": "Bella Home Appointments Health Records Journal D",
+    "sectionPrintedInBand": false
+  },
+  "1280": {
+    "viewport": 1280,
+    "h1": "Bella",
+    "navLabels": [
+      "Home",
+      "Appointments",
+      "Health Records",
+      "Journal"
+    ],
+    "overlineText": "Vaccinations",
+    "overlineDisplay": "none",
+    "overlineRect": {
+      "width": 0,
+      "height": 0
+    },
+    "headerText": "Bella Home Appointments Health Records Journal D",
+    "sectionPrintedInBand": false
+  },
+  "1440": {
+    "viewport": 1440,
+    "h1": "Bella",
+    "navLabels": [
+      "Home",
+      "Appointments",
+      "Health Records",
+      "Journal"
+    ],
+    "overlineText": "Vaccinations",
+    "overlineDisplay": "block",
+    "overlineRect": {
+      "width": 150,
+      "height": 14
+    },
+    "headerText": "VACCINATIONS Bella Home Appointments Health Records Journal Search D",
+    "sectionPrintedInBand": false
+  },
+  "900-home": {
+    "viewport": 900,
+    "overlineDisplay": "block",
+    "overlineColour": "rgb(107, 102, 96)",
+    "overlineRect": {
+      "x": 132,
+      "y": 17.5,
+      "width": 149.625,
+      "height": 14
+    }
+  }
+}

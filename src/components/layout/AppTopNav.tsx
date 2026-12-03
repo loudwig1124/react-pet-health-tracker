@@ -1,13 +1,5 @@
-import {
-  CalendarDays,
-  FileHeart,
-  LayoutDashboard,
-  NotebookPen,
-  Search,
-  Syringe,
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
-import { lazy, Suspense } from 'react'
+import { PanelLeft, Search } from 'lucide-react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Link, useLocation } from 'react-router'
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -16,12 +8,14 @@ import { ProgressiveBlur } from '@/components/ui/magicui/progressive-blur'
 import { Skeleton } from '@/components/ui/skeleton'
 import { openCommandPalette } from '@/lib/desktop/events'
 import { useOwnerIdentity } from '@/lib/hooks/useOwnerIdentity'
+import { usePetSummaries } from '@/lib/hooks/usePetSummaries'
 import {
+  PETS_PATH,
   PROFILE_PATH,
-  SECTIONS,
+  bandModel,
   currentScope,
-  isSectionActive,
   sectionHref,
+  sectionLabel,
   type SectionKey,
 } from '@/lib/shell'
 import { cn } from '@/lib/utils'
@@ -35,77 +29,170 @@ const NavAttentionBadge = lazy(() =>
   import('./NavAttentionBadge').then((module) => ({ default: module.NavAttentionBadge })),
 )
 
-const NAV_ICONS: Record<SectionKey, LucideIcon> = {
-  home: LayoutDashboard,
-  appointments: CalendarDays,
-  vaccinations: Syringe,
-  records: FileHeart,
-  journal: NotebookPen,
-}
-
 function ownerInitial(name: string): string {
   const first = name.trim().charAt(0)
   return first === '' ? 'P' : first.toUpperCase()
 }
 
+export interface AppTopNavProps {
+  /** `aria-expanded` for the one sidebar toggle the app has. */
+  sidebarOpen: boolean
+  /** False when the rail is forced (<1024): there is nothing to expand to. */
+  showSidebarToggle: boolean
+  onToggleSidebar: () => void
+}
+
 /**
- * The contextual top nav (07 §3.1): the five sections, the palette trigger, the
- * theme toggle and the owner avatar. The PetLog wordmark lives in the sidebar's
- * brand row (link home); the top nav deliberately has no second logo. Sections
- * come from
- * `SECTIONS` — a data list, not hard-coded markup — and every href is resolved
- * from the current path, so the same item has two scopes:
+ * nav 02 · Weight & Air (owner pivot 2026-12-03, plan 08 §1b): the band has no
+ * visible title and no icons — the section links are the hierarchy.
  *
- *   household:  /appointments          scoped: /pets/:id/appointments
+ *   leading   the bare sidebar toggle, a short 24 px rule, then the scope line
+ *   nav       five text-only links: rest 13/500 muted, current 16/700 ink with a
+ *             6 px accent dot and extra inline air; hover is ink only, no fill
+ *   trailing  search, theme and the owner avatar (unchanged)
  *
- * Home always targets `/` (decision 1). `aria-current="page"` plus the accent
- * pill/bottom bar make the active section visible and announceable.
+ * The page's one `h1` is still here, sr-only: `page-title` keeps its id and the
+ * old per-route strings (Home / Bella / Journal / …) for the existing text
+ * assertions, but nothing visible prints a section title. `aria-current="page"`
+ * sits on the current link, which is unique on every section route.
  */
-export function AppTopNav() {
+export function AppTopNav({ sidebarOpen, showSidebarToggle, onToggleSidebar }: AppTopNavProps) {
   const { pathname } = useLocation()
+  const pets = usePetSummaries()
+  const band = bandModel(pathname, pets)
   const scope = currentScope(pathname)
   const owner = useOwnerIdentity()
+  // Option C (plan §1d): the first slot is scope-relative — Home at household
+  // level, Overview inside a pet — with no second meaning. Current marking is
+  // truthful: the section where there is one, otherwise the first slot only on
+  // `/` and on the pet's own home.
+  const petHome = scope.petId !== null && scope.section === null
+  const navCurrent: SectionKey | null =
+    scope.section !== null ? scope.section : petHome ? 'home' : null
+  const firstSlot =
+    scope.petId !== null
+      ? { label: 'Overview', href: `${PETS_PATH}/${encodeURIComponent(scope.petId)}` }
+      : { label: 'Home', href: '/' }
+
+  // The band owns the one h1, so it also owns the document title.
+  useEffect(() => {
+    document.title = band.documentTitle
+  }, [band.documentTitle])
 
   return (
     <header
       data-testid="app-header"
-      className="border-border bg-background sticky top-0 z-30 flex h-[var(--header-height)] w-full shrink-0 items-center border-b transition-[height] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)]"
+      className="border-border bg-background relative z-30 flex h-[var(--header-height)] w-full shrink-0 items-center border-b transition-[height] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)]"
     >
-      <div className="relative flex h-full w-full min-w-0 items-center gap-3 px-[var(--page-gutter)] transition-[padding] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)]">
+      <div
+        data-testid="band-row"
+        className="flex h-full w-full min-w-0 items-center gap-1 px-[var(--page-gutter)] transition-[padding] duration-[var(--dur-sidebar)] ease-[var(--ease-standard)] xl:gap-3"
+      >
+        {/*
+         * nav 02: the one h1 is visually hidden but still first in DOM order,
+         * so the page announces its identity before the section list. It keeps
+         * `page-title` and its per-route strings.
+         */}
+        <h1 data-testid="page-title" className="sr-only">
+          {band.pet === null ? band.title : <span data-testid="pet-name">{band.pet.name}</span>}
+        </h1>
+
+        {showSidebarToggle ? (
+          <>
+            {/*
+             * The only sidebar toggle (nav 01): a bare icon, separated from the
+             * band's content by a short rule — not a boxed control or a cell.
+             * `aria-expanded` + `aria-controls` describe the column it toggles;
+             * below 1024 the rail is forced, so neither renders.
+             */}
+            <button
+              type="button"
+              data-testid="sidebar-toggle"
+              aria-label="Toggle sidebar"
+              aria-expanded={sidebarOpen}
+              aria-controls="pets-sidebar"
+              onClick={onToggleSidebar}
+              className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex size-[34px] shrink-0 items-center justify-center rounded-[var(--radius)] transition-colors duration-[var(--dur-fast)] focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <PanelLeft aria-hidden="true" className="size-4" />
+            </button>
+            <span
+              data-testid="band-rule"
+              aria-hidden="true"
+              className="bg-border h-6 w-px shrink-0"
+            />
+          </>
+        ) : null}
+
+        {/*
+         * Scope line (plan §1d): `Household · N pets` on household routes; on a
+         * pet path it is a breadcrumb — `Household › Bella` — whose Household
+         * half is a link home (the in-band way out of a pet). The household
+         * overline drops below 1280 as before; the breadcrumb stays at 1024,
+         * degrading to the Household link when the row cannot carry the pet
+         * name (index.css), and only disappears below 1024.
+         */}
+        <p
+          data-testid="page-section"
+          data-breadcrumb={band.breadcrumbPet !== null ? 'true' : undefined}
+          className="app-band-overline text-overline text-muted-foreground max-w-[260px] shrink-0 uppercase"
+        >
+          {band.breadcrumbPet === null ? (
+            band.overline
+          ) : (
+            <span className="app-breadcrumb flex max-w-full min-w-0 items-center gap-1">
+              <Link
+                to="/"
+                aria-label="Household home"
+                className="hover:text-foreground focus-visible:ring-ring shrink-0 rounded-sm hover:underline focus-visible:ring-2 focus-visible:outline-none"
+              >
+                {band.overline}
+              </Link>
+              <span aria-hidden="true" className="app-breadcrumb-separator shrink-0">
+                ›
+              </span>
+              <span className="app-breadcrumb-pet min-w-0 truncate">{band.breadcrumbPet}</span>
+            </span>
+          )}
+        </p>
+
         <nav
           data-testid="topnav"
           aria-label="Sections"
-          // Below xl the sidebar is expanded (240 px) while the viewport is at
-          // its narrowest, so the five labels need the tighter rhythm: without
-          // it the last label ("Journal") is clipped once the attention badge
-          // renders (t5 gate, 1024 x 768 measured 21 px of nav overflow).
-          className="flex min-w-0 flex-1 items-center gap-0 overflow-x-auto xl:gap-0.5"
+          className="flex min-w-0 flex-1 items-center justify-start gap-0 overflow-x-auto min-[1440px]:gap-1 xl:gap-0.5"
         >
-          {SECTIONS.map((section) => {
-            const Icon = NAV_ICONS[section.key]
-            const active = isSectionActive(section.key, pathname)
+          {band.navSections.map((key) => {
+            const current = key === navCurrent
+            // Option C: the first slot is Home at household level and Overview
+            // inside a pet; the rest are ordinary section links.
+            const isFirst = key === 'home'
+            const href = isFirst ? firstSlot.href : sectionHref(key, band.pet?.id ?? null)
+            const label = isFirst ? firstSlot.label : sectionLabel(key)
             const badgeKind =
-              section.key === 'vaccinations'
+              key === 'vaccinations'
                 ? ('vaccinations' as const)
-                : section.key === 'appointments'
+                : key === 'appointments'
                   ? ('appointments' as const)
                   : null
             return (
               <Link
-                key={section.key}
-                to={sectionHref(section.key, scope.petId)}
-                data-testid={`topnav-${section.key}`}
-                data-active={active}
-                aria-current={active ? 'page' : undefined}
+                key={key}
+                to={href}
+                data-testid={`topnav-${key}`}
+                data-active={current ? 'true' : undefined}
+                aria-current={current ? 'page' : undefined}
                 className={cn(
-                  'app-topnav-item text-small relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2 transition-colors duration-[var(--dur-fast)] xl:px-2.5',
-                  'text-muted-foreground hover:bg-muted hover:text-foreground',
+                  'app-topnav-item relative inline-flex h-9 shrink-0 items-center rounded-md transition-colors duration-[var(--dur-fast)]',
                   'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',
-                  active && 'bg-accent-soft text-accent-foreground font-medium',
+                  current
+                    ? 'text-foreground gap-1.5 px-2.5 text-[15px]/[22px] font-bold xl:px-3 xl:text-[16px]/[24px]'
+                    : 'text-muted-foreground hover:text-foreground gap-1 px-1 text-[12px]/[18px] font-medium xl:px-2 xl:text-small min-[1440px]:px-2.5',
                 )}
               >
-                <Icon aria-hidden="true" className="app-nav-icon hidden size-4 shrink-0 xl:block" />
-                <span className="truncate">{section.label}</span>
+                {current ? (
+                  <span aria-hidden="true" className="bg-primary size-1.5 shrink-0 rounded-full" />
+                ) : null}
+                <span className="truncate">{label}</span>
                 {badgeKind === null ? null : (
                   <span className="ml-0 flex shrink-0 items-center xl:ml-0.5">
                     <Suspense fallback={null}>
@@ -118,7 +205,7 @@ export function AppTopNav() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div data-testid="band-actions" className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             data-testid="header-search"
@@ -128,7 +215,7 @@ export function AppTopNav() {
             className="border-border bg-card hover:bg-muted focus-visible:ring-ring inline-flex h-9 items-center gap-2 rounded-[var(--radius)] border px-2.5 transition-colors duration-[var(--dur-fast)] focus-visible:ring-2 focus-visible:outline-none"
           >
             <Search aria-hidden="true" className="size-4" />
-            <span className="text-small hidden min-[1200px]:inline">Search</span>
+            <span className="text-small hidden min-[1440px]:inline">Search</span>
           </button>
 
           {/* Magic UI AnimatedThemeToggler, controlled by the app theme store. */}

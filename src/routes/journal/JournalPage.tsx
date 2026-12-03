@@ -7,8 +7,8 @@ import { EmptyState } from '@/components/app/EmptyState'
 import { JournalEditor } from '@/components/app/JournalEditor'
 import { JournalEntryRow } from '@/components/app/JournalEntryRow'
 import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
-import { PageHeading } from '@/components/app/PageHeading'
 import { QuickLogBar } from '@/components/app/QuickLogBar'
+import { PageToolbar } from '@/components/layout/PageToolbar'
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -356,10 +356,7 @@ export function JournalPage({ petId }: JournalPageProps = {}) {
       data-pet-section={fixedPetId === null ? undefined : 'journal'}
       className="flex flex-col gap-4"
     >
-      <PageHeading
-        section="journal"
-        petId={fixedPetId}
-        title="Journal"
+      <PageToolbar
         actions={
           <Button type="button" onClick={startCreate} data-testid="journal-add-header">
             <Plus aria-hidden="true" />
@@ -665,12 +662,12 @@ function FilterButton({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={cn(
-        'text-small flex h-8 w-full items-center gap-2 rounded-md px-2 text-left',
+      className={`text-small ${cn(
+        'flex h-8 w-full items-center gap-2 rounded-md px-2 text-left',
         'transition-colors duration-[var(--dur-fast)]',
         'hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
         active ? 'bg-accent-soft text-foreground font-medium' : 'text-muted-foreground',
-      )}
+      )}`}
     >
       {children}
     </button>

@@ -1,0 +1,60 @@
+{
+  "firstFocus": {
+    "testId": "skip-link",
+    "tag": "A",
+    "text": "Skip to content",
+    "visible": true,
+    "box": {
+      "x": 8,
+      "y": -88,
+      "width": 119.984375,
+      "height": 36
+    }
+  },
+  "skipTarget": {
+    "id": "main-content",
+    "testId": "app-scroll"
+  },
+  "toggleCounts": {
+    "900": {
+      "header": 0,
+      "sidebar": 0,
+      "total": 0
+    },
+    "1024": {
+      "header": 1,
+      "sidebar": 0,
+      "total": 1
+    },
+    "1440": {
+      "header": 1,
+      "sidebar": 0,
+      "total": 1
+    }
+  },
+  "selected": {
+    "dataActive": "true",
+    "ariaCurrent": "page",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "fontWeight": "700",
+    "avatarShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(250, 248, 245, 0.055) 0px 0px 0px 0.110428px, oklab(0.512967 0.00339663 0.0107468 / 0.0276069) 0px 0px 0px 0.193248px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "hovered": {
+    "dataActive": "true",
+    "ariaCurrent": "page",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "fontWeight": "700",
+    "avatarShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(250, 248, 245) 0px 0px 0px 2px, oklab(0.512967 0.00339663 0.0107468 / 0.5) 0px 0px 0px 3.5px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "navRest": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none"
+  },
+  "navHovered": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "colour": "rgb(27, 26, 24)"
+  }
+}

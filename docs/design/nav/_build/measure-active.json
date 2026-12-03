@@ -1,0 +1,1188 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "theme": "light",
+  "directions": {
+    "01-title-band": {
+      "states": {
+        "home": {
+          "state": "home",
+          "h1": {
+            "text": "Home",
+            "x": 327,
+            "width": 149.6,
+            "textWidth": 64.2,
+            "srOnly": false,
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "color": "rgb(27, 26, 24)"
+          },
+          "nav": {
+            "x": 496.6,
+            "width": 502.8,
+            "scrollWidth": 503,
+            "clientWidth": 503,
+            "itemCount": 4,
+            "order": [
+              "appointments",
+              "vaccinations",
+              "records",
+              "journal"
+            ],
+            "gaps": [
+              2,
+              2,
+              2
+            ],
+            "row": {
+              "start": 496.6,
+              "end": 999.4,
+              "width": 502.8,
+              "totalItemWidths": 496.8
+            },
+            "links": [
+              {
+                "key": "home",
+                "label": "Home",
+                "x": 0,
+                "right": 0,
+                "width": 0,
+                "hidden": true,
+                "visible": false,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "appointments",
+                "label": "Appointments",
+                "x": 496.6,
+                "right": 625.5,
+                "width": 128.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "vaccinations",
+                "label": "Vaccinations",
+                "x": 627.5,
+                "right": 770.4,
+                "width": 142.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "records",
+                "label": "Health Records",
+                "x": 772.4,
+                "right": 909.3,
+                "width": 136.8,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "journal",
+                "label": "Journal",
+                "x": 911.3,
+                "right": 999.4,
+                "width": 88.2,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              }
+            ]
+          },
+          "visiblePage": "home",
+          "pageTitle": "PetLog — Home · nav concept"
+        },
+        "appointments": {
+          "state": "home",
+          "h1": {
+            "text": "Appointments",
+            "x": 327,
+            "width": 151.8,
+            "textWidth": 151.8,
+            "srOnly": false,
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "color": "rgb(27, 26, 24)"
+          },
+          "nav": {
+            "x": 498.8,
+            "width": 452.3,
+            "scrollWidth": 452,
+            "clientWidth": 452,
+            "itemCount": 4,
+            "order": [
+              "home",
+              "vaccinations",
+              "records",
+              "journal"
+            ],
+            "gaps": [
+              2,
+              2,
+              2
+            ],
+            "row": {
+              "start": 498.8,
+              "end": 951.2,
+              "width": 452.4,
+              "totalItemWidths": 446.4
+            },
+            "links": [
+              {
+                "key": "home",
+                "label": "Home",
+                "x": 498.8,
+                "right": 577.3,
+                "width": 78.5,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "appointments",
+                "label": "Appointments",
+                "x": 0,
+                "right": 0,
+                "width": 0,
+                "hidden": true,
+                "visible": false,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "vaccinations",
+                "label": "Vaccinations",
+                "x": 579.3,
+                "right": 722.2,
+                "width": 142.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "records",
+                "label": "Health Records",
+                "x": 724.2,
+                "right": 861,
+                "width": 136.8,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "journal",
+                "label": "Journal",
+                "x": 863,
+                "right": 951.2,
+                "width": 88.2,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              }
+            ]
+          },
+          "visiblePage": "appointments",
+          "pageTitle": "PetLog — Appointments · nav concept"
+        },
+        "vaccinations": {
+          "state": "home",
+          "h1": {
+            "text": "Vaccinations",
+            "x": 327,
+            "width": 149.6,
+            "textWidth": 137.1,
+            "srOnly": false,
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "color": "rgb(27, 26, 24)"
+          },
+          "nav": {
+            "x": 496.6,
+            "width": 438.4,
+            "scrollWidth": 438,
+            "clientWidth": 438,
+            "itemCount": 4,
+            "order": [
+              "home",
+              "appointments",
+              "records",
+              "journal"
+            ],
+            "gaps": [
+              2,
+              2,
+              2
+            ],
+            "row": {
+              "start": 496.6,
+              "end": 935,
+              "width": 438.4,
+              "totalItemWidths": 432.4
+            },
+            "links": [
+              {
+                "key": "home",
+                "label": "Home",
+                "x": 496.6,
+                "right": 575.1,
+                "width": 78.5,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "appointments",
+                "label": "Appointments",
+                "x": 577.1,
+                "right": 706,
+                "width": 128.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "vaccinations",
+                "label": "Vaccinations",
+                "x": 0,
+                "right": 0,
+                "width": 0,
+                "hidden": true,
+                "visible": false,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "records",
+                "label": "Health Records",
+                "x": 708,
+                "right": 844.8,
+                "width": 136.8,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "journal",
+                "label": "Journal",
+                "x": 846.8,
+                "right": 935,
+                "width": 88.2,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              }
+            ]
+          },
+          "visiblePage": "household-vaccinations",
+          "pageTitle": "PetLog — Vaccinations · nav concept"
+        }
+      },
+      "summary": {
+        "maxShiftNonActive": {
+          "shift": 80.5,
+          "label": "Appointments",
+          "key": "appointments",
+          "from": "home",
+          "to": "vaccinations",
+          "fromX": 496.6,
+          "toX": 577.1,
+          "fromWidth": 128.9,
+          "toWidth": 128.9
+        },
+        "maxShiftAnyVisibleLink": {
+          "shift": 80.5,
+          "label": "Appointments",
+          "key": "appointments",
+          "from": "home",
+          "to": "vaccinations",
+          "fromX": 496.6,
+          "toX": 577.1,
+          "fromWidth": 128.9,
+          "toWidth": 128.9
+        },
+        "maxWidthChangeNonActive": {
+          "shift": 0,
+          "label": "Journal",
+          "key": "journal",
+          "from": "appointments",
+          "to": "vaccinations",
+          "fromWidth": 88.2,
+          "toWidth": 88.2
+        },
+        "navWidths": [
+          502.8,
+          452.3,
+          438.4
+        ],
+        "navWidthChange": 64.4,
+        "rowWidths": [
+          502.8,
+          452.4,
+          438.4
+        ],
+        "rowWidthChange": 64.4,
+        "h1Widths": [
+          149.6,
+          151.8,
+          149.6
+        ],
+        "h1WidthChange": 2.2,
+        "h1TextWidths": [
+          64.2,
+          151.8,
+          137.1
+        ],
+        "h1TextWidthChange": 87.6,
+        "h1Xs": [
+          327,
+          327,
+          327
+        ],
+        "h1XChange": 0,
+        "orderChanges": 3,
+        "itemCounts": [
+          4
+        ]
+      }
+    },
+    "02-weight-air": {
+      "states": {
+        "home": {
+          "state": "home",
+          "h1": {
+            "text": "Home",
+            "x": 239,
+            "width": 1,
+            "textWidth": 77.7,
+            "srOnly": true,
+            "fontSize": "28px",
+            "fontWeight": "700",
+            "color": "rgb(27, 26, 24)"
+          },
+          "nav": {
+            "x": 377.6,
+            "width": 910.4,
+            "scrollWidth": 910,
+            "clientWidth": 910,
+            "itemCount": 5,
+            "order": [
+              "home",
+              "appointments",
+              "vaccinations",
+              "records",
+              "journal"
+            ],
+            "gaps": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "row": {
+              "start": 377.6,
+              "end": 869.2,
+              "width": 491.6,
+              "totalItemWidths": 483.6
+            },
+            "links": [
+              {
+                "key": "home",
+                "label": "Home",
+                "x": 377.6,
+                "right": 459.4,
+                "width": 81.8,
+                "hidden": false,
+                "visible": true,
+                "active": true,
+                "fontSize": "16px",
+                "fontWeight": "700",
+                "color": "rgb(27, 26, 24)"
+              },
+              {
+                "key": "appointments",
+                "label": "Appointments",
+                "x": 461.4,
+                "right": 566.3,
+                "width": 104.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "vaccinations",
+                "label": "Vaccinations",
+                "x": 568.3,
+                "right": 688.2,
+                "width": 119.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "records",
+                "label": "Health Records",
+                "x": 690.2,
+                "right": 803,
+                "width": 112.8,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "journal",
+                "label": "Journal",
+                "x": 805,
+                "right": 869.2,
+                "width": 64.2,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              }
+            ]
+          },
+          "visiblePage": "home",
+          "pageTitle": "PetLog — Home · nav concept"
+        },
+        "appointments": {
+          "state": "home",
+          "h1": {
+            "text": "Appointments",
+            "x": 239,
+            "width": 1,
+            "textWidth": 186.3,
+            "srOnly": true,
+            "fontSize": "28px",
+            "fontWeight": "700",
+            "color": "rgb(27, 26, 24)"
+          },
+          "nav": {
+            "x": 377.6,
+            "width": 910.4,
+            "scrollWidth": 910,
+            "clientWidth": 910,
+            "itemCount": 5,
+            "order": [
+              "home",
+              "appointments",
+              "vaccinations",
+              "records",
+              "journal"
+            ],
+            "gaps": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "row": {
+              "start": 377.6,
+              "end": 881.1,
+              "width": 503.5,
+              "totalItemWidths": 495.5
+            },
+            "links": [
+              {
+                "key": "home",
+                "label": "Home",
+                "x": 377.6,
+                "right": 432.1,
+                "width": 54.5,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "appointments",
+                "label": "Appointments",
+                "x": 434.1,
+                "right": 578.2,
+                "width": 144.1,
+                "hidden": false,
+                "visible": true,
+                "active": true,
+                "fontSize": "16px",
+                "fontWeight": "700",
+                "color": "rgb(27, 26, 24)"
+              },
+              {
+                "key": "vaccinations",
+                "label": "Vaccinations",
+                "x": 580.2,
+                "right": 700.1,
+                "width": 119.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "records",
+                "label": "Health Records",
+                "x": 702.1,
+                "right": 814.9,
+                "width": 112.8,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "journal",
+                "label": "Journal",
+                "x": 816.9,
+                "right": 881.1,
+                "width": 64.2,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              }
+            ]
+          },
+          "visiblePage": "appointments",
+          "pageTitle": "PetLog — Appointments · nav concept"
+        },
+        "vaccinations": {
+          "state": "home",
+          "h1": {
+            "text": "Vaccinations",
+            "x": 239,
+            "width": 1,
+            "textWidth": 169,
+            "srOnly": true,
+            "fontSize": "28px",
+            "fontWeight": "700",
+            "color": "rgb(27, 26, 24)"
+          },
+          "nav": {
+            "x": 377.6,
+            "width": 910.4,
+            "scrollWidth": 910,
+            "clientWidth": 910,
+            "itemCount": 5,
+            "order": [
+              "home",
+              "appointments",
+              "vaccinations",
+              "records",
+              "journal"
+            ],
+            "gaps": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "row": {
+              "start": 377.6,
+              "end": 878.5,
+              "width": 500.9,
+              "totalItemWidths": 492.9
+            },
+            "links": [
+              {
+                "key": "home",
+                "label": "Home",
+                "x": 377.6,
+                "right": 432.1,
+                "width": 54.5,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "appointments",
+                "label": "Appointments",
+                "x": 434.1,
+                "right": 539,
+                "width": 104.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "vaccinations",
+                "label": "Vaccinations",
+                "x": 541,
+                "right": 697.5,
+                "width": 156.5,
+                "hidden": false,
+                "visible": true,
+                "active": true,
+                "fontSize": "16px",
+                "fontWeight": "700",
+                "color": "rgb(27, 26, 24)"
+              },
+              {
+                "key": "records",
+                "label": "Health Records",
+                "x": 699.5,
+                "right": 812.3,
+                "width": 112.8,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "journal",
+                "label": "Journal",
+                "x": 814.3,
+                "right": 878.5,
+                "width": 64.2,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              }
+            ]
+          },
+          "visiblePage": "household-vaccinations",
+          "pageTitle": "PetLog — Vaccinations · nav concept"
+        }
+      },
+      "summary": {
+        "maxShiftNonActive": {
+          "shift": 27.3,
+          "label": "Appointments",
+          "key": "appointments",
+          "from": "home",
+          "to": "vaccinations",
+          "fromX": 461.4,
+          "toX": 434.1,
+          "fromWidth": 104.9,
+          "toWidth": 104.9
+        },
+        "maxShiftAnyVisibleLink": {
+          "shift": 39.2,
+          "label": "Vaccinations",
+          "key": "vaccinations",
+          "from": "appointments",
+          "to": "vaccinations",
+          "fromX": 580.2,
+          "toX": 541,
+          "fromWidth": 119.9,
+          "toWidth": 156.5
+        },
+        "maxWidthChangeNonActive": {
+          "shift": 0,
+          "label": "Journal",
+          "key": "journal",
+          "from": "appointments",
+          "to": "vaccinations",
+          "fromWidth": 64.2,
+          "toWidth": 64.2
+        },
+        "navWidths": [
+          910.4,
+          910.4,
+          910.4
+        ],
+        "navWidthChange": 0,
+        "rowWidths": [
+          491.6,
+          503.5,
+          500.9
+        ],
+        "rowWidthChange": 11.9,
+        "h1Widths": [
+          1,
+          1,
+          1
+        ],
+        "h1WidthChange": 0,
+        "h1TextWidths": [
+          77.7,
+          186.3,
+          169
+        ],
+        "h1TextWidthChange": 108.6,
+        "h1Xs": [
+          239,
+          239,
+          239
+        ],
+        "h1XChange": 0,
+        "orderChanges": 1,
+        "itemCounts": [
+          5
+        ]
+      }
+    },
+    "04-scope-band": {
+      "states": {
+        "home": {
+          "state": "home",
+          "h1": {
+            "text": "Household",
+            "x": 304,
+            "width": 141.8,
+            "textWidth": 116.1,
+            "srOnly": false,
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "color": "rgb(27, 26, 24)"
+          },
+          "nav": {
+            "x": 533,
+            "width": 614,
+            "scrollWidth": 614,
+            "clientWidth": 614,
+            "itemCount": 5,
+            "order": [
+              "home",
+              "appointments",
+              "vaccinations",
+              "records",
+              "journal"
+            ],
+            "gaps": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "row": {
+              "start": 533,
+              "end": 1147,
+              "width": 614,
+              "totalItemWidths": 582
+            },
+            "links": [
+              {
+                "key": "home",
+                "label": "Home",
+                "x": 533,
+                "right": 613.2,
+                "width": 80.2,
+                "hidden": false,
+                "visible": true,
+                "active": true,
+                "fontSize": "13px",
+                "fontWeight": "600",
+                "color": "rgb(27, 26, 24)"
+              },
+              {
+                "key": "appointments",
+                "label": "Appointments",
+                "x": 621.2,
+                "right": 751.1,
+                "width": 129.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "vaccinations",
+                "label": "Vaccinations",
+                "x": 759.1,
+                "right": 904,
+                "width": 144.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "records",
+                "label": "Health Records",
+                "x": 912,
+                "right": 1049.8,
+                "width": 137.8,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "journal",
+                "label": "Journal",
+                "x": 1057.8,
+                "right": 1147,
+                "width": 89.2,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              }
+            ]
+          },
+          "visiblePage": "home",
+          "pageTitle": "PetLog — Household · nav concept"
+        },
+        "appointments": {
+          "state": "home",
+          "h1": {
+            "text": "Household",
+            "x": 304,
+            "width": 141.8,
+            "textWidth": 116.1,
+            "srOnly": false,
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "color": "rgb(27, 26, 24)"
+          },
+          "nav": {
+            "x": 532.2,
+            "width": 615.5,
+            "scrollWidth": 616,
+            "clientWidth": 616,
+            "itemCount": 5,
+            "order": [
+              "home",
+              "appointments",
+              "vaccinations",
+              "records",
+              "journal"
+            ],
+            "gaps": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "row": {
+              "start": 532.2,
+              "end": 1147.8,
+              "width": 615.6,
+              "totalItemWidths": 583.6
+            },
+            "links": [
+              {
+                "key": "home",
+                "label": "Home",
+                "x": 532.2,
+                "right": 611.7,
+                "width": 79.5,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "appointments",
+                "label": "Appointments",
+                "x": 619.7,
+                "right": 751.9,
+                "width": 132.2,
+                "hidden": false,
+                "visible": true,
+                "active": true,
+                "fontSize": "13px",
+                "fontWeight": "600",
+                "color": "rgb(27, 26, 24)"
+              },
+              {
+                "key": "vaccinations",
+                "label": "Vaccinations",
+                "x": 759.9,
+                "right": 904.8,
+                "width": 144.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "records",
+                "label": "Health Records",
+                "x": 912.8,
+                "right": 1050.6,
+                "width": 137.8,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "journal",
+                "label": "Journal",
+                "x": 1058.6,
+                "right": 1147.8,
+                "width": 89.2,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              }
+            ]
+          },
+          "visiblePage": "appointments",
+          "pageTitle": "PetLog — Household · nav concept"
+        },
+        "vaccinations": {
+          "state": "home",
+          "h1": {
+            "text": "Household",
+            "x": 304,
+            "width": 141.8,
+            "textWidth": 116.1,
+            "srOnly": false,
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "color": "rgb(27, 26, 24)"
+          },
+          "nav": {
+            "x": 532.4,
+            "width": 615.3,
+            "scrollWidth": 615,
+            "clientWidth": 615,
+            "itemCount": 5,
+            "order": [
+              "home",
+              "appointments",
+              "vaccinations",
+              "records",
+              "journal"
+            ],
+            "gaps": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "row": {
+              "start": 532.4,
+              "end": 1147.6,
+              "width": 615.2,
+              "totalItemWidths": 583.3
+            },
+            "links": [
+              {
+                "key": "home",
+                "label": "Home",
+                "x": 532.4,
+                "right": 611.8,
+                "width": 79.5,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "appointments",
+                "label": "Appointments",
+                "x": 619.8,
+                "right": 749.8,
+                "width": 129.9,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "vaccinations",
+                "label": "Vaccinations",
+                "x": 757.8,
+                "right": 904.6,
+                "width": 146.9,
+                "hidden": false,
+                "visible": true,
+                "active": true,
+                "fontSize": "13px",
+                "fontWeight": "600",
+                "color": "rgb(27, 26, 24)"
+              },
+              {
+                "key": "records",
+                "label": "Health Records",
+                "x": 912.6,
+                "right": 1050.5,
+                "width": 137.8,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              },
+              {
+                "key": "journal",
+                "label": "Journal",
+                "x": 1058.5,
+                "right": 1147.6,
+                "width": 89.2,
+                "hidden": false,
+                "visible": true,
+                "active": false,
+                "fontSize": "13px",
+                "fontWeight": "500",
+                "color": "rgb(107, 102, 96)"
+              }
+            ]
+          },
+          "visiblePage": "household-vaccinations",
+          "pageTitle": "PetLog — Household · nav concept"
+        }
+      },
+      "summary": {
+        "maxShiftNonActive": {
+          "shift": 1.4,
+          "label": "Appointments",
+          "key": "appointments",
+          "from": "home",
+          "to": "vaccinations",
+          "fromX": 621.2,
+          "toX": 619.8,
+          "fromWidth": 129.9,
+          "toWidth": 129.9
+        },
+        "maxShiftAnyVisibleLink": {
+          "shift": 2.1,
+          "label": "Vaccinations",
+          "key": "vaccinations",
+          "from": "appointments",
+          "to": "vaccinations",
+          "fromX": 759.9,
+          "toX": 757.8,
+          "fromWidth": 144.9,
+          "toWidth": 146.9
+        },
+        "maxWidthChangeNonActive": {
+          "shift": 0,
+          "label": "Journal",
+          "key": "journal",
+          "from": "appointments",
+          "to": "vaccinations",
+          "fromWidth": 89.2,
+          "toWidth": 89.2
+        },
+        "navWidths": [
+          614,
+          615.5,
+          615.3
+        ],
+        "navWidthChange": 1.5,
+        "rowWidths": [
+          614,
+          615.6,
+          615.2
+        ],
+        "rowWidthChange": 1.6,
+        "h1Widths": [
+          141.8,
+          141.8,
+          141.8
+        ],
+        "h1WidthChange": 0,
+        "h1TextWidths": [
+          116.1,
+          116.1,
+          116.1
+        ],
+        "h1TextWidthChange": 0,
+        "h1Xs": [
+          304,
+          304,
+          304
+        ],
+        "h1XChange": 0,
+        "orderChanges": 1,
+        "itemCounts": [
+          5
+        ]
+      }
+    }
+  }
+}

@@ -6,11 +6,8 @@ import { Button } from '@/components/ui/button'
 export function Component() {
   return (
     <div data-testid="not-found" className="mx-auto max-w-xl py-16 text-center">
-      <p className="text-overline text-muted-foreground">404</p>
-      <h1 className="text-title mt-2" data-testid="page-title">
-        Page not found
-      </h1>
-      <p className="text-body text-muted-foreground mt-3">
+      {/* The band prints "404" (overline) and "Page not found" (page-title). */}
+      <p className="text-body text-muted-foreground">
         That address is not part of PetLog. Use the top nav or head back to Home.
       </p>
       <div className="mt-6 flex justify-center">

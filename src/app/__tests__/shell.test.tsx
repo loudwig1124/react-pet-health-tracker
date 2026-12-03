@@ -56,10 +56,18 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
     seeded = await seedPets()
   })
 
-  it('renders the five sections, the pets sidebar and the profile avatar', async () => {
+  it('renders the sr-only Home h1 and all five sections in the band', async () => {
     renderApp('/')
     await waitForShell()
 
+    // nav 02: no visible title, so every section stays in the row and the
+    // current one carries the mark; the h1 is sr-only and keeps `page-title`.
+    const title = screen.getByTestId('page-title')
+    expect(title).toHaveTextContent('Home')
+    expect(title.tagName).toBe('H1')
+    expect(title.className).toContain('sr-only')
+    expect(title).not.toHaveAttribute('aria-current')
+    expect(screen.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
     for (const key of ['home', 'appointments', 'vaccinations', 'records', 'journal']) {
       expect(screen.getByTestId(`topnav-${key}`)).toBeInTheDocument()
     }
@@ -79,42 +87,106 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
     expect(screen.queryByTestId('sidebar-pets-empty')).not.toBeInTheDocument()
   })
 
-  it('marks Home current on the household home and updates document.title', async () => {
+  it('puts the single h1, the only toggle and a skip link outside <main>', async () => {
     renderApp('/')
     await waitForShell()
 
+    const header = screen.getByTestId('app-header')
+    const title = screen.getByTestId('page-title')
+    expect(header.contains(title)).toBe(true)
+    expect(title.tagName).toBe('H1')
+    // nav 02: the h1 is sr-only and the current marker is the nav link.
+    expect(title.className).toContain('sr-only')
+    expect(title).not.toHaveAttribute('aria-current')
     expect(screen.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByTestId('topnav-appointments')).not.toHaveAttribute('aria-current')
+    // A real banner landmark: the header is no longer nested in the scroller.
+    expect(header.closest('main')).toBeNull()
+
+    // The band owns the one sidebar toggle; the brand row does not.
+    const toggle = screen.getByTestId('sidebar-toggle')
+    expect(header.contains(toggle)).toBe(true)
+    expect(screen.getByTestId('app-sidebar').contains(toggle)).toBe(false)
+    expect(toggle).toHaveAttribute('aria-label', 'Toggle sidebar')
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+
+    // The skip link is the first focusable control and reaches the content.
+    const skip = screen.getByTestId('skip-link')
+    expect(skip).toHaveAttribute('href', '#main-content')
+    expect(screen.getByTestId('app-scroll')).toHaveAttribute('id', 'main-content')
+    expect(screen.getByTestId('app-scroll').tagName).toBe('MAIN')
+  })
+
+  it('updates document.title from the band', async () => {
+    renderApp('/')
+    await waitForShell()
+
+    expect(screen.getByTestId('page-section')).toHaveTextContent('Household')
     await waitFor(() => expect(document.title).toBe('Home · PetLog'))
   })
 
-  it('keeps the pet scope across sections and Home clears it (decisions A/1)', async () => {
+  it('keeps the pet scope across sections: Overview is the first slot, the breadcrumb leaves', async () => {
     const router = renderApp(`/pets/${seeded.bella.id}`)
     await waitForShell()
-    expect(screen.getByTestId('page-title')).toHaveTextContent('Bella')
+    // The band paints before the pet read lands; the title follows the live row.
+    await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Bella'))
+    // Option C (plan §1d): the first slot is the scope's home — Overview inside
+    // a pet, current on the pet's own home. No caret, no "Back to …" name.
+    expect(screen.getByTestId('page-title')).not.toHaveAttribute('aria-current')
+    expect(screen.getByTestId('topnav-home')).toHaveTextContent('Overview')
+    expect(screen.getByTestId('topnav-home')).toHaveAttribute('href', `/pets/${seeded.bella.id}`)
     expect(screen.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByTestId('topnav-home')).not.toHaveAttribute('aria-label')
+    expect(screen.getByTestId('topnav-home')).not.toHaveAttribute('title')
+    expect(screen.getByTestId('topnav-home').querySelector('svg')).toBeNull()
+    // The overline is the breadcrumb: Household (a link home) › Bella.
+    await waitFor(() => expect(screen.getByTestId('page-section')).toHaveTextContent('Household'))
+    expect(screen.getByTestId('page-section')).toHaveTextContent('Bella')
+    expect(screen.getByTestId('page-section').querySelector('a')).toHaveAttribute(
+      'aria-label',
+      'Household home',
+    )
 
     fireEvent.click(screen.getByTestId('topnav-journal'))
     await waitFor(() =>
       expect(router.state.location.pathname).toBe(`/pets/${seeded.bella.id}/journal`),
     )
+    // All five sections stay; the section carries the marker and Overview is at
+    // rest; the h1 is the pet and the breadcrumb does not repeat the section.
+    expect(screen.getByTestId('page-title')).toHaveTextContent('Bella')
+    expect(screen.getByTestId('page-title')).not.toHaveAttribute('aria-current')
     expect(screen.getByTestId('topnav-journal')).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByTestId('topnav-journal')).toHaveAttribute('data-active', 'true')
+    expect(screen.getByTestId('page-section')).toHaveTextContent('Household')
+    expect(screen.getByTestId('page-section')).toHaveTextContent('Bella')
     expect(screen.getByTestId('pet-section-journal')).toBeInTheDocument()
+    expect(screen.getByTestId('topnav-home')).toHaveTextContent('Overview')
+    expect(screen.getByTestId('topnav-home')).toHaveAttribute('href', `/pets/${seeded.bella.id}`)
+    expect(screen.getByTestId('topnav-home')).not.toHaveAttribute('aria-current')
+    expect(screen.getByTestId('topnav-home')).not.toHaveAttribute('aria-label')
 
-    fireEvent.click(screen.getByTestId('topnav-home'))
+    // The brand mark is the way home.
+    fireEvent.click(screen.getByTestId('sidebar-brand'))
     await waitFor(() => expect(router.state.location.pathname).toBe('/'))
     expect(screen.getByTestId('page-title')).toHaveTextContent('Home')
+    expect(screen.getByTestId('topnav-home')).toHaveTextContent('Home')
+    expect(screen.getByTestId('topnav-home')).toHaveAttribute('href', '/')
     expect(screen.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByTestId('topnav-home')).not.toHaveAttribute('aria-label')
+    expect(screen.getByTestId('topnav-home')).not.toHaveAttribute('title')
+    expect(screen.getByTestId('topnav-home').querySelector('svg')).toBeNull()
+    await waitFor(() => expect(document.title).toBe('Home · PetLog'))
   })
 
-  it('opens household sections when no pet is selected', async () => {
+  it('opens household sections when no pet is selected; the section marks the nav', async () => {
     const router = renderApp('/')
     await waitForShell()
 
     fireEvent.click(screen.getByTestId('topnav-vaccinations'))
     await waitFor(() => expect(router.state.location.pathname).toBe('/vaccinations'))
-    expect(screen.getByTestId('topnav-vaccinations')).toHaveAttribute('aria-current', 'page')
     await waitFor(() => expect(screen.getByTestId('page-title')).toHaveTextContent('Vaccinations'))
+    expect(screen.getByTestId('topnav-vaccinations')).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByTestId('page-title')).not.toHaveAttribute('aria-current')
+    expect(screen.getByTestId('page-section')).toHaveTextContent('Household')
   })
 
   it('returns the active pet to its overview but keeps the section for another pet (decision 2)', async () => {
@@ -228,7 +300,7 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
       window.dispatchEvent(new Event('resize'))
     })
     await waitFor(() => expect(sidebar).toHaveAttribute('data-state', 'collapsed'))
-    // Below 1024 the rail is forced, so the expand trigger must not be offered.
+    // Below 1024 the rail is forced, so the toggle must not be offered anywhere.
     expect(screen.queryByTestId('sidebar-toggle')).not.toBeInTheDocument()
     // The top nav stays usable and the pets become 40 px avatar tiles.
     expect(screen.getByTestId('topnav-journal')).toBeInTheDocument()
@@ -246,13 +318,17 @@ describe('AppShell — pets sidebar + contextual top nav (07 §3)', () => {
     await waitFor(() => expect(sidebar).toHaveAttribute('data-state', 'expanded'))
   })
 
-  it('toggles the rail from the sidebar brand row', async () => {
+  it('toggles the rail from the band, the only place the control exists', async () => {
     renderApp('/')
     await waitForShell()
     const sidebar = screen.getByTestId('app-sidebar')
+    const toggle = screen.getByTestId('sidebar-toggle')
+    expect(screen.getByTestId('app-header').contains(toggle)).toBe(true)
+    expect(sidebar.contains(toggle)).toBe(false)
 
-    fireEvent.click(screen.getByTestId('sidebar-toggle'))
+    fireEvent.click(toggle)
     await waitFor(() => expect(sidebar).toHaveAttribute('data-state', 'collapsed'))
+    expect(screen.getByTestId('sidebar-toggle')).toHaveAttribute('aria-expanded', 'false')
     fireEvent.click(screen.getByTestId('sidebar-toggle'))
     await waitFor(() => expect(sidebar).toHaveAttribute('data-state', 'expanded'))
   })

@@ -18,10 +18,12 @@ test.beforeEach(async ({ page }) => {
  */
 import { expect, test } from './support/fixtures'
 
+// The 01 Title Band is one 76 px row at every width (it lines up with the
+// sidebar brand row), so only the sidebar mode changes across the breakpoints.
 const SIZES = [
-  { width: 1440, height: 900, sidebar: 'expanded', header: 64 },
-  { width: 1024, height: 768, sidebar: 'expanded', header: 64 },
-  { width: 900, height: 800, sidebar: 'collapsed', header: 56 },
+  { width: 1440, height: 900, sidebar: 'expanded', header: 76 },
+  { width: 1024, height: 768, sidebar: 'expanded', header: 76 },
+  { width: 900, height: 800, sidebar: 'collapsed', header: 76 },
 ] as const
 
 test('dashboard: 1440 → 1024 → 900 keeps the rail, avatar footer and no overflow', async ({

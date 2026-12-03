@@ -2,11 +2,13 @@
 
 | | |
 | --- | --- |
-| Status | Draft for team review — planning only, no code |
+| Status | Draft for team review — **shipped 2026-12-03**; parity/rules record retained, with delivered-state corrections below. |
 | Owner | parity-planner (task t2) |
 | Feeds | 01 stack, 03 information architecture, 04 component system, 05 desktop features |
 | Sources read | `Pet Health Tracker/README.md`, `AGENTS.md`, `db/schema.sql`, `docs/reviews/SUMMARY.md`, `lib/domain/**`, `lib/data/**`, `lib/app/**`, `lib/features/**` |
 | Owns in this doc | feature parity, verbatim rules, entity schema, persistence recommendation |
+
+> **Shipped-state update (2026-12-03, nav 02).** The delivered build is **PetLog** with the **nav 02 · Weight & Air** band ([02 design notes](../design/nav/02-weight-air/NOTES.md), [plan 08](./08-shell-implementation.md)): one **76 px** row with **no visible page title and no icons** in the section nav. Leading: the bare **sidebar toggle** (34 px, `aria-expanded` + `aria-controls="pets-sidebar"`, absent below 1024) and a 1×24 hairline rule, then the **scope line** — `Household · N pets` on household routes; on a pet path a **breadcrumb** `Household › Bella` (the `Household` half is a link home; full at ≥1280, degraded to the plain `Household` link at 1024, hidden below 1024). The nav is **five text links on every route**; the **first slot is scope-relative** — `Home` at household level, `Overview` inside a pet — and the current item is **16/700 ink + a 6 px accent dot** (15/700 at 1024), siblings 13/500 muted (12/500 at 1024); hover is ink only, and **no state paints a fill, underline, 2 px rule or caret**. The right cluster is **Search / theme / avatar only**; Search is a 36 px icon (label ≥1440). The page's one `h1` is **visually hidden** (`page-title`, first in DOM, old strings). Pet pages put the descriptor in the **About card** (Species/Breed). Also shipped: pets-only sidebar (280/248/72; brand row; 52 px rows; status right-aligned tabular; Add pet under the last row; selection 700 + 2 px accent avatar ring, no fill); **path-scoped sections** (no `?pet=`; legacy links redirect); full-width content (one 24/16 px gutter); **tri-state theme** + pre-paint script; **owner address on Dexie v2**; **R5 amended** (clinical notes correctable); four Magic UI effects (Progressive Blur, Number Ticker, Animated List, Dot Pattern); Home KPI strip with overline labels + a **7-bucket solid forecast** (every positive bar solid; the zero month keeps the approved dashed placeholder; heavy-month annotation) + 10-week logging rhythm; vaccinations table with **one Manage action per row** (Edit this dose / Add a dose). Final gate: **513 Vitest · 89/89 Playwright (Chromium) · 184.6 kB first load (200) · 16.6 kB CSS (35)** — [`ACCEPTANCE` v2](../build/ACCEPTANCE.md), [`GATE-t5`](../build/GATE-t5.md), [`GATE-t10`](../build/GATE-t10.md), [`GATE-t12`](../build/GATE-t12.md), [`verify-t3`](../build/evidence/verify-t3-report.md), [`verify-t21`](../build/evidence/verify-t21-report.md).
 
 ## 0. Fixed decisions that change parity
 
@@ -28,24 +30,26 @@ Routes below follow 03's authoritative tree; component names are proposals for d
 
 | Flutter surface | React route / component | Notes |
 | --- | --- | --- |
-| Shell, 4 tabs + centre action (Flutter) | `AppShell` + `CreateMenu` (+ `PetChooserDialog`) | Seven sidebar destinations (Dashboard, Pets, Appointments, Vaccinations, Health records, Journal, Settings) always reachable, active marked, create menu always available. Three create flows: book visit → lands on `/appointments`; log entry → chooser → form → lands on `/journal`; add health record → chooser → form, stays put. The chooser lists pets with "No pets yet" and a retry on load failure |
+| Shell, 4 tabs + centre action (Flutter) | `AppShell` + pets sidebar + **nav 02 band** | **Pets-only sidebar** with brand row (mark + wordmark, one link home), All pets, pet rows (worst-status line right-aligned), Add pet, and no pinned Profile footer. The band has **no visible title and no icons**: the sidebar toggle + 1×24 rule, the scope line (`Household · N pets`, or the `Household › Bella` breadcrumb on a pet path), five text links (first slot `Home`/`Overview`; current = 16/700 + 6 px dot + `aria-current="page"`), then Search / theme / avatar. The one `h1` (`page-title`) is visually hidden. Create flows stay: book visit → `/appointments`; log entry → chooser → form → `/journal`; add health record → chooser → form, stays put. The chooser lists pets with "No pets yet" and a retry on load failure |
 | Home `/home` | `/` `HomePage` | Greeting (`Good morning/afternoon/evening` + first name; omitted while the owner is still `My household`) + owner avatar → `/profile`; 3 newest household entries (`RecentEntries`, row opens the journal edit dialog, empty "Nothing logged yet.") |
 | Pet carousel (`PageView`) | `PetCarousel` + `PetCard` | Sorted by name, case-insensitive; card = name, `species · breed`, age, weight (unit setting), due chip naming the dose, `Last visit · d MMM`; ends with an "Add pet" card; pager when >1 pet. 03's household table lives at `/pets` (row → pet detail) |
 | Quick-log chips + long-press form | `QuickLogBar` + `JournalEntryCreateDialog` | Fixed order walk, fed, meds, note. Click saves that kind at *now*; long-press opens the full form (7 kinds, date, time, note, duration). Desktop needs a non-long-press affordance — 05 |
 | Next-visit card(s) | `NextVisitCard` | **Every** scheduled visit on the earliest upcoming local day, not only one; empty state "No upcoming visits" links to `/appointments` |
 | Home appointment card → actions | `AppointmentActionsDialog` | Same dialog as Appointments, plus "View in Appointments" → `/appointments` filtered to that pet (`petId: null` = unfiltered) |
 | Welcome / first run | Shell mode on `/` (`WelcomeTakeover`), no route | Name, pet name, species (10 options), weight (default 5), DOB (default today − 1 y). Primary "Create my household" (saves owner, keeps existing email/phone, creates pet); secondary "Or start with the sample household". Flutter shows the card whenever pets = 0; 03 gates it on an unnamed owner + no pets, hides the shell, and Reset household returns here |
-| Journal `/journal` | `/journal` `JournalPage` | Pet filter chips (hidden below 2 pets), day sections Today / Yesterday / `d MMM yyyy`, newest first, per-pet scoping on the query (not a slice of a capped household page) |
+| Journal `/journal` | `/journal` `JournalPage` | Kind/date/search filters, day sections Today / Yesterday / `d MMM yyyy`, newest first; the path is the only pet scope (no pet filter chips — `/pets/:petId/journal` opens that pet's journal) |
 | Journal row → edit | `JournalRow` + `JournalEntryDialog` | Editable: time, note, duration; kind is fixed and shown as a label; delete asks for confirmation |
-| Appointments `/appointments` | `/appointments` `AppointmentsPage` | Upcoming/Past segmented control, pet filter chips, one card per visit: date block, pet name or `Household`, clinic, `purpose · time`, status chip; 03 makes `?view&status&pet&date` deep-linkable |
+| Appointments `/appointments` | `/appointments` `AppointmentsPage` | Upcoming/Past segmented control, one card per visit: date block, pet name or `Household`, clinic, `purpose · time`, status chip; 03 makes `?view&status&date` deep-linkable (no pet filter — the path is the pet scope) |
 | Booking form | `AppointmentDialog` | Pet select (defaults to the first pet), clinic, purpose, date (default tomorrow, range today → +3 y) and time (default 09:30); errors for missing pet/clinic/purpose; save → toast + `/appointments` |
 | Appointment actions | `AppointmentActionsDialog` | Mark completed · Cancel (reason dialog, confirm disabled until non-blank) · Mark no-show (disabled until after `scheduled_at`) · Reschedule (date+time; cancels old as `rescheduled`, inserts new, atomically). Terminal = read-only summary + Close |
-| Pet page `/pets/:petId` + header | `/pets/:petId/:tab?` `PetPage` + `PetPageHeader` | Flutter is a full-bleed photo with a two-stop drag sheet; 03 replaces the stops with path-addressable tabs (Overview / Vaccinations / Records / Appointments / Journal). Parity is the information, not the gesture: the resting view keeps name, meta, worst due status and the one next dose; everything else is one tab away. Back + Edit in the header; unknown pet → "Pet not found" |
+| Pet page `/pets/:petId` + header | `/pets/:petId` `PetPage` + the band breadcrumb | Flutter is a full-bleed photo with a two-stop drag sheet; the shipped shell keeps the pet identity in the band breadcrumb (`Household › Bella`; the Household half links home) and the sr-only `h1`, with the four sections as **path-scoped routes** (`/pets/:petId/{appointments,vaccinations,records,journal}`) — no tab strip. The **About card lists Owner, Born, Species, Breed, Age, Sex, Microchip** (breed falls back to "Not recorded"), so the descriptor is not lost. Parity is the information, not the gesture: the resting overview keeps name, meta, worst due status and the one next dose; everything else is one nav link away. Edit pet is the content action; unknown pet → "Pet not found" |
 | Pet page vaccines (also a household list) | `/pets/:petId/vaccinations` + `/vaccinations` — `VaccineList` + `VaccinationDialog` | Row = name, `given · next due`/`no booster set`, per-dose due chip from the shared rule; "+ Add"; empty "No vaccines recorded yet." `/vaccinations` (03) is the household read/filter table over the same doses — no schema change |
-| Pet page clinical history (also a household list) | `/pets/:petId/records` + `/records` — `ClinicalHistoryList` + `HealthRecordDialog` | Row = title (condition, else diagnosis), `date · vet`, `Rx med · treatment`; **no edit or delete affordance** (the `/records` household view is read-only too); "+ New"; empty "No clinical notes yet." |
+| Pet page clinical history (also a household list) | `/pets/:petId/records` + `/records` — `ClinicalHistoryList` + `HealthRecordDialog` | Row = title (condition, else diagnosis), `date · vet`, `Rx med · treatment`; **correctable since R5 was amended**: Edit + confirm Delete on the row (no bulk wipe, no audit trail); "+ New"; empty "No clinical notes yet." |
 | Pet form | `PetFormDialog` (create + edit) | Name, species, breed, sex, DOB, weight kg, microchip. No photo control. Validation = R9 |
 | Vaccination form | `VaccinationDialog` | Vaccine from the catalog, dose date, next due prefilled from `intervalMonths` and clearable, vet name; next due must be null or strictly after the dose date |
 | Health-record form | `HealthRecordDialog` | Date, condition, diagnosis, treatment, prescribed medication, vet; at least one of condition/diagnosis (trimmed) |
+| Vaccination row actions | `VaccinationsTable` | **One Manage action per row** (right-aligned) opens the dose actions dialog: `Edit this dose` (prefilled edit/delete) or `Add a dose` (preselected pet); no separate Edit/Add pair on the row |
+| Home KPI + trends | `HomeKpiStrip`, `DueForecastCard`, `LoggingRhythmCard` | Flat KPI strip with overline labels (11/700 uppercase muted), a 7-bar **solid** due forecast (overdue + six forward months; heavy month named in the annotation; legend overdue/due-soon/months ahead), and the 10-week logging rhythm |
 | Profile screen | `/profile` `SettingsPage` + `OwnerFormDialog` | Owner block (initial, name, email/phone with "Add an email"/"Add a phone number", Edit → name required, email, phone), footer `Version · N pets · N records`; 03 supersedes Flutter's `/profile` with `/profile` and moves the pet list to `/pets`, so "Add a pet" and the pet rows live there |
 | Profile settings | `/profile` `PreferencesSection` | 4 rows: Due-soon window (7/14/30/60/90, shows "30 days"), Weight unit (kg/lb), Sample data switch, Reset household (destructive styling) |
 | Reset household dialog | `ResetHouseholdDialog` | Confirm copy + checkbox "Also forget my name and details" (default off); on confirm: delete all → sample off → optional owner blank; toast "Household reset." |
@@ -98,7 +102,7 @@ date-only values stay `YYYY-MM-DD`. Never derive a day from a UTC instant — th
 - Last visit = later of (latest completed appointment's local day, latest `health_record.recorded_on`).
 
 **R5 · Clinical notes are correctable, never bulk-wiped** *(amended 2026-11-27, owner decision C)*.
-The original rule was append-only; a misclicked diagnosis was therefore permanent. `health_record` now
+The original rule forbade corrections, so a misclicked diagnosis was permanent. `health_record` now
 exposes read + append + `updateHealthRecord` + `deleteHealthRecord`, and the export-surface test asserts
 exactly that list. What survives from the original rule: a note still needs condition or diagnosis, an
 edit re-runs the same draft rule, deleting a pet still cascades to its notes, and no bulk "clear all"
@@ -192,7 +196,7 @@ this — multi-tab safety, migration clarity and re-implemented schema enforceme
 | Offline | Yes; every save rewrites the whole file, so a crash between saves loses the tail | Yes, durable page writes | Yes, durable per transaction |
 | Multiple tabs | **Weakest**: each tab holds its own copy and the last save overwrites the others (silent loss) → needs Web Locks leader election or a read-only second tab | OPFS sync access handles are exclusive and the SQLite WASM SAH-pool VFS is documented as single-tab; needs a coordinator/SharedWorker | Normal: concurrent connections, transactions serialize, per-record last-write-wins, no corruption |
 | Data size | Fine at this size; cost is O(file) per write | Fine, incremental | Fine, incremental, indexed |
-| Migration story | Best fidelity: reuse `db/schema.sql` verbatim with versioned steps, engine-enforced CHECK/UNIQUE/FK/cascades/append-only triggers | Same as sql.js | `db.version(n).upgrade()` — explicit and testable, but constraints move to app code and must be re-established by hand |
+| Migration story | Best fidelity: reuse `db/schema.sql` verbatim with versioned steps, engine-enforced CHECK/UNIQUE/FK/cascades/constraint triggers | Same as sql.js | `db.version(n).upgrade()` — explicit and testable, but constraints move to app code and must be re-established by hand (shipped v2: owner address backfill, no store/index changes) |
 | Demo seed/reset | Exact-id deletes in one SQL transaction; seed SQL reusable | Same | `bulkPut`/`bulkDelete` by exact id list in one transaction; simplest code, no DDL |
 | Weight / startup | ≈1 MB wasm + worker boot | ≈1 MB wasm + worker; OPFS unavailable in some private modes | Tens of KB, no worker |
 | Reactivity | Manual revision/refetch signal (port the Flutter pattern) | Manual revision/refetch signal | `liveQuery` updates on writes, including cross-tab mutation broadcast |
@@ -211,8 +215,7 @@ Risks, each with its mitigation:
    raw table access elsewhere — enforce with an ESLint restricted-import rule), mirror the DDL checks in
    Zod schemas, keep unique indexes on `microchip` and `VaccineType.name`, run cascade deletes inside one
    `db.transaction`, and re-check the appointment machine on write even though the UI disables actions.
-2. **Append-only cannot be enforced by the store.** No exported update/delete for health records, plus a
-   test asserting the module's export surface; the pet-delete cascade is the only delete path.
+2. **R5 corrections live in app code.** The store has no engine-enforced "correctable, never bulk-wiped" rule: the repository exports exactly read + append + `updateHealthRecord` + `deleteHealthRecord` (plus the pet-delete cascade) and a test asserts that surface; the corrected row keeps its `id`/`createdAt` and there is no audit trail.
 3. **Ordering.** IndexedDB indexes are not `ORDER BY`: add compound indexes `[petId+occurredAt]`,
    `[petId+recordedOn]`, `scheduledAt`, `nextDueDate`, and sort pet names in JS with
    `localeCompare(…, {sensitivity: 'base'})` to match `COLLATE NOCASE`. Never rely on insertion order.
@@ -251,10 +254,10 @@ decisions), and the `AUTOINCREMENT` id scheme.
 ## 6. Hand-offs
 
 - **01 stack** — confirm Dexie+IndexedDB (or the fallback seam), the id scheme, and the date helper (local `YYYY-MM-DD` for rules, UTC ISO for instants).
-- **03 information architecture** — routes follow 03's tree (`/`, `/pets`, `/pets/:petId/:tab?`,
-  `/appointments`, `/vaccinations`, `/records`, `/journal`, `/profile`); first run is a mode of `/`.
-- **04 component system** — reuse the Flutter status palette semantically (overdue / due soon / up to
-  date; appointment statuses), the 60 px list rhythm, and one placeholder avatar contract.
-- **05 desktop features** — quick-log needs an explicit "details" affordance to replace long-press, plus
-  keyboard shortcuts for create/lookup; multi-window and sync stay out of scope. Home's recent-list
+- **03 information architecture** — routes follow 03's tree (`/`, `/pets`, `/pets/:petId` + four path-scoped sections,
+  `/appointments`, `/vaccinations`, `/records`, `/journal`, `/profile`); the path is the only pet scope; first run is a mode of `/`.
+- **04 component system** — reuse the PetLog status palette semantically (overdue / due soon / up to
+  date; appointment statuses), the 52 px sidebar row rhythm, and one placeholder avatar contract.
+- **05 desktop features** — quick-log needs an explicit "details" affordance to replace long-press; the
+  palette (header Search) replaces the removed keyboard shortcuts for lookup/create; multi-window and sync stay out of scope. Home's recent-list
   growth is 03's density decision, not a 05 feature.

@@ -6,8 +6,8 @@ import { Link } from 'react-router'
 import { requestFirstRun } from '@/app/first-run-state'
 import { EmptyState } from '@/components/app/EmptyState'
 import { OwnerFormDialog } from '@/components/app/OwnerFormDialog'
-import { PageHeading } from '@/components/app/PageHeading'
 import { ResetHouseholdDialog } from '@/components/app/ResetHouseholdDialog'
+import { PageToolbar } from '@/components/layout/PageToolbar'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -76,7 +76,6 @@ export function ProfilePage() {
   if (owner === undefined || household === undefined) {
     return (
       <div data-testid="profile-page" className="flex flex-col gap-4">
-        <PageHeading title="Profile" />
         <Skeleton className="h-40 rounded-xl" />
         <Skeleton className="h-48 rounded-xl" />
         <Skeleton className="h-56 rounded-xl" />
@@ -118,10 +117,7 @@ export function ProfilePage() {
 
   return (
     <div data-testid="profile-page" className="mx-auto flex max-w-3xl flex-col gap-6">
-      <PageHeading
-        title="Profile"
-        meta="Owner, preferences and the household data in this browser."
-      />
+      <PageToolbar meta="Owner, preferences and the household data in this browser." />
       <Card data-testid="profile-owner">
         <CardHeader className="flex flex-row items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">

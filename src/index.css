@@ -37,10 +37,14 @@
     height: 100%;
   }
 
-  /* Visible focus is a keyboard-first requirement (03 §1, F4). */
+  /*
+   * Visible focus is a keyboard-first requirement (03 §1, F4) and there is ONE
+   * focus style in the app: the 2 px accent ring (the `ring-2` utility). The
+   * global default applies it to every focusable element, so the band, the
+   * sidebar rows and the forms can never drift into a second (outline) style.
+   */
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    @apply ring-ring ring-2 outline-none;
   }
 
   ::selection {
@@ -62,60 +66,41 @@
   }
 
   /*
-   * Sidebar motion is CSS only (03 §2, 04 §3b): 70 % opacity at rest,
-   * 100 % + scale(1.06) + 1 px lift on hover in 120 ms. The active state never
-   * depends on the icon alone — the row keeps its accent pill and soft fill.
+   * nav 02 · Weight & Air (owner pivot 2026-12-03, plan 08 §1b). There is no
+   * visible title and no icon: the links are the hierarchy. The current item is
+   * size + weight + a 6 px accent dot in the markup; hover is ink only and no
+   * state paints a surface. The underline and icon rules of nav 01 are gone.
    */
-  .app-nav-icon {
-    opacity: 0.7;
-    transform: translateY(0) scale(1);
-    transition:
-      opacity var(--dur-fast) var(--ease-standard),
-      transform var(--dur-fast) var(--ease-standard);
-    will-change: auto;
-  }
-
-  .app-nav-item:hover .app-nav-icon,
-  .app-nav-item:focus-visible .app-nav-icon {
-    opacity: 1;
-    transform: translateY(-1px) scale(1.06);
-  }
-
-  .app-nav-item {
-    position: relative;
-  }
-
-  .app-nav-item[data-active='true']::before {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 3px;
-    height: 16px;
-    border-radius: var(--radius-avatar);
-    background: var(--primary);
-    content: '';
-    transform: translateY(-50%);
-  }
-
-  .app-nav-item[data-active='true'] {
-    background: var(--sidebar-accent);
-    color: var(--ink);
-  }
 
   /*
-   * Top-nav active indicator (07 §3.1): the accent pill is paired with a 2 px
-   * underline and the item also carries `aria-current` + a heavier weight, so
-   * "where am I" is never colour-only.
+   * Scope line visibility (plan §1d). The plain household overline is
+   * decorative and drops below 1280 as before. The pet breadcrumb is the only
+   * in-band way out of a pet, so it must not vanish: below 1280 the full
+   * `Household › Bella` is degraded to the Household link alone (measured at
+   * 1024: the full form does not fit the five-label row), and it only
+   * disappears below the 1024 floor, where the sidebar wordmark still escapes.
    */
-  .app-topnav-item[data-active='true']::after {
-    position: absolute;
-    right: 10px;
-    bottom: 2px;
-    left: 10px;
-    height: 2px;
-    border-radius: var(--radius-avatar);
-    background: var(--primary);
-    content: '';
+  @media (max-width: 1279px) {
+    .app-band-overline:not([data-breadcrumb='true']) {
+      display: none;
+    }
+
+    .app-breadcrumb-separator,
+    .app-breadcrumb-pet {
+      display: none;
+    }
+
+    /* The degraded breadcrumb drops to 10px so the five-link row still fits at
+       1024 (measured: 476/476 with 9.5px slack; the full 11px form clips). */
+    .app-breadcrumb {
+      font-size: 10px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .app-band-overline {
+      display: none;
+    }
   }
 
   /*
@@ -232,13 +217,6 @@
 
   html {
     scroll-behavior: auto;
-  }
-
-  .app-nav-icon,
-  .app-nav-item:hover .app-nav-icon,
-  .app-nav-item:focus-visible .app-nav-icon {
-    transform: none !important;
-    opacity: 1;
   }
 
   .app-page {

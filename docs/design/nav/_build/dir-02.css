@@ -1,0 +1,182 @@
+/*
+ * Direction 02 — Weight & Air.
+ * No page-title block: the nav labels are the loudest type in the band and the
+ * current one is set 15 px / 700 with a leading accent dot and extra inline
+ * air. Inactive items sit 13 px / 500 in secondary ink. No rules, no fills.
+ * Pet scope is a chip before the nav; household scope is a single overline.
+ */
+
+:root {
+  --header-h: 64px;
+}
+
+.topbar {
+  background: var(--paper);
+}
+
+.navfirst-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  height: calc(var(--header-h) - 1px);
+  padding: 0 var(--gutter);
+}
+
+.scope {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.scope-label {
+  font-size: 10.5px;
+  line-height: 14px;
+  letter-spacing: 0.16em;
+}
+
+.scope-chip {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 9px 0 5px;
+  border: 1px solid var(--hairline);
+  border-radius: 9999px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.scope-chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--secondary-text);
+}
+
+body[data-screen='pet'] .scope-chip {
+  display: inline-flex;
+}
+
+body[data-screen='pet'] .scope-label {
+  display: none;
+}
+
+.avatar--xs {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+}
+
+.avatar--xs svg {
+  width: 12px;
+  height: 12px;
+}
+
+.scope-rule {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  background: var(--hairline);
+}
+
+.navfirst-nav {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.navfirst-nav .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: var(--secondary-text);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.navfirst-nav .nav-link:hover,
+.navfirst-nav .nav-link.is-hover {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.navfirst-nav .nav-link[aria-current='page'] {
+  padding: 0 12px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.navfirst-nav .nav-link[aria-current='page']::before {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--brand-accent);
+  content: '';
+}
+
+.navfirst-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.navfirst-actions .icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+@media (max-width: 1279px) {
+  .navfirst-inner {
+    gap: 10px;
+  }
+
+  .navfirst-nav .nav-link {
+    padding: 0 7px;
+    font-size: 12.5px;
+  }
+
+  .navfirst-nav .nav-link[aria-current='page'] {
+    padding: 0 10px;
+    font-size: 15px;
+  }
+
+  .scope-label {
+    font-size: 10px;
+  }
+
+  .navfirst-actions .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .owner-avatar {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .scope-label,
+  .scope-rule {
+    display: none;
+  }
+}

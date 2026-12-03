@@ -124,7 +124,11 @@ test.describe('journal', () => {
     // Deep link + the pet's section marked active; the path is the filter.
     await page.goto('/pets/e2e-pet-biscuit/journal')
     await expect(page.getByTestId('page-title')).toHaveText('Biscuit')
+    // Owner mock: the pet h1 is not the marker; the section stays in the nav.
+    await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('topnav-journal')).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('page-section')).toContainText('Household')
+    await expect(page.getByTestId('page-section')).toContainText('Biscuit')
     await expect(page.getByTestId('pet-section-journal')).toBeVisible()
     await expect(page.getByTestId('journal-feed')).toContainText('Tab-scoped limping note')
 
@@ -211,7 +215,10 @@ test.describe('scoped journal section', () => {
     await seedHousehold(page, { pets: [BISCUIT, MISO], journal: entries })
 
     await openApp(page, `/pets/${BISCUIT.id}/journal`)
+    await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('topnav-journal')).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('page-section')).toContainText('Household')
+    await expect(page.getByTestId('page-section')).toContainText('Biscuit')
     await expect(page.getByTestId('journal-feed')).toContainText('Biscuit park loop')
     await expect(page.getByTestId('pet-section-journal')).not.toContainText('Miso dinner')
 

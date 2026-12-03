@@ -125,7 +125,11 @@ describe('/vaccinations (M3)', () => {
     renderPage('', petId)
     await screen.findByTestId(`vaccination-row-${doseId}`)
 
-    fireEvent.click(screen.getByTestId(`vaccination-add-dose-${doseId}`))
+    fireEvent.click(screen.getByTestId(`vaccination-manage-${doseId}`))
+    const actions = await screen.findByTestId('vaccination-actions-dialog')
+    // Both row actions live on the Manage surface; adding is the existing form.
+    expect(within(actions).getByTestId(`vaccination-manage-edit-${doseId}`)).toBeInTheDocument()
+    fireEvent.click(within(actions).getByTestId(`vaccination-manage-add-${doseId}`))
     const form = await screen.findByTestId('vaccination-form')
     expect(form).toBeInTheDocument()
 
@@ -144,6 +148,59 @@ describe('/vaccinations (M3)', () => {
     expect(screen.getByTestId('vaccinations-announcement')).toHaveTextContent('Vaccination added')
   })
 
+  it('exposes one Manage control per row, history included, with pet and vaccine named', async () => {
+    const pet = await createPet(petDraft('Bella'))
+    // One superseded history dose and its newer current dose, same vaccine (R1).
+    await appendVaccination(
+      {
+        petId: pet.id,
+        vaccineTypeId: VACCINE_TYPE_IDS.rabies,
+        vaccineName: 'Rabies',
+        vaccinationDate: addDays(TODAY, -800),
+        nextDueDate: addDays(TODAY, -400),
+        vetName: null,
+      },
+      new Date(Date.now() - 2_000),
+    )
+    await appendVaccination(
+      {
+        petId: pet.id,
+        vaccineTypeId: VACCINE_TYPE_IDS.rabies,
+        vaccineName: 'Rabies',
+        vaccinationDate: addDays(TODAY, -400),
+        nextDueDate: addDays(TODAY, -10),
+        vetName: null,
+      },
+      new Date(),
+    )
+    renderPage()
+
+    const rows = await screen.findAllByTestId(/^vaccination-row-/)
+    expect(rows).toHaveLength(2)
+    for (const row of rows) {
+      // One control, one pattern — the old Edit / + Add dose pair is gone.
+      expect(within(row).getAllByRole('button')).toHaveLength(1)
+      expect(within(row).queryByTestId(/^vaccination-edit-/)).not.toBeInTheDocument()
+      expect(within(row).queryByTestId(/^vaccination-add-dose-/)).not.toBeInTheDocument()
+      expect(within(row).getByTestId(/^vaccination-manage-/)).toBeInTheDocument()
+    }
+    // The accessible name names the pet and vaccine, not just "Manage".
+    expect(within(rows[0] as HTMLElement).getByRole('button')).toHaveAccessibleName(
+      'Manage Bella · Rabies',
+    )
+
+    // A history row gets the same surface: both outcomes are offered.
+    const historyRow = rows.find((row) => row.getAttribute('data-superseded') === 'true')
+    expect(historyRow).toBeDefined()
+    fireEvent.click(within(historyRow as HTMLElement).getByTestId(/^vaccination-manage-/))
+    const actions = await screen.findByTestId('vaccination-actions-dialog')
+    expect(actions).toHaveTextContent('History row')
+    expect(within(actions).getByRole('button', { name: 'Edit this dose' })).toBeInTheDocument()
+    expect(
+      within(actions).getByRole('button', { name: 'Add a dose for Bella' }),
+    ).toBeInTheDocument()
+  })
+
   it('corrects a misclicked dose from the row and re-derives the status', async () => {
     const { petId, doseId } = await seedOverduePet()
     renderPage('', petId)
@@ -151,7 +208,8 @@ describe('/vaccinations (M3)', () => {
     const row = await screen.findByTestId(`vaccination-row-${doseId}`)
     expect(within(row).getByTestId('due-chip-overdue')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByTestId(`vaccination-edit-${doseId}`))
+    fireEvent.click(screen.getByTestId(`vaccination-manage-${doseId}`))
+    fireEvent.click(await screen.findByTestId(`vaccination-manage-edit-${doseId}`))
     const form = await screen.findByTestId('vaccination-form')
     // Prefilled from the stored dose, not from today's defaults.
     const given = within(form).getByTestId('vaccination-date') as HTMLInputElement
@@ -176,7 +234,8 @@ describe('/vaccinations (M3)', () => {
     renderPage('', petId)
     await screen.findByTestId(`vaccination-row-${doseId}`)
 
-    fireEvent.click(screen.getByTestId(`vaccination-edit-${doseId}`))
+    fireEvent.click(screen.getByTestId(`vaccination-manage-${doseId}`))
+    fireEvent.click(await screen.findByTestId(`vaccination-manage-edit-${doseId}`))
     const deleteButton = await screen.findByTestId('vaccination-delete')
 
     // First click only arms the confirmation: the row must still exist.
@@ -196,7 +255,8 @@ describe('/vaccinations (M3)', () => {
     renderPage('', petId)
     await screen.findByTestId(`vaccination-row-${doseId}`)
 
-    fireEvent.click(screen.getByTestId(`vaccination-add-dose-${doseId}`))
+    fireEvent.click(screen.getByTestId(`vaccination-manage-${doseId}`))
+    fireEvent.click(await screen.findByTestId(`vaccination-manage-add-${doseId}`))
     const form = await screen.findByTestId('vaccination-form')
     fireEvent.click(within(form).getByTestId('vaccination-submit'))
 

@@ -8,7 +8,7 @@
  * delete cascade and a write from another tab all refresh the page (R10).
  */
 import { ArrowLeft, CalendarDays, PawPrint, Pencil, Plus, Trash2 } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 
 import { DeletePetDialog } from '@/components/app/DeletePetDialog'
@@ -60,7 +60,10 @@ function nextScheduled(appointments: readonly Appointment[], nowIso: string): Ap
 
 function AboutRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-3">
+    <div
+      data-testid={`about-row-${label.toLowerCase()}`}
+      className="flex items-baseline justify-between gap-3"
+    >
       <dt className="text-caption text-muted-foreground shrink-0">{label}</dt>
       <dd className="text-small min-w-0 truncate text-right">{value}</dd>
     </div>
@@ -75,11 +78,6 @@ export function PetDetailPage() {
   const [editing, setEditing] = useState(false)
   const [addingRecord, setAddingRecord] = useState(false)
   const [deleting, setDeleting] = useState(false)
-
-  const petName = live.status === 'ready' ? (live.data.pet?.name ?? null) : null
-  useEffect(() => {
-    document.title = petName === null ? 'PetLog' : `${petName} · PetLog`
-  }, [petName])
 
   const shell = (content: ReactNode) => (
     <div data-testid="pet-detail-route" data-pet-id={petId} data-pet-section="overview">
@@ -100,9 +98,6 @@ export function PetDetailPage() {
   if (pet === null) {
     return shell(
       <div data-testid="pet-not-found">
-        <h1 className="text-title mb-4" data-testid="page-title">
-          Pet not found
-        </h1>
         <EmptyState
           icon={<PawPrint aria-hidden="true" />}
           title="Pet not found"
@@ -143,88 +138,69 @@ export function PetDetailPage() {
       return a.dose.nextDueDate < b.dose.nextDueDate ? -1 : 1
     })
   const headline = summary.headline
-  const meta = [
-    pet.species,
-    pet.breed,
-    formatAge(pet.dateOfBirth, today),
-    formatWeight(pet.weightKg, data.weightUnit),
-  ]
+  // The band carries the pet's name and the breadcrumb only; species and breed
+  // live in the About card, so this line keeps age and weight.
+  const meta = [formatAge(pet.dateOfBirth, today), formatWeight(pet.weightKg, data.weightUnit)]
     .filter((part): part is string => part !== null && part !== '')
     .join(' · ')
 
   return shell(
     <>
       <div data-testid="pet-detail" data-pet-id={pet.id} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3" data-testid="pet-header">
-          <nav
-            aria-label="Breadcrumb"
-            className="text-caption text-muted-foreground flex items-center gap-1.5"
-          >
-            <Link to="/pets" className="hover:text-foreground hover:underline">
-              Pets
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-foreground" aria-current="page">
-              {pet.name}
-            </span>
-          </nav>
-
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex min-w-0 items-start gap-3">
-              <PetAvatar pet={pet} size="lg" />
-              <div className="flex min-w-0 flex-col gap-1">
-                <h1 className="text-title truncate" data-testid="page-title">
-                  <span data-testid="pet-name">{pet.name}</span>
-                </h1>
-                <p className="text-small text-muted-foreground" data-testid="pet-meta">
-                  {meta}
-                </p>
-                <div className="flex flex-wrap items-center gap-2">
-                  <DueBadge
-                    status={summary.status}
-                    detail={
-                      headline === null
-                        ? null
-                        : `${headline.dose.vaccineName} · ${dueDatePhrase(headline.dose.nextDueDate ?? null, today) ?? 'no booster date'}`
-                    }
-                  />
-                  <span className="text-caption text-muted-foreground">
-                    Last visit: {lastVisit === null ? 'none yet' : formatDateKey(lastVisit)}
-                  </span>
-                </div>
+        <div className="flex flex-wrap items-center justify-between gap-3" data-testid="pet-header">
+          <div className="flex min-w-0 items-center gap-3">
+            <PetAvatar pet={pet} size="lg" />
+            <div className="flex min-w-0 flex-col gap-1">
+              {/* The band prints the pet name (`page-title`/`pet-name`); the
+                  content keeps the descriptor line and the two state badges. */}
+              <p className="text-small text-muted-foreground" data-testid="pet-meta">
+                {meta}
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <DueBadge
+                  status={summary.status}
+                  detail={
+                    headline === null
+                      ? null
+                      : `${headline.dose.vaccineName} · ${dueDatePhrase(headline.dose.nextDueDate ?? null, today) ?? 'no booster date'}`
+                  }
+                />
+                <span className="text-caption text-muted-foreground">
+                  Last visit: {lastVisit === null ? 'none yet' : formatDateKey(lastVisit)}
+                </span>
               </div>
             </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                data-testid="pet-edit"
-                onClick={() => setEditing(true)}
-              >
-                <Pencil aria-hidden="true" />
-                Edit pet
-              </Button>
-              <Button type="button" data-testid="record-add" onClick={() => setAddingRecord(true)}>
-                <Plus aria-hidden="true" />
-                Add record
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                aria-label={`Delete ${pet.name}`}
-                title={`Delete ${pet.name}`}
-                data-testid="pet-delete"
-                onClick={() => setDeleting(true)}
-              >
-                <Trash2 aria-hidden="true" />
-              </Button>
-            </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              data-testid="pet-edit"
+              onClick={() => setEditing(true)}
+            >
+              <Pencil aria-hidden="true" />
+              Edit pet
+            </Button>
+            <Button type="button" data-testid="record-add" onClick={() => setAddingRecord(true)}>
+              <Plus aria-hidden="true" />
+              Add record
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={`Delete ${pet.name}`}
+              title={`Delete ${pet.name}`}
+              data-testid="pet-delete"
+              onClick={() => setDeleting(true)}
+            >
+              <Trash2 aria-hidden="true" />
+            </Button>
           </div>
         </div>
 
-        <div className="grid items-start gap-4 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_260px]">
+        <div className="grid items-start gap-4 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_260px]">
           <aside
             data-testid="pet-about"
             aria-label="About this pet"
@@ -235,6 +211,8 @@ export function PetDetailPage() {
               <dl className="mt-2 flex flex-col gap-2">
                 <AboutRow label="Owner" value={data.owner?.name ?? 'My household'} />
                 <AboutRow label="Born" value={formatDateKey(pet.dateOfBirth)} />
+                <AboutRow label="Species" value={pet.species} />
+                <AboutRow label="Breed" value={pet.breed ?? 'Not recorded'} />
                 <AboutRow label="Age" value={formatAge(pet.dateOfBirth, today)} />
                 <AboutRow label="Sex" value={PET_SEX_LABELS[pet.sex]} />
                 <AboutRow label="Microchip" value={pet.microchip ?? 'Not recorded'} />

@@ -1,16 +1,15 @@
 # PetLog
 
 PetLog is an offline household notebook for one owner, several pets, a shared journal, vet
-appointments, vaccinations and append-only clinical notes. It grew out of the Flutter Pet Health
+appointments, vaccinations and correctable clinical notes (R5 as amended; no audit trail). It grew out of the Flutter Pet Health
 Tracker and is now a desktop-first React app. The PetLog redesign (plan 07) lists the pets in the
 sidebar and scopes every section to the selected pet. No accounts, no server, no network — everything
 lives in this browser's own storage.
 
 The approved plan is in [`docs/plan/`](./docs/plan/); `00-PLAN.md` is the approval record,
 `06-build-plan.md` is the milestone contract and `07-petlog-redesign.md` is the PetLog identity +
-scoped-shell contract. **Release-one acceptance and the demo script live in
-[`docs/build/ACCEPTANCE.md`](./docs/build/ACCEPTANCE.md)**; the milestone gate reports are
-`docs/build/GATE-{1,3,5,6}.md`. This README is the working entry point for the build.
+scoped-shell contract, with [`08-shell-implementation.md`](./docs/plan/08-shell-implementation.md) for the delivered shell. **The current acceptance record is [`docs/build/ACCEPTANCE.md`](./docs/build/ACCEPTANCE.md) v2 (§9); release one is kept there as history.** The milestone gate reports are
+`docs/build/GATE-{1,3,5,6}.md` plus `GATE-t5`, `GATE-t10` and `GATE-t12`. This README is the working entry point for the build.
 
 ## Identity
 
@@ -37,16 +36,16 @@ C) so an existing household survives the rename: IndexedDB is still `pet-health`
 
 ## Stack
 
-| Concern     | Choice (installed)                                                                                                                                                           |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Build       | Vite **8.3.8**, `@vitejs/plugin-react`, TypeScript **7.0.2** (`strict`, `noUncheckedIndexedAccess`)                                                                          |
-| UI          | React **19.3.1**, React Router **8.5.3** (data router, lazy children)                                                                                                        |
-| Styling     | Tailwind CSS **4.3.5** via `@tailwindcss/vite` (CSS-first, no config file)                                                                                                   |
-| Components  | shadcn CLI **4.23.0**, base **radix**, preset **nova** (`style: "radix-nova"`), Lucide icons                                                                                 |
-| Magic UI    | **Progressive Blur** vendored (`src/components/ui/magicui/`) for the sticky-header edge; the seven-component set is locked — the other six enter with their screens (see 06) |
-| Data        | Dexie **4.4.7** + `dexie-react-hooks` over IndexedDB, Zod **4.6.7** mirrors of the DDL checks                                                                                |
-| Tests       | Vitest **5.1.1** (node + jsdom projects), Testing Library, `fake-indexeddb`, Playwright **1.65.1** (Chromium only)                                                           |
-| Lint/format | oxlint **1.95**, oxfmt **0.80** (sorts imports and Tailwind classes)                                                                                                         |
+| Concern     | Choice (installed)                                                                                                                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Build       | Vite **8.3.8**, `@vitejs/plugin-react`, TypeScript **7.0.2** (`strict`, `noUncheckedIndexedAccess`)                                                                                                                                  |
+| UI          | React **19.3.1**, React Router **8.5.3** (data router, lazy children)                                                                                                                                                                |
+| Styling     | Tailwind CSS **4.3.5** via `@tailwindcss/vite` (CSS-first, no config file)                                                                                                                                                           |
+| Components  | shadcn CLI **4.23.0**, base **radix**, preset **nova** (`style: "radix-nova"`), Lucide icons                                                                                                                                         |
+| Magic UI    | **Progressive Blur** (band edge), **Number Ticker** (KPI strip), **Animated List** (journal append) and **Dot Pattern** (first-run backdrop) vendored under `src/components/ui/magicui/`; the four-effect set is the shipped garnish |
+| Data        | Dexie **4.4.7** + `dexie-react-hooks` over IndexedDB, Zod **4.6.7** mirrors of the DDL checks                                                                                                                                        |
+| Tests       | Vitest **5.1.1** (node + jsdom projects), Testing Library, `fake-indexeddb`, Playwright **1.65.1** (Chromium only)                                                                                                                   |
+| Lint/format | oxlint **1.95**, oxfmt **0.80** (sorts imports and Tailwind classes)                                                                                                                                                                 |
 
 ## Getting started (from a fresh clone)
 
@@ -86,7 +85,7 @@ pnpm test           # vitest run (node rules/db + jsdom shell)
 pnpm build          # tsc -b && vite build && node scripts/check-size.mjs
 pnpm size           # re-run the gzip gate against dist/
 pnpm preview         # static preview on http://127.0.0.1:4173
-pnpm test:e2e       # pnpm build && Playwright Chromium smoke suite
+pnpm test:e2e       # pnpm build && the full Chromium Playwright suite (92 tests at the final gate)
 ```
 
 **Playwright browsers live inside the repo** (the sandbox cannot write the macOS cache):
@@ -100,7 +99,7 @@ pnpm test:e2e          # sets PLAYWRIGHT_BROWSERS_PATH=0 for the test process
 
 ## Storage and demo data
 
-- IndexedDB database `pet-health` (Dexie v1, seven stores). `navigator.storage.persist()` is
+- IndexedDB database `pet-health` (Dexie **v2**, seven stores; the v2 upgrade backfills the owner `address`). `navigator.storage.persist()` is
   requested at boot; a blocked/failed boot renders a blocking storage-failure screen with Retry.
 - The vaccine catalog is **always** seeded. The opt-in demo household (owner **Daniel Ludwig**:
   six pets, 40 vaccinations, 24 visits across two clinics, 30 clinical notes and 60 journal entries,
@@ -110,43 +109,57 @@ pnpm test:e2e          # sets PLAYWRIGHT_BROWSERS_PATH=0 for the test process
 - **Origins are separate households**: `:5173` (dev) and `:4173` (preview) each have their own
   IndexedDB + settings. Demo from one URL. Never use `file://` (module scripts are blocked).
 
-## M1 layout (what exists now)
+## Layout (what exists now)
 
 ```
 src/
 ├── main.tsx                     # createRoot + RouterProvider (the only eager route import)
 ├── app/
-│   ├── router.tsx               # shell + lazy children, DB boot loader, 404
+│   ├── router.tsx               # shell + lazy children, DB boot loader, 404, legacy ?pet= redirects
 │   ├── providers.tsx            # TooltipProvider (400 ms)
 │   ├── hydrate-fallback.tsx     # first-paint skeleton matching the shell
 │   └── error-boundary.tsx       # blocking storage-failure screen
 ├── components/
-│   ├── layout/                  # AppShell, AppSidebar, AppTopNav, AddPetDialog
+│   ├── layout/                  # AppShell, AppSidebar, AppTopNav, PageToolbar, AddPetDialog
 │   └── ui/                      # owned shadcn source (button, avatar, tooltip, …)
-│       └── magicui/             # Progressive Blur (static CSS stack)
+│       └── magicui/             # Progressive Blur, Number Ticker, Animated List, Dot Pattern
 ├── lib/
-│   ├── shell.ts                 # sections, pet scope, collapse rule (pure)
-│   ├── hooks/                   # useSidebar, useOwner
-│   ├── db/                      # db.ts, schema.ts, settings.ts, boot.ts,
-│   │   ├── repositories/        #   one repository per entity + household
-│   │   └── seed/                #   vaccine catalog (always) + demo household (opt-in)
-│   └── rules/                   # pure R1–R10 rules (owned by rules-dev)
+│   ├── shell.ts                 # sections, pet scope, collapse rule + band model (pure)
+│   ├── hooks/                   # useDashboardData, useSidebar, useOwner, …
+│   ├── derivations/             # Home due forecast + logging rhythm (pure)
+│   ├── db/                      # db.ts (Dexie v2), repositories/, seed/, settings.ts,
+│   ├── rules/                   #   pure R1–R10 rules
+│   └── ...
 ├── routes/                      # lazy route chunks (household + /pets/:id scoped sections)
-└── styles/tokens.css            # the only file with hex values (04 §1)
+└── styles/tokens.css            # the only file with hex values (light + dark palettes)
 ```
 
-The shell: a 240 px **pets sidebar** (one messenger-style row per pet with its worst-status dot and
-line, a filter past 8 pets, and an **Add pet** button directly under the last row that scrolls with
-the list; an empty household shows the same action), a 72 px rail below 1024 or when the user
-collapses it (brand mark alone, an All-pets tile, pet tiles and Add pet), a 64/56 px sticky
-**contextual top nav** (Home · Appointments · Vaccinations · Health Records · Journal), full-width
-content (one 24/16 px gutter, no centred cap) and one scroll container. The sidebar brand row is one
-link home with the mark + wordmark (the top nav deliberately has no duplicate logo). The top nav is
-scope-aware: with a pet selected the same items open `/pets/:id/<section>`, without one they open the
-household route; the path is the only pet scope (no `?pet=` query filter), Home/the logo clears it and
-clicking the active pet returns to its overview. Profile is the avatar top-right, with the theme
-toggle beside it; `/settings` is not a route. Route chunks are lazy; the size gate enforces the
-split.
+The shell: a **76 px nav 02 band** — no visible page title and no icons in the section nav. Leading: the
+**sidebar toggle** (34 px; absent below 1024) and a 1×24 hairline rule, then the **scope line** —
+`Household · N pets` on household routes, or the **breadcrumb** `Household › Bella` on pet paths (the
+Household half is a link home; full ≥1280, the plain `Household` link at 1024, hidden below 1024). Then
+**five text links on every route**; the **first slot is scope-relative** (`Home` at household level,
+`Overview` inside a pet) and the current item is **16/700 ink + a 6 px accent dot** (15/700 at 1024),
+siblings 13/500 muted (12/500 at 1024); hover is ink only, and no state paints a fill, underline, 2 px
+rule or caret. The right cluster is **Search / theme / avatar only**; the page's one `h1` is visually
+hidden (`page-title`, old route strings). Then a **pets sidebar** (one 52 px row per pet with its
+worst-status line right-aligned in tabular figures, a filter past 8 pets, and an **Add pet** button
+directly under the last row that scrolls with the list; an empty household shows the same action), a
+72 px rail below 1024 or when the user collapses it (brand mark alone, an All-pets tile, pet tiles and
+Add pet), and full-width content (one 24/16 px gutter, no centred cap) in one scroll container. The
+sidebar brand row is one link home with the mark + wordmark (the band deliberately has no duplicate
+logo). The path is the only pet scope (no `?pet=` query filter — legacy links redirect to
+`/pets/:id/<section>`); the breadcrumb's Household link and the logo clear it, and the first slot's
+`Overview` returns to the pet home. **Pet pages** put the descriptor in the About card (Owner, Born,
+Species, Breed, Age, Sex, Microchip; breed falls back to “Not recorded”); the **vaccinations table** has
+one Manage action per row; **Home** is the KPI strip with overline labels, a 7-bucket solid due forecast
+(every positive bar solid; the zero month keeps the dashed placeholder; heavy-month annotation) and the
+10-week logging rhythm. The strip leads with **40 px/700/tabular** numbers on one caption grammar
+(_Pets in the household / Pets with a past-due dose / Pets due within the N-day window / Visits booked
+Mon–Sun_) and keeps its hover/focus arrow; the seven MERGE-01 size/colour merges found in the final
+review are repaired and guarded by `src/lib/__tests__/class-merge-guard.test.ts` + `e2e/typography.spec.ts`.
+Profile is the avatar top-right, with the theme
+toggle beside it; `/settings` is not a route. Route chunks are lazy; the size gate enforces the split.
 
 ## Size gate
 
@@ -157,6 +170,6 @@ split.
 - initial CSS > **35 kB**
 - the eager shell contains table/calendar/palette/chart/motion code markers
 
-Current numbers are printed by `pnpm build`. After the identity/theme + shell + repair phases:
-**≈184 kB** first load, **≈16 kB** initial CSS, every lazy route chunk far below 90 kB, **0 font
-bytes** (system stack). The verifier refreshes this line per gate.
+Current numbers are printed by `pnpm build`. After the identity/theme + shell + nav 02 + typography phases (the t31
+final gate): **184.7 kB** first load / 200, **16.6 kB** initial CSS / 35, largest lazy chunk 24.3/90,
+every lazy route chunk far below 90 kB, **0 font bytes** (system stack). The verifier refreshes this line per gate.

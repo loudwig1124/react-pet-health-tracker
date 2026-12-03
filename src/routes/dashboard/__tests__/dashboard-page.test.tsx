@@ -74,12 +74,33 @@ describe('dashboard quick log (M4)', () => {
     expect(labels).toEqual(['Walk', 'Fed', 'Meds', 'Note'])
   })
 
+  it('rides the quick log on the greeting row, above the strip (approved KPI frame)', async () => {
+    renderDashboard()
+
+    const greetingRow = await screen.findByTestId('dashboard-greeting-row')
+    const greeting = screen.getByTestId('dashboard-greeting')
+    const quickLog = await screen.findByTestId('quick-log')
+    const counters = await screen.findByTestId('dashboard-counters')
+
+    // The opener is one row: the quick log is a sibling of the greeting block,
+    // not a band of its own between the greeting and the strip.
+    expect(greetingRow).toContainElement(greeting)
+    expect(greetingRow).toContainElement(quickLog)
+    expect(screen.getByTestId('dashboard-overview')).not.toContainElement(quickLog)
+
+    // Reading order stays opener (with quick log) → flat strip.
+    expect(
+      greetingRow.compareDocumentPosition(counters) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
+
   it('shows the empty-state when the household has no pets', async () => {
     await resetDatabaseForTests()
     await saveOwner({ name: 'Daniel Reyes', email: '', phone: '', address: '' })
     renderDashboard()
 
-    expect(await screen.findByTestId('dashboard-pets-empty')).toBeInTheDocument()
+    // The empty Home's next-step card replaces the old pets-list empty card.
+    expect(await screen.findByTestId('dashboard-onboarding')).toBeInTheDocument()
     // The quick-log island lands on the idle callback; waiting is the contract.
     expect(await screen.findByTestId('quick-log-walk')).toBeDisabled()
   })

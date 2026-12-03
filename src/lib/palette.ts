@@ -68,7 +68,7 @@ const NAV_DESCRIPTIONS: Record<SectionKey, string> = {
   home: 'Counters, needs attention and recent entries',
   appointments: 'Upcoming and past vet visits',
   vaccinations: 'Every dose on record with its due status',
-  records: 'Append-only clinical notes',
+  records: 'Clinical notes you can correct or delete',
   journal: 'The day-grouped household log',
 }
 

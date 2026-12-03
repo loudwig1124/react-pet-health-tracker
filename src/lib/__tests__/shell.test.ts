@@ -6,6 +6,7 @@ import {
   PETS_PATH,
   PROFILE_PATH,
   SECTIONS,
+  bandModel,
   currentScope,
   isForcedRail,
   isSectionActive,
@@ -13,6 +14,7 @@ import {
   petHref,
   resolveSidebarMode,
   sectionHref,
+  sidebarWidth,
 } from '@/lib/shell'
 
 describe('section contract (07 §3.2)', () => {
@@ -172,5 +174,102 @@ describe('sidebar collapse rule (03 §1)', () => {
     expect(parseSidebarPreference('auto')).toBe('auto')
     expect(parseSidebarPreference(null)).toBe('auto')
     expect(parseSidebarPreference('garbage')).toBe('auto')
+  })
+})
+
+/* --------------------------------------------------------------- the band */
+
+const HOUSEHOLD = [
+  { id: 'bella', name: 'Bella', species: 'Dog', breed: 'Golden Retriever mix' },
+  { id: 'miso', name: 'Miso', species: 'Cat', breed: null },
+] as const
+
+describe('bandModel — the band (nav 02 since the 2026-12-03 pivot)', () => {
+  it('prints the household section as the sr-only h1 and keeps it in the nav', () => {
+    const band = bandModel('/', HOUSEHOLD)
+    expect(band.title).toBe('Home')
+    expect(band.overline).toBe('Household · 2 pets')
+    expect(band.section).toBe('home')
+    expect(band.navSections).toEqual(['home', 'appointments', 'vaccinations', 'records', 'journal'])
+    expect(band.documentTitle).toBe('Home · PetLog')
+  })
+
+  it('breadcrumbs a pet path and keeps all five sections in the nav', () => {
+    const band = bandModel('/pets/bella/vaccinations', HOUSEHOLD)
+    expect(band.title).toBe('Bella')
+    // Plan §1d: `Household › Bella` — the household half is the link's label,
+    // the pet name is plain text; the section is not repeated there.
+    expect(band.overline).toBe('Household')
+    expect(band.breadcrumbPet).toBe('Bella')
+    expect(band.section).toBe('vaccinations')
+    expect(band.navSections).toEqual(['home', 'appointments', 'vaccinations', 'records', 'journal'])
+    expect(band.documentTitle).toBe('Bella — Vaccinations · PetLog')
+  })
+
+  it('keeps every section in the nav so the current one can carry the mark', () => {
+    for (const section of SECTIONS) {
+      const band = bandModel(section.path, HOUSEHOLD)
+      expect(band.title).toBe(section.label)
+      expect(band.navSections).toContain(section.key)
+      expect(band.navSections).toHaveLength(5)
+    }
+  })
+
+  it('breadcrumbs the pet overview and keeps the first slot in the nav there', () => {
+    const band = bandModel('/pets/bella', HOUSEHOLD)
+    expect(band.title).toBe('Bella')
+    expect(band.overline).toBe('Household')
+    expect(band.breadcrumbPet).toBe('Bella')
+    expect(band.section).toBe('home')
+    // The first slot stays in the row to carry the Overview marker.
+    expect(band.navSections).toContain('home')
+    expect(band.navSections).toHaveLength(5)
+    expect(band.documentTitle).toBe('Bella · PetLog')
+  })
+
+  it('keeps every other destination title and gives the 404 the band too', () => {
+    const pets = bandModel('/pets', HOUSEHOLD)
+    expect(pets.title).toBe('All pets')
+    expect(pets.overline).toBe('Household · 2 pets')
+    expect(pets.breadcrumbPet).toBeNull()
+    expect(pets.navSections).toHaveLength(5)
+    expect(pets.documentTitle).toBe('All pets · PetLog')
+
+    const profile = bandModel('/profile', HOUSEHOLD)
+    expect(profile.title).toBe('Profile')
+
+    const missing = bandModel('/settings', HOUSEHOLD)
+    expect(missing.title).toBe('Page not found')
+    expect(missing.overline).toBe('404')
+  })
+
+  it('never invents a pet: a deleted id reads Pet not found, a loading read keeps the id', () => {
+    const gone = bandModel('/pets/ghost', HOUSEHOLD)
+    expect(gone.missingPet).toBe(true)
+    expect(gone.title).toBe('Pet not found')
+    expect(gone.breadcrumbPet).toBeNull()
+
+    const loading = bandModel('/pets/bella', undefined)
+    expect(loading.missingPet).toBe(false)
+    expect(loading.pet).toBeNull()
+    expect(loading.title).toBe('PetLog')
+  })
+
+  it('pluralises the household line without a pet count when the read has not landed', () => {
+    expect(bandModel('/', []).overline).toBe('Household · no pets')
+    expect(
+      bandModel('/', [{ id: 'solo', name: 'Solo', species: 'Dog', breed: null }]).overline,
+    ).toBe('Household · 1 pet')
+    expect(bandModel('/', undefined).overline).toBe('Household')
+  })
+})
+
+describe('sidebarWidth — the stepped D1 column (owner revision: no collapse at 1024)', () => {
+  it('is 280 px from 1280 and 248 px at the 1024 floor', () => {
+    expect(sidebarWidth(1440)).toBe(280)
+    expect(sidebarWidth(1280)).toBe(280)
+    expect(sidebarWidth(1279)).toBe(248)
+    expect(sidebarWidth(1024)).toBe(248)
+    expect(sidebarWidth(900)).toBe(248)
   })
 })

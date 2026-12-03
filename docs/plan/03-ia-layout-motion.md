@@ -1,69 +1,84 @@
 # 03 · Desktop information architecture — shell, wireframes, motion
-**Status:** draft for review · planning only, no code, no scaffold · **Owner:** ux-planner (t3).
+**Status:** shipped 2026-12-03 (planning draft retained) · **Owner:** ux-planner (t3); shipped-state update by the delivery docs pass.
 **Sources:** `Pet Health Tracker/README.md`, `AGENTS.md`, `lib/features/**`, `lib/app/shell/app_shell.dart`, `lib/features/pets/pet_routes.dart`; parity in [02](./02-parity-and-data.md). **Consumed by:** [04](./04-components-and-tokens.md), [05](./05-new-desktop-features.md), [06](./06-build-plan.md).
 
-Desktop-first rebuild: persistent **left sidebar**, content right, keyboard complete, 1024 px floor. The
+> **Shipped-state update (2026-12-03, nav 02).** The delivered build is **PetLog** with the **nav 02 · Weight & Air** band ([02 design notes](../design/nav/02-weight-air/NOTES.md), [plan 08](./08-shell-implementation.md)): one **76 px** row with **no visible page title and no icons** in the section nav. Leading: the bare **sidebar toggle** (34 px, `aria-expanded` + `aria-controls="pets-sidebar"`, absent below 1024) and a 1×24 hairline rule, then the **scope line** — `Household · N pets` on household routes; on a pet path a **breadcrumb** `Household › Bella` (the `Household` half is a link home; full at ≥1280, degraded to the plain `Household` link at 1024, hidden below 1024). The nav is **five text links on every route**; the **first slot is scope-relative** — `Home` at household level, `Overview` inside a pet — and the current item is **16/700 ink + a 6 px accent dot** (15/700 at 1024), siblings 13/500 muted (12/500 at 1024); hover is ink only, and **no state paints a fill, underline, 2 px rule or caret**. The right cluster is **Search / theme / avatar only**; Search is a 36 px icon (label ≥1440). The page's one `h1` is **visually hidden** (`page-title`, first in DOM, old strings). Pet pages put the descriptor in the **About card** (Species/Breed). Also shipped: pets-only sidebar (280/248/72; brand row; 52 px rows; status right-aligned tabular; Add pet under the last row; selection 700 + 2 px accent avatar ring, no fill); **path-scoped sections** (no `?pet=`; legacy links redirect); full-width content (one 24/16 px gutter); **tri-state theme** + pre-paint script; **owner address on Dexie v2**; **R5 amended** (clinical notes correctable); four Magic UI effects (Progressive Blur, Number Ticker, Animated List, Dot Pattern); Home KPI strip with overline labels + a **7-bucket solid forecast** (every positive bar solid; the zero month keeps the approved dashed placeholder; heavy-month annotation) + 10-week logging rhythm; vaccinations table with **one Manage action per row** (Edit this dose / Add a dose). Final gate: **513 Vitest · 89/89 Playwright (Chromium) · 184.6 kB first load (200) · 16.6 kB CSS (35)** — [`ACCEPTANCE` v2](../build/ACCEPTANCE.md), [`GATE-t5`](../build/GATE-t5.md), [`GATE-t10`](../build/GATE-t10.md), [`GATE-t12`](../build/GATE-t12.md), [`verify-t3`](../build/evidence/verify-t3-report.md), [`verify-t21`](../build/evidence/verify-t21-report.md).
+
+Desktop-first rebuild: persistent **left sidebar**, content right, mouse-first (global shortcuts removed by the owner), 1024 px floor. The
 phone's bottom bar, swipeable deck and full-screen pet page become the compositions below; tokens live in
 04 and §7 records supersessions. No photos in v1 — every avatar is the paw placeholder.
 
 ## 1. Shell layout
-Grid `sidebar | content`. Fixed sidebar (240 px expanded / 72 px rail); the content column is a single
-scroll container with a sticky 64 px header. Nothing else scrolls except dialog bodies.
+Grid `sidebar | content`. Fixed **pets-only sidebar** (280 px ≥1280, 248 px 1024–1279, 72 px rail); the
+content column is a single scroll container below a **76 px nav 02 band** (the band is outside `<main>`, so
+it is a real `banner`). Nothing else scrolls except dialog bodies.
 
 | Region | Spec |
 | --- | --- |
-| Sidebar | 240 px expanded, 72 px icon rail; fixed, full height, paper with a 1 px hairline edge. 36 px nav rows with a leading icon and an optional count badge; 40×40 rail tiles with tooltips. **Profile row pinned to the bottom** (avatar + name; avatar only in the rail). Collapse state persisted. |
-| Header | 64 px (56 px <1024): title or breadcrumb, ⌘K search trigger, contextual primary action. Sticky; opaque paper + hairline, no blur. |
-| Content | 1200 px max for dashboard, settings, journal; 1440 px for the four data tables. Centred; 65–75ch for prose forms. Padding 32 px ≥1440 · 24 px 1024–1439 · 16 px <1024; section gap 24, card padding 16. Route change scrolls to top; Back restores the offset; pet tabs keep their own. `scrollbar-gutter: stable`. |
+| Sidebar | **280 px ≥1280 / 248 px 1024–1279 / 72 px rail**; fixed, full height, paper with a 1 px hairline edge. Brand row at the top (mark + wordmark; mark only in the rail; one link home). `PETS` overline, All pets + count, **52 px single-line pet rows** with 32 px avatars and the worst-status line right-aligned in tabular figures, Add pet under the last row (scrolls with the list). Selection = 700 ink + 2 px accent avatar ring; hover = ink + 1.5 px muted ring; **no row fill**. No Dashboard/Profile rows and no pinned Profile footer. Collapse state persisted; the toggle lives in the band. |
+| Band (header) | **76 px**, one row. Leading: the **sidebar toggle** (34 px, `aria-expanded` + `aria-controls="pets-sidebar"`; absent below 1024) and a 1×24 hairline rule, then the **scope line**: `Household · N pets` on household routes, or the **breadcrumb** `Household › Bella` on pet paths (the Household half is a link home; full ≥1280, degraded to the plain `Household` link at 1024, hidden below 1024). Then five text links: the **first slot is `Home` at household level / `Overview` inside a pet**; current = **16/700 ink + 6 px accent dot** (15/700 at 1024), siblings 13/500 muted (12/500 at 1024); hover is ink only. Then **Search / theme / avatar only** (Search icon 36 px, label ≥1440). No visible title, no icons, no caret; the one `h1` is visually hidden (`page-title`). |
+| Content | **Full width** — one 24 px gutter (16 px <1024), no centred max-width, no dead margins. Section gap 24, card padding 16; 65–75ch for prose forms. Route change scrolls to top; `scrollbar-gutter: stable`. |
 
 | Viewport | Sidebar | Composition |
 | --- | --- | --- |
-| 1920 | 240 expanded | 1200/1440 container centred; detail keeps all three columns; space stays gutter |
-| 1440–1919 | 240 expanded | Standard: dashboard 2-col, detail 3-col, journal 3-col |
-| 1280–1439 | 240 expanded | Journal editor 320→280; appointments calendar 300→280; detail rail 240 |
-| 1024–1279 | 240 px sidebar (collapses only on request) | One content column; journal editor becomes a Sheet; appointments toggles table/calendar; detail rail stacks |
-| <1024 | 72 rail, forced | 16 px gutters; tables scroll horizontally with the name column sticky; no phone redesign in v1 |
+| 1920 | 280 expanded | Full-width content; detail keeps all three columns |
+| 1440–1919 | 280 expanded | Standard: Home KPI strip 4×1, detail 3-col, journal 3-col; overline visible |
+| 1280–1439 | 280 expanded | Household overline hidden below 1280; full breadcrumb remains on pet paths; first-slot/nav carry the identity |
+| 1024–1279 | **248 px** expanded (collapses only on request) | One content column; journal editor becomes a Sheet; appointments toggles table/calendar; detail rail stacks; Home strip 2×2; breadcrumb degrades to the 10 px `Household` link, active label 15/700, rest 12/500 (five links + both badges fit) |
+| <1024 | 72 rail, forced | 16 px gutters; the leading toggle disappears; tables scroll horizontally with the name column sticky; no phone redesign in v1 |
 
-**Active state.** Accent-soft tile, 3×16 accent pill, accent icon, ink 600 label (rail: 40×40 tile with
-tooltip); hover `paper-raised`; focus 2 px accent ring; badges show counts as colour + number; no sliding indicator.
+**Active state.** Band: **size + weight + a 6 px accent dot** — current 16/700 ink + dot (15/700 at 1024), siblings 13/500 muted (12/500 at 1024); hover is ink only; **no fill, underline, rule or caret**. Sidebar: **700 ink + 2 px accent avatar ring**, no fill; hover = ink + 1.5 px muted ring; focus = 2 px accent ring. Badges show counts as colour + number; no sliding indicator.
 
-**Sidebar states.** Expanded (240 px): paw mark, search, then Dashboard / Pets / Appointments 2 /
-Vaccinations !1 / Health records / Journal / Settings / owner chip in OVERVIEW · HOUSEHOLD · SYSTEM. The
-72 px rail shrinks each to a 40×40 icon tile (H P A V R J S) with a tooltip naming page + shortcut; the
-brand is the paw mark.
+**Sidebar states.** Expanded: brand row (mark + wordmark), `PETS` overline, **All pets**, one row per pet
+(worst-status line right-aligned), **Add pet** under the last row. The 72 px rail keeps the mark, an
+All-pets tile and pet tiles (status dot in the corner) with tooltips; Add pet is a plus tile. There are
+no Dashboard / Pets / Appointments / Vaccinations / Health records / Journal / Settings destinations and
+no owner/Profile footer — the five sections live in the band, Profile is the header avatar, and the
+sidebar is the household's pet list. The toggle is in the band (leading edge); below 1024 the rail is
+forced and the toggle is absent.
 
 ## 2. Navigation map
-**Groups:** OVERVIEW (Dashboard) · HOUSEHOLD (Pets, Appointments, Vaccinations, Health records, Journal)
-· **FOOTER: Profile** (avatar + owner name, pinned to the bottom). Settings is not its own destination any
-more: it lives inside Profile, which is where an owner edits the household, preferences and the reset.
-"Demo data" badge rides the Profile row while the sample toggle is on.
-Routes are deep-linkable and survive reload.
+**Band (five sections):** Home/Overview · Appointments · Vaccinations · Health Records · Journal — all five
+on every route. The first slot is **scope-relative** (`Home` at household level, `Overview` inside a pet);
+the current item is 16/700 + dot + `aria-current="page"` (a section route marks its section; `/` marks Home;
+a pet home marks Overview; `/pets`, `/profile` and the 404 mark none). The scope line is the Household
+overline on household routes and the `Household › Bella` breadcrumb on pet paths (full ≥1280; plain
+`Household` link at 1024). **Sidebar (pets only):** All pets + one row per pet + Add
+pet; brand row one link home. **Profile** is the header avatar; Settings lives inside Profile (owner,
+preferences, reset) and is not a route. The theme toggle sits beside the avatar. Routes are deep-linkable
+and survive reload; the path is the only pet scope.
 
-| Item | Route | What it shows | Primary action | Shortcut |
+| Item | Route | What it shows | Primary action | Mouse path |
 | --- | --- | --- | --- | --- |
-| Dashboard | `/` | Greeting, pet grid, Needs attention, Quick log, next visits, Recent journal | New ▾ | ⌘1 |
-| Pets | `/pets` | All pets as a sortable table; row opens pet detail | Add pet | ⌘2 |
-| Appointments | `/appointments` | Upcoming/Past table + month calendar; `?view&status&pet&date` | Book visit | ⌘3 |
-| Vaccinations | `/vaccinations` | Household doses with per-dose due status; status/pet/vaccine filters | Add vaccination | ⌘4 |
-| Health records | `/records` | Append-only clinical notes, newest first, read-only | Add record | ⌘5 |
-| Journal | `/journal` | Day-grouped feed, filters, inline editor ≥1280 | Log entry | ⌘6 |
-| **Profile** (bottom) | `/profile` | Owner, pets summary → `/pets`, preferences, density, data, about | Save (dirty form) | ⌘, |
-| Pet detail | `/pets/:petId/:tab?` | Overview / Vaccinations / Records / Appointments / Journal | Edit pet · Add ▾ | — |
+| Home | `/` | KPI strip (overline labels), quick log, 7-bar solid due forecast + 10-week logging rhythm, needs-attention, next visit, recent journal | content actions | band |
+| All pets | `/pets` | Household pets as a sortable/filterable table; row opens pet detail | Add pet | sidebar |
+| Appointments | `/appointments` | Upcoming/Past table + month calendar; `?view&status&date` | Book visit | band |
+| Vaccinations | `/vaccinations` | Household doses with per-dose due status; status/pet/vaccine filters (pet scope by path) | Add vaccination | band |
+| Health Records | `/records` | Clinical notes (correctable: Edit + confirm Delete), newest first | Add record | band |
+| Journal | `/journal` | Day-grouped feed, filters, inline editor ≥1280 | Log entry | band |
+| **Profile** (avatar) | `/profile` | Owner (name/email/phone/address), preferences, density, data, about | Save (dirty form) | header avatar |
+| Pet detail | `/pets/:petId` | Overview + About (Owner, Born, **Species, Breed**, Age, Sex, Microchip) / due-at-a-glance / next visit | Edit pet · Add record | band / sidebar pet |
+| Pet section | `/pets/:petId/{appointments,vaccinations,records,journal}` | That pet's section; the section stays in the band marked | section's action | band |
 
-**Icons.** Every destination gets one **Lucide** icon (shadcn's icon set): `LayoutDashboard`, `PawPrint`,
-`CalendarDays`, `Syringe`, `FileHeart`, `NotebookPen`, and the footer is an **Avatar with the owner's
-initial** rather than an icon. The stack ships no animated-icon set — Magic UI is effects, not icons — so
-icon motion is CSS only: 70 % opacity at rest, 100 % on hover, `scale(1.06)` + 1 px lift over 120 ms,
-suppressed under `prefers-reduced-motion`. Active rows keep a 3 px accent pill and a soft accent fill, so
-the state never depends on the icon alone.
+**No icons in the nav.** nav 02 is text-only: the section labels are the hierarchy, and the only glyphs in
+the band are the sidebar-toggle panel, the Search magnifier and the theme icon. The avatar is the owner's
+initial. There is no icon motion and no accent icon; **there is no accent fill** in the band or the
+sidebar, and the current state is size + weight + the 6 px dot, never colour alone.
 
-- `/pets/:petId/:tab?` is path-addressable; unknown pets show "Pet not found" + back to Pets. Appointments
-  query state is shareable; Home's "View in Appointments" passes `pet` and clears earlier filters.
-- ⌘K = palette; ⌘N = create (preselects the pet on a pet route); ⌘B = rail; Esc closes. Browsers may
-  reserve ⌘N/⌘1–9/⌘,: bind best-effort and also accept `N`/`1`–`6` outside fields — sidebar, buttons and
-  ⌘K are the guaranteed path.
+- `/pets/:petId` and its four sections are path-addressable; unknown pets show "Pet not found" + back to
+  Pets. Appointments query state is shareable; Home's "View in Appointments" uses the path scope, not a
+  `?pet=` filter.
+- **No global keyboard shortcuts** (owner request): navigation, create, the palette (header Search), the
+  rail toggle and Profile are mouse paths. The palette keeps its internal arrows/Enter/Escape; typing,
+  dialog Tab/Enter and table row keys still work. (The pre-planning ⌘K/⌘1–6/⌘N/⌘B/⌘,/`?` bindings were
+  deleted; see `no-shortcuts.spec.ts`.)
 
 ## 3. Wireframes
+> **Historical planning sketches.** The ASCII frames below predate the PetLog shell. They are kept as the
+> planning record; the shipped composition is §1 (pets-only sidebar + nav 02 band, no stacked content
+> heading, no pet tab strip, no per-destination sidebar). Use [08](./08-shell-implementation.md)
+> and the shipped-state box above for exact current geometry.
+
 ### Dashboard — two columns + a quick-log bar
 ```text
 +------------------+----------------------------------------------------------------------------+
@@ -127,7 +142,7 @@ rule; six rows fill the 1440 pane without scrolling. Fetch six once, hide overfl
 |                  |                       +------------------------------------+  +-------------------+ |
 +------------------+-----------------------------------------------------------------------------------+
 ```
-Tabs are path-addressable; health records have no edit/delete affordance. Below 1024 ABOUT is a strip under the header and the rail stacks below the tab panel.
+The four sections are path-scoped routes; health records are correctable (R5 amended: Edit + confirm Delete, no bulk wipe, no audit trail). Below 1024 ABOUT is a strip under the header and the rail stacks below the section content.
 
 ### Appointments — table beside the month calendar
 ```text
@@ -234,7 +249,7 @@ completion or Reset household returns here, and it only appears while the owner 
 ## 6. Density
 | Element | Comfortable (default) | Compact |
 | --- | --- | --- |
-| Sidebar nav row | 36 px | 32 px (rail tile stays 40×40) |
+| Sidebar pet row | **52 px (fixed D1 metric)** | 52 px |
 | Table row (pets, appointments, vaccinations, records) | 44 px | 36 px |
 | Journal feed row | 64 px (two-line) | 52 px |
 | Form control / button | 36 px | 32 px |
@@ -245,14 +260,12 @@ control in Settings › Preferences, not a window-width heuristic. Spacing only,
 ## 7. Hand-off and supersessions
 | Provisional in 02/04 | Decision here | Why |
 | --- | --- | --- |
-| `/settings` | `/profile` | The sidebar footer is the owner's **Profile**: avatar + name, opening owner details, preferences and data. The Flutter app's Profile screen keeps its name; its pet list moves to `/pets`. |
+| `/settings` | `/profile` | Profile is the **header avatar** (no sidebar footer): owner details, preferences and data. The Flutter app's Profile screen keeps its name; its pet list moves to `/pets`. |
 | `/dashboard` or `/welcome` | `/` only | Home is root; first run is a shell mode on `/` (no Welcome route). |
-| — | `/vaccinations`, `/records` added | Required sidebar items; read views over existing doses/notes, no schema change. |
-| 248/64 sidebar, 1180 content (04) | 240/72, 1200/1440 | 03 is authoritative for shell metrics; 04's tokens follow. |
+| — | `/vaccinations`, `/records` added | Required band sections; read views over existing doses/notes, no schema change. |
+| 248/64 sidebar, 1180 content (04) | **280/248/72 sidebar, 76 px band, full-width content with one 24/16 px gutter** | Shipped shell metrics; [08](./08-shell-implementation.md) and the tokens in 04 are authoritative. |
 | Appointments cards, no Data Table (04) | Table + calendar | Required by this IA; 04 already maps Tabs + Data Table + Calendar. |
 
-- **04:** sidebar 240/72, header 64/56, content 1200/1440, nav row 36, active tile from tokens.
-- **05:** dashboard stat chips and Needs-attention are parity data recomposed, not new features; 05 decides
-  whether larger stat cards/Insights ship. Recent growth is a density decision here, not a 05 feature.
-- **06 acceptance:** verify 1024/1280/1440/1920, ⌘1–6 + ⌘K + ⌘B, first run + reset, every empty/error
-  state, and a `prefers-reduced-motion` pass.
+- **04:** sidebar 280/248/72, 76 px band, full-width content with one 24/16 px gutter, 52 px pet rows; current = 16/700 + 6 px dot (band) / 700 + avatar ring (sidebar); no fills.
+- **05:** KPI Home (flat strip + due forecast + logging rhythm) recomposes the counters and attention rail; F4 keyboard-first was superseded by the owner's shortcut removal; F8 removed with it.
+- **06 acceptance:** verify 1024/1280/1440/1920, path-scoped sections + legacy redirects, skip link/first-Tab, focus states in both themes, first run + reset, every empty/error state, and a `prefers-reduced-motion` pass.

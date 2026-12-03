@@ -1,0 +1,138 @@
+{
+  "light": {
+    "viewport": 1024,
+    "theme": "light",
+    "sidebarWidth": 248,
+    "nav": {
+      "left": 390,
+      "right": 830,
+      "clientWidth": 440,
+      "scrollWidth": 440,
+      "scrollLeft": 0
+    },
+    "links": [
+      {
+        "testId": "topnav-home",
+        "left": 390,
+        "right": 433.21875,
+        "width": 43.21875,
+        "clipped": false,
+        "ariaCurrent": null
+      },
+      {
+        "testId": "topnav-appointments",
+        "left": 435.21875,
+        "right": 549.25,
+        "width": 114.03125,
+        "clipped": false,
+        "ariaCurrent": null
+      },
+      {
+        "testId": "topnav-vaccinations",
+        "left": 551.25,
+        "right": 659.453125,
+        "width": 108.203125,
+        "clipped": false,
+        "ariaCurrent": "page"
+      },
+      {
+        "testId": "topnav-records",
+        "left": 661.453125,
+        "right": 761.140625,
+        "width": 99.6875,
+        "clipped": false,
+        "ariaCurrent": null
+      },
+      {
+        "testId": "topnav-journal",
+        "left": 763.140625,
+        "right": 815.765625,
+        "width": 52.625,
+        "clipped": false,
+        "ariaCurrent": null
+      }
+    ],
+    "clipped": [],
+    "documentOverflow": 0,
+    "headerOverflow": 0,
+    "mainOverflow": 0,
+    "badges": [
+      {
+        "id": "nav-badge-appointments",
+        "count": "1"
+      },
+      {
+        "id": "nav-badge-vaccinations",
+        "count": "5"
+      }
+    ]
+  },
+  "dark": {
+    "viewport": 1024,
+    "theme": "dark",
+    "sidebarWidth": 248,
+    "nav": {
+      "left": 390,
+      "right": 830,
+      "clientWidth": 440,
+      "scrollWidth": 440,
+      "scrollLeft": 0
+    },
+    "links": [
+      {
+        "testId": "topnav-home",
+        "left": 390,
+        "right": 433.21875,
+        "width": 43.21875,
+        "clipped": false,
+        "ariaCurrent": null
+      },
+      {
+        "testId": "topnav-appointments",
+        "left": 435.21875,
+        "right": 549.25,
+        "width": 114.03125,
+        "clipped": false,
+        "ariaCurrent": null
+      },
+      {
+        "testId": "topnav-vaccinations",
+        "left": 551.25,
+        "right": 659.453125,
+        "width": 108.203125,
+        "clipped": false,
+        "ariaCurrent": "page"
+      },
+      {
+        "testId": "topnav-records",
+        "left": 661.453125,
+        "right": 761.140625,
+        "width": 99.6875,
+        "clipped": false,
+        "ariaCurrent": null
+      },
+      {
+        "testId": "topnav-journal",
+        "left": 763.140625,
+        "right": 815.765625,
+        "width": 52.625,
+        "clipped": false,
+        "ariaCurrent": null
+      }
+    ],
+    "clipped": [],
+    "documentOverflow": 0,
+    "headerOverflow": 0,
+    "mainOverflow": 0,
+    "badges": [
+      {
+        "id": "nav-badge-appointments",
+        "count": "1"
+      },
+      {
+        "id": "nav-badge-vaccinations",
+        "count": "5"
+      }
+    ]
+  }
+}

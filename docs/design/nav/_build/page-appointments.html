@@ -1,0 +1,80 @@
+<section class="page page-appointments" data-page="appointments" hidden aria-label="Appointments">
+  <div class="pet-toolbar">
+    <div class="filters">
+      <button class="select" type="button"><span class="select-label">Status</span>Upcoming {{icon:chevron-down}}</button>
+      <button class="select" type="button"><span class="select-label">Pet</span>All pets {{icon:chevron-down}}</button>
+      <button class="link-btn" type="button">Clear filters</button>
+    </div>
+    <div class="toolbar-right">
+      <span class="toolbar-meta">6 scheduled · next Fri 04 Dec</span>
+      <button class="btn btn--primary" type="button">{{icon:calendar-days}}Book visit</button>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="data-table" aria-label="Upcoming visits">
+      <thead>
+        <tr>
+          <th scope="col">Pet</th>
+          <th scope="col">Purpose</th>
+          <th scope="col">When</th>
+          <th scope="col">Clinic</th>
+          <th scope="col">Status</th>
+          <th scope="col"><span class="sr-only">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cell-name">Bella</td>
+          <td>Annual wellness check</td>
+          <td class="cell-num">Fri 04 Dec<br /><span class="cell-muted">09:30</span></td>
+          <td class="cell-muted">Paws &amp; Claws Veterinary Clinic</td>
+          <td><span class="chip chip--scheduled">{{icon:calendar-check}}Scheduled</span></td>
+          <td class="row-actions"><a class="row-action" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Miso</td>
+          <td>FeLV booster review</td>
+          <td class="cell-num">Sun 06 Dec<br /><span class="cell-muted">14:15</span></td>
+          <td class="cell-muted">Riverside Animal Hospital</td>
+          <td><span class="chip chip--scheduled">{{icon:calendar-check}}Scheduled</span></td>
+          <td class="row-actions"><a class="row-action" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Coco</td>
+          <td>Rabies booster</td>
+          <td class="cell-num">Wed 09 Dec<br /><span class="cell-muted">10:00</span></td>
+          <td class="cell-muted">Paws &amp; Claws Veterinary Clinic</td>
+          <td><span class="chip chip--scheduled">{{icon:calendar-check}}Scheduled</span></td>
+          <td class="row-actions"><a class="row-action" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Nala</td>
+          <td>Dental cleaning</td>
+          <td class="cell-num">Sun 13 Dec<br /><span class="cell-muted">11:30</span></td>
+          <td class="cell-muted">Riverside Animal Hospital</td>
+          <td><span class="chip chip--scheduled">{{icon:calendar-check}}Scheduled</span></td>
+          <td class="row-actions"><a class="row-action" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Pepper</td>
+          <td>RHDV2 booster</td>
+          <td class="cell-num">Fri 18 Dec<br /><span class="cell-muted">15:45</span></td>
+          <td class="cell-muted">Paws &amp; Claws Veterinary Clinic</td>
+          <td><span class="chip chip--scheduled">{{icon:calendar-check}}Scheduled</span></td>
+          <td class="row-actions"><a class="row-action" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="cell-name">Household</td>
+          <td>Multi-pet check</td>
+          <td class="cell-num">Wed 23 Dec<br /><span class="cell-muted">09:00</span></td>
+          <td class="cell-muted">Riverside Animal Hospital</td>
+          <td><span class="chip chip--scheduled">{{icon:calendar-check}}Scheduled</span></td>
+          <td class="row-actions"><a class="row-action" href="#">Open</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="table-foot">Times are local to this computer. Past visits live under the Past view.</p>
+</section>

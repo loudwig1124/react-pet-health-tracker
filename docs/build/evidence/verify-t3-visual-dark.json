@@ -1,0 +1,380 @@
+{
+  "sizes": {
+    "900": {
+      "viewport": 900,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "sidebar": {
+        "width": 72,
+        "left": 0,
+        "right": 72
+      },
+      "header": {
+        "width": 828,
+        "left": 72,
+        "right": 900,
+        "scrollWidth": 828,
+        "clientWidth": 828
+      },
+      "nav": {
+        "left": 289.625,
+        "right": 754,
+        "width": 464.375,
+        "scrollWidth": 464,
+        "clientWidth": 464
+      },
+      "title": {
+        "text": "Home",
+        "left": 132,
+        "right": 281.625,
+        "width": 149.625
+      },
+      "overline": {
+        "text": "Household · 6 pets",
+        "display": "block"
+      },
+      "pageTitleCount": 1,
+      "h1Count": 1,
+      "navLabels": [
+        "Appointments",
+        "Vaccinations",
+        "Health Records",
+        "Journal"
+      ],
+      "navHrefs": [
+        "/appointments",
+        "/vaccinations",
+        "/records",
+        "/journal"
+      ],
+      "badgeList": [
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "5"
+        }
+      ],
+      "toggle": {
+        "header": 0,
+        "sidebar": 0,
+        "total": 0
+      },
+      "bars": [
+        {
+          "id": "forecast-bar-overdue",
+          "value": "2"
+        },
+        {
+          "id": "forecast-bar-2026-12",
+          "value": "3"
+        },
+        {
+          "id": "forecast-bar-2027-01",
+          "value": "7"
+        },
+        {
+          "id": "forecast-bar-2027-02",
+          "value": "2"
+        },
+        {
+          "id": "forecast-bar-2027-03",
+          "value": "1"
+        },
+        {
+          "id": "forecast-bar-2027-04",
+          "value": "0"
+        },
+        {
+          "id": "forecast-bar-2027-05",
+          "value": "7"
+        }
+      ],
+      "rhythmDots": 10,
+      "rhythmVisible": false,
+      "forecastVisible": true,
+      "loggingVisible": false
+    },
+    "1024": {
+      "viewport": 1024,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "sidebar": {
+        "width": 248,
+        "left": 0,
+        "right": 248
+      },
+      "header": {
+        "width": 776,
+        "left": 248,
+        "right": 1024,
+        "scrollWidth": 776,
+        "clientWidth": 776
+      },
+      "nav": {
+        "left": 444,
+        "right": 830,
+        "width": 386,
+        "scrollWidth": 386,
+        "clientWidth": 386
+      },
+      "title": {
+        "text": "Home",
+        "left": 316,
+        "right": 436,
+        "width": 120
+      },
+      "overline": {
+        "text": "Household · 6 pets",
+        "display": "none"
+      },
+      "pageTitleCount": 1,
+      "h1Count": 1,
+      "navLabels": [
+        "Appointments",
+        "Vaccinations",
+        "Health Records",
+        "Journal"
+      ],
+      "navHrefs": [
+        "/appointments",
+        "/vaccinations",
+        "/records",
+        "/journal"
+      ],
+      "badgeList": [
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "5"
+        }
+      ],
+      "toggle": {
+        "header": 1,
+        "sidebar": 0,
+        "total": 1
+      },
+      "bars": [
+        {
+          "id": "forecast-bar-overdue",
+          "value": "2"
+        },
+        {
+          "id": "forecast-bar-2026-12",
+          "value": "3"
+        },
+        {
+          "id": "forecast-bar-2027-01",
+          "value": "7"
+        },
+        {
+          "id": "forecast-bar-2027-02",
+          "value": "2"
+        },
+        {
+          "id": "forecast-bar-2027-03",
+          "value": "1"
+        },
+        {
+          "id": "forecast-bar-2027-04",
+          "value": "0"
+        },
+        {
+          "id": "forecast-bar-2027-05",
+          "value": "7"
+        }
+      ],
+      "rhythmDots": 10,
+      "rhythmVisible": false,
+      "forecastVisible": true,
+      "loggingVisible": false
+    },
+    "1280": {
+      "viewport": 1280,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "sidebar": {
+        "width": 280,
+        "left": 0,
+        "right": 280
+      },
+      "header": {
+        "width": 1000,
+        "left": 280,
+        "right": 1280,
+        "scrollWidth": 1000,
+        "clientWidth": 1000
+      },
+      "nav": {
+        "left": 523,
+        "right": 1082,
+        "width": 559,
+        "scrollWidth": 559,
+        "clientWidth": 559
+      },
+      "title": {
+        "text": "Home",
+        "left": 361,
+        "right": 511,
+        "width": 150
+      },
+      "overline": {
+        "text": "Household · 6 pets",
+        "display": "none"
+      },
+      "pageTitleCount": 1,
+      "h1Count": 1,
+      "navLabels": [
+        "Appointments",
+        "Vaccinations",
+        "Health Records",
+        "Journal"
+      ],
+      "navHrefs": [
+        "/appointments",
+        "/vaccinations",
+        "/records",
+        "/journal"
+      ],
+      "badgeList": [
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "5"
+        }
+      ],
+      "toggle": {
+        "header": 1,
+        "sidebar": 0,
+        "total": 1
+      },
+      "bars": [
+        {
+          "id": "forecast-bar-overdue",
+          "value": "2"
+        },
+        {
+          "id": "forecast-bar-2026-12",
+          "value": "3"
+        },
+        {
+          "id": "forecast-bar-2027-01",
+          "value": "7"
+        },
+        {
+          "id": "forecast-bar-2027-02",
+          "value": "2"
+        },
+        {
+          "id": "forecast-bar-2027-03",
+          "value": "1"
+        },
+        {
+          "id": "forecast-bar-2027-04",
+          "value": "0"
+        },
+        {
+          "id": "forecast-bar-2027-05",
+          "value": "7"
+        }
+      ],
+      "rhythmDots": 10,
+      "rhythmVisible": true,
+      "forecastVisible": true,
+      "loggingVisible": true
+    },
+    "1440": {
+      "viewport": 1440,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "sidebar": {
+        "width": 280,
+        "left": 0,
+        "right": 280
+      },
+      "header": {
+        "width": 1160,
+        "left": 280,
+        "right": 1440,
+        "scrollWidth": 1160,
+        "clientWidth": 1160
+      },
+      "nav": {
+        "left": 523,
+        "right": 1191.875,
+        "width": 668.875,
+        "scrollWidth": 669,
+        "clientWidth": 669
+      },
+      "title": {
+        "text": "Home",
+        "left": 361,
+        "right": 511,
+        "width": 150
+      },
+      "overline": {
+        "text": "Household · 6 pets",
+        "display": "block"
+      },
+      "pageTitleCount": 1,
+      "h1Count": 1,
+      "navLabels": [
+        "Appointments",
+        "Vaccinations",
+        "Health Records",
+        "Journal"
+      ],
+      "navHrefs": [
+        "/appointments",
+        "/vaccinations",
+        "/records",
+        "/journal"
+      ],
+      "badgeList": [
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "5"
+        }
+      ],
+      "toggle": {
+        "header": 1,
+        "sidebar": 0,
+        "total": 1
+      },
+      "bars": [
+        {
+          "id": "forecast-bar-overdue",
+          "value": "2"
+        },
+        {
+          "id": "forecast-bar-2026-12",
+          "value": "3"
+        },
+        {
+          "id": "forecast-bar-2027-01",
+          "value": "7"
+        },
+        {
+          "id": "forecast-bar-2027-02",
+          "value": "2"
+        },
+        {
+          "id": "forecast-bar-2027-03",
+          "value": "1"
+        },
+        {
+          "id": "forecast-bar-2027-04",
+          "value": "0"
+        },
+        {
+          "id": "forecast-bar-2027-05",
+          "value": "7"
+        }
+      ],
+      "rhythmDots": 10,
+      "rhythmVisible": true,
+      "forecastVisible": true,
+      "loggingVisible": true
+    }
+  }
+}

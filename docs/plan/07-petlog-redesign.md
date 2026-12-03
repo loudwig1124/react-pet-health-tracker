@@ -842,6 +842,20 @@ the single place each surface is composed (risk §8.6).
 
 ---
 
+### 9.1 Owner note — mobile gets its own design checkup (2026-12-02)
+
+The adaptive layout is not to be implemented straight from this outline. Before any mobile code, it gets a
+**design pass of its own**, in the same shape as the shell exploration: mockups reviewed by the owner, then
+implementation.
+
+- **Widths to render:** 390×844 (iPhone-class) as the primary, 360×800 as the floor, and 744×1133 for the
+  tablet band. Dark theme on at least one frame per direction.
+- **Screens that must be shown, not described:** pets list as a drawer/sheet, the five-item nav collapsed
+  (bottom bar or scrollable strip — the open question in §8), a table becoming a card list (pets or
+  vaccinations), the month calendar as an agenda, and the journal editor as a full-screen sheet.
+- **Owner decision recorded here:** these checkups happen as a separate design round, after the desktop
+  shell is finalised, and nothing mobile ships without them.
+
 ## 10. Open questions for the owner (this cycle)
 
 None block P1–P3; they are recorded so the phases do not guess.

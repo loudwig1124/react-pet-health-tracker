@@ -2,10 +2,12 @@
 
 | | |
 | --- | --- |
-| Status | Decided by stack-planner (t1), 2026-11-25, for captain review — planning only, nothing scaffolded or installed |
+| Status | Decided by stack-planner (t1), 2026-11-25 — **shipped 2026-12-03**; this decision log is retained, with the delivered-state corrections in the box below. |
 | Sources read | `Pet Health Tracker/README.md`, `AGENTS.md`, `db/schema.sql`; `02-parity-and-data.md`, `03-ia-layout-motion.md`, `04-components-and-tokens.md` |
 | Decides | template + TypeScript, lint/format, router, styling, Magic UI intake, state, persistence call, ids/keys, testing, perf budget, static/offline delivery |
 | Does not decide | information architecture (03), component shortlist (04), desktop features (05), milestone sequence (06) |
+
+> **Shipped-state update (2026-12-03, nav 02).** The delivered build is **PetLog** with the **nav 02 · Weight & Air** band ([02 design notes](../design/nav/02-weight-air/NOTES.md), [plan 08](./08-shell-implementation.md)): one **76 px** row with **no visible page title and no icons** in the section nav. Leading: the bare **sidebar toggle** (34 px, `aria-expanded` + `aria-controls="pets-sidebar"`, absent below 1024) and a 1×24 hairline rule, then the **scope line** — `Household · N pets` on household routes; on a pet path a **breadcrumb** `Household › Bella` (the `Household` half is a link home; full at ≥1280, degraded to the plain `Household` link at 1024, hidden below 1024). The nav is **five text links on every route**; the **first slot is scope-relative** — `Home` at household level, `Overview` inside a pet — and the current item is **16/700 ink + a 6 px accent dot** (15/700 at 1024), siblings 13/500 muted (12/500 at 1024); hover is ink only, and **no state paints a fill, underline, 2 px rule or caret**. The right cluster is **Search / theme / avatar only**; Search is a 36 px icon (label ≥1440). The page's one `h1` is **visually hidden** (`page-title`, first in DOM, old strings). Pet pages put the descriptor in the **About card** (Species/Breed). Also shipped: pets-only sidebar (280/248/72; brand row; 52 px rows; status right-aligned tabular; Add pet under the last row; selection 700 + 2 px accent avatar ring, no fill); **path-scoped sections** (no `?pet=`; legacy links redirect); full-width content (one 24/16 px gutter); **tri-state theme** + pre-paint script; **owner address on Dexie v2**; **R5 amended** (clinical notes correctable); four Magic UI effects (Progressive Blur, Number Ticker, Animated List, Dot Pattern); Home KPI strip with overline labels + a **7-bucket solid forecast** (every positive bar solid; the zero month keeps the approved dashed placeholder; heavy-month annotation) + 10-week logging rhythm; vaccinations table with **one Manage action per row** (Edit this dose / Add a dose). Final gate: **513 Vitest · 89/89 Playwright (Chromium) · 184.6 kB first load (200) · 16.6 kB CSS (35)** — [`ACCEPTANCE` v2](../build/ACCEPTANCE.md), [`GATE-t5`](../build/GATE-t5.md), [`GATE-t10`](../build/GATE-t10.md), [`GATE-t12`](../build/GATE-t12.md), [`verify-t3`](../build/evidence/verify-t3-report.md), [`verify-t21`](../build/evidence/verify-t21-report.md).
 
 `02-parity-and-data.md` asks 01 to confirm Dexie+IndexedDB, the id scheme and the date helper — answered in **D6**, **D6a** and **§5**; 03/04 are aligned in §5.
 
@@ -26,27 +28,28 @@
 **Risk:** TS 7.0 is young (2026-07) and `@types` packages can lag; if `tsc -b` breaks on a dependency, pin `typescript@~6.0` — no app-code change. Template versions will move: trust `pnpm-lock.yaml`, not this doc.
 ### D2 · Router wiring for a persistent sidebar shell
 **Superseded by 06:** React Router 8.5.3 (see 06).
-**Options:** React Router **data router** (`createBrowserRouter` + `RouterProvider`, `react-router@^7.18`) · declarative `<BrowserRouter><Routes>` · framework mode (`@react-router/dev`).
+**Options:** React Router **data router** (`createBrowserRouter` + `RouterProvider`, `react-router@^8.5.3`) · declarative `<BrowserRouter><Routes>` · framework mode (`@react-router/dev`).
 **Choice:** data router. Route tree (03 §2's canonical set; the shell layout stands):
 ```
-/                    AppShell — sidebar 240 px expanded / 72 px rail; <Outlet/>; root loader awaits DB open
+/                    AppShell — pets-only sidebar 280/248 px expanded / 72 px rail + 76 px nav 02 band; <Outlet/>; root loader awaits DB open
 ├── /                dashboard · first run renders a full-window takeover in the shell, not a route (03 §2)
 ├── /pets            lazy · sortable household table
-├── /pets/:petId/:tab?  lazy · overview + deep-linkable tabs + context rail
-├── /appointments    lazy · table + month calendar; ?view&status&pet&date
+├── /pets/:petId     lazy · pet overview
+├── /pets/:petId/{appointments,vaccinations,records,journal}  lazy · path-scoped sections (no ?pet= filter; /health and /overview redirect)
+├── /appointments    lazy · table + month calendar; ?view&status&date
 ├── /vaccinations    lazy · read view over doses
 ├── /records         lazy · notes list with row correction
 ├── /journal         lazy
 ├── /profile         lazy · owner, pets, preferences, data
 └── *                lazy NotFound
 ```
-**Reason:** the layout route keeps the shell mounted while destinations swap; route `lazy` is the code-split boundary D8 budgets; `HydrateFallback` + `errorElement` cover DB open and a failed chunk; filters live in search params (`?pet=…`) so back/forward works where Flutter kept hidden tab state. Loaders handle **prerequisites only** (DB open, 404 checks); live lists use Dexie `useLiveQuery` (D5), so a write on any surface refreshes every mounted surface (02 R10).
-**Risk:** data-mode loaders are one extra concept — confine them to the root DB gate and ownership checks, never data reads, or they will fight live queries. Per-tab scroll positions are not restored; add `<ScrollRestoration/>` only if review asks. 02 R10's `null` (= "clear the filter") cannot be expressed by an absent URL param, so 03 should give it a sentinel such as `?pet=all`; `undefined` means no request. Paths are 03 §2's canonical set; 04's `/dashboard`/`/welcome` mentions are stale aliases (root `/` is the dashboard and first run is a shell mode).
+**Reason:** the layout route keeps the shell mounted while destinations swap; route `lazy` is the code-split boundary D8 budgets; `HydrateFallback` + `errorElement` cover DB open and a failed chunk; view state lives in search params (`?status&sort&dir&view&day`, **no `pet`** — the path is the only pet scope) so back/forward works. Loaders handle **prerequisites only** (DB open, 404 checks); live lists use Dexie `useLiveQuery` (D5), so a write on any surface refreshes every mounted surface (02 R10).
+**Risk:** data-mode loaders are one extra concept — confine them to the root DB gate and ownership checks, never data reads, or they will fight live queries. Per-tab scroll positions are not restored; add `<ScrollRestoration/>` only if review asks. The path is the only scope: legacy `?pet=` links are redirected to `/pets/:id/<section>` at the router/legacy seam, so no pet filter is re-introduced. Paths are 03 §2's canonical set; the shipped tree has no stacked content heading: the band's single `h1` (`page-title`) is visually hidden for text/route assertions, and there is no per-screen tab strip.
 ### D3 · Styling pipeline (Tailwind v4 + shadcn CSS variables)
 **Options:** Tailwind v4.3 via `@tailwindcss/vite` (CSS-first) · Tailwind v3 + PostCSS config · CSS-in-JS.
 **Choice:** `@tailwindcss/vite` + `@import "tailwindcss";` in `src/index.css`, with every design token in `src/styles/tokens.css` (04 §1.1); **no `tailwind.config.js`, no PostCSS file** (v4 is CSS-first). `shadcn init` owns `components.json`, `src/lib/utils.ts` and the `shadcn/tailwind.css` + `tw-animate-css` imports; base library **radix**, preset **nova** → `style: "radix-nova"` (current CLI naming; 04 §0's `new-york-v4` label is stale — tokens are overridden anyway).
 **The `@/` alias is mandatory and must exist before `init`:** `baseUrl` + `paths` in **both** `tsconfig.json` and `tsconfig.app.json`; `resolve.alias` in `vite.config.ts` (`path.resolve(__dirname, "./src")`; `@types/node` already ships in the template); `init` writes the matching `components.json` aliases (`components`, `ui`, `lib`, `hooks`, `utils`) and fails if they do not resolve.
-**Theme:** map Flutter tokens (`AppColors`/`AppRadii` in `AGENTS.md`) onto shadcn variables in `src/styles/tokens.css` — paper `#FAF8F5` → `--background`, ink → `--foreground`, accent `#0E6B5F` → `--primary`, hairline → `--border`, plus `--status-overdue|due-soon|up-to-date`; no hex outside that file; light-only v1.
+**Theme:** map Flutter tokens (`AppColors`/`AppRadii` in `AGENTS.md`) onto shadcn variables in `src/styles/tokens.css` — paper `#FAF8F5` → `--background`, ink → `--foreground`, accent `#0E6B5F` → `--primary`, hairline → `--border`, plus `--status-overdue|due-soon|up-to-date`; no hex outside that file; **two themes shipped**: the release-one palette in `:root` and the approved dark palette under `:root.dark`, applied by the pre-paint script (no flash) and the header tri-state toggle (system/light/dark, persisted in `pet-health.theme.v1`).
 **Risk:** shadcn components are copied source, not a pinned dependency — record the CLI version (4.23.0 today) and re-add deliberately; never `add --overwrite` blind.
 ### D4 · Magic UI as a shadcn registry
 **Options:** registry CLI · manual copy-paste · npm package (none published).
@@ -56,7 +59,7 @@ pnpm dlx shadcn@latest view @magicui/number-ticker   # inspect deps + files firs
 pnpm dlx shadcn@latest add  @magicui/number-ticker   # CLI writes components/ui/<name>.tsx, installs motion
 # move it to components/ui/magicui/ (04 folder contract) and fix its one @/lib/utils import
 ```
-**Rule — shortlist only:** 04's whitelist is **Number Ticker, Animated List, Shine Border, Dot Pattern** (Blur Fade is rejected there — animated `filter: blur`); an add needs that entry plus its screen, no `--all`, and the shell layout may not import Magic UI unless it sits inside the D8 initial budget. Vendored files are committed, so the registry can never change our build silently.
+**Rule — shortlist only:** the shipped set is **Progressive Blur, Number Ticker, Animated List, Dot Pattern** (the planning whitelist also carried Shine Border, which was not needed; Blur Fade is rejected — animated `filter: blur`); an add needs a documented entry plus its screen, no `--all`, and the shell layout may not import Magic UI unless it sits inside the D8 initial budget. Vendored files are committed, so the registry can never change our build silently.
 **Risk:** registry items add real dependencies (`motion`, shared by Number Ticker/Animated List) and animated components inflate a route chunk; the size gate is the backstop — remove a component rather than micro-optimize it.
 ### D5 · State
 **What each is actually for here:** **TanStack Query** caches server state (network dedupe, retries, background refetch) — there is no server, and caching a local DB creates a second source of truth. **Zustand** is a small store for cross-cutting client state, not a data layer. **React context + hooks** is dependency injection (db, repositories, settings) plus per-feature state.
@@ -80,7 +83,7 @@ pnpm dlx shadcn@latest add  @magicui/number-ticker   # CLI writes components/ui/
 **Choice — confirmed, with one addition.** Our stores use string keys, so UUIDs and `demo-pet-bella` are one key type: no reserved-range hack, and no numeric `++id` (numbers and literal ids cannot share a key path at all). Multi-tab writes stay per-record last-write-wins; UUIDs are minted client-side so two tabs cannot allocate the same id, unlike autoincrement. `/pets/<uuid>` and `/pets/demo-pet-bella` are URL-safe, and `{ petId: string | null }` becomes the hand-off/search-param payload unchanged in shape. **Tie-break:** `createdAt` (ISO ms) is fine as the vaccination ordering key, but append `id` as the final deterministic tie-break and give seeded demo rows distinct, monotonic `createdAt` values — otherwise two same-millisecond doses make tests order-dependent. Migration cost is zero (initial schema); the only alternative (numeric ids + reserved demo range) is explicitly forbidden by 02.
 ### D7 · Testing
 **Options:** Vitest + Testing Library (unit/component) + Playwright (shell smoke) with Storybook · Jest + Cypress alternates.
-**Choice:** Vitest 5 (`jsdom` + Testing Library + jest-dom + user-event, `fake-indexeddb` for repository tests) and Playwright 1.65 **Chromium only**, four smoke checks: first run shows the takeover on `/`; every sidebar destination renders; create a journal entry, reload, still there; zero console errors. Playwright `webServer` runs `pnpm build && pnpm preview`. **Storybook: no.**
+**Choice:** Vitest 5 (`jsdom` + Testing Library + jest-dom + user-event, `fake-indexeddb` for repository tests) and Playwright 1.65 **Chromium only**; the shipped suite is **89 tests** covering the band, pets-only sidebar, path scope, themes, tables, journal, onboarding and the negative shortcut/network guards (not the four smoke checks originally scoped). Playwright `webServer` runs `pnpm build && pnpm preview`. **Storybook: no.**
 **Reason:** Vitest reuses Vite's config/aliases and the same tsconfig; Playwright exercises the real shell + IndexedDB, which jsdom cannot. Storybook earns nothing: primitives are vendored shadcn/Magic UI with upstream docs, we own <10 custom kit pieces, and it adds ~100 MB of dev deps, a second build and a maintenance surface — a dev-only `/gallery` route shows visual states instead.
 **Risk:** no isolated visual regression and no WebKit/Firefox run; the school demo is one Chromium-family browser, and the gallery plus optional Playwright screenshots cover review. Revisit Storybook only if the custom kit passes ~15 components.
 ### D8 · Performance budget for "light and smooth"
@@ -97,11 +100,11 @@ Budgets are **gzip, measured on `dist/`**:
 **Splitting:** shell eager; every destination and `/pets/:petId/*` lazy; table code only in table routes, calendar in its own chunk, `cmdk` palette on open, chart only if Insights is approved, `motion` + Magic UI after first paint (04 §2.1); if route swap exceeds 100 ms add a hover-`import()` prefetch on sidebar links (one handler), not a state library.
 **Fonts:** system stack first (`--font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`), **no webfont** in v1; if the style tile demands a display face, self-host one Fontsource variable subset, preloaded, `font-display: swap` — never a Google Fonts CDN on an offline school laptop.
 **Animation:** CSS transitions + `tw-animate-css` for the shell, dialogs and sheets; **`motion` 14 only because Magic UI imports it** — no GSAP/React Spring; animate `transform`/`opacity` only and honour `prefers-reduced-motion`. CSS is free at runtime; motion costs ~20–50 kB gzip and must stay out of the initial chunk.
-**Milestone gate:** `pnpm build && pnpm size`, where `scripts/check-size.mjs` gzips every `dist/assets/*.js|css`, prints the table and exits non-zero if first load > 200 kB or any lazy chunk > 90 kB (04 §2.3's numbers; a dependency-free script rather than `size-limit`). Run at **M2 (shell + Home)** and **M6 (freeze)**; put the first real numbers in the build plan.
+**Milestone gate:** `pnpm build && pnpm size`, where `scripts/check-size.mjs` gzips every `dist/assets/*.js|css`, prints the table and exits non-zero if first load > 200 kB or any lazy chunk > 90 kB (04 §2.3's numbers; a dependency-free script rather than `size-limit`). Run at **M2 (shell + Home)** and at the freeze gate. **Shipped figures (t24): 184.6 kB first load / 16.6 kB CSS; largest lazy chunk 24.3/90; eager-shell scan clean.**
 ### D9 · Running offline from a static build
 **Choice:** build static, serve locally: `pnpm build && pnpm preview --port 4173` (plain `pnpm dlx serve dist` also works). Preview supplies SPA history fallback and correct MIME types and needs no network once installed — the school demo path.
 **`file://` rejected:** Chrome blocks ES-module scripts and `fetch` from `file://` (opaque origin), so no `dist/index.html` double-click; `base: "./"` + hash routing cannot fix module/dynamic-import loading. Never promise it.
-**If published** (GitHub Pages, like the Flutter app): `base: "/<repo>/"`, `basename: import.meta.env.BASE_URL` on the router, a `404.html` SPA fallback and a Pages workflow; no `vite-plugin-singlefile` (it destroys code splitting).
+**If published** (GitHub Pages, like the Flutter app): `base: "/<repo>/"`, `basename: import.meta.env.BASE_URL` on the router, a `404.html` SPA fallback and a Pages workflow; no `vite-plugin-singlefile` (it destroys code splitting). **Shipped note:** a hosted copy exists as a secondary path, but the school demo still runs from the local preview; the storage origin rule below still applies.
 **Service worker — decided: not in v1.** For a static build served at school from `vite preview`, "offline after first load" is already true: the "first load" reads local disk, not the network, so a SW would cache what is already local. A SW only becomes necessary if the final deliverable is loaded once from a remote URL (GitHub Pages) and must reopen with Wi-Fi off; then add `vite-plugin-pwa` 2.x (`registerType: "autoUpdate"`, precache `dist`) in a later slice and test a true cold offline load — it needs https/localhost, never `file://`. It is a deferred option, not a permanent rejection.
 **Origin note:** IndexedDB/OPFS are origin-scoped, so `localhost:5173` (dev) and `:4173` (preview) are different households. Document it, demo from one URL, and call `navigator.storage.persist()` on first boot so the browser is less likely to evict the household.
 
@@ -162,16 +165,16 @@ pet-health-react/
 │   ├── app/                   # router.tsx, providers.tsx, error boundary
 │   ├── components/
 │   │   ├── ui/                # shadcn generated, owned source (CLI target)
-│   │   │   └── magicui/       # shortlisted Magic UI only, read-only
-│   │   ├── app/               # PetCard, DueBadge, EmptyState, ConfirmDialog, forms…
-│   │   └── layout/            # AppShell, AppSidebar, AppHeader, CreateMenu, Toaster
-│   ├── features/              # one folder per canonical route (03), each with a lazy route.tsx
-│   ├── domain/                # models/ + rules/ (due status, appointment FSM, calendar, validation), pure TS
-│   ├── data/                  # db.ts (Dexie), repositories/, schema/ (Zod), seed/ (demo-* ids), settings.ts
-│   ├── lib/                   # dates.ts (local-day rules, Intl), format.ts, utils.ts (cn), hooks/
+│   │   │   └── magicui/       # Progressive Blur, Number Ticker, Animated List, Dot Pattern (vendored, read-only)
+│   │   ├── app/               # PetAvatar, DueBadge, EmptyState, tables, dialogs, forms…
+│   │   └── layout/            # AppShell, AppTopNav, AppSidebar, PageToolbar, CommandPalette, AddPetDialog, Toaster
+│   ├── routes/                # one folder per canonical route, each with a lazy route.tsx + page
+│   ├── lib/rules/             # models/ + rules/ (due status, appointment FSM, calendar, validation), pure TS
+│   ├── lib/db/                # db.ts (Dexie v2), repositories/, schema/, seed/, settings.ts
+│   ├── lib/                   # dates.ts (local-day rules, Intl), shell.ts, format.ts, utils.ts, hooks/
 │   ├── index.css              # @import "tailwindcss" + imports tokens.css
-│   └── styles/tokens.css      # Flutter tokens → shadcn variables (only file with hex)
-├── e2e/shell.spec.ts  ·  scripts/check-size.mjs   # Playwright shell smoke · D8 gzip gate
+│   └── styles/tokens.css      # light + dark palettes (only file with hex)
+├── e2e/*.spec.ts  ·  scripts/check-size.mjs   # Playwright suite · D8 gzip gate
 ├── components.json  vite.config.ts  vitest.config.ts  playwright.config.ts
 └── tsconfig{,.app,.node}.json  .oxlintrc.json  .oxfmtrc.json
 ```
@@ -194,6 +197,6 @@ pet-health-react/
 
 ## 5 · Hand-offs and open questions
 - **02 parity/data — confirmed:** Dexie 4 + IndexedDB is decided here (D6); ids are `crypto.randomUUID()` strings for user rows and literal `demo-*` strings for demo rows (D6a); one `src/lib/dates.ts` does local `YYYY-MM-DD` day math and UTC ISO instants with `Intl` — no date library. 02's "ESLint restricted-import rule" ships as an **oxlint** `no-restricted-imports` override; no ESLint.
-- **03 IA / 04 components — input:** route tree shape in D2 (the `?pet=all` sentinel for 02 R10); 03 §2 is authoritative for the canonical route set (root `/`, no `/welcome`; 04's `/dashboard` label is a stale alias) and the pathless-layout + lazy-children shape is unchanged. Magic UI whitelist (D4), tokens file `src/styles/tokens.css` (D3), 60 px list rhythm + status tokens (02 §6); its §0 `new-york-v4` style label should be updated to the preset style (`radix-nova`).
-- **06 build plan — input:** D8's size gate is a milestone gate (M2 + freeze); M1 includes the two-tab live-query check and a cold-start measurement so persistence is evidence-backed. The gate is the dependency-free `scripts/check-size.mjs`; 04's `size-limit` mention is non-binding.
-- **Open for captain:** (1) keep `react-router@^7` or adopt 8? (2) will the deliverable be hosted on GitHub Pages or run locally — hosting is the only trigger for the service worker (D9); (3) is Chromium-only Playwright acceptable for the school demo?
+- **03 IA / 04 components — shipped:** route tree shape in D2 is the path-scoped, pets-only sidebar + nav 02 band shape (no `?pet=` sentinel; the path is the scope); Magic UI set is the four in D4; tokens file `src/styles/tokens.css` (D3) carries light + dark; 03 §2 is authoritative for the canonical route set (root `/`, no `/welcome`).
+- **06 build plan — shipped:** D8's size gate was a milestone gate (M2 + freeze), final 185.2/200; the two-tab live-query check is in the suite; the gate is the dependency-free `scripts/check-size.mjs`.
+- **Resolved after planning:** React Router **8.5.3** (not ^7); the deliverable runs locally (`pnpm preview`) and a hosted copy exists as a secondary path; Chromium-only Playwright accepted for the school demo. The owner also removed global keyboard shortcuts (the palette remains behind header Search).

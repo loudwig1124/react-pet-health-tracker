@@ -26,7 +26,7 @@ async function expectRouteReady(page: Page, path: string, title: string): Promis
   await expect(page.getByTestId('page-title')).toHaveText(title)
 }
 
-test('boots at 1440: five top-nav sections, pets sidebar, profile avatar and 64px header', async ({
+test('boots at 1440: Home in the band, four sibling links, pets sidebar and 76px header', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -44,13 +44,20 @@ test('boots at 1440: five top-nav sections, pets sidebar, profile avatar and 64p
   await expect(page.getByTestId('sidebar-add-pet')).toBeVisible()
   await expect(page.getByTestId('sidebar-all-pets')).toHaveAttribute('href', '/pets')
 
+  // nav 02 (owner pivot): no visible title, no icons — all five sections are
+  // text-only links and the current one ("Home" here) carries the mark.
   for (const [key] of SECTIONS) {
     const item = page.getByTestId(`topnav-${key}`)
     await expect(item).toBeVisible()
-    await expect(item.locator('svg')).toBeVisible()
+    await expect(item.locator('svg')).toHaveCount(0)
   }
   await expect(page.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current')
+  await expect(page.getByTestId('page-section')).toContainText('Household')
   await expect(page.getByTestId('sidebar-brand')).toHaveAttribute('aria-label', 'PetLog — Home')
+  // O2 (t5): one PetLog mark, in the sidebar brand row; the band has none.
+  await expect(page.getByTestId('band-brand')).toHaveCount(0)
+  await expect(page.locator('[data-testid="petlog-mark"]')).toHaveCount(1)
   await expect(page.getByTestId('header-theme-toggle')).toHaveAccessibleName(
     'Theme: system (light)',
   )
@@ -62,7 +69,7 @@ test('boots at 1440: five top-nav sections, pets sidebar, profile avatar and 64p
   const headerHeight = await page
     .getByTestId('app-header')
     .evaluate((element) => element.getBoundingClientRect().height)
-  expect(headerHeight).toBe(64)
+  expect(headerHeight).toBe(76)
   await expectNoHorizontalOverflow(page)
 })
 
@@ -106,21 +113,45 @@ test('every route deep-links and survives reload, including a scoped deep link',
   }
 
   // The path is the pet scope: every section survives a reload with the pet.
+  // Option C (plan §1d): the first slot reads Overview on every pet path and is
+  // at rest on a section; the section itself carries the marker; the overline is
+  // the `Household › Bella` breadcrumb.
   for (const section of ['appointments', 'vaccinations', 'records', 'journal'] as const) {
     const path = `/pets/${SHELL_PET.id}/${section}`
     await expectRouteReady(page, path, SHELL_PET.name)
+    await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('topnav-home')).toHaveText('Overview')
+    await expect(page.getByTestId('topnav-home')).toHaveAttribute('href', `/pets/${SHELL_PET.id}`)
+    await expect(page.getByTestId('topnav-home')).not.toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('page-section')).toContainText('Household')
+    await expect(page.getByTestId('page-section')).toContainText(SHELL_PET.name)
     await expect(page.getByTestId(`topnav-${section}`)).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId(`topnav-${section}`)).toHaveAttribute('data-active', 'true')
     await expect(page.getByTestId(`pet-section-${section}`)).toBeVisible()
     await page.reload()
     await expect(page.getByTestId('page-title')).toHaveText(SHELL_PET.name)
+    await expect(page.getByTestId(`topnav-${section}`)).toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId(`pet-section-${section}`)).toBeVisible()
   }
 
-  // The overview is the pet landing page and reads Home as active.
+  // The overview is the pet landing page: the first slot is Overview and it is
+  // current there; the sidebar pet row marks the scope too.
   await expectRouteReady(page, `/pets/${SHELL_PET.id}`, SHELL_PET.name)
   await expect(page.getByTestId('pet-detail-route')).toHaveAttribute('data-pet-id', SHELL_PET.id)
   await expect(page.getByTestId('pet-detail-route')).toHaveAttribute('data-pet-section', 'overview')
+  await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
+  await expect(page.getByTestId('topnav-home')).toHaveText('Overview')
   await expect(page.getByTestId('topnav-home')).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByTestId('topnav-home')).toHaveAttribute('href', `/pets/${SHELL_PET.id}`)
+  await expect(page.getByTestId('topnav-home')).not.toHaveAttribute('aria-label')
+  await expect(page.getByTestId('topnav-home')).not.toHaveAttribute('title')
+  await expect(page.getByTestId('topnav-home').locator('svg')).toHaveCount(0)
+  await expect(page.getByTestId(`sidebar-pet-${SHELL_PET.id}`)).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  await expect(page.getByTestId('page-section')).toContainText('Household')
+  await expect(page.getByTestId('page-section')).toContainText(SHELL_PET.name)
 
   // The old tab deep links redirect instead of 404ing.
   await page.goto(`/pets/${SHELL_PET.id}/health`)
@@ -128,23 +159,25 @@ test('every route deep-links and survives reload, including a scoped deep link',
   await expect(page.getByTestId('page-title')).toHaveText(SHELL_PET.name)
 })
 
-test('mouse navigation keeps the pet scope and Home clears it', async ({ page }) => {
+test('mouse navigation keeps the pet scope; the breadcrumb leaves it', async ({ page }) => {
   await openApp(page)
   await page.getByTestId(`sidebar-pet-${SHELL_PET.id}`).click()
   await expectTitle(page, SHELL_PET.name)
 
-  // From a selected pet every section opens its scoped route.
-  for (const [key, title] of SECTIONS) {
+  // From a selected pet every sibling opens its scoped route; the section it
+  // lands on stays in the row and carries the marker.
+  for (const [key] of SECTIONS) {
     if (key === 'home') {
       continue
     }
     await page.getByTestId(`topnav-${key}`).click()
     await expect(page).toHaveURL(new RegExp(`/pets/${SHELL_PET.id}/${key}$`))
-    await expect(page.getByTestId(`topnav-${key}`)).toHaveAttribute('data-active', 'true')
+    await expect(page.getByTestId('page-title')).toHaveText(SHELL_PET.name)
+    await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('page-section')).toContainText('Household')
+    await expect(page.getByTestId('page-section')).toContainText(SHELL_PET.name)
     await expect(page.getByTestId(`topnav-${key}`)).toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId(`pet-section-${key}`)).toBeVisible()
-    await expect(page.getByTestId('page-title')).toHaveText(SHELL_PET.name)
-    void title
   }
 
   // Clicking the already-selected pet returns to its overview (decision 2).
@@ -152,11 +185,73 @@ test('mouse navigation keeps the pet scope and Home clears it', async ({ page })
   await expect(page).toHaveURL(new RegExp(`/pets/${SHELL_PET.id}$`))
   await expect(page.getByTestId('pet-detail')).toBeVisible()
 
-  // Home/the logo clears the scope (decision 1).
-  await page.getByTestId('topnav-home').click()
+  // The breadcrumb is the in-band way out (plan §1d): Household goes home from
+  // a pet section; the wordmark is the absolute escape hatch from anywhere.
+  await page.getByTestId(`topnav-home`).click()
+  await expect(page).toHaveURL(new RegExp(`/pets/${SHELL_PET.id}$`))
+  await page.getByTestId(`sidebar-pet-${SHELL_PET.id}`).click()
+  await page.getByTestId('topnav-journal').click()
+  await page.getByRole('link', { name: 'Household home' }).click()
   await expect(page).toHaveURL(/\/$/)
   await expectTitle(page, 'Home')
   await page.getByTestId(`sidebar-pet-${SHELL_PET.id}`).click()
+  await expect(page).toHaveURL(new RegExp(`/pets/${SHELL_PET.id}$`))
+  await page.getByTestId('sidebar-brand').click()
+  await expect(page).toHaveURL(/\/$/)
+  await expectTitle(page, 'Home')
+})
+
+test('the first slot is scope-relative (Home / Overview); the breadcrumb leaves the pet', async ({
+  page,
+}) => {
+  await openApp(page)
+
+  // Household level: the first slot is Home, current, a plain link to `/` — no
+  // caret, no "Back to …" name, no tooltip.
+  const firstSlot = page.getByTestId('topnav-home')
+  await expect(firstSlot).toHaveText('Home')
+  await expect(firstSlot).toHaveAttribute('href', '/')
+  await expect(firstSlot).toHaveAttribute('aria-current', 'page')
+  await expect(firstSlot).not.toHaveAttribute('aria-label')
+  await expect(firstSlot).not.toHaveAttribute('title')
+  await expect(firstSlot.locator('svg')).toHaveCount(0)
+  // The overline is the household line, not a breadcrumb link.
+  await expect(page.getByTestId('page-section')).toHaveText(/Household · \d+ pets?/)
+  await expect(page.getByTestId('page-section').locator('a')).toHaveCount(0)
+
+  // Inside a pet section: the same slot now reads Overview and is at rest; the
+  // section carries the marker; the breadcrumb is the way out.
+  await openApp(page, `/pets/${SHELL_PET.id}/journal`)
+  await expect(firstSlot).toHaveText('Overview')
+  await expect(firstSlot).toHaveAttribute('href', `/pets/${SHELL_PET.id}`)
+  await expect(firstSlot).not.toHaveAttribute('aria-current')
+  await expect(firstSlot).not.toHaveAttribute('aria-label')
+  await expect(firstSlot).not.toHaveAttribute('title')
+  await expect(firstSlot.locator('svg')).toHaveCount(0)
+  await expect(page.getByTestId('topnav-journal')).toHaveAttribute('aria-current', 'page')
+  const crumb = page.getByRole('link', { name: 'Household home' })
+  await expect(crumb).toHaveAttribute('href', '/')
+  await expect(page.getByTestId('page-section')).toContainText(SHELL_PET.name)
+  await expect(page.getByTestId('page-section')).not.toContainText('Journal')
+
+  // No label swap on the pet's own home: still Overview, now current.
+  await firstSlot.click()
+  await expect(page).toHaveURL(new RegExp(`/pets/${SHELL_PET.id}$`))
+  await expect(firstSlot).toHaveText('Overview')
+  await expect(firstSlot).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByTestId('pet-detail')).toBeVisible()
+
+  // The breadcrumb leaves the pet from a section, in the band.
+  await page.getByTestId('topnav-vaccinations').click()
+  await expect(page).toHaveURL(new RegExp(`/pets/${SHELL_PET.id}/vaccinations$`))
+  await page.getByRole('link', { name: 'Household home' }).click()
+  await expect(page).toHaveURL(/\/$/)
+  await expectTitle(page, 'Home')
+  await expect(firstSlot).toHaveText('Home')
+  await expect(firstSlot).toHaveAttribute('aria-current', 'page')
+
+  // The wordmark always goes to `/`, even from deep inside a pet.
+  await openApp(page, `/pets/${SHELL_PET.id}/records`)
   await page.getByTestId('sidebar-brand').click()
   await expect(page).toHaveURL(/\/$/)
   await expectTitle(page, 'Home')
@@ -172,7 +267,13 @@ test('household sections open without a pet, and the avatar reaches Profile', as
     await page.getByTestId(`topnav-${key}`).click()
     await expect(page).toHaveURL(new RegExp(`/${key}$`))
     await expect(page.getByTestId('page-title')).toHaveText(title)
+    // nav 02: the section stays in the row and carries the marker; the h1 is
+    // sr-only and never the current marker. Option C: Home is current only on
+    // `/`, so the first slot is at rest on every household section.
+    await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current')
     await expect(page.getByTestId(`topnav-${key}`)).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('topnav-home')).toHaveText('Home')
+    await expect(page.getByTestId('topnav-home')).not.toHaveAttribute('aria-current')
   }
 
   // A household section has no selected pet, so a pet row opens its overview
@@ -226,7 +327,7 @@ test('live resize 1440 → 1024 → 900 keeps the top nav and forces the rail', 
   const header1024 = await page
     .getByTestId('app-header')
     .evaluate((element) => element.getBoundingClientRect().height)
-  expect(header1024).toBe(64)
+  expect(header1024).toBe(76)
   await expect(page.getByTestId('header-profile')).toBeVisible()
   await expectNoHorizontalOverflow(page, '1024')
 
@@ -243,9 +344,11 @@ test('live resize 1440 → 1024 → 900 keeps the top nav and forces the rail', 
           .evaluate((element) => element.getBoundingClientRect().height),
       { timeout: 1000 },
     )
-    .toBe(56)
+    .toBe(76)
   await expect(page.getByTestId('sidebar-toggle')).toHaveCount(0)
   await expect(page.getByTestId('header-profile')).toBeVisible()
+  // The rail keeps the one mark (the Home affordance) while the wordmark hides.
+  await expect(page.locator('[data-testid="petlog-mark"]')).toHaveCount(1)
   await expect(page.getByTestId('footer-owner-name')).toHaveCount(0)
   await expect(page.getByTestId('sidebar-pet-e2e-pet-shell')).toHaveAttribute(
     'aria-label',
@@ -322,7 +425,9 @@ test('works at 360 px: forced rail, scrollable top nav, no sideways page scroll'
   // The shell already knows how to collapse: below 1024 the pets list is a
   // 72 px rail, the top nav scrolls inside itself, and the page never expands.
   await expect(page.getByTestId('app-sidebar')).toHaveAttribute('data-state', 'collapsed')
-  await expect(page.getByTestId('topnav-home')).toBeVisible()
+  // The band prints Home; the row carries the four siblings and scrolls.
+  await expect(page.getByTestId('page-title')).toHaveText('Home')
+  await expect(page.getByTestId('topnav-appointments')).toBeVisible()
   await expect(page.getByTestId('header-profile')).toBeVisible()
   await expect(page.getByTestId('page-title')).toHaveText('Home')
   await expectNoHorizontalOverflow(page, '360 px shell')
@@ -344,7 +449,7 @@ test('/settings is not a route: it lands on the in-shell 404', async ({ page }) 
   await expectTitle(page, 'Page not found')
   // The shell stays mounted so the top nav remains the way back.
   await expect(page.getByTestId('app-sidebar')).toBeVisible()
-  await expect(page.getByTestId('topnav-home')).toBeVisible()
+  await expect(page.getByTestId('topnav-appointments')).toBeVisible()
   await expect(page).toHaveURL(/\/settings$/)
 
   await page.getByRole('link', { name: /back to home/i }).click()

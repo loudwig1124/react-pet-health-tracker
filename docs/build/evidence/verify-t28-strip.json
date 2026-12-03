@@ -1,0 +1,414 @@
+{
+  "light": {
+    "theme": "light",
+    "viewport": 1440,
+    "strip": {
+      "top": 198,
+      "bottom": 300,
+      "left": 304,
+      "right": 1416,
+      "background": "rgb(255, 255, 255)"
+    },
+    "cells": [
+      {
+        "id": "counter-pets",
+        "value": {
+          "text": "6",
+          "fontSize": "40px",
+          "fontWeight": "700",
+          "numeric": "tabular-nums",
+          "colour": "rgb(27, 26, 24)",
+          "contrast": 17.39,
+          "height": 47
+        },
+        "label": {
+          "text": "Pets",
+          "fontSize": "11px",
+          "fontWeight": "700",
+          "transform": "uppercase",
+          "colour": "rgb(107, 102, 96)",
+          "contrast": 5.68
+        },
+        "caption": {
+          "text": "Pets in the household",
+          "fontSize": "12px",
+          "colour": "rgb(107, 102, 96)",
+          "contrast": 5.68,
+          "clientWidth": 246,
+          "scrollWidth": 246,
+          "clientHeight": 16,
+          "lineHeight": 16
+        },
+        "rect": {
+          "top": 199,
+          "height": 100,
+          "width": 278
+        },
+        "overflowX": 0,
+        "overflowY": 0,
+        "arrows": [
+          {
+            "count": 1,
+            "opacity": "0",
+            "className": "lucide lucide-arrow-right text-muted-foreground group-hover:text-primary absolute top-3 right-3 size-3.5 opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100"
+          }
+        ]
+      },
+      {
+        "id": "counter-overdue",
+        "value": {
+          "text": "2",
+          "fontSize": "40px",
+          "fontWeight": "700",
+          "numeric": "tabular-nums",
+          "colour": "rgb(179, 38, 30)",
+          "contrast": 6.54,
+          "height": 47
+        },
+        "label": {
+          "text": "Overdue",
+          "fontSize": "11px",
+          "fontWeight": "700",
+          "transform": "uppercase",
+          "colour": "rgb(107, 102, 96)",
+          "contrast": 5.68
+        },
+        "caption": {
+          "text": "Pets with a past-due dose",
+          "fontSize": "12px",
+          "colour": "rgb(107, 102, 96)",
+          "contrast": 5.68,
+          "clientWidth": 245,
+          "scrollWidth": 245,
+          "clientHeight": 16,
+          "lineHeight": 16
+        },
+        "rect": {
+          "top": 199,
+          "height": 100,
+          "width": 278
+        },
+        "overflowX": 0,
+        "overflowY": 0,
+        "arrows": [
+          {
+            "count": 1,
+            "opacity": "0",
+            "className": "lucide lucide-arrow-right text-muted-foreground group-hover:text-primary absolute top-3 right-3 size-3.5 opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100"
+          }
+        ]
+      },
+      {
+        "id": "counter-due-soon",
+        "value": {
+          "text": "3",
+          "fontSize": "40px",
+          "fontWeight": "700",
+          "numeric": "tabular-nums",
+          "colour": "rgb(161, 96, 0)",
+          "contrast": 5.01,
+          "height": 47
+        },
+        "label": {
+          "text": "Due soon",
+          "fontSize": "11px",
+          "fontWeight": "700",
+          "transform": "uppercase",
+          "colour": "rgb(107, 102, 96)",
+          "contrast": 5.68
+        },
+        "caption": {
+          "text": "Pets due within the 30-day window",
+          "fontSize": "12px",
+          "colour": "rgb(107, 102, 96)",
+          "contrast": 5.68,
+          "clientWidth": 245,
+          "scrollWidth": 245,
+          "clientHeight": 16,
+          "lineHeight": 16
+        },
+        "rect": {
+          "top": 199,
+          "height": 100,
+          "width": 278
+        },
+        "overflowX": 0,
+        "overflowY": 0,
+        "arrows": [
+          {
+            "count": 1,
+            "opacity": "0",
+            "className": "lucide lucide-arrow-right text-muted-foreground group-hover:text-primary absolute top-3 right-3 size-3.5 opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100"
+          }
+        ]
+      },
+      {
+        "id": "counter-visits",
+        "value": {
+          "text": "1",
+          "fontSize": "40px",
+          "fontWeight": "700",
+          "numeric": "tabular-nums",
+          "colour": "rgb(14, 107, 95)",
+          "contrast": 6.39,
+          "height": 47
+        },
+        "label": {
+          "text": "Visits this week",
+          "fontSize": "11px",
+          "fontWeight": "700",
+          "transform": "uppercase",
+          "colour": "rgb(107, 102, 96)",
+          "contrast": 5.68
+        },
+        "caption": {
+          "text": "Visits booked Mon–Sun",
+          "fontSize": "12px",
+          "colour": "rgb(107, 102, 96)",
+          "contrast": 5.68,
+          "clientWidth": 245,
+          "scrollWidth": 245,
+          "clientHeight": 16,
+          "lineHeight": 16
+        },
+        "rect": {
+          "top": 199,
+          "height": 100,
+          "width": 278
+        },
+        "overflowX": 0,
+        "overflowY": 0,
+        "arrows": [
+          {
+            "count": 1,
+            "opacity": "0",
+            "className": "lucide lucide-arrow-right text-muted-foreground group-hover:text-primary absolute top-3 right-3 size-3.5 opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100"
+          }
+        ]
+      }
+    ],
+    "uniqueTops": [
+      199
+    ],
+    "forecast": {
+      "top": 324,
+      "visible": true
+    },
+    "rhythm": {
+      "top": 324,
+      "visible": true
+    },
+    "greetingRow": {
+      "containsQuickLog": true,
+      "sameRow": true,
+      "greetingFontSize": "28px"
+    },
+    "documentOverflow": 0
+  },
+  "dark": {
+    "theme": "dark",
+    "viewport": 1440,
+    "strip": {
+      "top": 198,
+      "bottom": 300,
+      "left": 304,
+      "right": 1416,
+      "background": "rgb(29, 34, 39)"
+    },
+    "cells": [
+      {
+        "id": "counter-pets",
+        "value": {
+          "text": "6",
+          "fontSize": "40px",
+          "fontWeight": "700",
+          "numeric": "tabular-nums",
+          "colour": "rgb(244, 241, 236)",
+          "contrast": 14.23,
+          "height": 47
+        },
+        "label": {
+          "text": "Pets",
+          "fontSize": "11px",
+          "fontWeight": "700",
+          "transform": "uppercase",
+          "colour": "rgb(169, 163, 155)",
+          "contrast": 6.41
+        },
+        "caption": {
+          "text": "Pets in the household",
+          "fontSize": "12px",
+          "colour": "rgb(169, 163, 155)",
+          "contrast": 6.41,
+          "clientWidth": 246,
+          "scrollWidth": 246,
+          "clientHeight": 16,
+          "lineHeight": 16
+        },
+        "rect": {
+          "top": 199,
+          "height": 100,
+          "width": 278
+        },
+        "overflowX": 0,
+        "overflowY": 0,
+        "arrows": [
+          {
+            "count": 1,
+            "opacity": "0",
+            "className": "lucide lucide-arrow-right text-muted-foreground group-hover:text-primary absolute top-3 right-3 size-3.5 opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100"
+          }
+        ]
+      },
+      {
+        "id": "counter-overdue",
+        "value": {
+          "text": "2",
+          "fontSize": "40px",
+          "fontWeight": "700",
+          "numeric": "tabular-nums",
+          "colour": "rgb(255, 122, 112)",
+          "contrast": 6.31,
+          "height": 47
+        },
+        "label": {
+          "text": "Overdue",
+          "fontSize": "11px",
+          "fontWeight": "700",
+          "transform": "uppercase",
+          "colour": "rgb(169, 163, 155)",
+          "contrast": 6.41
+        },
+        "caption": {
+          "text": "Pets with a past-due dose",
+          "fontSize": "12px",
+          "colour": "rgb(169, 163, 155)",
+          "contrast": 6.41,
+          "clientWidth": 245,
+          "scrollWidth": 245,
+          "clientHeight": 16,
+          "lineHeight": 16
+        },
+        "rect": {
+          "top": 199,
+          "height": 100,
+          "width": 278
+        },
+        "overflowX": 0,
+        "overflowY": 0,
+        "arrows": [
+          {
+            "count": 1,
+            "opacity": "0",
+            "className": "lucide lucide-arrow-right text-muted-foreground group-hover:text-primary absolute top-3 right-3 size-3.5 opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100"
+          }
+        ]
+      },
+      {
+        "id": "counter-due-soon",
+        "value": {
+          "text": "3",
+          "fontSize": "40px",
+          "fontWeight": "700",
+          "numeric": "tabular-nums",
+          "colour": "rgb(242, 178, 78)",
+          "contrast": 8.59,
+          "height": 47
+        },
+        "label": {
+          "text": "Due soon",
+          "fontSize": "11px",
+          "fontWeight": "700",
+          "transform": "uppercase",
+          "colour": "rgb(169, 163, 155)",
+          "contrast": 6.41
+        },
+        "caption": {
+          "text": "Pets due within the 30-day window",
+          "fontSize": "12px",
+          "colour": "rgb(169, 163, 155)",
+          "contrast": 6.41,
+          "clientWidth": 245,
+          "scrollWidth": 245,
+          "clientHeight": 16,
+          "lineHeight": 16
+        },
+        "rect": {
+          "top": 199,
+          "height": 100,
+          "width": 278
+        },
+        "overflowX": 0,
+        "overflowY": 0,
+        "arrows": [
+          {
+            "count": 1,
+            "opacity": "0",
+            "className": "lucide lucide-arrow-right text-muted-foreground group-hover:text-primary absolute top-3 right-3 size-3.5 opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100"
+          }
+        ]
+      },
+      {
+        "id": "counter-visits",
+        "value": {
+          "text": "1",
+          "fontSize": "40px",
+          "fontWeight": "700",
+          "numeric": "tabular-nums",
+          "colour": "rgb(87, 199, 182)",
+          "contrast": 7.82,
+          "height": 47
+        },
+        "label": {
+          "text": "Visits this week",
+          "fontSize": "11px",
+          "fontWeight": "700",
+          "transform": "uppercase",
+          "colour": "rgb(169, 163, 155)",
+          "contrast": 6.41
+        },
+        "caption": {
+          "text": "Visits booked Mon–Sun",
+          "fontSize": "12px",
+          "colour": "rgb(169, 163, 155)",
+          "contrast": 6.41,
+          "clientWidth": 245,
+          "scrollWidth": 245,
+          "clientHeight": 16,
+          "lineHeight": 16
+        },
+        "rect": {
+          "top": 199,
+          "height": 100,
+          "width": 278
+        },
+        "overflowX": 0,
+        "overflowY": 0,
+        "arrows": [
+          {
+            "count": 1,
+            "opacity": "0",
+            "className": "lucide lucide-arrow-right text-muted-foreground group-hover:text-primary absolute top-3 right-3 size-3.5 opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100"
+          }
+        ]
+      }
+    ],
+    "uniqueTops": [
+      199
+    ],
+    "forecast": {
+      "top": 324,
+      "visible": true
+    },
+    "rhythm": {
+      "top": 324,
+      "visible": true
+    },
+    "greetingRow": {
+      "containsQuickLog": true,
+      "sameRow": true,
+      "greetingFontSize": "28px"
+    },
+    "documentOverflow": 0
+  }
+}

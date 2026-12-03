@@ -1,0 +1,9 @@
+{
+  "empty": {
+    "text": "No pets yet.",
+    "fontSize": "12px",
+    "colour": "rgb(107, 102, 96)",
+    "className": "text-caption",
+    "height": 15
+  }
+}

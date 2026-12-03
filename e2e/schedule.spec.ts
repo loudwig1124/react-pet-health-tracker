@@ -108,8 +108,9 @@ test.describe('vaccinations', () => {
     const row = page.getByTestId('vaccination-row-e2e-dose-typo')
     await expect(row).toContainText('Overdue')
 
-    // Correct the date: the row and its status update without a new row.
-    await page.getByTestId('vaccination-edit-e2e-dose-typo').click()
+    // Correct the date: Manage → Edit this dose opens the same form.
+    await page.getByTestId('vaccination-manage-e2e-dose-typo').click()
+    await page.getByTestId('vaccination-manage-edit-e2e-dose-typo').click()
     const form = page.getByTestId('vaccination-form')
     await expect(form).toBeVisible()
     await expect(page.getByTestId('vaccination-date')).not.toHaveValue('')
@@ -119,8 +120,9 @@ test.describe('vaccinations', () => {
     await expect(row).not.toContainText('Overdue')
     await expect(page.locator('[data-testid^="vaccination-row-"]')).toHaveCount(1)
 
-    // Delete asks once, then removes the row.
-    await page.getByTestId('vaccination-edit-e2e-dose-typo').click()
+    // Delete asks once, then removes the row (through the same Manage surface).
+    await page.getByTestId('vaccination-manage-e2e-dose-typo').click()
+    await page.getByTestId('vaccination-manage-edit-e2e-dose-typo').click()
     const remove = page.getByTestId('vaccination-delete')
     await remove.click()
     await expect(remove).toHaveText('Delete permanently?')
@@ -136,6 +138,121 @@ test.describe('vaccinations', () => {
     await expect(page.locator('[data-testid^="vaccination-row-"]')).toHaveCount(1)
     await page.getByTestId('vaccination-undo').click()
     await expect(page.locator('[data-testid^="vaccination-row-"]')).toHaveCount(0)
+  })
+
+  test('Manage → Add a dose for the pet opens the existing add form preselected', async ({
+    page,
+  }) => {
+    await seedHousehold(page, {
+      pets: [BISCUIT, MISO],
+      vaccinations: [
+        {
+          id: 'e2e-dose-manage-add',
+          petId: BISCUIT.id,
+          vaccineName: 'Rabies',
+          vaccineTypeId: 'vaccine-rabies',
+          vaccinationDate: localDateISO(-400),
+          nextDueDate: localDateISO(-35),
+        },
+      ],
+    })
+    await openApp(page, '/vaccinations')
+
+    await page.getByTestId('vaccination-manage-e2e-dose-manage-add').click()
+    const actions = page.getByTestId('vaccination-actions-dialog')
+    await expect(actions).toBeVisible()
+    // The Manage surface names the row and offers both existing flows.
+    await expect(actions).toContainText('Biscuit · Rabies')
+    await expect(actions.getByTestId('vaccination-manage-edit-e2e-dose-manage-add')).toBeVisible()
+    await actions.getByTestId('vaccination-manage-add-e2e-dose-manage-add').click()
+
+    const form = page.getByTestId('vaccination-form')
+    await expect(form).toBeVisible()
+    // The existing add dialog, preselected to the row's pet.
+    await expect(page.getByTestId('vaccination-pet')).toHaveValue(BISCUIT.id)
+    await page.getByTestId('vaccination-vaccine').selectOption('vaccine-rabies')
+    await page.getByTestId('vaccination-submit').click()
+
+    await expect(page.locator('[data-testid^="vaccination-row-"]')).toHaveCount(2)
+  })
+
+  test('rows expose one Manage control flush with the Actions header edge (1440/1024)', async ({
+    page,
+  }) => {
+    await seedHousehold(page, {
+      pets: [BISCUIT],
+      vaccinations: [
+        // A superseded history row and its newer current dose, same vaccine (R1).
+        {
+          id: 'e2e-dose-history',
+          petId: BISCUIT.id,
+          vaccineName: 'Rabies',
+          vaccineTypeId: 'vaccine-rabies',
+          vaccinationDate: localDateISO(-800),
+          nextDueDate: localDateISO(-400),
+        },
+        {
+          id: 'e2e-dose-manage',
+          petId: BISCUIT.id,
+          vaccineName: 'Rabies',
+          vaccineTypeId: 'vaccine-rabies',
+          vaccinationDate: localDateISO(-400),
+          nextDueDate: localDateISO(-35),
+        },
+      ],
+    })
+
+    for (const width of [1440, 1024]) {
+      await page.setViewportSize({ width, height: 900 })
+      await openApp(page, '/vaccinations')
+      await expect(page.getByTestId('vaccinations-table')).toBeVisible()
+
+      // Every row — history included — has exactly one Manage control and no
+      // legacy Edit / + Add dose pair.
+      const rows = page.locator('[data-testid^="vaccination-row-"]')
+      const rowCount = await rows.count()
+      expect(rowCount).toBe(2)
+      for (let index = 0; index < rowCount; index += 1) {
+        const row = rows.nth(index)
+        await expect(row.locator('[data-testid^="vaccination-manage-"]')).toHaveCount(1)
+        await expect(row.locator('[data-testid^="vaccination-edit-"]')).toHaveCount(0)
+        await expect(row.locator('[data-testid^="vaccination-add-dose-"]')).toHaveCount(0)
+      }
+
+      const metrics = await page.evaluate(() => {
+        const table = document.querySelector('[data-testid="vaccinations-table"]') as HTMLElement
+        const container = table.closest('[data-slot="table-container"]') as HTMLElement
+        // The Actions column may sit beyond the 1024 viewport; measure in table
+        // coordinates by scrolling the container, then compare right edges.
+        container.scrollLeft = container.scrollWidth
+        const header = table.querySelector('thead tr th:last-child') as HTMLElement
+        const manage = table.querySelector(
+          'tbody tr [data-testid^="vaccination-manage-"]',
+        ) as HTMLElement
+        const cell = manage.closest('td') as HTMLElement
+        const headerRect = header.getBoundingClientRect()
+        const cellRect = cell.getBoundingClientRect()
+        const manageRect = manage.getBoundingClientRect()
+        return {
+          headerContentRight:
+            headerRect.right - Number.parseFloat(getComputedStyle(header).paddingRight),
+          cellContentRight: cellRect.right - Number.parseFloat(getComputedStyle(cell).paddingRight),
+          manageRight: manageRect.right,
+          manageHeight: manageRect.height,
+          manageCenterY: manageRect.top + manageRect.height / 2,
+          cellCenterY: cellRect.top + cellRect.height / 2,
+        }
+      })
+
+      // One right edge: the control is flush with the Actions header content
+      // edge, so the old misalignment cannot return.
+      expect(Math.abs(metrics.manageRight - metrics.headerContentRight)).toBeLessThanOrEqual(1)
+      expect(Math.abs(metrics.manageRight - metrics.cellContentRight)).toBeLessThanOrEqual(1)
+      // One height (size sm = 28 px) and one baseline: the single control sits
+      // vertically centred in its cell.
+      expect(metrics.manageHeight).toBe(28)
+      expect(Math.abs(metrics.manageCenterY - metrics.cellCenterY)).toBeLessThanOrEqual(1)
+    }
   })
 
   test('status state lives in the URL; the path is the only pet scope', async ({ page }) => {
@@ -388,7 +505,10 @@ test.describe('scoped schedule sections', () => {
     await openApp(page, `/pets/${BELLA.id}/vaccinations`)
     await expect(page.getByTestId('pet-section-vaccinations')).toBeVisible()
     await expect(page.getByTestId('page-title')).toHaveText(BELLA.name)
+    await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('topnav-vaccinations')).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('page-section')).toContainText('Household')
+    await expect(page.getByTestId('page-section')).toContainText('Bella')
     // The scoped summary describes this pet (2 doses), never the household.
     await expect(page.getByTestId('vaccinations-count')).toContainText('2 doses')
     // The newest dose is current; the old one is history, never "overdue".
@@ -439,7 +559,10 @@ test.describe('scoped schedule sections', () => {
     await openApp(page, `/pets/${BELLA.id}/appointments`)
     await expect(page.getByTestId('pet-section-appointments')).toBeVisible()
     await expect(page.getByTestId('page-title')).toHaveText(BELLA.name)
+    await expect(page.getByTestId('page-title')).not.toHaveAttribute('aria-current', 'page')
     await expect(page.getByTestId('topnav-appointments')).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByTestId('page-section')).toContainText('Household')
+    await expect(page.getByTestId('page-section')).toContainText('Bella')
     await expect(page.getByTestId('appointment-row-e2e-bella-upcoming')).toBeVisible()
     await expect(page.getByTestId('appointment-row-e2e-bella-completed')).toHaveCount(0)
     await expect(page.getByTestId('pet-section-appointments')).not.toContainText('Cat check')

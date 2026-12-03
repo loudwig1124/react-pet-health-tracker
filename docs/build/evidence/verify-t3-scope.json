@@ -1,0 +1,402 @@
+{
+  "petOverview": {
+    "viewport": 1440,
+    "theme": "light",
+    "documentOverflow": 0,
+    "mainOverflow": 0,
+    "sidebar": {
+      "width": 280,
+      "left": 0,
+      "right": 280
+    },
+    "header": {
+      "width": 1160,
+      "left": 280,
+      "right": 1440,
+      "scrollWidth": 1160,
+      "clientWidth": 1160
+    },
+    "nav": {
+      "left": 585.84375,
+      "right": 1191.875,
+      "width": 606.03125,
+      "scrollWidth": 606,
+      "clientWidth": 606
+    },
+    "title": {
+      "text": "Bella",
+      "left": 361,
+      "right": 573.84375,
+      "width": 212.84375
+    },
+    "overline": {
+      "text": "Dog · Golden Retriever mix",
+      "display": "block"
+    },
+    "pageTitleCount": 1,
+    "h1Count": 1,
+    "navLabels": [
+      "Appointments",
+      "Vaccinations",
+      "Health Records",
+      "Journal"
+    ],
+    "navHrefs": [
+      "/pets/demo-pet-bella/appointments",
+      "/pets/demo-pet-bella/vaccinations",
+      "/pets/demo-pet-bella/records",
+      "/pets/demo-pet-bella/journal"
+    ],
+    "badgeList": [
+      {
+        "id": "nav-badge-vaccinations",
+        "count": "5"
+      }
+    ],
+    "toggle": {
+      "header": 1,
+      "sidebar": 0,
+      "total": 1
+    },
+    "bars": [],
+    "rhythmDots": 0,
+    "rhythmVisible": false,
+    "forecastVisible": false,
+    "loggingVisible": false
+  },
+  "scopedAppointments": {
+    "viewport": 1440,
+    "theme": "light",
+    "documentOverflow": 0,
+    "mainOverflow": 0,
+    "sidebar": {
+      "width": 280,
+      "left": 0,
+      "right": 280
+    },
+    "header": {
+      "width": 1160,
+      "left": 280,
+      "right": 1440,
+      "scrollWidth": 1160,
+      "clientWidth": 1160
+    },
+    "nav": {
+      "left": 523,
+      "right": 1191.875,
+      "width": 668.875,
+      "scrollWidth": 669,
+      "clientWidth": 669
+    },
+    "title": {
+      "text": "Bella",
+      "left": 361,
+      "right": 511,
+      "width": 150
+    },
+    "overline": {
+      "text": "Appointments",
+      "display": "block"
+    },
+    "pageTitleCount": 1,
+    "h1Count": 1,
+    "navLabels": [
+      "Home",
+      "Vaccinations",
+      "Health Records",
+      "Journal"
+    ],
+    "navHrefs": [
+      "/",
+      "/pets/demo-pet-bella/vaccinations",
+      "/pets/demo-pet-bella/records",
+      "/pets/demo-pet-bella/journal"
+    ],
+    "badgeList": [
+      {
+        "id": "nav-badge-vaccinations",
+        "count": "5"
+      }
+    ],
+    "toggle": {
+      "header": 1,
+      "sidebar": 0,
+      "total": 1
+    },
+    "bars": [],
+    "rhythmDots": 0,
+    "rhythmVisible": false,
+    "forecastVisible": false,
+    "loggingVisible": false
+  },
+  "survivorsLight": [
+    {
+      "testId": "topnav-home",
+      "label": "Home",
+      "href": "/",
+      "ariaCurrent": null,
+      "ariaDisabled": null,
+      "matchesDisabled": false,
+      "pointerEvents": "auto",
+      "fontWeight": "500",
+      "colour": "rgb(79, 75, 71)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "contrast": 8.15
+    },
+    {
+      "testId": "topnav-vaccinations",
+      "label": "Vaccinations5",
+      "href": "/pets/demo-pet-bella/vaccinations",
+      "ariaCurrent": null,
+      "ariaDisabled": null,
+      "matchesDisabled": false,
+      "pointerEvents": "auto",
+      "fontWeight": "500",
+      "colour": "rgb(79, 75, 71)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "contrast": 8.15
+    },
+    {
+      "testId": "topnav-records",
+      "label": "Health Records",
+      "href": "/pets/demo-pet-bella/records",
+      "ariaCurrent": null,
+      "ariaDisabled": null,
+      "matchesDisabled": false,
+      "pointerEvents": "auto",
+      "fontWeight": "500",
+      "colour": "rgb(79, 75, 71)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "contrast": 8.15
+    },
+    {
+      "testId": "topnav-journal",
+      "label": "Journal",
+      "href": "/pets/demo-pet-bella/journal",
+      "ariaCurrent": null,
+      "ariaDisabled": null,
+      "matchesDisabled": false,
+      "pointerEvents": "auto",
+      "fontWeight": "500",
+      "colour": "rgb(79, 75, 71)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "contrast": 8.15
+    }
+  ],
+  "afterHome": {
+    "viewport": 1440,
+    "theme": "light",
+    "documentOverflow": 0,
+    "mainOverflow": 0,
+    "sidebar": {
+      "width": 280,
+      "left": 0,
+      "right": 280
+    },
+    "header": {
+      "width": 1160,
+      "left": 280,
+      "right": 1440,
+      "scrollWidth": 1160,
+      "clientWidth": 1160
+    },
+    "nav": {
+      "left": 523,
+      "right": 1191.875,
+      "width": 668.875,
+      "scrollWidth": 669,
+      "clientWidth": 669
+    },
+    "title": {
+      "text": "Home",
+      "left": 361,
+      "right": 511,
+      "width": 150
+    },
+    "overline": {
+      "text": "Household · 6 pets",
+      "display": "block"
+    },
+    "pageTitleCount": 1,
+    "h1Count": 1,
+    "navLabels": [
+      "Appointments",
+      "Vaccinations",
+      "Health Records",
+      "Journal"
+    ],
+    "navHrefs": [
+      "/appointments",
+      "/vaccinations",
+      "/records",
+      "/journal"
+    ],
+    "badgeList": [
+      {
+        "id": "nav-badge-vaccinations",
+        "count": "5"
+      }
+    ],
+    "toggle": {
+      "header": 1,
+      "sidebar": 0,
+      "total": 1
+    },
+    "bars": [
+      {
+        "id": "forecast-bar-overdue",
+        "value": "2"
+      },
+      {
+        "id": "forecast-bar-2026-12",
+        "value": "3"
+      },
+      {
+        "id": "forecast-bar-2027-01",
+        "value": "7"
+      },
+      {
+        "id": "forecast-bar-2027-02",
+        "value": "2"
+      },
+      {
+        "id": "forecast-bar-2027-03",
+        "value": "1"
+      },
+      {
+        "id": "forecast-bar-2027-04",
+        "value": "0"
+      },
+      {
+        "id": "forecast-bar-2027-05",
+        "value": "7"
+      }
+    ],
+    "rhythmDots": 10,
+    "rhythmVisible": true,
+    "forecastVisible": true,
+    "loggingVisible": true
+  },
+  "deepLinkVaccinations": {
+    "viewport": 1440,
+    "theme": "light",
+    "documentOverflow": 0,
+    "mainOverflow": 0,
+    "sidebar": {
+      "width": 280,
+      "left": 0,
+      "right": 280
+    },
+    "header": {
+      "width": 1160,
+      "left": 280,
+      "right": 1440,
+      "scrollWidth": 1160,
+      "clientWidth": 1160
+    },
+    "nav": {
+      "left": 523,
+      "right": 1191.875,
+      "width": 668.875,
+      "scrollWidth": 669,
+      "clientWidth": 669
+    },
+    "title": {
+      "text": "Bella",
+      "left": 361,
+      "right": 511,
+      "width": 150
+    },
+    "overline": {
+      "text": "Vaccinations",
+      "display": "block"
+    },
+    "pageTitleCount": 1,
+    "h1Count": 1,
+    "navLabels": [
+      "Home",
+      "Appointments",
+      "Health Records",
+      "Journal"
+    ],
+    "navHrefs": [
+      "/",
+      "/pets/demo-pet-bella/appointments",
+      "/pets/demo-pet-bella/records",
+      "/pets/demo-pet-bella/journal"
+    ],
+    "badgeList": [],
+    "toggle": {
+      "header": 1,
+      "sidebar": 0,
+      "total": 1
+    },
+    "bars": [],
+    "rhythmDots": 0,
+    "rhythmVisible": false,
+    "forecastVisible": false,
+    "loggingVisible": false
+  },
+  "survivorsDark": [
+    {
+      "testId": "topnav-home",
+      "label": "Home",
+      "href": "/",
+      "ariaCurrent": null,
+      "ariaDisabled": null,
+      "matchesDisabled": false,
+      "pointerEvents": "auto",
+      "fontWeight": "500",
+      "colour": "rgb(195, 190, 183)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "contrast": 9.74
+    },
+    {
+      "testId": "topnav-vaccinations",
+      "label": "Vaccinations5",
+      "href": "/vaccinations",
+      "ariaCurrent": null,
+      "ariaDisabled": null,
+      "matchesDisabled": false,
+      "pointerEvents": "auto",
+      "fontWeight": "500",
+      "colour": "rgb(195, 190, 183)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "contrast": 9.74
+    },
+    {
+      "testId": "topnav-records",
+      "label": "Health Records",
+      "href": "/records",
+      "ariaCurrent": null,
+      "ariaDisabled": null,
+      "matchesDisabled": false,
+      "pointerEvents": "auto",
+      "fontWeight": "500",
+      "colour": "rgb(195, 190, 183)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "contrast": 9.74
+    },
+    {
+      "testId": "topnav-journal",
+      "label": "Journal",
+      "href": "/journal",
+      "ariaCurrent": null,
+      "ariaDisabled": null,
+      "matchesDisabled": false,
+      "pointerEvents": "auto",
+      "fontWeight": "500",
+      "colour": "rgb(195, 190, 183)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "contrast": 9.74
+    }
+  ]
+}

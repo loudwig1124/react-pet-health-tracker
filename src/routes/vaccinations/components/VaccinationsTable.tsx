@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Plus } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 
 import { DueStatusChip } from '@/components/app/ScheduleChips'
 import {
@@ -8,7 +8,6 @@ import {
 } from '@/components/app/StickyTable'
 import { Button } from '@/components/ui/button'
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import type { Vaccination } from '@/lib/rules/types'
 import { formatDateKey } from '@/lib/schedule/format'
 import type { VaccinationSearch, VaccinationSortKey } from '@/lib/schedule/query'
 import type { VaccinationView } from '@/lib/schedule/vaccinations'
@@ -19,8 +18,8 @@ export interface VaccinationsTableProps {
   views: readonly VaccinationView[]
   search: Pick<VaccinationSearch, 'sort' | 'dir'>
   onSort: (sort: VaccinationSortKey) => void
-  onAddDose: (petId: string) => void
-  onEditDose: (dose: Vaccination) => void
+  /** The one row action: opens the dose actions dialog (Appointments pattern). */
+  onManage: (view: VaccinationView) => void
 }
 
 interface SortHeaderProps {
@@ -67,14 +66,14 @@ function SortHeader({ label, sortKey, active, direction, onSort, className }: So
  * The household dose table (03 §3 `/vaccinations`). Every dose is a row; a
  * superseded row keeps its history but never claims a due status, because the
  * newest dose per vaccine is what the pet's status means (R1).
+ *
+ * Each row exposes exactly one `Manage` control instead of the old
+ * `Edit` / `+ Add dose` pair (owner decision, matching Appointments): one
+ * height, one baseline, one right edge with the Actions header. The dialog
+ * behind it offers the dose edit (with its Delete) and a new dose for that pet,
+ * so current and history rows share the same pattern.
  */
-export function VaccinationsTable({
-  views,
-  search,
-  onSort,
-  onAddDose,
-  onEditDose,
-}: VaccinationsTableProps) {
+export function VaccinationsTable({ views, search, onSort, onManage }: VaccinationsTableProps) {
   return (
     <div className="border-border bg-card overflow-hidden rounded-xl border">
       <StickyTable
@@ -139,7 +138,7 @@ export function VaccinationsTable({
               {...FOCUSABLE_ROW_PROPS}
               className="focus-visible:bg-muted h-[var(--row-height)] focus-visible:outline-none"
               onKeyDown={(event) => {
-                handleTableRowKey(event, () => onAddDose(view.dose.petId))
+                handleTableRowKey(event, () => onManage(view))
               }}
             >
               <TableCell className={cn(STICKY_IDENTITY_CELL, 'font-medium')}>
@@ -163,22 +162,13 @@ export function VaccinationsTable({
               <TableCell className="text-right whitespace-nowrap">
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
-                  data-testid={`vaccination-edit-${view.dose.id}`}
-                  onClick={() => onEditDose(view.dose)}
+                  data-testid={`vaccination-manage-${view.dose.id}`}
+                  aria-label={`Manage ${view.petLabel} · ${view.vaccineLabel}`}
+                  onClick={() => onManage(view)}
                 >
-                  Edit
-                </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  data-testid={`vaccination-add-dose-${view.dose.id}`}
-                  onClick={() => onAddDose(view.dose.petId)}
-                >
-                  <Plus aria-hidden="true" />
-                  Add dose
+                  Manage
                 </Button>
               </TableCell>
             </TableRow>

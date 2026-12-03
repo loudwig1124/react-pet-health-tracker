@@ -1,0 +1,17 @@
+--- /tmp/shell.test.pre-format.ts	2026-12-02 23:56:05
++++ src/lib/__tests__/shell.test.ts	2026-12-02 23:56:05
+@@ -200,13 +200,7 @@
+     // Owner mock: the overline is the pet descriptor, never the section.
+     expect(band.overline).toBe('Dog · Golden Retriever mix')
+     expect(band.section).toBe('vaccinations')
+-    expect(band.navSections).toEqual([
+-      'home',
+-      'appointments',
+-      'vaccinations',
+-      'records',
+-      'journal',
+-    ])
++    expect(band.navSections).toEqual(['home', 'appointments', 'vaccinations', 'records', 'journal'])
+     expect(band.documentTitle).toBe('Bella — Vaccinations · PetLog')
+   })
+ 

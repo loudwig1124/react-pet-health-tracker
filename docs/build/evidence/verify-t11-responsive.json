@@ -1,0 +1,54 @@
+{
+  "visitDayPinnedTo": "2026-12-05T01:30:00.000Z",
+  "pinnedLocalDay": "Sat Dec 05 2026",
+  "at1024": {
+    "viewport": 1024,
+    "sidebarWidth": 248,
+    "sidebarState": "expanded",
+    "navLinks": 5,
+    "navClientWidth": 440,
+    "navScrollWidth": 440,
+    "badges": [
+      {
+        "id": "nav-badge-appointments",
+        "count": "1"
+      },
+      {
+        "id": "nav-badge-vaccinations",
+        "count": "5"
+      }
+    ],
+    "documentOverflow": 0
+  },
+  "at900": {
+    "viewport": 900,
+    "sidebarWidth": 72,
+    "sidebarState": "collapsed",
+    "navLinks": 5,
+    "navClientWidth": 445,
+    "navScrollWidth": 445,
+    "badges": [
+      {
+        "id": "nav-badge-appointments",
+        "count": "1"
+      },
+      {
+        "id": "nav-badge-vaccinations",
+        "count": "5"
+      }
+    ],
+    "documentOverflow": 0
+  },
+  "files": {
+    "900": {
+      "name": "petlog-final-pet-vaccinations-900-light.png",
+      "width": 900,
+      "height": 800
+    },
+    "1024": {
+      "name": "petlog-final-pet-vaccinations-1024-light.png",
+      "width": 1024,
+      "height": 768
+    }
+  }
+}

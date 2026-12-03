@@ -105,7 +105,10 @@ describe('first run (M4)', () => {
         'Profile — Daniel Ludwig',
       )
     })
-    expect(await screen.findByTestId('dashboard-pets')).toHaveTextContent('Bella')
-    expect(screen.getByTestId('dashboard-pets')).toHaveTextContent('Miso')
+    // Home no longer duplicates the sidebar roster; the sample household is
+    // six pets in the flat KPI strip's first cell.
+    const counters = await screen.findByTestId('dashboard-counters')
+    expect(counters).toBeInTheDocument()
+    expect(screen.getByTestId('counter-pets')).toHaveAttribute('data-count', '6')
   })
 })

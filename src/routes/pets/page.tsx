@@ -15,9 +15,9 @@ import { DeletePetDialog } from '@/components/app/DeletePetDialog'
 import { EmptyState } from '@/components/app/EmptyState'
 import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
 import { ListErrorState, TableSkeleton } from '@/components/app/ListStates'
-import { PageHeading } from '@/components/app/PageHeading'
 import { PetFormDialog } from '@/components/app/PetFormDialog'
 import { PetsTable } from '@/components/app/PetsTable'
+import { PageToolbar } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
@@ -99,8 +99,7 @@ export function PetsPage() {
 
   return (
     <section className="flex flex-col gap-[var(--section-gap)]" data-testid="pets-page">
-      <PageHeading
-        title="All pets"
+      <PageToolbar
         meta={
           data === null
             ? 'The household is loading…'

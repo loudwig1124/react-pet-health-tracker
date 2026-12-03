@@ -1,8 +1,13 @@
-# ACCEPTANCE — Pet Health Tracker (desktop, release one)
+# ACCEPTANCE — Pet Health Tracker / PetLog
+
+> **Reading note.** This file holds **two acceptance records**. Release one (§1–§8 below) is the
+> historical 2026-11-25 acceptance of the pre-PetLog shell and is kept as the gate record; its shell,
+> theme and records statements are superseded. The current record for the delivered **PetLog** build is
+> **v2** at [§9](#9--v2--petlog-shell-identity-and-theme-2026-12-03). Where they differ, v2 wins.
 
 | | |
 | --- | --- |
-| Verdict | **PASS — release one accepted** |
+| Verdict | **PASS — release one accepted** (historical; PetLog v2 is §9) |
 | Date | 2026-11-25 (Asia/Manila) |
 | Signed by | qa-reviewer (final acceptance, t8; amended for the owner-requested shortcut removal, t15) |
 | Frozen tree | `pet-health-react/` at GATE-7; product code unchanged after that gate |
@@ -17,8 +22,8 @@ This document is enough for someone else to run, verify and demo release one. Th
 ## 1 · What shipped
 
 **The product** — a desktop-first, local-only rebuild of the Flutter Pet Health Tracker: one household,
-several pets, vaccinations with R1 due status, vet appointments with the R3 state machine, append-only
-clinical notes, a shared journal with 3 s Undo, profile/preferences, first-run onboarding and an
+several pets, vaccinations with R1 due status, vet appointments with the R3 state machine, correctable
+clinical notes (R5 as amended), a shared journal with 3 s Undo, profile/preferences, first-run onboarding and an
 opt-in sample household. No accounts, no server, no network: the data lives in this browser's
 IndexedDB on this laptop, and the app never calls another origin (verified below).
 
@@ -128,7 +133,7 @@ route chunk is `/pets` at 13.4 kB.
 ### Parity floor (02 §1, rules R1–R10)
 
 Every Flutter surface keeps its screen/action/rule: dashboard/home, pets, pet detail, pet form,
-clinical records (append-only), vaccinations, appointments + actions + calendar, journal, profile/
+clinical records (correctable; R5 as amended), vaccinations, appointments + actions + calendar, journal, profile/
 settings, first-run/welcome, sample household, about/version. The rules are the §4 port:
 R1 newest dose, R2 settings/lb, R3 state machine, R4 local day, R5 correctable notes, R6 journal, R7 demo
 ids, R8 reset, R9 pet validation, R10 live refresh/hand-off. Evidence: `src/lib/rules` + `src/lib/db/__tests__`
@@ -214,14 +219,13 @@ date* through R1; a rejected edit leaves the stored row untouched; delete emptie
 (end-to-end on the real build).
 
 **Honest limitation:** corrections rewrite history — there is no audit trail and no "voided" state, a
-deliberate choice for a single-household notebook (option B was declined). R5's append-only contract
-still governs clinical records.
+deliberate choice for a single-household notebook (option B was declined). R5 still governs clinical records (correctable, never bulk-wiped).
 
 Final numbers after this change: **172.5 kB** first load, 15.4 kB CSS, 68/68 e2e, 403 Vitest tests.
 
 ### 5d · Clinical notes can be corrected (owner decision C, 2026-11-27)
 
-Health records were the last append-only entity, so a misclicked diagnosis could never be fixed. The
+Health records were the last entity that still forbade corrections, so a misclicked diagnosis could never be fixed. The
 owner chose full parity with vaccinations, accepting that **corrections rewrite history**:
 
 - `health_record` now exposes `listHealthRecordsForPet`, `appendHealthRecord`, `updateHealthRecord` and
@@ -241,7 +245,7 @@ the pet and its other notes intact), `health-records-surface.test.ts` (surface +
 list` and `records.spec.ts › a note can be recorded, corrected in place, and deleted after a confirm`.
 
 **Honest limitation:** no audit trail and no "voided" state — the corrected text replaces the original.
-That is the trade the owner chose over the append-only rule.
+That is the trade the owner chose over the no-corrections rule.
 
 Final numbers after this change: **172.5 kB** first load, 69/69 e2e, 406 Vitest tests.
 
@@ -365,3 +369,113 @@ databases** — always demo from one URL, never `file://`.
 passed, the release-one exclusions are verified in source, built output and a runtime network audit, and
 the three post-freeze visual defects are fixed and visually verified. The only open items are the
 documented limitations above and the deferred v1.1 features named in `00-PLAN.md`.
+
+> **This section is release-one history.** The delivered product is **PetLog**; the current acceptance
+> record is **v2** at the end of this document (§9). Release one's shell/theme/records statements are
+> superseded by v2 (pets-only sidebar + nav 02 band, dark theme, path-scoped sections, the R5
+> amendment) and are kept only as the historical gate record.
+
+---
+
+## 9 · v2 — PetLog shell, identity and theme (2026-12-03)
+
+| | |
+| --- | --- |
+| Verdict | **PASS — PetLog delivery accepted** |
+| Date | 2026-12-03 (Asia/Manila) |
+| Signed by | verifier (final gate t31) · reviewer (delivery re-read t32) |
+| Frozen tree | `pet-health-react/` after t5–t31 (nav 02 band, option C first slot + Household breadcrumb, About Species/Breed, Home KPI strip 40 px numbers/caption grammar, MERGE-01 repair + guard); no `src/**` change in this docs pass |
+| Final gate | **514 Vitest · 92/92 Playwright (Chromium) · 184.7 kB first load (200) · 16.6 kB CSS (35)** |
+| Gate reports | [`GATE-t5`](./GATE-t5.md) · [`GATE-t10`](./GATE-t10.md) · [`GATE-t12`](./GATE-t12.md) · [`verify-t3`](./evidence/verify-t3-report.md) · [`verify-t8`](./evidence/verify-t8-report.md) · [`verify-t21`](./evidence/verify-t21-report.md) · [`verify-t24`](./evidence/verify-t24-report.md) · [`verify-t28`](./evidence/verify-t28-report.md) · [`verify-t31`](./evidence/verify-t31-report.md) |
+| Independent review | [`review-t9`](./evidence/review-t9-report.md) (t4 closed) · [`review-t26`](./evidence/review-t26-report.md) (delivery) · [`review-t29`](./evidence/review-t29-report.md) (strip delta; MERGE-01 raised) · t32 (this record) |
+
+### 9.1 · What shipped since release one
+
+- **PetLog identity + raster mark.** The visible product is **PetLog**; internal data identifiers are unchanged (`pet-health` IndexedDB, `pet-health.*` storage keys, package/repo). The owner's two-swoosh artwork ships as `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png` and `icon-512.png` (rounded corners masked); `PetLogMark` paints the 192 px export, the wordmark sits in the sidebar brand row, and there is **exactly one mark** in the shell (the band draws no logo). See [07](../plan/07-petlog-redesign.md) and the README identity section.
+- **Dark theme + pre-paint script.** A second palette in `src/styles/tokens.css` (`:root.dark`), applied by the inline pre-paint script before the first frame (no flash) and the header tri-state toggle (system → light → dark; `pet-health.theme.v1`). The whole app — band, sidebar, cards, charts, chips — was captured in both themes; no light surface survives in dark.
+- **nav 02 · Weight & Air band + D1 Quiet sidebar + KPI Home.** One **76 px** band with **no visible page title and no icons** in the section nav ([02 design notes](../design/nav/02-weight-air/NOTES.md)): the leading **sidebar toggle** (34 px, `aria-expanded` + `aria-controls="pets-sidebar"`; absent below 1024) + a 1×24 hairline rule, then the **scope line** — `Household · N pets` on household routes, or the **breadcrumb** `Household › Bella` on pet paths (the `Household` half is a link home; full at ≥1280, degraded to the plain `Household` link at 1024, hidden below 1024). Then **five text links on every route**: the **first slot is scope-relative** (`Home` at household level, `Overview` inside a pet), and the current item is **16/700 ink + a 6 px accent dot** (15/700 at 1024), siblings 13/500 muted (12/500 at 1024); hover is ink only and **no state paints a fill, underline, 2 px rule or caret**. The right cluster is **Search / theme / avatar only** (Search icon 36 px; label ≥1440). The one `h1` is **visually hidden** (`page-title`, first in DOM, old strings); the pet descriptor lives in the **About card** (Owner, Born, **Species**, **Breed**, Age, Sex, Microchip; breed falls back to “Not recorded”). The sidebar is **pets-only** (brand row, `PETS`, All pets + count, 52 px pet rows with status right-aligned in tabular figures, Add pet under the last row; 280 px ≥1280 / 248 px 1024–1279 / 72 px rail) and selection is **700 weight + a 2 px accent avatar ring — no fill**. Home is the flat KPI strip with **overline labels**, a **7-bucket solid due forecast** (overdue + six forward months; every positive bar solid; the zero month keeps the approved dashed placeholder; heavy month named in the annotation; legend overdue/due-soon/months ahead) and the 10-week logging rhythm (hand-rolled SVG, no chart library). The vaccinations table has **one Manage action per row** (Edit this dose / Add a dose); the palette opens from header Search and shows focus through the caret + accent search glyph.
+- **KPI strip polish + MERGE-01 repair.** The Home strip leads with **40 px / 700 / tabular** numbers (strip-only `--text-kpi`; the greeting stays 28 px), one caption grammar — *Pets in the household / Pets with a past-due dose / Pets due within the N-day window / Visits booked Mon–Sun* — with no repeated count, and the hover/focus arrow retained. The t29 whole-tree review found the same `tailwind-merge` size/colour trap outside the strip; **t30** repaired all seven sites (sidebar status/Add pet/empty state, records cells, journal chips, attention detail) with the t27 pattern (size in a plain class/wrapper, colour through `cn()`) and added `src/lib/__tests__/class-merge-guard.test.ts` (source guard; 66 files / **514** tests) plus `e2e/typography.spec.ts` (rendered sizes both themes; full suite **92/92**). **t31** verified the seven rendered sizes (12/13/12/13/13/13/12 px), the guard RED→GREEN probe, and no collateral.
+
+- **Path scope + removed `?pet=` scheme.** `/pets/:petId` and the four `/pets/:petId/{appointments,vaccinations,records,journal}` sections are the only pet scope; the household `?pet=` query filter was removed and legacy links redirect (replace-state) to the scoped path, preserving other query state. Unknown ids land on the household view with a visible `role="status"` notice, not a 404. See [`GATE-t12`](./GATE-t12.md) §5.
+- **Owner address with Dexie v2.** The owner entity carries an optional `address` (trimmed, 0–200); the database is **v2** with an upgrade that backfills `address: ''` on the existing owner row, no store/index changes, and a v1-fixture migration test. Profile shows/edits the address; the demo persona ships with the seeded address and clearing restores the placeholder exactly. See [`GATE-t12`](./GATE-t12.md) §3–§4 and §5e of this document.
+- **R5 amendment.** Clinical notes are **correctable, never bulk-wiped** (read + append + update + delete, no bulk clear; the corrected row keeps its id/createdAt; no audit trail). The R5 wording in [02](../plan/02-parity-and-data.md) and [06](../plan/06-build-plan.md) is the amended rule; see §5d of this document.
+
+### 9.2 · Gate numbers (final and history)
+
+| Gate | Vitest | Playwright | First load / 200 | CSS / 35 | Notes |
+| --- | --- | --- | --- | --- | --- |
+| t5 (PetLog round 1) | 467 | 72/72 | 181.6 kB | 16.47 kB | 0 console errors; one labelled nav repair |
+| t10 (shell round 2) | 464 | 74/74 | 184.1 kB | 16.50 kB | tri-state toggle, icons, placement |
+| t12 (address + redirects) | 486 | 82/82 | 184.7 kB | 16.51 kB | Dexie v2 migration proven in a real browser |
+| t3 (shell P4) | 510 | 83/83 | 184.8 kB | 16.8 kB | band/sidebar/focus/scope evidence |
+| t8 (nav 01 title band) | 511 | 84/84 | 185.2 kB | 16.8 kB | the pre-nav-02 shell; largest lazy 24.3/90 |
+| t21 (nav 02 / option C) | 512 | 87/87 | 184.6 kB | 16.6 kB | one verifier defect (About card) fixed by t22 |
+| t28 (KPI strip) | 513 | 90/90 | 184.7 kB | 16.6 kB | 40 px numbers, one caption grammar, arrow retained; zero month dashed; 0 console/page errors |
+| **t31 (final)** | **514** | **92/92** | **184.7 kB** | **16.6 kB** | MERGE-01 repair + guard (66 files/514); largest lazy 24.3/90; all JS 345.2 kB/84; 0 console/page errors |
+
+**Honest limits:** the final Playwright run is **Chromium-only** (Safari/Firefox untested); the t8 verifier applied **one labelled `oxfmt` repair** to `src/lib/__tests__/shell.test.ts` (whitespace only, diff [`t8-format-repair.diff`](./evidence/t8-format-repair.diff); t7's format claim was stale) and re-ran the gate; and the **1024 band is metric-compressed** to fit five links + both badges (active 15/700, rest 12/500, breadcrumb 10 px; measured 475/475 with 12.3 px slack — no clip, but dense). Focus states were first captured in the P4 phase (the t3/t24 frames are the record). The MERGE-01 source guard scans `src/**/*.tsx` `cn()` calls and excludes variant-prefixed classes by design (they merge in their own group); the rendered `e2e/typography.spec.ts` covers the seven repaired surfaces in both themes.
+
+### 9.3 · Supersession inventory
+
+`grep SUPERSESSION e2e/layout.spec.ts` finds **exactly one** marker at the final tree:
+
+| Marker | What it supersedes | Why |
+| --- | --- | --- |
+| `layout.spec.ts:160` | “the header hosts no toggle” reverses; the header hosts the **only** toggle and the sidebar none | nav 01 decision, retained by nav 02: the band owns the only toggle (leading edge); the sidebar keeps none |
+
+The second documented supersession — the old h1 pin at `main.left + 24` — is **obsolete rather than
+relaxed**: nav 02 has no visible title, so there is nothing to pin; the sr-only h1 is asserted ≤1×1 and
+the replacements are stricter in the ways that matter (toggle at the gutter + 1×24 rule, scope-line/nav
+start stability, exactly one current link, the 1024 five-link fit). It was re-declared in t12 → t15 → t16
+→ t20; see [`verify-t21`](./evidence/verify-t21-report.md) §4. Changed assertions since the t11 tree are
+listed there (layout, shell, dashboard, journal, schedule); no `test.skip`, `.only` or `fixme` exists in
+the suite, and no other assertion was silently relaxed.
+
+### 9.4 · `aria-current` rule (per set)
+
+`aria-current="page"` marks **one current item per navigation set**, not one per page:
+
+- **Sections set** — exactly one current nav link when the route maps to one: a section route marks its
+  section, `/` marks `Home`, a pet home marks the first slot (`Overview`); `/pets`, `/profile` and the
+  404 mark none (the first slot is at rest). The current item is 16/700 + the 6 px dot +
+  `aria-current="page"`; the sr-only h1 is never `aria-current`.
+- **Pets set** — exactly one sidebar row (`sidebar-pet-<id>`) when a pet is selected; none on household
+  routes. The sidebar marker is **kept**: a pet route has 2 `aria-current` nodes by design, one per set —
+  not a defect and not a duplicate to remove.
+
+### 9.5 · Known and open (recorded, not fixed in code by this docs pass)
+
+1. **Stale code comments (doc-only).** `src/lib/shell.ts:132-141` still describes the nav 01 promotion
+   rule (“the current section is promoted into the h1”); `src/lib/shell.ts:167-168` repeats it in the
+   `BandModel` docs; `src/lib/shell.ts:200-210` says the current section “must leave the nav” and the
+   row is “four (or five) siblings”. nav 02 keeps all five on every route and has no visible title.
+   Comments only; a one-line doc pass on the next code touch is enough.
+2. **Per-set `aria-current` cardinality assertion (test-only).** The permanent specs assert the expected
+   current element (and the sr-only h1 not-current); `layout.spec` asserts exactly one current link in
+   its viewport loop, but there is no count assertion per set in the suite — “exactly one
+   `[aria-current="page"]` inside `#topnav` / `#pets-sidebar`” is evidenced by the t21/t24 harness JSON.
+   Recommend adding one count assertion per set.
+3. **Demo-date rollover (cosmetic).** The demo seed is relative to “today”; post-midnight captures show
+   2/3/4/5/1/0/7 where the fixed-date design mock reads 2/3/7/2/1/0/7. The 7-bar contract (overdue +
+   six forward months) and labels are correct; the design's digits are tied to its fixed mock date. Not
+   a defect.
+4. **1024 band density (accepted compression).** At 1024 with five links and both badges the band
+   compresses the active label to 15/700, siblings to 12/500 and the breadcrumb to a 10 px `Household`
+   link; it fits (475/475, 12.3 px slack, no clip) but is visibly denser than 1440. Recorded as the
+   accepted cost of keeping the five links + badges at the floor, not a defect.
+
+### 9.6 · Delivery record
+
+- **Implementers (t14/t16/t17/t20/t22/t23/t27/t30):** Manage row action, nav 02 band, option C first slot +
+  Household breadcrumb, About Species/Breed, Home solid bars/overline labels, KPI strip emphasis/caption
+  grammar (t27), and the seven-site MERGE-01 repair + guard (t30). No gate was skipped; each task's report
+  lists the assertions it changed.
+- **Verifier (t21/t24/t28/t31):** t21 verified option C/breadcrumb/no-caret/1024 and raised D1 (About card),
+  fixed by t22; t24 ran the delivery-candidate gate; t28 verified the KPI strip delta; t31 verified the
+  MERGE-01 repair, the seven rendered sizes and the guard RED→GREEN probe. The only verifier repair in the cycle is the
+  t8 whitespace `oxfmt` fix noted above.
+- **Docs re-read (t25/t32):** t25 updated plans 00–06, this document, `e2e/README.md` and `README.md` to nav 02;
+  t32 refreshed the final gate numbers (514/92/92/184.7/16.6), added the KPI strip + MERGE-01 record, and
+  kept release one as history. No `src/**` or test file was changed by either docs pass; no git command was run.
+  The four low items above are recorded, not silently fixed.
+- **No agent committed anything.** The owner authorises the delivery commit.

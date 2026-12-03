@@ -1,0 +1,275 @@
+/*
+ * Direction 04 — Scope Band (N1 v2).
+ * One 72 px band, three zones: the PetLog mark + scope h1 (household or pet)
+ * on the left, all five section links levelled and centred, the four utilities
+ * — including the only sidebar toggle — on the right. The h1 never repeats a
+ * nav label; selection is weight + a 2 px accent underline, never a fill.
+ */
+
+:root {
+  --header-h: 72px;
+}
+
+.topbar--scope-band {
+  background: var(--paper);
+}
+
+.scope-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  height: calc(var(--header-h) - 1px);
+  padding: 0 var(--gutter);
+}
+
+/* --------------------------------------------------------------- left zone */
+
+.scope-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.scope-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.scope-mark {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.scope-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.scope-overline {
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.14em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scope-h1 {
+  overflow: hidden;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- centre zone */
+
+.scope-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  justify-self: center;
+}
+
+.scope-nav .nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--secondary-text);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.scope-nav .nav-item svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+
+.scope-nav .nav-item:hover,
+.scope-nav .nav-item.is-hover {
+  color: var(--ink);
+}
+
+.scope-nav .nav-item:hover svg,
+.scope-nav .nav-item.is-hover svg {
+  opacity: 1;
+}
+
+.scope-nav .nav-item[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.scope-nav .nav-item[aria-current='page'] svg {
+  color: var(--brand-accent);
+  opacity: 1;
+}
+
+.scope-nav .nav-item[aria-current='page']::after {
+  position: absolute;
+  right: 10px;
+  bottom: -1px;
+  left: 10px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--brand-accent);
+  content: '';
+}
+
+/* -------------------------------------------------------------- right zone */
+
+.scope-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  justify-self: end;
+}
+
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.search-trigger:hover {
+  background: var(--paper-raised);
+}
+
+.search-trigger svg {
+  width: 16px;
+  height: 16px;
+  color: var(--secondary-text);
+}
+
+.scope-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--secondary-text);
+}
+
+.scope-toggle:hover {
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+.scope-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The band owns the collapse control, so the sidebar starts with the pets
+   header instead of a brand row. */
+body.dir-04 .pets-head {
+  padding-top: 22px;
+}
+
+/* Home's page primary action lives in the content toolbar (Home intro right). */
+.home-action {
+  flex: none;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.home-action svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 1279px) {
+  .scope-nav {
+    gap: 2px;
+  }
+
+  .scope-nav .nav-item {
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+
+
+  .scope-right {
+    gap: 2px;
+  }
+
+  .search-trigger {
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+  }
+
+  .search-label {
+    display: none;
+  }
+}
+
+/* 16 px icons are part of the 1440 design. Between 1280 and 1359 the side
+   columns get too narrow for the 614 px nav plus the 212 px utilities, so the
+   labels-only form takes over until there is room again. */
+@media (max-width: 1359px) {
+  .scope-nav .nav-item svg {
+    display: none;
+  }
+}
+
+/* With the sidebar expanded the band loses 168 px; below 1200 the scope
+   overline is the first thing to go (the h1 keeps the identity). The rail
+   keeps the overline at 1024 because it has the room. */
+@media (max-width: 1200px) {
+  .app:not(.is-rail) .scope-overline {
+    display: none;
+  }
+
+  .scope-h1 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
+
+/* The 1024 expanded band is the tightest frame (736 px): give the five equal
+   labels a little more air next to the utilities. The rail keeps 8/2. */
+@media (max-width: 1100px) {
+  .app:not(.is-rail) .scope-nav {
+    gap: 1px;
+  }
+
+  .app:not(.is-rail) .scope-nav .nav-item {
+    padding: 0 7px;
+  }
+}

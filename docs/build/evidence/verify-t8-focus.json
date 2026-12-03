@@ -1,0 +1,30 @@
+{
+  "currentSectionFocus": {
+    "presses": 13,
+    "testId": "topnav-vaccinations",
+    "ariaCurrent": "page",
+    "dataActive": "true",
+    "matchesFocusVisible": true,
+    "outlineStyle": "none",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(14, 107, 95) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "weight": "600",
+    "afterContent": "\"\"",
+    "afterHeight": "2px"
+  },
+  "selectedSidebarFocus": {
+    "presses": 43,
+    "testId": "sidebar-pet-demo-pet-bella",
+    "ariaCurrent": "page",
+    "matchesFocusVisible": true,
+    "outlineStyle": "none",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(14, 107, 95) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "nameWeight": "700",
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "dark": {
+    "testId": "sidebar-pet-demo-pet-bella",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(87, 199, 182) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "outlineStyle": "none",
+    "theme": "dark"
+  }
+}

@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/app/EmptyState'
 import { LegacyPetNotice } from '@/components/app/LegacyPetNotice'
-import { PageHeading } from '@/components/app/PageHeading'
+import { PageToolbar } from '@/components/layout/PageToolbar'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
@@ -35,6 +35,7 @@ import {
   showVaccinationUpdatedToast,
 } from '@/lib/vaccination-actions'
 
+import { VaccinationActionsDialog } from './components/VaccinationActionsDialog'
 import { VaccinationDialog } from './components/VaccinationDialog'
 import { VaccinationsTable } from './components/VaccinationsTable'
 import { useVaccinationsData } from './useVaccinationsData'
@@ -80,6 +81,8 @@ export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
     /** The dose being corrected; null when adding a new one. */
     editing: Vaccination | null
   }>({ open: false, petId: null, editing: null })
+  /** The row whose Manage dialog is open; the row actions live there. */
+  const [managingId, setManagingId] = useState<string | null>(null)
 
   // The palette's "Add vaccination" create command lands here (?new=1),
   // prefilled from the path's pet (or the first pet on the household route).
@@ -113,6 +116,16 @@ export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
         search.dir,
       ),
     [views, search, fixedPetId],
+  )
+
+  // The Manage dialog follows the live row: if a filter stops showing the
+  // dose, the dialog closes rather than describing a row that is gone.
+  const managedView = useMemo(
+    () =>
+      managingId === null
+        ? null
+        : (filteredViews.find((view) => view.dose.id === managingId) ?? null),
+    [filteredViews, managingId],
   )
 
   const vaccineOptions = useMemo(() => vaccineFilterOptions(views), [views])
@@ -156,6 +169,23 @@ export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
     setDialog({ open: true, petId, editing: null })
   }
 
+  /** The one row action opens the dose actions dialog (Appointments pattern). */
+  function openManage(view: VaccinationView): void {
+    setManagingId(view.dose.id)
+  }
+
+  /** Edit this dose: hand the stored row to the existing edit form (with Delete). */
+  function editFromManage(dose: Vaccination): void {
+    setManagingId(null)
+    setDialog({ open: true, petId: dose.petId, editing: dose })
+  }
+
+  /** Add a dose for the row's pet: the existing add form, preselected. */
+  function addFromManage(petId: string): void {
+    setManagingId(null)
+    setDialog({ open: true, petId, editing: null })
+  }
+
   const editingDose = dialog.editing
 
   function handleSaved(dose: Vaccination): void {
@@ -182,10 +212,7 @@ export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
       data-testid={fixedPetId === null ? undefined : 'pet-section-vaccinations'}
       data-pet-section={fixedPetId === null ? undefined : 'vaccinations'}
     >
-      <PageHeading
-        section="vaccinations"
-        petId={fixedPetId}
-        title="Vaccinations"
+      <PageToolbar
         actions={
           <Button
             type="button"
@@ -364,10 +391,23 @@ export function VaccinationsPage({ petId }: VaccinationsPageProps = {}) {
           views={filteredViews}
           search={search}
           onSort={handleSort}
-          onAddDose={openDialog}
-          onEditDose={(dose) => setDialog({ open: true, petId: dose.petId, editing: dose })}
+          onManage={openManage}
         />
       ) : null}
+
+      {managedView === null ? null : (
+        <VaccinationActionsDialog
+          view={managedView}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setManagingId(null)
+            }
+          }}
+          onEdit={editFromManage}
+          onAddDose={addFromManage}
+        />
+      )}
 
       {dialog.open ? (
         <VaccinationDialog

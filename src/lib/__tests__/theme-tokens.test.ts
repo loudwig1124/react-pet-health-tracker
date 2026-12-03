@@ -112,6 +112,7 @@ const REQUIRED_TOKENS = [
   '--foreground',
   '--card',
   '--muted-foreground',
+  '--nav-link',
   '--border',
   '--input',
   '--ring',
@@ -172,6 +173,17 @@ describe.each(themes)('$name keeps AA contrast (07 §4.4)', ({ name, vars }) => 
     expect(ratio('--brand-accent', '--paper')).toBeGreaterThanOrEqual(4.5)
     expect(ratio('--brand-accent', '--surface')).toBeGreaterThanOrEqual(4.5)
     expect(ratio('--primary-foreground', '--brand-accent')).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('lifts the four band survivors exactly one step off muted, never to ink', () => {
+    // nav 01 mitigation 2: the surviving links must not read disabled next to
+    // the 24/600 title, but they stay clearly subordinate to the ink title.
+    const link = ratio('--nav-link', '--paper')
+    expect(link, 'survivor passes AA+ on paper').toBeGreaterThanOrEqual(7)
+    expect(link, 'survivor is lifted off muted').toBeGreaterThan(
+      ratio('--secondary-text', '--paper'),
+    )
+    expect(link, 'survivor never becomes the title ink').toBeLessThan(ratio('--ink', '--paper'))
   })
 
   it('keeps every semantic status chip readable on its fill, card and canvas', () => {
@@ -274,5 +286,26 @@ describe('no colour literal leaks outside tokens.css (07 §4.6)', () => {
       expect(COLOUR_LITERAL.test('background: #ffffff;')).toBe(true)
     }
     expect(offenders).toEqual([])
+  })
+})
+
+describe('the adopted shell keeps one focus style and no filled active state (nav 01 / D1)', () => {
+  const indexCss = readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf8')
+
+  it('uses the app ring-2 as the only focus style, never a second outline', () => {
+    const rule = /:focus-visible\s*\{[^}]*\}/u.exec(indexCss)?.[0] ?? ''
+    expect(rule).toContain('@apply ring-ring ring-2')
+    // The old global accent outline was the app's second focus language.
+    expect(rule).not.toMatch(/outline:\s*\d/u)
+    expect(indexCss).not.toMatch(/outline:\s*2px solid var\(--ring\)/u)
+  })
+
+  it('never paints a filled/leading-bar active nav item', () => {
+    // The sidebar's old fill/leading-bar branch is gone for good.
+    expect(indexCss).not.toMatch(/\.app-nav-item\[data-active/u)
+    // A pet route marks the current section in the nav again (plan §1,
+    // clarified), but the marker is the 2 px rule + weight — never a fill on
+    // the item row itself (the ::after rule block is separate and allowed).
+    expect(indexCss).not.toMatch(/\.app-topnav-item\[data-active='true'\]\s*\{[^}]*background/u)
   })
 })

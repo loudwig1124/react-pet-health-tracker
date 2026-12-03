@@ -1,10 +1,12 @@
 # 04 · Component system — design tokens, shadcn/ui + Magic UI, performance budget
 
-**Status:** Draft for team review — planning only, no code, no scaffolding. **Owner:** component-planner (task t4).
+**Status:** shipped 2026-12-03 (planning draft retained) — **Owner:** component-planner (task t4); shipped-state update by the delivery docs pass.
 **Consumes:** 02 (routes, flows, status palette, avatar contract) + 03's canonical surfaces (verbatim below); **feeds** 01 (bundler/lazy entries), 05 (shortcuts; Insights deferred to v1.1), 06 (budget gates).
-**Stack assumption:** React 19 + Vite + React Router 7 + Tailwind v4.3 + shadcn base **radix** with preset `radix-nova` (01's call); if 01 differs, only the deferral mechanics change.
+**Stack assumption:** React 19 + Vite + React Router 8.5.3 + Tailwind v4.3 + shadcn base **radix** with preset `radix-nova` (01's call); if 01 differs, only the deferral mechanics change.
 
-**Decisions in one line:** shadcn/ui is the base, Magic UI is a four-item garnish, zero webfonts, no chart code in release one, and every feed or table over ~50 rows is paged or virtualised. Bundle figures are min+gzip from bundlephobia (Nov 2026) for the whole package — worst case, since tree-shaking only improves them.
+> **Shipped-state update (2026-12-03, nav 02).** The delivered build is **PetLog** with the **nav 02 · Weight & Air** band ([02 design notes](../design/nav/02-weight-air/NOTES.md), [plan 08](./08-shell-implementation.md)): one **76 px** row with **no visible page title and no icons** in the section nav. Leading: the bare **sidebar toggle** (34 px, `aria-expanded` + `aria-controls="pets-sidebar"`, absent below 1024) and a 1×24 hairline rule, then the **scope line** — `Household · N pets` on household routes; on a pet path a **breadcrumb** `Household › Bella` (the `Household` half is a link home; full at ≥1280, degraded to the plain `Household` link at 1024, hidden below 1024). The nav is **five text links on every route**; the **first slot is scope-relative** — `Home` at household level, `Overview` inside a pet — and the current item is **16/700 ink + a 6 px accent dot** (15/700 at 1024), siblings 13/500 muted (12/500 at 1024); hover is ink only, and **no state paints a fill, underline, 2 px rule or caret**. The right cluster is **Search / theme / avatar only**; Search is a 36 px icon (label ≥1440). The page's one `h1` is **visually hidden** (`page-title`, first in DOM, old strings). Pet pages put the descriptor in the **About card** (Species/Breed). Also shipped: pets-only sidebar (280/248/72; brand row; 52 px rows; status right-aligned tabular; Add pet under the last row; selection 700 + 2 px accent avatar ring, no fill); **path-scoped sections** (no `?pet=`; legacy links redirect); full-width content (one 24/16 px gutter); **tri-state theme** + pre-paint script; **owner address on Dexie v2**; **R5 amended** (clinical notes correctable); four Magic UI effects (Progressive Blur, Number Ticker, Animated List, Dot Pattern); Home KPI strip with overline labels + a **7-bucket solid forecast** (every positive bar solid; the zero month keeps the approved dashed placeholder; heavy-month annotation) + 10-week logging rhythm; vaccinations table with **one Manage action per row** (Edit this dose / Add a dose). Final gate: **513 Vitest · 89/89 Playwright (Chromium) · 184.6 kB first load (200) · 16.6 kB CSS (35)** — [`ACCEPTANCE` v2](../build/ACCEPTANCE.md), [`GATE-t5`](../build/GATE-t5.md), [`GATE-t10`](../build/GATE-t10.md), [`GATE-t12`](../build/GATE-t12.md), [`verify-t3`](../build/evidence/verify-t3-report.md), [`verify-t21`](../build/evidence/verify-t21-report.md).
+
+**Decisions in one line:** shadcn/ui is the base, Magic UI is a four-item garnish, zero webfonts, no **chart library** in release one (the Home due forecast and logging rhythm are hand-rolled SVG), and every feed or table over ~50 rows is paged or virtualised. Bundle figures are min+gzip from bundlephobia (Nov 2026) for the whole package — worst case, since tree-shaking only improves them.
 
 ## 1. Design tokens
 
@@ -20,13 +22,13 @@
 | `--secondary-text` | `#6B6660` | secondary | `--muted-foreground` | Captions, meta, inactive icons |
 | `--hairline` | `#ECE7E1` | hairline | `--border`, `--input` | 1 px outlines and separators |
 | `--accent` | `#0E6B5F` | accent | `--primary`, `--ring`, `--sidebar-primary` | Primary buttons, links, focus ring |
-| `--accent-soft` | `#E7F0EF` (10 % accent on white) | — | `--sidebar-accent`, selected row | Scheduled status, selected nav/row |
+| `--accent-soft` | `#E7F0EF` (10 % accent on white) | — | `--sidebar-accent` | Scheduled status, avatar tint, soft surfaces (no selected-row fill) |
 | `--status-overdue` / `--status-overdue-soft` | `#B3261E` / `#FCEBEA` | overdue / overdueSurface | `--destructive` | Text/icon on tinted chip, row or rail |
 | `--status-due-soon` / `--status-due-soon-soft` | `#A16000` / `#FDF3E3` | dueSoon / dueSoonSurface | — | Text/icon on tinted chip, row or rail |
 | `--status-up-to-date` / `--status-up-to-date-soft` | `#2F6B3F` / `#EAF3EC` | upToDate / upToDateSurface | — | Text/icon on tinted chip, row or rail |
 | `--status-neutral` | `#6B6660` on `--paper` | neutralStatus | — | Cancelled, unknown |
 
-Contrast (AA checked): ink/paper 16.4:1, secondary/paper 5.4:1, accent/white 6.4:1, overdue/soft 5.7:1, due-soon/soft **4.56:1** (passes normal text by 0.06 — always pair colour with an icon or the word), up-to-date 5.6:1. Light theme only in v1 (`color-scheme: light`); tokens are theme-ready if dark is requested later. Status is never colour-only (WCAG 1.4.1).
+Contrast (AA checked): ink/paper 16.4:1, secondary/paper 5.4:1, accent/white 6.4:1, overdue/soft 5.7:1, due-soon/soft **4.56:1** (passes normal text by 0.06 — always pair colour with an icon or the word), up-to-date 5.6:1. **Two themes ship**: the release-one palette above in `:root`, and the approved dark palette under `:root.dark` (`#14171a` paper, `#f4f1ec` ink, `#57c7b6` accent), applied by the pre-paint script so there is no flash; the header toggle cycles system → light → dark. Status is never colour-only (WCAG 1.4.1).
 
 ### 1.2 Radii, spacing, layout, density
 
@@ -38,8 +40,8 @@ Contrast (AA checked): ink/paper 16.4:1, secondary/paper 5.4:1, accent/white 6.4
 | `--radius-chip` | chip 16 @ 36 px | **10 px** @ 26–28 px | Same shape family, not an accidental pill |
 | `--radius-avatar`, focus ring | circle; — | circle (pet) / 999 px (owner); `--ring` 2 px, offset 2 px, radius + 2 | Matches 02's placeholder-avatar contract; visible on paper and accent |
 
-Spacing stays 4-based: 2/4/8/12/16/24/32 px (Tailwind 0.5/1/2/3/4/6/8). Shell metrics follow 03: sidebar **240 px** expanded / **72 px** rail, header **64 px** (**56 px** < 1024), nav row **36 px** (32 compact), rail tiles 40 × 40, active tile accent-soft + 3 px accent pill; content max-width **1200 px** (dashboard, settings, journal) / **1440 px** (the four tables), centred, 65–75ch prose forms; page gutter **32 / 24 / 16 px** at ≥ 1440 / 1024–1439 / < 1024; section gap **24 px**, card padding **16 px**, card gap **16 px**.
-Density (`/profile` → Preferences, persisted, data views only): table row **44 / 36 px**, journal feed **64 / 52 px**, form control **36 / 32 px**, sidebar row **36 / 32 px**, section header/card padding **28/16 → 24/12 px**; type size never changes. Buttons follow control height; icon buttons 40 × 40; WCAG 2.2 target ≥ 24 × 24.
+Spacing stays 4-based: 2/4/8/12/16/24/32 px (Tailwind 0.5/1/2/3/4/6/8). Shipped shell metrics: sidebar **280 px ≥1280 / 248 px 1024–1279 / 72 px rail** (24 px gutter, 52 px single-line pet rows, 32 px avatars), **76 px nav 02 band**, full-width content with one **24 px gutter** (16 px <1024) and **no max-width**, section gap **24 px**, card padding **16 px**, card gap **16 px**. The band's current item is 16/700 ink + a 6 px accent dot (15/700 at 1024; no fill/underline/rule/caret); the sidebar's selected pet is 700 + a 2 px accent avatar ring — **no filled active state anywhere**.
+Density (`/profile` → Preferences, persisted, data views only): table row **44 / 36 px**, journal feed **64 / 52 px**, form control **36 / 32 px**, section header/card padding **28/16 → 24/12 px**, **52 px sidebar pet rows fixed**; type size never changes. Buttons follow control height; icon buttons 40 × 40; WCAG 2.2 target ≥ 24 × 24.
 
 ### 1.3 Type scale and fonts
 
@@ -67,17 +69,17 @@ package with its gzip cost. Shared registry items (Button, Separator, Tooltip) a
 
 | Surface (03 canonical) | shadcn primitives | Extra deps | Notes |
 | --- | --- | --- | --- |
-| Shell — sidebar + sticky header | Sidebar (Provider, Menu, Group, Footer), Tooltip, Separator, Button, Avatar, DropdownMenu, Kbd, Skeleton, Input (search trigger) | none | 240/72 px; groups OVERVIEW / HOUSEHOLD / SYSTEM; header = page title + ⌘K + contextual primary action |
-| Shell — sidebar | `Sidebar` (icon items, 36 px rows, badges, rail + Tooltip), `Avatar` for the pinned Profile row, Lucide icons (`LayoutDashboard`, `PawPrint`, `CalendarDays`, `Syringe`, `FileHeart`, `NotebookPen`) with CSS hover motion | CSS only | Greeting, summary chips, pets grid, Needs-attention rail, Quick log, next visit, recent journal (3–6 rows by breakpoint + "View all → /journal") |
-| `/pets` | Data Table, Input, Badge, Button, DropdownMenu, Empty, Dialog | table | Sortable household pets; row opens `/pets/:id/overview` |
-| `/pets/:petId/:tab?` | Tabs (path-addressable), Card, Table, Badge, Button, Dialog, Sheet (row details), Empty, Tooltip | none | Three columns ABOUT / tab panel / context rail; tabs overview · vaccinations · records · appointments · journal |
-| `/appointments` | Tabs (Upcoming/Past) + ToggleGroup (table/calendar), Data Table, Calendar, Badge, DropdownMenu, Dialog, AlertDialog, Field/Input, Tooltip, Empty | table + day-picker | `?view&status&pet&date` deep-linkable; Calendar split into its own chunk |
-| `/vaccinations` | Data Table, ToggleGroup filters, Badge, Button, Dialog, Empty | table | Household-wide doses; filter status / pet / vaccine |
-| `/records` | Table or Card rows, Input search, Badge, Empty, Button | none | Notes list with a per-row Edit; the dialog owns delete behind a confirm |
+| Shell — sidebar + band | Sidebar (Provider, Menu, Group), Tooltip, Separator, Button, Avatar, DropdownMenu, Skeleton, Input (search trigger) | none | **Pets-only 280/248/72 px sidebar** (brand row, PETS, All pets, pet rows, Add pet) + **76 px nav 02 band** (leading toggle + 1×24 rule, scope line/breadcrumb, five text links — first slot Home/Overview, current 16/700 + 6 px dot, no icons; right cluster Search/theme/avatar); sr-only `page-title`; no Dashboard/Profile rows, no footer; no filled active state |
+| Shell — sidebar | `Sidebar` (pet rows, 52 px, status right-aligned tabular, rail + Tooltip), `Avatar` for each pet; the nav is text-only (no icons; current = 16/700 + 6 px dot) | CSS only | KPI strip (overline labels), quick log, 7-bar solid due forecast + heavy-month annotation, logging rhythm, Needs-attention rail, next visit, recent journal (3–6 rows by breakpoint + "View all → /journal") |
+| `/pets` | Data Table, Input, Badge, Button, DropdownMenu, Empty, Dialog | table | Sortable household pets; row opens `/pets/:id` |
+| `/pets/:petId` + sections | Card, Table, Badge, Button, Dialog, Sheet (row details), Empty, Tooltip | none | Overview + four **path-scoped sections** (`appointments` · `vaccinations` · `records` · `journal`), no tab strip; **About card lists Species and Breed** (breed falls back to "Not recorded"); ABOUT / section / context rail |
+| `/appointments` | Tabs (Upcoming/Past) + ToggleGroup (table/calendar), Data Table, Calendar, Badge, DropdownMenu, Dialog, AlertDialog, Field/Input, Tooltip, Empty | table + day-picker | `?view&status&date` deep-linkable (no pet filter); Calendar split into its own chunk |
+| `/vaccinations` | Data Table, ToggleGroup filters, Badge, Button, Dialog, Empty | table | Household-wide doses; filter status / vaccine (pet scope by path); **one Manage action per row** opens Edit this dose / Add a dose |
+| `/records` | Table or Card rows, Input search, Badge, Empty, Button | none | Notes list with per-row Edit + confirm Delete (R5 amended); no bulk wipe |
 | `/journal` | Input, Combobox, ToggleGroup, Card rows, Field, Sheet (< 1280), Animated List, DropdownMenu, Empty | cmdk | Three columns: filters · day-grouped feed · inline editor at ≥ 1280 |
 | `/profile` | Card, Field, Input, NativeSelect, Switch, ToggleGroup (density), Button, AlertDialog, Avatar | none | Anchors: owner, pets, preferences, data, about; density affects tables/feeds only |
 | Welcome — mode of `/`, no route | Card, Field, Input, Button, Empty, Dot Pattern | none | Full-window takeover with sidebar and header hidden; three steps; reset-household returns here |
-| Overlays | Command (⌘K), Dialog, Sheet, AlertDialog, Sonner, Tooltip, Popover | cmdk, sonner | Forms = Dialog; row actions/details = Sheet; toasts with 3 s Undo |
+| Overlays | Command palette (opened from header **Search**; its composer shows focus through the caret + accent search glyph), Dialog, Sheet, AlertDialog, Tooltip, Popover | cmdk; local ~2 kB toaster | Forms = Dialog; row actions/details = Sheet; toasts with 3 s Undo (local store, not Sonner). Global shortcuts were removed by the owner, so no Kbd affordances ship. |
 
 **Form / Field / Input** appear in every Dialog: `Field` + `Input`/`Textarea` by default, `Switch` for booleans, `NativeSelect` for enums, `Form` (react-hook-form + zod) only as the optional upgrade in the ledger.
 
@@ -85,11 +87,11 @@ package with its gzip cost. Shared registry items (Button, Separator, Tooltip) a
 
 | Item | Status | Bundle cost (gzip) | Loading rule |
 | --- | --- | --- | --- |
-| Button, Card, Badge, Input, Textarea, Label, Field, Tabs, Dialog, AlertDialog, Sheet, DropdownMenu, Tooltip, Popover, Switch, Avatar, Skeleton, Kbd, Spinner, Empty, Table, Separator, Sidebar, ToggleGroup, NativeSelect, Lucide icons | **Base** | `radix-ui` base ≈ **55–70 kB** shared (dialog 13.2, dropdown 30.3, tooltip 19.3, popover 23.5, tabs 8.9, switch 4.7 measured singly; shared deps dedupe); utils ≈ 10.6; icons ≈ 0.6 each (cap ~40) | Shell; Sidebar pulls Button/Separator/Sheet/Tooltip/Input/Skeleton |
+| Button, Card, Badge, Input, Textarea, Label, Field, **the shipped band/sidebar controls**, Dialog, AlertDialog, Sheet, DropdownMenu, Tooltip, Popover, Switch, Avatar, Skeleton, Spinner, Empty, Table, Separator, Sidebar, ToggleGroup, NativeSelect, Lucide icons | **Base** | `radix-ui` base ≈ **55–70 kB** shared (dialog 13.2, dropdown 30.3, tooltip 19.3, popover 23.5, tabs 8.9, switch 4.7 measured singly; shared deps dedupe); utils ≈ 10.6; icons ≈ 0.6 each (cap ~40) | Shell; Sidebar pulls Button/Separator/Sheet/Tooltip/Input/Skeleton |
 | Data Table (`/pets`, `/appointments`, `/vaccinations`) | +dep | @tanstack/react-table **31.6** (+ react-virtual ≈4) | Lazy route chunks; virtualise past 50 rows |
 | Command / Combobox | +dep | cmdk **16.7** | Lazy; palette mounts only when opened |
 | Calendar / Date Picker | +dep | react-day-picker **19.8** + date-fns 8–17.5 (tree-shaken) | Lazy; date fields and `/appointments?view=calendar` |
-| Sonner | +dep | sonner **9.4** (+ drop next-themes ≈1.5) | Shell; hardcode `theme="light"` |
+| Sonner | **not shipped** | — | The shipped toasts are a ~2 kB local store (3 s dwell + Undo), which keeps the budget and the accessible contract; no `sonner` dependency. |
 | Form | +dep | react-hook-form 16.4 + resolvers ≈2 + zod 17–89 | Deferred; `Field` covers v1 |
 | Magic UI | +dep | motion **≈20–50** gzip (package 64) | Deferred chunk after first paint |
 
@@ -102,24 +104,23 @@ The shell + `/` route stays **≤ 200 kB gzip** because table, calendar, palette
 - **NativeSelect for the settings enums, Field + controlled state before Form.** Radix Select costs 30.4 kB for four fixed options; native select is 0 kB, keyboard-native and accessible. RHF + zod (~35–107 kB) waits until a form outgrows 3–7 fields with cross-field logic.
 - **Calendar is the one date-picker luxury**, lazy and confined to dialogs and the calendar view; native `<input type="date">` is the zero-byte fallback if the chunk budget fails.
 
-## 3. Magic UI shortlist (4 components)
+## 3. Magic UI — the shipped four
 
 Magic UI is garnish: four effects, each with a fallback that removes the dependency without a redesign. Every effect is disabled under `prefers-reduced-motion`.
 
 | Component | Where it is used | Why it earns its place | Dependency cost | Fallback if dropped |
 | --- | --- | --- | --- | --- |
-| **Number Ticker** | Dashboard stat strip only — pets, upcoming visits, due-soon (≤ 4 numbers) | Count-up confirms recalculation after a write; mounts once, no layout shift with tabular-nums | motion (shared, 0 incremental) | Static number or CSS `@property` counter |
+| **Number Ticker** | KPI strip only — pets, overdue, due soon, visits this week | Count-up confirms recalculation after a write; mounts once, no layout shift with tabular-nums | motion (shared, 0 incremental) | Static number or CSS `@property` counter |
 | **Animated List** | `/journal` feed when **one** row is appended (the dashboard recent list uses 03's 180 ms fade + 6 px rise spec instead) | Moving data is the app's feedback loop; one-item enter confirms the write without choreographing the page | motion (shared) | CSS `fade-rise` keyframe, 0 kB |
-| **Shine Border** | One instance: the next-visit card when a visit is ≤ 7 days away | Makes the single most urgent item findable at a glance; pure CSS conic gradient, no JS, paused for reduced motion | **0** (CSS only) | Accent hairline + "Next up" Badge |
+| **Progressive Blur** | The band's bottom edge (static CSS stack) | Removes the hard cut when content scrolls under the band, without a backdrop-filter | **0** (CSS only) | A static gradient mask |
 | **Dot Pattern** | Welcome panel and empty-state backdrop (static) | Paper texture that matches the brand; static SVG, no animation loop, no runtime | **0** | Flat `--paper` |
 
-**Rejected, with reasons:** **Blur Fade** animates `filter: blur` on entry — it violates the no-animated-filter guard and is
+**Not shipped:** Shine Border (the planning shortlist's third) was not needed after the KPI strip landed; the border-free calm surface won. **Rejected, with reasons:** **Blur Fade** animates `filter: blur` on entry — it violates the no-animated-filter guard and is
 expensive on integrated GPUs; use the CSS fade-rise instead. **Meteors** is continuous motion plus a night-sky motif that
 clashes with warm paper. **Particles** animates hundreds of nodes for zero information. **Globe** needs `cobe` + WebGL and means
 nothing here. **Retro Grid** is neon-retro and infinitely animated. **Dock** duplicates the sidebar and imports a macOS metaphor.
-**Marquee** moves text and hurts readability. **Magic Card / 3D tilt** repaints on every mousemove for a gimmick. **Progressive
-Blur** stacks backdrop-filter layers on scrolling surfaces; a static gradient mask gives the same edge for free. **Border Beam /
-Animated Beam** are Shine Border's busier siblings — one accent effect is enough.
+**Marquee** moves text and hurts readability. **Magic Card / 3D tilt** repaints on every mousemove for a gimmick. **Border Beam /
+Animated Beam** are busier siblings — one accent effect is enough.
 
 ## 4. Component folder contract
 
@@ -184,14 +185,16 @@ Budgets are gates, not aspirations: a PR that breaks one is reverted or the effe
 
 - **01 stack:** the §5 budget matches 01 D8 (200 kB shell / 90 kB route / 35 kB CSS / 1.5 s LCP) — D8's "04 §2.3" pointer now resolves here; expose the lazy entries above.
 - **03 IA:** this mapping follows your canonical routes and surfaces; your call still decides the pet-detail context rail's content. The calendar is the `?view=calendar` surface, reusing the same date picker inside dialog fields.
-- **05 features:** 05 defers Insights (F11) to v1.1 and rejects the chart for release one, so the `/insights` surface and Chart/recharts are out of the release-one map; ⌘K is the home for its shortcuts and the quick-log "details" affordance needs no new primitive.
-- **06 build plan:** import the budget table as milestone gates and the "never ship" table as review criteria.
-- **Open questions:** dark mode — propose light-only in v1; brand webfont — propose none; illustration assets must arrive with fixed dimensions.
+- **05 features:** 05 defers Insights (F11) to v1.1 and keeps the chart **library** out of release one; the shipped Home forecast/rhythm are hand-rolled SVG in the Home route chunk, so the `/insights` surface and recharts remain out. The palette opens from header **Search** (shortcuts removed), and the quick-log "details" affordance needs no new primitive.
+- **06 build plan:** import the budget table as milestone gates and the "never ship" table as review criteria. **Shipped figures:** 185.2 kB first load / 16.8 kB initial CSS / largest lazy 24.3 kB / 84-84 Playwright / 511 Vitest.
+- **Open questions resolved at delivery:** dark mode **shipped** as a second palette + tri-state toggle; the brand webfont stayed out (0 font bytes); the owner's raster mark ships as PNG favicon/touch/192/512 exports; the hand-rolled SVG charts replaced the charting library.
 
 ## 3b. Full-registry survey (what else is worth taking)
 
 I read every entry in the Magic UI registry (260 items, demos included) and shadcn's component index.
 **Approved by the user (2026-11-25):** Progressive Blur, Scroll Progress, Glare Hover. **Rejected:** Confetti.
+**Shipped set (2026-12-03):** Progressive Blur, Number Ticker, Animated List, Dot Pattern — Scroll Progress
+and Glare Hover were not used; Shine Border was dropped; see §3.
 
 Additions that earn their place in a light app:
 
@@ -208,9 +211,10 @@ Everything else in both catalogues is rejected for this app, with the reason tha
 `border-beam`, `animated-beam`, `particles`, `meteors`, `retro-grid`, `warp-background`, `lens`, `globe`, `terminal`
 (heavy or off-brand), `marquee`/`tweet-card`/`hero-video-dialog` (marketing components), `bento-grid`
 (layout we already own), `typing-animation`/`text-animate` (a greeting that types itself is a gimmick on a
-screen you see fifty times a day), `animated-theme-toggler` (dark mode is out of scope),
-`file-tree` (we already have a table), `ripple-button`/`shimmer-button`/`rainbow-button` (the primary button
-is already the accent colour; a second moving affordance competes with it).
+screen you see fifty times a day), `file-tree` (we already have a table), `ripple-button`/`shimmer-button`/`rainbow-button` (the primary button
+is already the accent colour; a second moving affordance competes with it). **`animated-theme-toggler` was
+later adopted for the shipped tri-state theme toggle** (the 2026-11-25 survey assumed light-only), so the
+`motion`-free fallback is a plain icon button when reduced motion strips the reveal.
 
 **Icons.** Neither registry ships animated icons: shadcn uses **Lucide** (static SVGs) and Magic UI is
 effects. So the sidebar gets Lucide icons with CSS-only motion — 70 % opacity at rest, 100 % and

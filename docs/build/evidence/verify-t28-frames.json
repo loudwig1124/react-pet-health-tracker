@@ -1,0 +1,64 @@
+{
+  "frames": [
+    {
+      "file": "t28-home-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "6aaf2cdf1319aeb9d38d360b584299f932ea39fb94bce025a876448037628555"
+    },
+    {
+      "file": "t28-home-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "544642a770da5040179a950bfb01b12507dd8453e5b7500b5c2f8a8a7f4c3970"
+    },
+    {
+      "file": "t28-strip-1440-light.png",
+      "width": 1112,
+      "height": 102,
+      "sha256": "ae6a9e48627fd5dd0b3fbf93898836b91fec0f1672853790a1924d642dba470a"
+    },
+    {
+      "file": "t28-strip-1440-dark.png",
+      "width": 1112,
+      "height": 102,
+      "sha256": "bfd4738d5ad1cf38e7807a266ca5824b3fd6709a1ddbecad5cd7604cfffa5f3c"
+    },
+    {
+      "file": "t28-home-1024-light.png",
+      "width": 1024,
+      "height": 768,
+      "sha256": "7a01af45811fe864e630b2155fda2ff877049654d7622473021f4a0000123868"
+    },
+    {
+      "file": "t28-strip-1024-light.png",
+      "width": 728,
+      "height": 203,
+      "sha256": "14b816341d4a6e023e45a5e937299f30549d31987f078e8ac840fda9b0d2780f"
+    },
+    {
+      "file": "t28-home-900-light.png",
+      "width": 900,
+      "height": 800,
+      "sha256": "eff454ce439f2b420c12f62e0ee02f55dc91103011d33108c14fd02943d166c3"
+    },
+    {
+      "file": "t28-strip-900-light.png",
+      "width": 796,
+      "height": 203,
+      "sha256": "b9f22e51439e3cb45c97dd13726f8d63c5a0c29cf4bbdd94e00352f482c20506"
+    },
+    {
+      "file": "t28-hover-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "d5121e23cc0c7e6b91be93726dca7e744a6919b039034d6bacbecd00f1cbafcf"
+    },
+    {
+      "file": "t28-focus-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "3138f0b13ec2700f7f2925863b072c123306fc9da587ee514a4bafd876172b6b"
+    }
+  ]
+}

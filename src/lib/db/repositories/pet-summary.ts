@@ -20,6 +20,8 @@ export interface PetSummary {
   id: string
   name: string
   species: string
+  /** The band's pet descriptor line (`Dog · Golden Retriever mix`). */
+  breed: string | null
   /** The pet's worst current-dose status (R1/R4). */
   dueStatus: VaccinationDueStatus
   overdueDoses: number
@@ -69,6 +71,7 @@ export async function listPetSummaries(
         id: pet.id,
         name: pet.name,
         species: pet.species,
+        breed: pet.breed,
         dueStatus,
         overdueDoses,
         dueSoonDoses,

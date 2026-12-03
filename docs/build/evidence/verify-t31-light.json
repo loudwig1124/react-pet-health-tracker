@@ -1,0 +1,99 @@
+{
+  "light": {
+    "sidebar": {
+      "status": {
+        "text": "1 overdue",
+        "fontSize": "12px",
+        "colour": "rgb(107, 102, 96)",
+        "className": "text-caption text-muted-foreground tabular-nums",
+        "height": 16
+      },
+      "name": {
+        "text": "Bella",
+        "fontSize": "14.5px",
+        "colour": "rgb(107, 102, 96)",
+        "className": "min-w-0 flex-1 truncate text-[14.5px] leading-5 font-medium",
+        "height": 20
+      },
+      "addPet": {
+        "text": "Add pet",
+        "fontSize": "13px",
+        "colour": "rgb(107, 102, 96)",
+        "className": "text-small",
+        "height": 18
+      },
+      "rowHeight": 52
+    },
+    "attention": {
+      "detail": {
+        "text": "12 days overdue",
+        "fontSize": "12px",
+        "colour": "rgb(179, 38, 30)",
+        "className": "text-caption text-status-overdue",
+        "height": 16
+      },
+      "rail": {
+        "width": 711,
+        "height": 320
+      }
+    },
+    "kpi": {
+      "cells": [
+        {
+          "id": "counter-pets",
+          "valueSize": "40px",
+          "caption": "Pets in the household",
+          "arrows": 1,
+          "arrowOpacity": "0"
+        },
+        {
+          "id": "counter-overdue",
+          "valueSize": "40px",
+          "caption": "Pets with a past-due dose",
+          "arrows": 1,
+          "arrowOpacity": "0"
+        },
+        {
+          "id": "counter-due-soon",
+          "valueSize": "40px",
+          "caption": "Pets due within the 30-day window",
+          "arrows": 1,
+          "arrowOpacity": "0"
+        },
+        {
+          "id": "counter-visits",
+          "valueSize": "40px",
+          "caption": "Visits booked Mon–Sun",
+          "arrows": 1,
+          "arrowOpacity": "0"
+        }
+      ],
+      "captionsOkay": true
+    },
+    "records": {
+      "recordsDate": {
+        "text": "03 Nov 2026",
+        "fontSize": "13px",
+        "colour": "rgb(107, 102, 96)",
+        "className": "text-small",
+        "height": 16
+      },
+      "recordsTreatment": {
+        "text": "Ear cleaning and antibiotic drops for 10 days",
+        "fontSize": "13px",
+        "colour": "rgb(107, 102, 96)",
+        "className": "text-small",
+        "height": 16
+      },
+      "recordsDateCell": "rgb(107, 102, 96)"
+    },
+    "chip": {
+      "text": "All kinds",
+      "fontSize": "13px",
+      "colour": "rgb(27, 26, 24)",
+      "className": "text-small flex h-8 w-full items-center gap-2 rounded-md px-2 text-left transition-colors duration-[var(--dur-fast)] hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none bg-accent-soft text-foreground font-medium",
+      "height": 32,
+      "chipCount": 8
+    }
+  }
+}

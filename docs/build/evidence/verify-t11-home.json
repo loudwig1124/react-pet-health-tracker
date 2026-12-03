@@ -1,0 +1,63 @@
+{
+  "household": {
+    "sidebarPets": [
+      "Bella",
+      "Coco",
+      "Juniper",
+      "Miso",
+      "Nala",
+      "Pepper"
+    ],
+    "profileLabel": "Profile — Daniel Ludwig",
+    "greeting": "Good morning, Daniel",
+    "dateLine": "Thursday 3 December 2026"
+  },
+  "home": {
+    "light": {
+      "theme": "light",
+      "greeting": "Good morning, Daniel",
+      "date": "Thursday 3 December 2026",
+      "quickLogInGreetingRow": true,
+      "quickLogSameRow": true,
+      "counters": "Pets6In the householdOverdue22 pets · 2 doses past dueDue soon33 pets · within 30 daysVisits this week1Mon–Sun, upcoming",
+      "forecastBars": 7,
+      "rhythmDots": 10,
+      "attentionVisible": true,
+      "nextVisitVisible": true,
+      "recentJournalVisible": true,
+      "sidebarPets": 6,
+      "badges": [
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "5"
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "file": "petlog-final-home-1440-light.png"
+    },
+    "dark": {
+      "theme": "dark",
+      "greeting": "Good morning, Daniel",
+      "date": "Thursday 3 December 2026",
+      "quickLogInGreetingRow": true,
+      "quickLogSameRow": true,
+      "counters": "Pets6In the householdOverdue22 pets · 2 doses past dueDue soon33 pets · within 30 daysVisits this week1Mon–Sun, upcoming",
+      "forecastBars": 7,
+      "rhythmDots": 10,
+      "attentionVisible": true,
+      "nextVisitVisible": true,
+      "recentJournalVisible": true,
+      "sidebarPets": 6,
+      "badges": [
+        {
+          "id": "nav-badge-vaccinations",
+          "count": "5"
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "file": "petlog-final-home-1440-dark.png"
+    }
+  }
+}

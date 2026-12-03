@@ -1,44 +1,51 @@
 import { lazy, Suspense, useState } from 'react'
 
-import { PageHeading } from '@/components/app/PageHeading'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useOwnerIdentity } from '@/lib/hooks/useOwnerIdentity'
+import { usePetSummaries } from '@/lib/hooks/usePetSummaries'
 import { DEFAULT_OWNER_NAME } from '@/lib/rules/constants'
 import { formatWeekdayDate, greetingForDate, greetingName } from '@/lib/summary-format'
 
+import { QuickLogSlot } from './QuickLogSlot'
+
 /**
- * The F1 overview (four counters, needs-attention rail, next visit, recent
- * journal, quick log) is an immediately-mounted lazy island. The `/` route is
- * part of the first-load budget (01 D8), and the M5 desktop composition must not
- * push the shell over 200 kB; the island's skeleton reserves the layout so there
- * is no shift when it lands (06 M5 performance pass).
+ * The F1 + H1 overview (flat KPI strip, due forecast + logging rhythm, needs
+ * attention, next visit, recent journal, quick log) is an immediately-mounted
+ * lazy island. The `/` route is part of the first-load budget (01 D8), and the
+ * M5 desktop composition must not push the shell over 200 kB; the island's
+ * skeleton reserves the layout so there is no shift when it lands (06 M5
+ * performance pass).
  */
 const DashboardOverview = lazy(() =>
   import('./DashboardOverview').then((module) => ({ default: module.DashboardOverview })),
 )
 
 /**
- * `/` — the desktop dashboard (03 §3, 05 F1). The first chunk keeps only the
- * greeting and the lazy boundary: the counters and the rail are derived by
- * `computeHouseholdAttention` (R1/R4) inside the overview chunk, and the quick
- * log arrives on an idle callback inside it.
+ * `/` — the desktop dashboard (03 §3, 05 F1, plan 08 P3). The band owns the
+ * single `h1` (`page-title`), so the content opens with the date + greeting, as
+ * the adopted Home concept draws it; the first chunk keeps only this opener
+ * (with the lazy quick-log slot on its right) and the overview boundary.
  */
 export function DashboardPage() {
   const owner = useOwnerIdentity()
+  // The light summary rows are already in the eager shell graph (the sidebar
+  // reads the same projection); this keeps the quick-log picker lazy without
+  // pulling the pet/zod write repositories into the first-load chunk.
+  const petSummaries = usePetSummaries()
+  const quickLogPets = (petSummaries ?? []).map((pet) => ({ id: pet.id, name: pet.name }))
   // The date line is read once per visit, like the Flutter home header.
   const [now] = useState(() => new Date())
 
   if (owner === undefined) {
     return (
       <div data-testid="dashboard-page" className="flex flex-col gap-6">
-        <PageHeading section="home" title="Home" />
-        <Skeleton className="h-16 max-w-md rounded-xl" />
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {[0, 1, 2, 3].map((index) => (
-            <Skeleton key={index} className="h-[74px] rounded-xl" />
-          ))}
+        <div className="flex flex-col gap-1">
+          <Skeleton className="h-4 w-40 rounded" />
+          <Skeleton className="h-8 w-64 rounded" />
         </div>
-        <Skeleton className="h-56 rounded-xl" />
+        <Skeleton className="h-[58px] rounded-xl" />
+        <Skeleton className="h-[86px] rounded-xl" />
+        <Skeleton className="h-[280px] rounded-xl" />
       </div>
     )
   }
@@ -47,13 +54,29 @@ export function DashboardPage() {
 
   return (
     <div data-testid="dashboard-page" className="flex flex-col gap-6">
-      <PageHeading section="home" title="Home" meta={formatWeekdayDate(now)} />
-      <section className="flex flex-col gap-1" aria-label="Household summary">
-        <h2 className="text-title" data-testid="dashboard-greeting">
-          {greetingForDate(now)}
-          {name === null ? '' : `, ${name}`}
-        </h2>
-        <p className="text-small text-muted-foreground">Everything stays on this computer.</p>
+      {/*
+       * Approved KPI frame: the opener is one row — date + greeting on the
+       * left, quick log right-aligned (not stacked above the strip). At 1024
+       * the bar wraps under the greeting instead of squeezing it.
+       */}
+      <section
+        data-testid="dashboard-greeting-row"
+        aria-label="Household summary"
+        className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3"
+      >
+        <div className="flex min-w-0 flex-col gap-1">
+          <p className="text-caption text-muted-foreground" data-testid="dashboard-date">
+            {formatWeekdayDate(now)}
+          </p>
+          <h2 className="text-stat" data-testid="dashboard-greeting">
+            {greetingForDate(now)}
+            {name === null ? '' : `, ${name}`}
+          </h2>
+          <p className="text-small text-muted-foreground">Everything stays on this computer.</p>
+        </div>
+        <div className="ml-auto flex max-w-full min-w-0 justify-end">
+          <QuickLogSlot pets={quickLogPets} />
+        </div>
       </section>
 
       <Suspense fallback={<DashboardOverviewFallback />}>
@@ -67,18 +90,10 @@ export function DashboardPage() {
 function DashboardOverviewFallback() {
   return (
     <div className="flex flex-col gap-6" data-testid="dashboard-overview-loading" aria-busy="true">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {[0, 1, 2, 3].map((index) => (
-          <Skeleton key={index} className="h-[74px] rounded-xl" />
-        ))}
-      </div>
       <Skeleton className="h-[58px] rounded-xl" />
-      <div className="grid gap-4 xl:grid-cols-2">
-        <Skeleton className="h-[210px] rounded-xl" />
-        <Skeleton className="h-[210px] rounded-xl" />
-        <Skeleton className="h-[130px] rounded-xl" />
-        <Skeleton className="h-[130px] rounded-xl" />
-      </div>
+      <Skeleton className="h-[86px] rounded-xl" />
+      <Skeleton className="h-[280px] rounded-xl" />
+      <Skeleton className="h-[260px] rounded-xl" />
     </div>
   )
 }

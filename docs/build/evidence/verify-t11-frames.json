@@ -1,0 +1,46 @@
+{
+  "frames": [
+    {
+      "path": "petlog-final-home-1440-light.png",
+      "state": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    {
+      "path": "petlog-final-home-1440-dark.png",
+      "state": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark"
+    },
+    {
+      "path": "petlog-final-pet-vaccinations-1440-light.png",
+      "state": "pet-vaccinations",
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    {
+      "path": "petlog-final-pet-vaccinations-1024-light.png",
+      "state": "pet-vaccinations",
+      "width": 1024,
+      "height": 768,
+      "theme": "light"
+    },
+    {
+      "path": "petlog-final-pet-vaccinations-900-light.png",
+      "state": "pet-vaccinations",
+      "width": 900,
+      "height": 800,
+      "theme": "light"
+    },
+    {
+      "path": "petlog-final-before-home-1440-light.png",
+      "state": "home-before",
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    }
+  ]
+}

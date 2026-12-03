@@ -93,6 +93,45 @@ test.describe('pets', () => {
     expect(await countStore(page, 'pet')).toBe(0)
   })
 
+  test('pet About card shows species and breed; the band does not repeat them (D1)', async ({
+    page,
+  }) => {
+    await seedHousehold(page, {
+      pets: [
+        {
+          id: 'e2e-pet-about',
+          name: 'Bella',
+          species: 'Dog',
+          breed: 'Golden Retriever mix',
+          weightKg: 12.4,
+        },
+        {
+          id: 'e2e-pet-about-miso',
+          name: 'Miso',
+          species: 'Cat',
+          breed: null,
+          weightKg: 4.2,
+        },
+      ],
+    })
+
+    await openApp(page, '/pets/e2e-pet-about')
+    await expect(page.getByTestId('pet-about')).toBeVisible()
+    // D1: the descriptor removed from the band is visible in the About card.
+    await expect(page.getByTestId('about-row-species')).toContainText('Dog')
+    await expect(page.getByTestId('about-row-breed')).toContainText('Golden Retriever mix')
+    // The band carries the name + breadcrumb only, never the descriptor again.
+    await expect(page.getByTestId('app-header')).not.toContainText('Golden Retriever mix')
+    // The heading contract and breadcrumb are untouched by the repair.
+    await expect(page.getByTestId('page-title')).toHaveText('Bella')
+    await expect(page.locator('.app-breadcrumb-pet')).toHaveText('Bella')
+
+    // Breed is optional: an unrecorded breed says so instead of rendering blank.
+    await openApp(page, '/pets/e2e-pet-about-miso')
+    await expect(page.getByTestId('about-row-species')).toContainText('Cat')
+    await expect(page.getByTestId('about-row-breed')).toContainText('Not recorded')
+  })
+
   test('R9 validation: duplicate microchip, future birthday, weight bounds, blank name', async ({
     page,
   }) => {

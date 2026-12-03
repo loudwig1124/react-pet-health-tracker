@@ -1,0 +1,254 @@
+[
+  {
+    "path": "/",
+    "title": "Home",
+    "overline": "Household · 6 pets",
+    "navCount": 4,
+    "navCurrent": null,
+    "h1Current": true,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "page-title"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "HOUSEHOLD · 6 PETS Home Appointments Vaccinations 5 Health Records Journal Search D"
+  },
+  {
+    "path": "/pets",
+    "title": "All pets",
+    "overline": "Household · 6 pets",
+    "navCount": 5,
+    "navCurrent": null,
+    "h1Current": true,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "page-title"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "HOUSEHOLD · 6 PETS All pets Home Appointments Vaccinations 5 Health Records Journal Search D"
+  },
+  {
+    "path": "/pets/demo-pet-bella",
+    "title": "Bella",
+    "overline": "Dog · Golden Retriever mix",
+    "navCount": 5,
+    "navCurrent": "topnav-home",
+    "h1Current": false,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "sidebar-pet-demo-pet-bella",
+      "topnav-home"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "DOG · GOLDEN RETRIEVER MIX Bella Home Appointments Vaccinations 5 Health Records Journal Search D"
+  },
+  {
+    "path": "/pets/demo-pet-bella/appointments",
+    "title": "Bella",
+    "overline": "Dog · Golden Retriever mix",
+    "navCount": 5,
+    "navCurrent": "topnav-appointments",
+    "h1Current": false,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "sidebar-pet-demo-pet-bella",
+      "topnav-appointments"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "DOG · GOLDEN RETRIEVER MIX Bella Home Appointments Vaccinations 5 Health Records Journal Search D"
+  },
+  {
+    "path": "/pets/demo-pet-bella/vaccinations",
+    "title": "Bella",
+    "overline": "Dog · Golden Retriever mix",
+    "navCount": 5,
+    "navCurrent": "topnav-vaccinations",
+    "h1Current": false,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "sidebar-pet-demo-pet-bella",
+      "topnav-vaccinations"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "DOG · GOLDEN RETRIEVER MIX Bella Home Appointments Vaccinations Health Records Journal Search D"
+  },
+  {
+    "path": "/pets/demo-pet-bella/records",
+    "title": "Bella",
+    "overline": "Dog · Golden Retriever mix",
+    "navCount": 5,
+    "navCurrent": "topnav-records",
+    "h1Current": false,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "sidebar-pet-demo-pet-bella",
+      "topnav-records"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "DOG · GOLDEN RETRIEVER MIX Bella Home Appointments Vaccinations 5 Health Records Journal Search D"
+  },
+  {
+    "path": "/pets/demo-pet-bella/journal",
+    "title": "Bella",
+    "overline": "Dog · Golden Retriever mix",
+    "navCount": 5,
+    "navCurrent": "topnav-journal",
+    "h1Current": false,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "sidebar-pet-demo-pet-bella",
+      "topnav-journal"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "DOG · GOLDEN RETRIEVER MIX Bella Home Appointments Vaccinations 5 Health Records Journal Search D"
+  },
+  {
+    "path": "/appointments",
+    "title": "Appointments",
+    "overline": "Household · 6 pets",
+    "navCount": 4,
+    "navCurrent": null,
+    "h1Current": true,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "page-title"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "HOUSEHOLD · 6 PETS Appointments Home Vaccinations 5 Health Records Journal Search D"
+  },
+  {
+    "path": "/vaccinations",
+    "title": "Vaccinations",
+    "overline": "Household · 6 pets",
+    "navCount": 4,
+    "navCurrent": null,
+    "h1Current": true,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "page-title"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "HOUSEHOLD · 6 PETS Vaccinations Home Appointments Health Records Journal Search D"
+  },
+  {
+    "path": "/records",
+    "title": "Health Records",
+    "overline": "Household · 6 pets",
+    "navCount": 4,
+    "navCurrent": null,
+    "h1Current": true,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "page-title"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "HOUSEHOLD · 6 PETS Health Records Home Appointments Vaccinations 5 Journal Search D"
+  },
+  {
+    "path": "/journal",
+    "title": "Journal",
+    "overline": "Household · 6 pets",
+    "navCount": 4,
+    "navCurrent": null,
+    "h1Current": true,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "page-title"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "HOUSEHOLD · 6 PETS Journal Home Appointments Vaccinations 5 Health Records Search D"
+  },
+  {
+    "path": "/profile",
+    "title": "Profile",
+    "overline": "Household · 6 pets",
+    "navCount": 5,
+    "navCurrent": null,
+    "h1Current": true,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "page-title"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "HOUSEHOLD · 6 PETS Profile Home Appointments Vaccinations Health Records Journal Search D"
+  },
+  {
+    "path": "/settings",
+    "title": "Page not found",
+    "overline": "404",
+    "navCount": 5,
+    "navCurrent": null,
+    "h1Current": true,
+    "sectionMarkers": 1,
+    "ariaCurrentPage": [
+      "page-title"
+    ],
+    "marks": {
+      "petlogMark": 1,
+      "bandBrand": 0,
+      "sidebarBrand": 1,
+      "wordmark": 1
+    },
+    "headerText": "404 Page not found Home Appointments Vaccinations 5 Health Records Journal Search D"
+  }
+]

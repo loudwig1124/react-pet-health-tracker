@@ -1,0 +1,94 @@
+{
+  "frames": [
+    {
+      "file": "t24-home-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "586ee3cdb9a513eb1c61d28d7090b04526efdb291f88a5a093da507336ad059f"
+    },
+    {
+      "file": "t24-home-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "2f732ad84a3cc0e49060083ca8df76f7597aa0f7824ecc3987d7645a6c51b9ef"
+    },
+    {
+      "file": "t24-pet-home-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "896e5a68684936cdd096ab085fe7ad04c9eb691d9ed4175c1e97b1f142fad0b4"
+    },
+    {
+      "file": "t24-pet-home-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "34be7c6b3c60e66570bacf49600cd26afa055802546d1fc176972cc6feaeefe2"
+    },
+    {
+      "file": "t24-pet-section-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "12738645d489ae512594f9b37fbaf350b208245cf0ac21dc991a762fddd49033"
+    },
+    {
+      "file": "t24-pet-section-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "4d85c8f19185664d40e3f59bf737961924abd02febc4fa4fcb5b7315dc249d19"
+    },
+    {
+      "file": "t24-palette-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "75feb3216b516bd1e61aadcd63b54197ca4649d9aff88045d174cb4b7a221edf"
+    },
+    {
+      "file": "t24-palette-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "15e61a06e81d98a51e0e8e7b2b1d0213e1052a513781ace10f95c09b5a08cde2"
+    },
+    {
+      "file": "t24-manage-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "acf71095882de3194b9ac937a4fe1286cd1c088efee74be18ab674d699823a86"
+    },
+    {
+      "file": "t24-focus-current-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "33bac1c3f9865fade3f13f296e460ccec43a2a11f5d974d599b44f2ecb97dbe4"
+    },
+    {
+      "file": "t24-focus-current-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "568fc1be521264a0eeb073294fa83dcbf5057d20af15c8271015cee7e68b5785"
+    },
+    {
+      "file": "t24-focus-selected-sidebar-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "e8fd03da4649d01d45c4b6e7c2dc0d4a60d276abec802b28d8bacbcf2b78ac30"
+    },
+    {
+      "file": "t24-focus-selected-sidebar-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "de6aad1943aba2a8b3b00019943add3aa3a2d089be48303a4769e03b3f49c71e"
+    },
+    {
+      "file": "t24-band-1280-both-badges-light.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "e2ca17b5868e65b7d0ce60dd39bf0c93b094fbe28efbd48b981e30ad785f37a5"
+    },
+    {
+      "file": "t24-band-1024-both-badges-light.png",
+      "width": 1024,
+      "height": 768,
+      "sha256": "cc75d09cdd8f97c3dd592ba641dc9c35ea8f562ae3dbd4db67338a0b303f0979"
+    }
+  ]
+}

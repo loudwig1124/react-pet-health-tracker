@@ -1,0 +1,87 @@
+{
+  "petRoute": {
+    "before": {
+      "current": {
+        "testId": "topnav-vaccinations",
+        "weight": "600",
+        "color": "rgb(79, 75, 71)",
+        "afterContent": "\"\"",
+        "afterHeight": "2px",
+        "afterBackground": "rgb(14, 107, 95)"
+      },
+      "hovered": {
+        "testId": "topnav-journal",
+        "weight": "500",
+        "color": "rgb(79, 75, 71)",
+        "afterContent": "none",
+        "afterHeight": "auto",
+        "afterBackground": "rgba(0, 0, 0, 0)"
+      },
+      "other": {
+        "testId": "topnav-home",
+        "weight": "500",
+        "color": "rgb(79, 75, 71)",
+        "afterContent": "none",
+        "afterHeight": "auto",
+        "afterBackground": "rgba(0, 0, 0, 0)"
+      }
+    },
+    "hovered": {
+      "current": {
+        "testId": "topnav-vaccinations",
+        "weight": "600",
+        "color": "rgb(27, 26, 24)",
+        "afterContent": "\"\"",
+        "afterHeight": "2px",
+        "afterBackground": "rgb(14, 107, 95)"
+      },
+      "hovered": {
+        "testId": "topnav-journal",
+        "weight": "500",
+        "color": "rgb(27, 26, 24)",
+        "afterContent": "none",
+        "afterHeight": "auto",
+        "afterBackground": "rgba(0, 0, 0, 0)"
+      },
+      "other": {
+        "testId": "topnav-home",
+        "weight": "500",
+        "color": "rgb(79, 75, 71)",
+        "afterContent": "none",
+        "afterHeight": "auto",
+        "afterBackground": "rgba(0, 0, 0, 0)"
+      }
+    }
+  },
+  "petRouteDark": {
+    "current": {
+      "testId": "topnav-vaccinations",
+      "weight": "600",
+      "color": "rgb(244, 241, 236)",
+      "afterContent": "\"\"",
+      "afterHeight": "2px",
+      "afterBackground": "rgb(87, 199, 182)"
+    },
+    "hovered": {
+      "testId": "topnav-journal",
+      "weight": "500",
+      "color": "rgb(244, 241, 236)",
+      "afterContent": "none",
+      "afterHeight": "auto",
+      "afterBackground": "rgba(0, 0, 0, 0)"
+    },
+    "other": {
+      "testId": "topnav-home",
+      "weight": "500",
+      "color": "rgb(195, 190, 183)",
+      "afterContent": "none",
+      "afterHeight": "auto",
+      "afterBackground": "rgba(0, 0, 0, 0)"
+    },
+    "foreground": "rgb(244, 241, 236)"
+  },
+  "household": {
+    "h1After": "\"\"",
+    "linkAfter": "none"
+  }
+}

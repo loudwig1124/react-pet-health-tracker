@@ -1,0 +1,240 @@
+/*
+ * Direction 03 — Masthead.
+ * Two tiers in a 90 px band: a large masthead row (overline + 30 px title +
+ * meta) that absorbs the old page heading, then a nav shelf 36 px high. The
+ * active shelf item is a 3 px leading accent bar on a 4 % ink tint. The page's
+ * primary action rides at the far right of the shelf, in the header.
+ */
+
+:root {
+  --header-h: 90px;
+}
+
+.topbar {
+  background: var(--paper);
+}
+
+.masthead-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+  height: 54px;
+  padding: 0 var(--gutter);
+}
+
+.masthead-title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* Where the masthead title is the section (household routes), the section's
+   leading accent bar rides with it. On a pet route the title is Bella and the
+   bar moves to the Vaccinations shelf item. */
+body[data-screen='home'] .masthead-title {
+  margin-left: -14px;
+  padding-left: 14px;
+}
+
+body[data-screen='home'] .masthead-title::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3px;
+  height: 38px;
+  border-radius: 9999px;
+  background: var(--brand-accent);
+  content: '';
+  transform: translateY(-50%);
+}
+
+.masthead-overline {
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 13px;
+  letter-spacing: 0.16em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.masthead-h1 {
+  max-width: 340px;
+}
+
+.masthead-line {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.masthead-h1 {
+  overflow: hidden;
+  font-size: 30px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.masthead-meta {
+  overflow: hidden;
+  color: var(--secondary-text);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.masthead-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 208px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--secondary-text);
+  font-size: 13px;
+}
+
+.search-trigger:hover {
+  background: var(--paper-raised);
+}
+
+.search-trigger svg {
+  width: 16px;
+  height: 16px;
+}
+
+.shelf-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  height: 35px;
+  padding: 0 var(--gutter);
+  border-top: 1px solid var(--hairline);
+}
+
+.shelf-nav {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.shelf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  color: var(--secondary-text);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.shelf-link:hover,
+.shelf-link.is-hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--ink);
+}
+
+.shelf-link[aria-current='page'] {
+  padding-left: 10px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.shelf-link[aria-current='page']::before {
+  flex: none;
+  width: 3px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--brand-accent);
+  content: '';
+}
+
+.shelf-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.shelf-action {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+body[data-screen='home'] .action-pet,
+body[data-screen='pet'] .action-home {
+  display: none;
+}
+
+/* The masthead already shows the date and the shelf carries the page action,
+   so the content does not print either of them a second time. */
+body.dir-03 .home-date {
+  display: none;
+}
+
+body.dir-03 .toolbar-add {
+  display: none;
+}
+
+@media (max-width: 1279px) {
+  .masthead-row {
+    gap: 16px;
+  }
+
+  .masthead-h1 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .masthead-meta {
+    display: none;
+  }
+
+  .search-trigger {
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+  }
+
+  .search-label {
+    display: none;
+  }
+
+  .shelf-link {
+    padding: 0 7px;
+    font-size: 12.5px;
+  }
+
+  .shelf-action {
+    padding: 0 10px;
+  }
+}

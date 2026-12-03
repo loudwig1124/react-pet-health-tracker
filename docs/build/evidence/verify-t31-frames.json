@@ -1,0 +1,58 @@
+{
+  "frames": [
+    {
+      "file": "t31-sidebar-1440-light.png",
+      "width": 280,
+      "height": 900,
+      "sha256": "f70c4f86041383efe29e152e01ac2e52e600426927189a7c102fc584f33f6b3e"
+    },
+    {
+      "file": "t31-sidebar-1440-dark.png",
+      "width": 280,
+      "height": 900,
+      "sha256": "2871ebb7152b41b41f87b08bd60583ebe31a9d91e131f8c2c8f9fd26ec5f1042"
+    },
+    {
+      "file": "t31-records-1440-light.png",
+      "width": 1112,
+      "height": 329,
+      "sha256": "652dc0153e02b9876c0f1f89a427c9fe426a6c329ac2a5c1f96da223ee409060"
+    },
+    {
+      "file": "t31-records-1440-dark.png",
+      "width": 1112,
+      "height": 329,
+      "sha256": "bad494256913c2f2207b809a9dee4550aab7dcec40d86aef4286db663b871994"
+    },
+    {
+      "file": "t31-journal-chips-1440-light.png",
+      "width": 200,
+      "height": 290,
+      "sha256": "914b25ed927b5a7b29ecc53d43f016aa4f58f93e8822ae3ae49cf1cb41c44575"
+    },
+    {
+      "file": "t31-journal-chips-1440-dark.png",
+      "width": 200,
+      "height": 290,
+      "sha256": "217cef295dd7070a5e76f8dbcf11ded5fd6bc43403b1cce3c5cf8b5850eaa1a9"
+    },
+    {
+      "file": "t31-attention-1440-light.png",
+      "width": 712,
+      "height": 320,
+      "sha256": "7be0b9a5d9e0d73a6158d1070eb3d9e2809459efde86a0984ef8b923d4d339d6"
+    },
+    {
+      "file": "t31-attention-1440-dark.png",
+      "width": 712,
+      "height": 320,
+      "sha256": "2b89121c9e81111bf8eb2c2d23b8bee64759447dcac7b03be2317c4a09535b54"
+    },
+    {
+      "file": "t31-sidebar-empty-1440-light.png",
+      "width": 280,
+      "height": 900,
+      "sha256": "3aab6903746de422a99d10a37653d23afa6991c38e51044d0413698f3304eb30"
+    }
+  ]
+}

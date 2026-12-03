@@ -1,9 +1,7 @@
-import { ArrowRight, CalendarDays } from 'lucide-react'
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { ArrowRight, CalendarDays, PawPrint, Plus } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
-import { DueBadge } from '@/components/app/DueBadge'
-import { NumberTicker } from '@/components/ui/magicui/number-ticker'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { AttentionDose } from '@/lib/desktop/attention'
 import { formatDayMonth, formatInstantTime, formatWeekdayDayMonth } from '@/lib/format'
@@ -11,100 +9,28 @@ import { useDashboardData } from '@/lib/hooks/useDashboardData'
 import { useSettings } from '@/lib/hooks/useSettings'
 import { localDayOfInstant, relativeDayLabel } from '@/lib/rules/calendar'
 import { JOURNAL_KIND_LABELS } from '@/lib/rules/constants'
-import type { JournalEntry, Pet } from '@/lib/rules/types'
+import type { JournalEntry } from '@/lib/rules/types'
 import { cn } from '@/lib/utils'
 
+import { DueForecastCard } from './DueForecastCard'
+import { HomeKpiStrip } from './HomeKpiStrip'
+import { LoggingRhythmCard } from './LoggingRhythmCard'
+
 /**
- * The interactive quick-log half is a lazy island of its own. The first-load
- * budget counts this dashboard chunk, so the journal write path and toast store
- * arrive after first paint on an idle callback; the placeholder keeps the bar's
- * footprint so nothing shifts when it lands.
+ * H1 KPI Trends (plan 08 P3, REVIEW §6, design `docs/design/home/kpi-trends`).
+ *
+ * Home is a signal board: one flat counter strip, a six-month due forecast, a
+ * ten-week logging rhythm, then the two decision-critical cards. At the 1024
+ * layout it keeps the forecast and needs-attention and drops the secondary
+ * logging / right-hand cards (CSS only, no resize listener). The empty
+ * household keeps zero counters and designed chart panels with a next action —
+ * no fake axes.
+ *
+ * The overview is a lazy island (see `DashboardPage`): the charts and the wider
+ * journal read live inside this chunk, never the eager shell. The quick log is
+ * not here — it rides the page's greeting row, so the write path stays its own
+ * lazy island.
  */
-const QuickLogIsland = lazy(() =>
-  import('./QuickLogIsland').then((module) => ({ default: module.QuickLogIsland })),
-)
-
-function QuickLogSlot({ pets }: { pets: readonly { id: string; name: string }[] }) {
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: () => void, options?: { timeout?: number }) => number
-      cancelIdleCallback?: (handle: number) => void
-    }
-    if (typeof idleWindow.requestIdleCallback === 'function') {
-      const handle = idleWindow.requestIdleCallback(() => setReady(true), { timeout: 1000 })
-      return () => idleWindow.cancelIdleCallback?.(handle)
-    }
-    const timer = window.setTimeout(() => setReady(true), 100)
-    return () => window.clearTimeout(timer)
-  }, [])
-
-  const placeholder = (
-    <section
-      aria-label="Quick log"
-      aria-busy={ready ? undefined : 'true'}
-      data-testid="quick-log-placeholder"
-      className="border-border bg-card flex flex-wrap items-center gap-3 rounded-xl border p-3"
-    >
-      <span className="text-overline text-muted-foreground shrink-0">Quick log</span>
-      <Skeleton className="h-7 w-[9.5rem] rounded-md" />
-      {[0, 1, 2, 3].map((index) => (
-        <Skeleton key={index} className="h-7 w-14 rounded-md" />
-      ))}
-    </section>
-  )
-
-  if (!ready) {
-    return placeholder
-  }
-  return (
-    <Suspense fallback={placeholder}>
-      <QuickLogIsland pets={pets} />
-    </Suspense>
-  )
-}
-
-const COUNTER_LINK =
-  'focus-visible:ring-ring group flex min-w-0 items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors duration-[var(--dur-fast)] focus-visible:ring-2 focus-visible:outline-none'
-
-interface CounterProps {
-  testId: string
-  to: string
-  value: number
-  label: string
-  detail: string
-  tone: 'neutral' | 'overdue' | 'due-soon' | 'brand'
-}
-
-function Counter({ testId, to, value, label, detail, tone }: CounterProps) {
-  const toneClasses =
-    tone === 'overdue'
-      ? 'border-status-overdue/25 bg-status-overdue-soft text-status-overdue'
-      : tone === 'due-soon'
-        ? 'border-status-due-soon/25 bg-status-due-soon-soft text-status-due-soon'
-        : tone === 'brand'
-          ? 'border-primary/20 bg-accent-soft text-primary'
-          : 'border-border bg-card text-foreground'
-
-  return (
-    <Link
-      to={to}
-      data-testid={testId}
-      data-count={value}
-      aria-label={`${value} ${label}`}
-      className={cn(COUNTER_LINK, toneClasses, 'hover:brightness-[0.985]')}
-    >
-      <span className="flex min-w-0 flex-col">
-        <span className="text-stat leading-none">
-          <NumberTicker value={value} testId={`${testId}-value`} label={label} />
-        </span>
-        <span className="text-caption mt-1 truncate opacity-80">{detail}</span>
-      </span>
-      <span className="text-overline shrink-0 text-right">{label}</span>
-    </Link>
-  )
-}
 
 function attentionTo(dose: AttentionDose): string {
   // The path is the pet scope; the status filter is the only query state.
@@ -137,6 +63,8 @@ function journalDayLabel(entry: JournalEntry, today: string): string {
  * The desktop's reveal classes implement 03 §3's recent-journal cap (3 / 4 / 5 /
  * 6 rows as the viewport grows) without a resize listener: the six newest are
  * fetched once and CSS hides the overflow. Never on scroll or filter (03 §4).
+ * Below 1200 the whole right-hand stack is hidden by the KPI Trends layout, so
+ * only the 1280 and 1440 steps are reachable.
  */
 const RECENT_VISIBILITY = [
   'flex',
@@ -148,27 +76,9 @@ const RECENT_VISIBILITY = [
 ] as const
 
 /**
- * Per-pet attention for the dashboard card: the existing `attention` list is
- * already worst-first (overdue beats due soon), so the first row for a pet is
- * its worst current status. Pets without a row are in date. This is display
- * composition over the F1 read model — no second status implementation.
- */
-function worstAttentionByPet(
-  attention: readonly AttentionDose[],
-): ReadonlyMap<string, AttentionDose> {
-  const byPet = new Map<string, AttentionDose>()
-  for (const dose of attention) {
-    if (!byPet.has(dose.petId)) {
-      byPet.set(dose.petId, dose)
-    }
-  }
-  return byPet
-}
-
-/**
- * One header for every dashboard card: the title on the left, the card's
- * shortcut on the right. Counts sit next to the title (Pets) or next to the
- * shortcut (Needs attention) depending on `countPlacement`.
+ * One header for every list card: the title on the left, the card's shortcut on
+ * the right. Counts sit next to the title or next to the shortcut depending on
+ * `countPlacement`.
  */
 function CardHeader({
   title,
@@ -205,85 +115,37 @@ function CardHeader({
   )
 }
 
-function HouseholdPets({
-  pets,
-  attention,
-}: {
-  pets: readonly Pet[]
-  attention: readonly AttentionDose[]
-}) {
-  const worstByPet = worstAttentionByPet(attention)
-
+/**
+ * The reachable empty Home (owner named, no pets): a single next-step card, as
+ * the design's empty frame shows. The first-run takeover still owns the
+ * brand-new, unnamed household, so this appears only after a reset or when the
+ * owner deletes the last pet.
+ */
+function OnboardingCard() {
   return (
     <section
-      className="border-border bg-card flex min-w-0 flex-col gap-3 rounded-xl border p-4"
-      aria-label="Pets"
+      data-testid="dashboard-onboarding"
+      aria-label="Get started"
+      className="border-border bg-card flex flex-wrap items-center gap-4 rounded-xl border p-4"
     >
-      <CardHeader
-        title="Pets"
-        count={pets.length}
-        action={
-          <Link to="/pets" className="text-small text-primary shrink-0 hover:underline">
-            View all pets
-          </Link>
-        }
-      />
-
-      {pets.length === 0 ? (
-        <div
-          data-testid="dashboard-pets-empty"
-          className="border-border bg-card/60 flex flex-wrap items-center gap-3 rounded-lg border border-dashed px-4 py-4"
-        >
-          <p className="text-small font-medium">No pets yet</p>
-          <p className="text-caption text-muted-foreground">
-            Add the first pet to start tracking its health.
-          </p>
-          <Link
-            to="/pets?new=1"
-            data-testid="dashboard-pets-empty-add"
-            className="bg-primary text-primary-foreground hover:bg-primary/80 focus-visible:ring-ring ml-auto inline-flex h-8 items-center justify-center rounded-[var(--radius)] px-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-          >
-            Add a pet
-          </Link>
-        </div>
-      ) : (
-        <ul className="flex flex-col divide-y" data-testid="dashboard-pets">
-          {pets.map((pet) => {
-            const worst = worstByPet.get(pet.id)
-            const status = worst?.status ?? 'up_to_date'
-            const detail = worst === undefined ? null : worst.phrase
-            return (
-              <li key={pet.id}>
-                <Link
-                  to={`/pets/${encodeURIComponent(pet.id)}`}
-                  className="focus-visible:ring-ring hover:bg-muted/50 -mx-2 flex items-center gap-2.5 rounded-md px-2 py-2.5 focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  <span className="bg-accent-soft text-primary flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold">
-                    {pet.name.trim().charAt(0).toUpperCase()}
-                  </span>
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-small truncate font-medium">{pet.name}</span>
-                    <span className="text-caption text-muted-foreground truncate">
-                      {pet.breed === null ? pet.species : `${pet.species} · ${pet.breed}`}
-                    </span>
-                  </span>
-                  <DueBadge
-                    status={status}
-                    detail={detail}
-                    label={
-                      status === 'overdue'
-                        ? 'Overdue'
-                        : status === 'due_soon'
-                          ? 'Due soon'
-                          : 'In date'
-                    }
-                  />
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      )}
+      <span className="bg-accent-soft text-primary flex size-10 shrink-0 items-center justify-center rounded-full">
+        <PawPrint aria-hidden="true" className="size-5" />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <h2 className="text-heading">Start your household</h2>
+        <p className="text-small text-muted-foreground">
+          Add a pet, then log a dose or a visit. Due dates, the forecast and the journal build from
+          there.
+        </p>
+      </div>
+      <Link
+        to="/pets?new=1"
+        data-testid="dashboard-onboarding-add"
+        className="bg-primary text-primary-foreground hover:bg-primary/80 focus-visible:ring-ring inline-flex h-9 shrink-0 items-center gap-2 rounded-[var(--radius)] px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+      >
+        <Plus aria-hidden="true" className="size-4" />
+        Add pet
+      </Link>
     </section>
   )
 }
@@ -332,10 +194,9 @@ function AttentionRail({ attention }: { attention: readonly AttentionDose[] }) {
                     {dose.petName} · {dose.dose.vaccineName}
                   </span>
                   <span
-                    className={cn(
-                      'text-caption',
+                    className={`text-caption ${cn(
                       dose.status === 'overdue' ? 'text-status-overdue' : 'text-status-due-soon',
-                    )}
+                    )}`}
                   >
                     {dose.phrase}
                   </span>
@@ -494,30 +355,29 @@ function RecentJournal({ entries, today }: { entries: readonly JournalEntry[]; t
 export function DashboardOverviewSkeleton() {
   return (
     <div className="flex flex-col gap-6" data-testid="dashboard-overview-loading" aria-busy="true">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {[0, 1, 2, 3].map((index) => (
-          <Skeleton key={index} className="h-[74px] rounded-xl" />
-        ))}
-      </div>
       <Skeleton className="h-[58px] rounded-xl" />
-      <div className="grid gap-4 xl:grid-cols-2">
-        <Skeleton className="h-[210px] rounded-xl" />
-        <Skeleton className="h-[210px] rounded-xl" />
-        <Skeleton className="h-[130px] rounded-xl" />
-        <Skeleton className="h-[130px] rounded-xl" />
+      <Skeleton className="h-[86px] rounded-xl" />
+      <div className="grid gap-4 min-[1200px]:grid-cols-[1.85fr_1fr]">
+        <Skeleton className="h-[280px] rounded-xl" />
+        <Skeleton className="h-[280px] rounded-xl" />
+      </div>
+      <div className="grid gap-4 min-[1200px]:grid-cols-[1.85fr_1fr]">
+        <Skeleton className="h-[260px] rounded-xl" />
+        <Skeleton className="h-[260px] rounded-xl" />
       </div>
     </div>
   )
 }
 
 /**
- * F1 — the dashboard overview island.
+ * F1 + H1 — the dashboard overview island.
  *
- * Loaded from `DashboardPage` as a lazy chunk so the new desktop composition
- * (counters, attention rail, next visit, recent journal, Number Ticker) cannot
- * push the eager shell over the 200 kB first-load gate. It paints immediately
- * after the shell (counters are the LCP candidate and land well inside 1.5 s),
- * and every counter is a drill-down link to the filtered list.
+ * Loaded from `DashboardPage` as a lazy chunk so the new Home composition (KPI
+ * strip, forecast + rhythm SVG, attention rail, next visit, recent journal,
+ * Number Ticker) cannot push the eager shell over the 200 kB first-load gate.
+ * It paints immediately after the shell (counters are the LCP candidate and
+ * land well inside 1.5 s), and every counter is a drill-down link to the
+ * filtered list.
  */
 export function DashboardOverview() {
   const settings = useSettings()
@@ -527,65 +387,48 @@ export function DashboardOverview() {
     return <DashboardOverviewSkeleton />
   }
 
-  const { attention, pets, recentJournal } = data
+  const { attention, pets, recentJournal, dueForecast, loggingRhythm } = data
 
   return (
     <div className="flex flex-col gap-6" data-testid="dashboard-overview">
-      <section
-        data-testid="dashboard-counters"
-        aria-label="Household counters"
-        className="grid grid-cols-2 gap-3 md:grid-cols-4"
-      >
-        <Counter
-          testId="counter-pets"
-          to="/pets"
-          value={attention.petCount}
-          label={attention.petCount === 1 ? 'pet' : 'pets'}
-          detail="In the household"
-          tone="neutral"
-        />
-        <Counter
-          testId="counter-overdue"
-          to="/vaccinations?status=overdue"
-          value={attention.overduePets}
-          label="overdue"
-          detail="Drill into vaccinations"
-          tone="overdue"
-        />
-        <Counter
-          testId="counter-due-soon"
-          to="/vaccinations?status=due_soon"
-          value={attention.dueSoonPets}
-          label="due soon"
-          detail={`Within ${settings.dueSoonWindowDays} days`}
-          tone="due-soon"
-        />
-        <Counter
-          testId="counter-visits"
-          to="/appointments?status=upcoming"
-          value={attention.visitsThisWeek}
-          label="visits this week"
-          detail="Mon–Sun, upcoming"
-          tone="brand"
-        />
-      </section>
+      {pets.length === 0 ? <OnboardingCard /> : null}
 
-      <QuickLogSlot pets={pets} />
+      <HomeKpiStrip
+        attention={attention}
+        forecast={dueForecast}
+        windowDays={settings.dueSoonWindowDays}
+      />
 
       {/*
-       * Two equal rows of cards (05 F1 composition). A grid — not two
-       * independent columns — is what keeps the pair of cards in each row the
-       * same height at 1280+ and stops the old tall empty band under one card.
-       * Below 1280 the four cards stack full-width (03 §1's one-column band).
-       * Row 1 pairs the two list cards (pets with per-pet due chips, needs
-       * attention); row 2 pairs next visit with the recent journal.
+       * Two unequal columns (1.85fr / 1fr) as the design draws them: the
+       * forecast and needs-attention carry the decision, the logging rhythm and
+       * the visit/journal stack sit beside them. Below 1200 CSS collapses the
+       * row and hides the secondary cards, keeping forecast + attention.
        */}
-      <div className="grid gap-4 xl:grid-cols-2" data-testid="dashboard-cards">
-        <HouseholdPets pets={pets} attention={attention.attention} />
+      <div
+        className="grid gap-4 min-[1200px]:grid-cols-[1.85fr_1fr]"
+        data-testid="dashboard-charts"
+      >
+        <DueForecastCard forecast={dueForecast} />
+        <SecondarySlot>
+          <LoggingRhythmCard rhythm={loggingRhythm} />
+        </SecondarySlot>
+      </div>
+
+      <div className="grid gap-4 min-[1200px]:grid-cols-[1.85fr_1fr]" data-testid="dashboard-cards">
         <AttentionRail attention={attention.attention} />
-        <NextVisit data={data} />
-        <RecentJournal entries={recentJournal} today={attention.today} />
+        <SecondarySlot>
+          <NextVisit data={data} />
+          {recentJournal.length === 0 ? null : (
+            <RecentJournal entries={recentJournal} today={attention.today} />
+          )}
+        </SecondarySlot>
       </div>
     </div>
   )
+}
+
+/** Hidden below 1200 — the design's "drop the secondary cards at 1024" rule. */
+function SecondarySlot({ children }: { children: ReactNode }) {
+  return <div className="hidden min-w-0 flex-col gap-4 min-[1200px]:flex">{children}</div>
 }

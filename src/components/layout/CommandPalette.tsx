@@ -167,8 +167,18 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="border-border flex items-center gap-2 border-b px-3">
-          <Search aria-hidden="true" className="text-muted-foreground size-4 shrink-0" />
+        <div className="border-border group flex items-center gap-2 border-b px-3">
+          {/*
+           * Focus cue inside the palette: the global `:focus-visible` ring is
+           * suppressed on this input only — the field is part of the dialog's
+           * header band and is already focus-trapped — so the caret plus the
+           * glyph tinting to accent carry the focus state instead (see the
+           * `group-focus-within` below and the t18 report).
+           */}
+          <Search
+            aria-hidden="true"
+            className="text-muted-foreground group-focus-within:text-primary size-4 shrink-0 transition-colors duration-[var(--dur-fast)]"
+          />
           <input
             ref={inputRef}
             data-testid="command-input"
@@ -187,7 +197,7 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
               setActiveIndex(0)
             }}
             onKeyDown={onKeyDown}
-            className="text-body placeholder:text-muted-foreground h-11 w-full min-w-0 bg-transparent outline-none"
+            className="text-body placeholder:text-muted-foreground h-11 w-full min-w-0 bg-transparent outline-none focus:ring-0 focus-visible:ring-0"
           />
         </div>
 

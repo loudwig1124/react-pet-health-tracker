@@ -106,10 +106,12 @@ export function RecordsTable({ rows, query, onSortChange, onEdit }: RecordsTable
             <TableCell
               className={cn(
                 STICKY_IDENTITY_CELL,
-                'text-small text-muted-foreground whitespace-nowrap tabular-nums',
+                'text-muted-foreground whitespace-nowrap tabular-nums',
               )}
             >
-              {formatDateKey(row.date)}
+              {/* MERGE-01: the size lives on a plain child; TableCell re-runs
+                  cn() over its className, which would drop text-small. */}
+              <span className="text-small">{formatDateKey(row.date)}</span>
             </TableCell>
             <TableCell>
               <span className="flex items-center gap-2">
@@ -133,12 +135,8 @@ export function RecordsTable({ rows, query, onSortChange, onEdit }: RecordsTable
             <TableCell className="text-small text-muted-foreground hidden lg:table-cell">
               {row.record.vetName ?? '—'}
             </TableCell>
-            <TableCell
-              className={cn(
-                'text-small text-muted-foreground hidden max-w-[20rem] truncate xl:table-cell',
-              )}
-            >
-              {row.record.treatment ?? '—'}
+            <TableCell className="text-muted-foreground hidden max-w-[20rem] truncate xl:table-cell">
+              <span className="text-small">{row.record.treatment ?? '—'}</span>
             </TableCell>
             <TableCell className="text-right">
               {onEdit === undefined ? null : (

@@ -39,7 +39,8 @@ test('no transform or opacity animation runs longer than 80 ms on any destinatio
 
     // Trigger the hover choreography on the top nav (and a sidebar pet row),
     // then sample every animation/transition the browser is still running.
-    await page.getByTestId('topnav-home').hover()
+    // The current section leaves the nav, so hover the first survivor.
+    await page.locator('[data-testid^="topnav-"]').first().hover()
     await page.getByTestId('sidebar-pet-e2e-pet-motion').hover()
     await page.waitForTimeout(60)
 
@@ -57,11 +58,18 @@ test('navigation and the rail keep working under reduced motion', async ({ page 
   await openApp(page)
   await expect(page.getByTestId('app-sidebar')).toHaveAttribute('data-state', 'collapsed')
 
+  // The band prints the current section, so the row is the four survivors; the
+  // brand mark (or the sidebar's wordmark) is the way back to Home.
   for (const [key, title] of SECTIONS) {
+    if (key === 'home') {
+      continue
+    }
     await page.getByTestId(`topnav-${key}`).click()
     await expect(page.getByTestId('page-title')).toHaveText(title)
     await expectNoHorizontalOverflow(page, `${title} @900`)
   }
+  await page.getByTestId('sidebar-brand').click()
+  await expect(page.getByTestId('page-title')).toHaveText('Home')
 
   await page.setViewportSize({ width: 1440, height: 900 })
   // The preference is `auto`, so leaving the forced-rail band must restore the

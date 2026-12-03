@@ -1,0 +1,16 @@
+{
+  "before": {
+    "file": "petlog-final-before-home-1440-light.png",
+    "copiedFrom": "m5-1440-dashboard.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "0145cab0aad6291be79fa7d2bfde1559d04740548b83b8802aaeacd172d9829c",
+    "sourceSha256": "0145cab0aad6291be79fa7d2bfde1559d04740548b83b8802aaeacd172d9829c"
+  },
+  "after": {
+    "file": "petlog-final-home-1440-light.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "9b726a101294841039ba5c5e7bb81e07c5be8883eb38ba372d8cd57810cd0afc"
+  }
+}

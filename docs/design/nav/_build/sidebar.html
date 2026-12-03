@@ -1,0 +1,17 @@
+<aside class="sidebar" aria-label="Pets">
+  {{BRAND_ROW}}
+  <div class="pets-head">
+    <span class="overline">Pets</span>
+    <a class="all-pets" href="#">All pets</a>
+  </div>
+  <div class="pet-scroll">
+    <nav class="pet-list" aria-label="Pets">
+      {{RAIL_TOGGLE}}
+      <a class="rail-only rail-tile" href="#" aria-label="All pets" title="All pets">{{icon:layout-dashboard}}</a>
+      {{PET_ROWS}}
+      <button class="add-pet" type="button" aria-label="Add pet">
+        {{icon:plus}}<span>Add pet</span>
+      </button>
+    </nav>
+  </div>
+</aside>

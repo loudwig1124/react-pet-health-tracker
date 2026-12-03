@@ -63,6 +63,11 @@
   --input: var(--hairline);
   --ring: var(--brand-accent);
 
+  /* The four surviving band links lift one step off muted-foreground toward
+     ink (5.36:1 → 8.15:1 on paper) so they never read as disabled next to the
+     h1. One step only: ink stays the selected/hover colour (16.4:1). */
+  --nav-link: #4f4b47;
+
   --sidebar: var(--paper);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--brand-accent);
@@ -95,13 +100,16 @@
   --card-padding: 16px;
   --card-gap: 16px;
 
-  --sidebar-width: 240px;
+  /* D1 steps the column instead of collapsing at 1024 (owner revision):
+     280 px ≥1280, 248 px on the 1024–1279 band (media query below). */
+  --sidebar-width: 280px;
+  --sidebar-width-mid: 248px;
   --sidebar-width-rail: 72px;
   --rail-tile: 40px;
   --nav-row: 36px;
   --nav-row-compact: 32px;
-  --header-height: 64px;
-  --header-height-compact: 56px;
+  /* The 01 Title Band is one 76 px row and lines up with the sidebar brand row. */
+  --header-height: 76px;
   /* The single shared left/right gutter for header + content (03 §1, revised). */
   --page-gutter: 24px;
 
@@ -184,6 +192,9 @@
   --status-up-to-date-soft: #17331f;
   --status-neutral: #a9a39b;
 
+  /* The survivor step in dark: 7.20:1 → 9.74:1 on the dark paper. */
+  --nav-link: #c3beb7;
+
   /* The solid-fill text colour flips with the fill (07 §4.1). */
   --status-on: #0b0f10;
   --primary-foreground: #0d1113;
@@ -202,10 +213,17 @@
   --mark-swoosh-alt: #d5e9e0;
 }
 
+/* 1024–1279: the column keeps 248 px so the content keeps ≥776 px and the
+   7-column table does not clip. Below 1024 the 72 px rail (literal) takes over. */
+@media (max-width: 1279px) {
+  :root {
+    --sidebar-width: var(--sidebar-width-mid);
+  }
+}
+
 @media (max-width: 1023px) {
   :root {
     --page-gutter: 16px;
-    --header-height: var(--header-height-compact);
   }
 }
 
@@ -240,6 +258,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-nav-link: var(--nav-link);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
@@ -313,6 +332,15 @@
   --text-stat--line-height: 32px;
   --text-stat--font-weight: 700;
   --text-stat--letter-spacing: -0.01em;
+  /*
+   * The Home KPI strip's number: larger than --text-stat so "how many?" wins
+   * in each cell. Deliberately its own token — --text-stat also drives the
+   * dashboard greeting, which must not grow with the strip.
+   */
+  --text-kpi: 40px;
+  --text-kpi--line-height: 44px;
+  --text-kpi--font-weight: 700;
+  --text-kpi--letter-spacing: -0.01em;
 
   /* Motion easings (durations stay plain custom properties in :root) */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
